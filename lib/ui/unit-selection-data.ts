@@ -233,6 +233,13 @@ export const ALL_SUBTOPIC_DISPLAY: Record<string, Unit1SubtopicDisplay> = {
       'Explore conservative potential wells, reference-zero invariance, ideal springs, universal gravity, and multi-body pair sums.',
     diagramLabel: 'Potential energy double-well curve with stable minimum, unstable maximum, tangent slope, and downhill force vector',
   },
+  'sub-3-4': {
+    code: '3.4',
+    title: 'Conservation of Energy',
+    description:
+      'Track mechanical energy transformations, switch system boundaries to audit external work, and inspect thermal or sound dissipation.',
+    diagramLabel: 'Curved roller-coaster energy track with constant total energy line and complementary kinetic and potential bars',
+  },
 
   // Unit 8: Electric Charges, Fields, and Gauss's Law (8.1 – 8.6)
   'sub-8-1': {

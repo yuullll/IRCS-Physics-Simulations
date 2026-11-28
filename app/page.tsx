@@ -131,6 +131,10 @@ const Potential33Workbench = dynamic(
   () => import('@/components/simulation/Potential33Workbench').then(m => m.Potential33Workbench),
   { ssr: false, loading: WorkbenchLoadingFallback }
 );
+const Conservation34Workbench = dynamic(
+  () => import('@/components/simulation/Conservation34Workbench').then(m => m.Conservation34Workbench),
+  { ssr: false, loading: WorkbenchLoadingFallback }
+);
 const ChargeConservation82Workbench = dynamic(
   () => import('@/components/simulation/ChargeConservation82Workbench').then(m => m.ChargeConservation82Workbench),
   { ssr: false, loading: WorkbenchLoadingFallback }
@@ -197,7 +201,7 @@ type LayerRoute =
   | { layer: 'unit'; unit: PhysicsUnitModule }
     | {
       layer: 'workspace';
-      mode: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86';
+      mode: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86';
       modelTitle: string;
       unit?: PhysicsUnitModule;
     }
@@ -214,7 +218,7 @@ export default function SimulationCockpit() {
   ]);
   const [navIndex, setNavIndex] = useState<number>(0);
   // Active simulation mode when in workspace layer
-  const [activeMode, setActiveMode] = useState<'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86'>('projectile');
+  const [activeMode, setActiveMode] = useState<'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86'>('projectile');
   const [projectileViewMode, setProjectileViewMode] = useState<'3d' | '2d'>('3d');
   const [vectorsViewMode, setVectorsViewMode] = useState<'3d' | '2d'>('3d');
   const [kinematics12ViewMode, setKinematics12ViewMode] = useState<'3d' | '2d'>('3d');
@@ -233,6 +237,7 @@ export default function SimulationCockpit() {
   const [kinetic31ViewMode, setKinetic31ViewMode] = useState<'3d' | '2d'>('3d');
   const [work32ViewMode, setWork32ViewMode] = useState<'3d' | '2d'>('3d');
   const [potential33ViewMode, setPotential33ViewMode] = useState<'3d' | '2d'>('3d');
+  const [conservation34ViewMode, setConservation34ViewMode] = useState<'3d' | '2d'>('3d');
   const [charging82ViewMode, setCharging82ViewMode] = useState<'3d' | '2d'>('3d');
   const [distributions84ViewMode, setDistributions84ViewMode] = useState<'3d' | '2d'>('3d');
   const [flux85ViewMode, setFlux85ViewMode] = useState<'3d' | '2d'>('3d');
@@ -283,7 +288,9 @@ export default function SimulationCockpit() {
           currentRoute.mode === 'work32' ||
           activeMode === 'work32' ||
           currentRoute.mode === 'potential33' ||
-          activeMode === 'potential33')
+          activeMode === 'potential33' ||
+          currentRoute.mode === 'conservation34' ||
+          activeMode === 'conservation34')
       ? 'mechanics'
       : currentRoute.layer === 'workspace' &&
         (currentRoute.mode === 'coulomb' ||
@@ -325,7 +332,8 @@ export default function SimulationCockpit() {
         activeMode === 'circular210' ||
         activeMode === 'kinetic31' ||
         activeMode === 'work32' ||
-        activeMode === 'potential33'));
+        activeMode === 'potential33' ||
+        activeMode === 'conservation34'));
 
   // Header visibility on catalog scroll (disappears on scroll down, reappears on scroll up)
   const [isHeaderVisible, setIsHeaderVisible] = useState(true);
@@ -685,6 +693,14 @@ export default function SimulationCockpit() {
           timestamp: now,
           title,
           mode: 'potential33',
+        };
+      } else if (activeMode === 'conservation34') {
+        return {
+          id,
+          version: '1.0',
+          timestamp: now,
+          title,
+          mode: 'conservation34',
         };
       } else if (activeMode === 'projectile') {
         return {
@@ -1292,6 +1308,8 @@ export default function SimulationCockpit() {
                     ? '3.2 Work'
                     : activeMode === 'potential33'
                     ? '3.3 Potential Energy'
+                    : activeMode === 'conservation34'
+                    ? '3.4 Conservation of Energy'
                     : '1.3 Projectile & Drag Ballistics'}
                 </span>
               </>
@@ -1374,6 +1392,8 @@ export default function SimulationCockpit() {
                     ? work32ViewMode === '3d'
                     : activeMode === 'potential33'
                     ? potential33ViewMode === '3d'
+                    : activeMode === 'conservation34'
+                    ? conservation34ViewMode === '3d'
                     : activeMode === 'charging82'
                     ? charging82ViewMode === '3d'
                     : activeMode === 'distributions84'
@@ -1429,6 +1449,8 @@ export default function SimulationCockpit() {
                           setWork32ViewMode('3d');
                         else if (activeMode === 'potential33')
                           setPotential33ViewMode('3d');
+                        else if (activeMode === 'conservation34')
+                          setConservation34ViewMode('3d');
                         else if (activeMode === 'charging82')
                           setCharging82ViewMode('3d');
                         else if (activeMode === 'distributions84')
@@ -1499,6 +1521,8 @@ export default function SimulationCockpit() {
                           setWork32ViewMode('2d');
                         else if (activeMode === 'potential33')
                           setPotential33ViewMode('2d');
+                        else if (activeMode === 'conservation34')
+                          setConservation34ViewMode('2d');
                         else if (activeMode === 'charging82')
                           setCharging82ViewMode('2d');
                         else if (activeMode === 'distributions84')
@@ -1651,7 +1675,7 @@ export default function SimulationCockpit() {
         <div
           className={`fixed ${
             currentRoute.layer === 'workspace' &&
-            (currentRoute.mode === 'friction27' || currentRoute.mode === 'springs28' || currentRoute.mode === 'resistive29' || currentRoute.mode === 'circular210' || currentRoute.mode === 'kinetic31' || currentRoute.mode === 'work32' || currentRoute.mode === 'potential33')
+            (currentRoute.mode === 'friction27' || currentRoute.mode === 'springs28' || currentRoute.mode === 'resistive29' || currentRoute.mode === 'circular210' || currentRoute.mode === 'kinetic31' || currentRoute.mode === 'work32' || currentRoute.mode === 'potential33' || currentRoute.mode === 'conservation34')
               ? 'bottom-20'
               : 'bottom-6'
           } left-1/2 -translate-x-1/2 z-50 backdrop-blur-xl text-xs py-2.5 px-4 rounded-xl shadow-2xl transition-all duration-300 ${
@@ -1970,6 +1994,11 @@ export default function SimulationCockpit() {
             ) : activeMode === 'potential33' ? (
               <Potential33Workbench
                 externalViewMode={potential33ViewMode}
+                onToast={showToast}
+              />
+            ) : activeMode === 'conservation34' ? (
+              <Conservation34Workbench
+                externalViewMode={conservation34ViewMode}
                 onToast={showToast}
               />
             ) : (

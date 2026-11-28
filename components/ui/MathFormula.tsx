@@ -793,6 +793,47 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
     </span>
   ),
 
+  // Simulation 3.4: Conservation of Energy
+  'sim-conservation34': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Var>E</Var><Sub>mech</Sub> <Op>=</Op> <Var>K</Var> <Op>+</Op> <Var>U</Var>
+      </span>
+      <span className="text-slate-500 font-sans mx-1">,</span>
+      <span>
+        Δ<Var>E</Var><Sub>sys</Sub> <Op>=</Op> <Var>W</Var><Sub>ext</Sub>
+      </span>
+    </span>
+  ),
+
+  'sim-conservation34-mech': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Var>E</Var><Sub>mech</Sub> <Op>=</Op> <Var>K</Var> <Op>+</Op> <Var>U</Var>
+      </span>
+      <span className="text-slate-500 font-sans mx-1">·</span>
+      <span>
+        Δ<Var>E</Var><Sub>sys</Sub> <Op>=</Op> <Var>W</Var><Sub>ext</Sub>
+      </span>
+    </span>
+  ),
+
+  'sim-conservation34-sys': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        Δ<Var>E</Var><Sub>sys</Sub> <Op>=</Op> <Var>W</Var><Sub>ext</Sub>
+      </span>
+    </span>
+  ),
+
+  'sim-conservation34-cons': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Var>K</Var><Sub>i</Sub> <Op>+</Op> <Var>U</Var><Sub>i</Sub> <Op>=</Op> <Var>K</Var><Sub>f</Sub> <Op>+</Op> <Var>U</Var><Sub>f</Sub> <Op>+</Op> <Var>E</Var><Sub>th</Sub>
+      </span>
+    </span>
+  ),
+
   // Simulation 8.2: Conservation of Electric Charge & Process of Charging
   'sim-charging82': (
     <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
@@ -1063,6 +1104,12 @@ function parseSimpleMathStringToJSX(text: string): React.ReactNode {
   }
   if (text.includes('F_x = −dU/dx')) {
     return AP_MATH_FORMULAS['sim-potential33-fx'];
+  }
+  if (text.includes('E_mech = K + U') && text.includes('ΔE_sys')) {
+    return AP_MATH_FORMULAS['sim-conservation34'];
+  }
+  if (text.includes('ΔE_sys = W_ext')) {
+    return AP_MATH_FORMULAS['sim-conservation34-sys'];
   }
 
   // If text has multiple sub-equations separated by ' · ' or ','

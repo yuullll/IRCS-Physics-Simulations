@@ -455,6 +455,40 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
           </>
         )}
 
+        {/* 3.4 Conservation of Energy */}
+        {subtopicId === 'sub-3-4' && (
+          <>
+            <g style={layerStyle(-2, -1.4)}>
+              {/* Ground baseline & constant total energy dashed reference line */}
+              <line x1="14" y1="74" x2="118" y2="74" stroke={muted} strokeWidth="1.3" strokeLinecap="round" />
+              <line x1="14" y1="22" x2="116" y2="22" stroke="#fbbf24" strokeOpacity="0.65" strokeWidth="1.2" strokeDasharray="3.5 2.5" />
+              <text x="16" y="18" fill="#fbbf24" fontSize="7.5" fontFamily="serif" fontStyle="italic">E_tot = const</text>
+            </g>
+            <g style={layerStyle(3.2, 2.2)}>
+              {/* Roller coaster curve dropping to valley and rising to hill */}
+              <path
+                d="M16 26 C28 28, 34 68, 50 68 C64 68, 68 38, 82 38"
+                fill="none"
+                stroke={primary}
+                strokeWidth="2.1"
+                strokeLinecap="round"
+              />
+              {/* Live K & U energy bars on the right */}
+              <rect x="92" y="34" width="9" height="40" rx="1.5" fill="#38bdf8" fillOpacity="0.82" />
+              <rect x="104" y="54" width="9" height="20" rx="1.5" fill={primary} fillOpacity="0.85" />
+              <text x="93" y="83" fill="#7dd3fc" fontSize="7.2" fontFamily="monospace">K</text>
+              <text x="105" y="83" fill={highlight} fontSize="7.2" fontFamily="monospace">U</text>
+            </g>
+            <g style={layerStyle(6.4, 4.8)}>
+              <circle cx="50" cy="65" r="9.5" fill={`url(#${glowId})`} />
+              {/* Coaster car in valley with velocity vector */}
+              <rect x="44" y="60" width="12" height="7" rx="2" fill={blockFill} stroke={highlight} strokeWidth="1.4" />
+              <line x1="56" y1="63" x2="74" y2="63" stroke={highlight} strokeWidth="1.8" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
+              <text x="69" y="58" fill={highlight} fontSize="7.5" fontFamily="serif" fontStyle="italic">v</text>
+            </g>
+          </>
+        )}
+
         {/* 8.1 Electric Charge & Coulomb Force */}
         {subtopicId === 'sub-8-1' && (
           <>

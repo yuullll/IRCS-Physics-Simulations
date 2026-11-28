@@ -30,7 +30,7 @@ export interface PhysicsModelSlot {
   equation: string;
   description: string;
   status: 'live' | 'blank';
-  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86';
+  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86';
   accentColor: 'cyan' | 'amber' | 'emerald' | 'rose' | 'sky';
   metrics: string[];
 }
@@ -56,7 +56,7 @@ export interface PhysicsUnitModule {
 }
 
 export const LIVE_SIMULATION_SLOTS: Record<
-  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86',
+  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86',
   PhysicsModelSlot
 > = {
   vectors: {
@@ -329,6 +329,21 @@ export const LIVE_SIMULATION_SLOTS: Record<
     accentColor: 'emerald',
     metrics: ['U(x) Slope & Equilibrium Nudge', 'Datum Shift & ½k(Δx)² Lab', 'Universal −GMm/r & 3-Body Pairs'],
   },
+  conservation34: {
+    id: 'mech-conservation-3-4',
+    course: 'mechanics',
+    code: '3.4',
+    title: 'Conservation of Energy Lab',
+    subtitle: 'Mechanical Conservation, Spring-Ramp Exchange, System Boundaries & Thermal/Sound Dissipation',
+    unit: 'Unit 3 · Work, Energy, and Power (3.4 Conservation of Energy)',
+    equation: 'E_mech = K + U · ΔE_sys = W_ext',
+    description:
+      'Interactive 2D/3D workbench for AP Physics C Topic 3.4: investigate mechanical energy conservation and thermal dissipation on a curved coaster track (3.4.B & 3.4.C), trace reversible 3-way U_s → K → U_g exchange in a spring-block-ramp system (3.4.A.2), dynamically switch system boundaries between {Block Only}, {Block+Earth}, and {Block+Earth+Ramp} to audit ΔE_sys = W_ext (3.4.A.1 & 3.4.C.3), and test a peg pendulum with thermal and acoustic damping.',
+    status: 'live',
+    simulationMode: 'conservation34',
+    accentColor: 'emerald',
+    metrics: ['Coaster K + U_g + E_th Lab', 'Dynamic 3D System Boundary Box', 'Pendulum Peg & Skills 1.B–3.B'],
+  },
   coulomb: {
     id: 'model-coulomb-force',
     course: 'em',
@@ -582,7 +597,12 @@ export const MECHANICS_UNITS: PhysicsUnitModule[] = [
         title: '3.3 Potential Energy',
         simulation: LIVE_SIMULATION_SLOTS.potential33,
       },
-      { id: 'sub-3-4', code: '3.4', title: 'Under Development' },
+      {
+        id: 'sub-3-4',
+        code: '3.4',
+        title: '3.4 Conservation of Energy',
+        simulation: LIVE_SIMULATION_SLOTS.conservation34,
+      },
     ],
   },
   {
@@ -855,6 +875,7 @@ export const PHYSICS_MODEL_SLOTS: PhysicsModelSlot[] = [
   LIVE_SIMULATION_SLOTS.kinetic31,
   LIVE_SIMULATION_SLOTS.work32,
   LIVE_SIMULATION_SLOTS.potential33,
+  LIVE_SIMULATION_SLOTS.conservation34,
   LIVE_SIMULATION_SLOTS.field,
   LIVE_SIMULATION_SLOTS.circuit,
   LIVE_SIMULATION_SLOTS.coulomb,
