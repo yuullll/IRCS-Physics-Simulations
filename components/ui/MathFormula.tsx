@@ -695,6 +695,51 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
     </span>
   ),
 
+  // Simulation 3.2: Work
+  'sim-work32': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Var>W</Var> <Op>=</Op> <BigInt sub="a" sup="b" /><Vec>F</Vec>(<Var>r</Var>) <Op>·</Op> d<Vec>r</Vec>
+      </span>
+      <span className="text-slate-500 font-sans mx-1">,</span>
+      <span>
+        Δ<Var>K</Var> <Op>=</Op> <BigSum /><Var>W</Var><Sub>i</Sub>
+      </span>
+    </span>
+  ),
+
+  'sim-work32-int': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Var>W</Var> <Op>=</Op> <BigInt sub="a" sup="b" /><Vec>F</Vec>(<Var>r</Var>) <Op>·</Op> d<Vec>r</Vec> <Op>=</Op> <Var>F</Var><Var>d</Var><span className="font-sans text-[0.9em] ml-0.5">cos</span><Var>θ</Var>
+      </span>
+    </span>
+  ),
+
+  'sim-work32-dot': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Var>W</Var> <Op>=</Op> <Var>F</Var><Sub>∥</Sub><Var>d</Var> <Op>=</Op> <Var>F</Var><Var>d</Var><span className="font-sans text-[0.9em] ml-0.5">cos</span><Var>θ</Var>
+      </span>
+    </span>
+  ),
+
+  'sim-work32-wet': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        Δ<Var>K</Var> <Op>=</Op> <BigSum /><Var>W</Var><Sub>i</Sub> <Op>=</Op> <BigSum /><Var>F</Var><Sub>∥,i</Sub><Var>d</Var><Sub>i</Sub>
+      </span>
+    </span>
+  ),
+
+  'sim-work32-fric': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        Δ<Var>E</Var><Sub>mech</Sub> <Op>=</Op> <Var>F</Var><Sub>f</Sub><Var>d</Var><span className="font-sans text-[0.9em] ml-0.5">cos</span><Var>θ</Var>
+      </span>
+    </span>
+  ),
+
   // Simulation 8.2: Conservation of Electric Charge & Process of Charging
   'sim-charging82': (
     <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
@@ -953,6 +998,12 @@ function parseSimpleMathStringToJSX(text: string): React.ReactNode {
   }
   if (text.includes('K = ½ m v²') || text.includes('K = 1/2 m v²')) {
     return AP_MATH_FORMULAS['sim-kinetic31-eq'];
+  }
+  if (text.includes('W = ∫ F(r) · dr') && text.includes('ΔK')) {
+    return AP_MATH_FORMULAS['sim-work32'];
+  }
+  if (text.includes('W = ∫ F(r) · dr') || text.includes('Fd cosθ')) {
+    return AP_MATH_FORMULAS['sim-work32-int'];
   }
 
   // If text has multiple sub-equations separated by ' · ' or ','

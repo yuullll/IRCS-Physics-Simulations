@@ -211,13 +211,20 @@ export const ALL_SUBTOPIC_DISPLAY: Record<string, Unit1SubtopicDisplay> = {
     diagramLabel: 'Circular trajectory showing tangential velocity vector and inward centripetal acceleration',
   },
 
-  // Unit 3: Work, Energy, and Power (3.1)
+  // Unit 3: Work, Energy, and Power (3.1 – 3.2)
   'sub-3-1': {
     code: '3.1',
     title: 'Translational Kinetic Energy',
     description:
       'Explore quadratic speed scaling, verify scalar direction invariance, and compare kinetic energy across moving reference frames.',
     diagramLabel: 'Parabolic K versus v curve paired with a sliding mass block and velocity vector',
+  },
+  'sub-3-2': {
+    code: '3.2',
+    title: 'Work & Energy Transfer',
+    description:
+      'Measure dot-product work, integrate variable force areas, and contrast conservative gravity against friction on open and closed paths.',
+    diagramLabel: 'Sled pulled by an angled force vector with parallel projection and shaded force versus displacement area',
   },
 
   // Unit 8: Electric Charges, Fields, and Gauss's Law (8.1 – 8.6)

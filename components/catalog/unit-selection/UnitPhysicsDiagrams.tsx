@@ -387,6 +387,36 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
           </>
         )}
 
+        {/* 3.2 Work */}
+        {subtopicId === 'sub-3-2' && (
+          <>
+            <g style={layerStyle(-2, -1.4)}>
+              {/* Track surface and shaded F(x) area silhouette in background */}
+              <line x1="16" y1="68" x2="116" y2="68" stroke={muted} strokeWidth="1.3" strokeLinecap="round" />
+              <path d="M22 68 L22 36 Q56 26 88 46 L88 68 Z" fill={primary} fillOpacity="0.14" stroke={primary} strokeOpacity="0.45" strokeWidth="1.2" />
+              <line x1="34" y1="75" x2="94" y2="75" stroke={secondary} strokeWidth="1.3" strokeDasharray="3 2" markerEnd={`url(#${arrowPrimary})`} />
+              <text x="61" y="83" fill={secondary} fontSize="7.5" fontFamily="serif" fontStyle="italic">d</text>
+            </g>
+            <g style={layerStyle(3.2, 2.2)}>
+              {/* Sled mass block */}
+              <rect x="30" y="48" width="26" height="19" rx="3" fill={blockFill} stroke={secondary} strokeWidth="1.5" />
+              <text x="39" y="61" fill={highlight} fontSize="8.5" fontFamily="serif" fontStyle="italic">m</text>
+            </g>
+            <g style={layerStyle(6.4, 4.8)}>
+              <circle cx="84" cy="28" r="10" fill={`url(#${glowId})`} />
+              {/* Angled applied force F */}
+              <line x1="56" y1="53" x2="96" y2="27" stroke={primary} strokeWidth="2" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
+              {/* Parallel projection F_parallel */}
+              <line x1="56" y1="53" x2="96" y2="53" stroke={highlight} strokeWidth="1.5" strokeDasharray="3 2" />
+              {/* Angle arc */}
+              <path d="M68 53 A12 12 0 0 0 65 47" fill="none" stroke={highlight} strokeWidth="1.2" />
+              <text x="72" y="49" fill={highlight} fontSize="7.5" fontFamily="serif" fontStyle="italic">θ</text>
+              <text x="98" y="27" fill={highlight} fontSize="8.5" fontFamily="serif" fontStyle="italic">F</text>
+              <text x="86" y="63" fill={primary} fontSize="7.5" fontFamily="serif" fontStyle="italic">F∥</text>
+            </g>
+          </>
+        )}
+
         {/* 8.1 Electric Charge & Coulomb Force */}
         {subtopicId === 'sub-8-1' && (
           <>

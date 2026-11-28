@@ -30,7 +30,7 @@ export interface PhysicsModelSlot {
   equation: string;
   description: string;
   status: 'live' | 'blank';
-  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86';
+  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86';
   accentColor: 'cyan' | 'amber' | 'emerald' | 'rose' | 'sky';
   metrics: string[];
 }
@@ -56,7 +56,7 @@ export interface PhysicsUnitModule {
 }
 
 export const LIVE_SIMULATION_SLOTS: Record<
-  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86',
+  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86',
   PhysicsModelSlot
 > = {
   vectors: {
@@ -299,6 +299,21 @@ export const LIVE_SIMULATION_SLOTS: Record<
     accentColor: 'emerald',
     metrics: ['Mass & v² Scaling Towers', 'Scalar 2D & 2-Puck System', 'Observer Frames & 1.C–3.C'],
   },
+  work32: {
+    id: 'mech-work-3-2',
+    course: 'mechanics',
+    code: '3.2',
+    title: 'Work & Energy Transfer Lab',
+    subtitle: 'Dot Product W = Fd cosθ, Variable Integral ∫F·dr & Conservative vs Friction Paths',
+    unit: 'Unit 3 · Work, Energy, and Power (3.2 Work)',
+    equation: 'W = ∫ F(r) · dr · ΔK = ∑ W_i',
+    description:
+      'Interactive 2D/3D workbench for AP Physics C Topic 3.2: explore scalar work via dot product W = Fd cosθ and the work–energy theorem ΔK = ΣW_i, integrate variable forces via signed area under F∥(x), compare path-independent conservative gravity against path-dependent friction on open and closed loops, and verify zero work by perpendicular centripetal forces.',
+    status: 'live',
+    simulationMode: 'work32',
+    accentColor: 'emerald',
+    metrics: ['Dot Product & ΔK = ΣW_i', '3D Signed Area ∫F∥(x) dx', 'Conservative vs Friction Paths'],
+  },
   coulomb: {
     id: 'model-coulomb-force',
     course: 'em',
@@ -540,7 +555,12 @@ export const MECHANICS_UNITS: PhysicsUnitModule[] = [
         title: '3.1 Translational Kinetic Energy',
         simulation: LIVE_SIMULATION_SLOTS.kinetic31,
       },
-      { id: 'sub-3-2', code: '3.2', title: 'Under Development' },
+      {
+        id: 'sub-3-2',
+        code: '3.2',
+        title: '3.2 Work',
+        simulation: LIVE_SIMULATION_SLOTS.work32,
+      },
       { id: 'sub-3-3', code: '3.3', title: 'Under Development' },
       { id: 'sub-3-4', code: '3.4', title: 'Under Development' },
     ],
@@ -813,6 +833,7 @@ export const PHYSICS_MODEL_SLOTS: PhysicsModelSlot[] = [
   LIVE_SIMULATION_SLOTS.resistive29,
   LIVE_SIMULATION_SLOTS.circular210,
   LIVE_SIMULATION_SLOTS.kinetic31,
+  LIVE_SIMULATION_SLOTS.work32,
   LIVE_SIMULATION_SLOTS.field,
   LIVE_SIMULATION_SLOTS.circuit,
   LIVE_SIMULATION_SLOTS.coulomb,
