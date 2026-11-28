@@ -30,7 +30,7 @@ export interface PhysicsModelSlot {
   equation: string;
   description: string;
   status: 'live' | 'blank';
-  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86';
+  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86';
   accentColor: 'cyan' | 'amber' | 'emerald' | 'rose' | 'sky';
   metrics: string[];
 }
@@ -56,7 +56,7 @@ export interface PhysicsUnitModule {
 }
 
 export const LIVE_SIMULATION_SLOTS: Record<
-  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86',
+  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86',
   PhysicsModelSlot
 > = {
   vectors: {
@@ -314,6 +314,21 @@ export const LIVE_SIMULATION_SLOTS: Record<
     accentColor: 'emerald',
     metrics: ['Dot Product & ΔK = ΣW_i', '3D Signed Area ∫F∥(x) dx', 'Conservative vs Friction Paths'],
   },
+  potential33: {
+    id: 'mech-potential-3-3',
+    course: 'mechanics',
+    code: '3.3',
+    title: 'Potential Energy Lab',
+    subtitle: 'U(x) Wells & F_x = −dU/dx, Reference Zero Invariance, Elastic U_s, Universal −GMm/r & 3-Body Pairs',
+    unit: 'Unit 3 · Work, Energy, and Power (3.3 Potential Energy)',
+    equation: 'ΔU = −∫ F_cf · dr · F_x = −dU/dx',
+    description:
+      'Interactive 2D/3D workbench for AP Physics C Topic 3.3: probe 1D potential energy curves where F_x = −dU/dx and test stable minima vs unstable maxima with live nudges, shift the observer U_g = 0 datum plane while proving ΔU_g = mgΔy invariance alongside ideal springs U_s = ½k(Δx)², compare universal U_g = −GMm/r against near-surface mgh, and sum pairwise potential energies across 3-body gravitational systems.',
+    status: 'live',
+    simulationMode: 'potential33',
+    accentColor: 'emerald',
+    metrics: ['U(x) Slope & Equilibrium Nudge', 'Datum Shift & ½k(Δx)² Lab', 'Universal −GMm/r & 3-Body Pairs'],
+  },
   coulomb: {
     id: 'model-coulomb-force',
     course: 'em',
@@ -561,7 +576,12 @@ export const MECHANICS_UNITS: PhysicsUnitModule[] = [
         title: '3.2 Work',
         simulation: LIVE_SIMULATION_SLOTS.work32,
       },
-      { id: 'sub-3-3', code: '3.3', title: 'Under Development' },
+      {
+        id: 'sub-3-3',
+        code: '3.3',
+        title: '3.3 Potential Energy',
+        simulation: LIVE_SIMULATION_SLOTS.potential33,
+      },
       { id: 'sub-3-4', code: '3.4', title: 'Under Development' },
     ],
   },
@@ -834,6 +854,7 @@ export const PHYSICS_MODEL_SLOTS: PhysicsModelSlot[] = [
   LIVE_SIMULATION_SLOTS.circular210,
   LIVE_SIMULATION_SLOTS.kinetic31,
   LIVE_SIMULATION_SLOTS.work32,
+  LIVE_SIMULATION_SLOTS.potential33,
   LIVE_SIMULATION_SLOTS.field,
   LIVE_SIMULATION_SLOTS.circuit,
   LIVE_SIMULATION_SLOTS.coulomb,

@@ -740,6 +740,59 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
     </span>
   ),
 
+  // Simulation 3.3: Potential Energy
+  'sim-potential33': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        Δ<Var>U</Var> <Op>=</Op> <Op>−</Op><BigInt sub="a" sup="b" /><Vec>F</Vec><Sub>cf</Sub>(<Var>r</Var>) <Op>·</Op> d<Vec>r</Vec>
+      </span>
+      <span className="text-slate-500 font-sans mx-1">,</span>
+      <span>
+        <Var>F</Var><Sub>x</Sub> <Op>=</Op> <Op>−</Op><Frac num={<>d<Var>U</Var></>} den={<>d<Var>x</Var></>} />
+      </span>
+    </span>
+  ),
+
+  'sim-potential33-fx': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Var>F</Var><Sub>x</Sub> <Op>=</Op> <Op>−</Op><Frac num={<>d<Var>U</Var>(<Var>x</Var>)</>} den={<>d<Var>x</Var></>} />
+      </span>
+    </span>
+  ),
+
+  'sim-potential33-int': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        Δ<Var>U</Var> <Op>=</Op> <Op>−</Op><BigInt sub="a" sup="b" /><Vec>F</Vec><Sub>cf</Sub>(<Var>r</Var>) <Op>·</Op> d<Vec>r</Vec>
+      </span>
+    </span>
+  ),
+
+  'sim-potential33-spring': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Var>U</Var><Sub>s</Sub> <Op>=</Op> <Frac num="1" den="2" /><Var>k</Var>(Δ<Var>x</Var>)<Sup>2</Sup>
+      </span>
+    </span>
+  ),
+
+  'sim-potential33-grav': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Var>U</Var><Sub>g</Sub> <Op>=</Op> <Op>−</Op><Var>G</Var><Frac num={<><Var>m</Var><Sub>1</Sub><Var>m</Var><Sub>2</Sub></>} den={<Var>r</Var>} />
+      </span>
+    </span>
+  ),
+
+  'sim-potential33-near': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        Δ<Var>U</Var><Sub>g</Sub> <Op>=</Op> <Var>m</Var><Var>g</Var>Δ<Var>y</Var>
+      </span>
+    </span>
+  ),
+
   // Simulation 8.2: Conservation of Electric Charge & Process of Charging
   'sim-charging82': (
     <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
@@ -1004,6 +1057,12 @@ function parseSimpleMathStringToJSX(text: string): React.ReactNode {
   }
   if (text.includes('W = ∫ F(r) · dr') || text.includes('Fd cosθ')) {
     return AP_MATH_FORMULAS['sim-work32-int'];
+  }
+  if (text.includes('ΔU = −∫ F_cf') && text.includes('F_x = −dU/dx')) {
+    return AP_MATH_FORMULAS['sim-potential33'];
+  }
+  if (text.includes('F_x = −dU/dx')) {
+    return AP_MATH_FORMULAS['sim-potential33-fx'];
   }
 
   // If text has multiple sub-equations separated by ' · ' or ','

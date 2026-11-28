@@ -417,6 +417,44 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
           </>
         )}
 
+        {/* 3.3 Potential Energy */}
+        {subtopicId === 'sub-3-3' && (
+          <>
+            <g style={layerStyle(-2, -1.4)}>
+              {/* Coordinate axes and total energy E reference line */}
+              <line x1="18" y1="74" x2="114" y2="74" stroke={muted} strokeWidth="1.2" strokeLinecap="round" />
+              <line x1="22" y1="16" x2="22" y2="78" stroke={muted} strokeWidth="1.2" strokeLinecap="round" />
+              <line x1="22" y1="30" x2="112" y2="30" stroke={secondary} strokeWidth="1.1" strokeDasharray="3 3" />
+              <text x="14" y="23" fill={secondary} fontSize="7.5" fontFamily="serif" fontStyle="italic">U</text>
+              <text x="108" y="82" fill={secondary} fontSize="7.5" fontFamily="serif" fontStyle="italic">x</text>
+              <text x="101" y="26" fill={secondary} fontSize="7" fontFamily="serif" fontStyle="italic">E</text>
+            </g>
+            <g style={layerStyle(3.2, 2.2)}>
+              {/* Double-well U(x) curve with shaded potential basin */}
+              <path
+                d="M24 22 C30 68, 46 68, 56 44 C64 26, 72 26, 80 44 C90 68, 104 68, 110 22"
+                fill="none"
+                stroke={primary}
+                strokeWidth="2.1"
+                strokeLinecap="round"
+              />
+              {/* Stable minima dots */}
+              <circle cx="40" cy="60" r="3" fill={primary} stroke={darkFill} strokeWidth="1.1" />
+              <circle cx="94" cy="60" r="3" fill={primary} stroke={darkFill} strokeWidth="1.1" />
+              {/* Unstable maximum dot */}
+              <circle cx="68" cy="31" r="3" fill="#f43f5e" stroke={darkFill} strokeWidth="1.1" />
+            </g>
+            <g style={layerStyle(6.4, 4.8)}>
+              <circle cx="84" cy="49" r="9" fill={`url(#${glowId})`} />
+              {/* Marble on slope + tangent line + downhill force vector F_x = -dU/dx */}
+              <line x1="76" y1="37" x2="92" y2="61" stroke="#f59e0b" strokeWidth="1.3" strokeDasharray="2 2" />
+              <circle cx="84" cy="49" r="3.6" fill={highlight} stroke={darkFill} strokeWidth="1.2" />
+              <line x1="84" y1="49" x2="100" y2="49" stroke={highlight} strokeWidth="1.8" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
+              <text x="95" y="44" fill={highlight} fontSize="7.5" fontFamily="serif" fontStyle="italic">Fₓ</text>
+            </g>
+          </>
+        )}
+
         {/* 8.1 Electric Charge & Coulomb Force */}
         {subtopicId === 'sub-8-1' && (
           <>

@@ -211,7 +211,7 @@ export const ALL_SUBTOPIC_DISPLAY: Record<string, Unit1SubtopicDisplay> = {
     diagramLabel: 'Circular trajectory showing tangential velocity vector and inward centripetal acceleration',
   },
 
-  // Unit 3: Work, Energy, and Power (3.1 – 3.2)
+  // Unit 3: Work, Energy, and Power (3.1 – 3.3)
   'sub-3-1': {
     code: '3.1',
     title: 'Translational Kinetic Energy',
@@ -225,6 +225,13 @@ export const ALL_SUBTOPIC_DISPLAY: Record<string, Unit1SubtopicDisplay> = {
     description:
       'Measure dot-product work, integrate variable force areas, and contrast conservative gravity against friction on open and closed paths.',
     diagramLabel: 'Sled pulled by an angled force vector with parallel projection and shaded force versus displacement area',
+  },
+  'sub-3-3': {
+    code: '3.3',
+    title: 'Potential Energy',
+    description:
+      'Explore conservative potential wells, reference-zero invariance, ideal springs, universal gravity, and multi-body pair sums.',
+    diagramLabel: 'Potential energy double-well curve with stable minimum, unstable maximum, tangent slope, and downhill force vector',
   },
 
   // Unit 8: Electric Charges, Fields, and Gauss's Law (8.1 – 8.6)
