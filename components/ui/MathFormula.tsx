@@ -834,6 +834,63 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
     </span>
   ),
 
+  // Simulation 3.5: Power
+  'sim-power35': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Var>P</Var><Sub>avg</Sub> <Op>=</Op> <Frac num={<>Δ<Var>E</Var></>} den={<>Δ<Var>t</Var></>} /> <Op>=</Op> <Frac num={<Var>W</Var>} den={<>Δ<Var>t</Var></>} />
+      </span>
+      <span className="text-slate-500 font-sans mx-1">,</span>
+      <span>
+        <Var>P</Var><Sub>inst</Sub> <Op>=</Op> <Frac num={<>d<Var>W</Var></>} den={<>d<Var>t</Var></>} /> <Op>=</Op> <Var>F</Var><Sub>∥</Sub><Var>v</Var>
+      </span>
+    </span>
+  ),
+
+  'sim-power35-header': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Var>P</Var><Sub>avg</Sub> <Op>=</Op> <Frac num={<Var>W</Var>} den={<>Δ<Var>t</Var></>} />
+      </span>
+      <span className="text-slate-500 font-sans mx-1">·</span>
+      <span>
+        <Var>P</Var><Sub>inst</Sub> <Op>=</Op> <Frac num={<>d<Var>W</Var></>} den={<>d<Var>t</Var></>} /> <Op>=</Op> <Var>F</Var><Var>v</Var> cos <Var>θ</Var>
+      </span>
+    </span>
+  ),
+
+  'sim-power35-avg': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Var>P</Var><Sub>avg</Sub> <Op>=</Op> <Frac num={<>Δ<Var>E</Var></>} den={<>Δ<Var>t</Var></>} />
+      </span>
+    </span>
+  ),
+
+  'sim-power35-work': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Var>P</Var><Sub>avg</Sub> <Op>=</Op> <Frac num={<Var>W</Var>} den={<>Δ<Var>t</Var></>} />
+      </span>
+    </span>
+  ),
+
+  'sim-power35-inst': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Var>P</Var><Sub>inst</Sub> <Op>=</Op> <Frac num={<>d<Var>W</Var></>} den={<>d<Var>t</Var></>} />
+      </span>
+    </span>
+  ),
+
+  'sim-power35-fv': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Var>P</Var><Sub>inst</Sub> <Op>=</Op> <Var>F</Var><Sub>∥</Sub><Var>v</Var> <Op>=</Op> <Var>F</Var><Var>v</Var> cos <Var>θ</Var>
+      </span>
+    </span>
+  ),
+
   // Simulation 8.2: Conservation of Electric Charge & Process of Charging
   'sim-charging82': (
     <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
@@ -1110,6 +1167,12 @@ function parseSimpleMathStringToJSX(text: string): React.ReactNode {
   }
   if (text.includes('ΔE_sys = W_ext')) {
     return AP_MATH_FORMULAS['sim-conservation34-sys'];
+  }
+  if (text.includes('P_avg = W/Δt') || (text.includes('dW/dt') && text.includes('Fv cosθ'))) {
+    return AP_MATH_FORMULAS['sim-power35'];
+  }
+  if (text.includes('P_inst = dW/dt')) {
+    return AP_MATH_FORMULAS['sim-power35-inst'];
   }
 
   // If text has multiple sub-equations separated by ' · ' or ','

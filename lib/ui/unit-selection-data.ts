@@ -240,6 +240,13 @@ export const ALL_SUBTOPIC_DISPLAY: Record<string, Unit1SubtopicDisplay> = {
       'Track mechanical energy transformations, switch system boundaries to audit external work, and inspect thermal or sound dissipation.',
     diagramLabel: 'Curved roller-coaster energy track with constant total energy line and complementary kinetic and potential bars',
   },
+  'sub-3-5': {
+    code: '3.5',
+    title: 'Power',
+    description:
+      'Compare average and instantaneous power rates, resolve parallel force-velocity components, and inspect dW/dt slopes across drives.',
+    diagramLabel: 'Steep high-power versus gradual work-time curves paired with a hoisted load and parallel force-velocity vectors',
+  },
 
   // Unit 8: Electric Charges, Fields, and Gauss's Law (8.1 – 8.6)
   'sub-8-1': {

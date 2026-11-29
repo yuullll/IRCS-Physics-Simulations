@@ -30,7 +30,7 @@ export interface PhysicsModelSlot {
   equation: string;
   description: string;
   status: 'live' | 'blank';
-  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86';
+  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86';
   accentColor: 'cyan' | 'amber' | 'emerald' | 'rose' | 'sky';
   metrics: string[];
 }
@@ -56,7 +56,7 @@ export interface PhysicsUnitModule {
 }
 
 export const LIVE_SIMULATION_SLOTS: Record<
-  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86',
+  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86',
   PhysicsModelSlot
 > = {
   vectors: {
@@ -344,6 +344,21 @@ export const LIVE_SIMULATION_SLOTS: Record<
     accentColor: 'emerald',
     metrics: ['Coaster K + U_g + E_th Lab', 'Dynamic 3D System Boundary Box', 'Pendulum Peg & Skills 1.B–3.B'],
   },
+  power35: {
+    id: 'mech-power-3-5',
+    course: 'mechanics',
+    code: '3.5',
+    title: 'Power Workbench',
+    subtitle: 'Average & Instantaneous Power, Parallel Force-Velocity Dot Product & dW/dt Rate Analysis',
+    unit: 'Unit 3 · Work, Energy, and Power (3.5 Power)',
+    equation: 'P_avg = W/Δt · P_inst = dW/dt = Fv cosθ',
+    description:
+      'Interactive 2D/3D workbench for AP Physics C Topic 3.5: race dual cargo winches to contrast identical work against average and peak power, sweep pull angle θ to test P_inst = Fv cosθ across positive, zero, and braking regimes, inspect live dW/dt tangent slopes and ∫P dt integrals across three drive profiles, and analyze cubic aerodynamic drag power scaling on a highway grade.',
+    status: 'live',
+    simulationMode: 'power35',
+    accentColor: 'emerald',
+    metrics: ['Dual Winch Lift Race', 'P = Fv cosθ Angle Sweep', 'dW/dt Calculus & Hill Cruise'],
+  },
   coulomb: {
     id: 'model-coulomb-force',
     course: 'em',
@@ -602,6 +617,12 @@ export const MECHANICS_UNITS: PhysicsUnitModule[] = [
         code: '3.4',
         title: '3.4 Conservation of Energy',
         simulation: LIVE_SIMULATION_SLOTS.conservation34,
+      },
+      {
+        id: 'sub-3-5',
+        code: '3.5',
+        title: '3.5 Power',
+        simulation: LIVE_SIMULATION_SLOTS.power35,
       },
     ],
   },
@@ -876,6 +897,7 @@ export const PHYSICS_MODEL_SLOTS: PhysicsModelSlot[] = [
   LIVE_SIMULATION_SLOTS.work32,
   LIVE_SIMULATION_SLOTS.potential33,
   LIVE_SIMULATION_SLOTS.conservation34,
+  LIVE_SIMULATION_SLOTS.power35,
   LIVE_SIMULATION_SLOTS.field,
   LIVE_SIMULATION_SLOTS.circuit,
   LIVE_SIMULATION_SLOTS.coulomb,

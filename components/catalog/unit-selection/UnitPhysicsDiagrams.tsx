@@ -489,6 +489,49 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
           </>
         )}
 
+        {/* 3.5 Power */}
+        {subtopicId === 'sub-3-5' && (
+          <>
+            <g style={layerStyle(-2, -1.3)}>
+              {/* W(t) axes on the left */}
+              <line x1="16" y1="74" x2="72" y2="74" stroke={muted} strokeWidth="1.2" />
+              <line x1="16" y1="74" x2="16" y2="20" stroke={muted} strokeWidth="1.2" />
+              <line x1="16" y1="28" x2="70" y2="28" stroke="#fbbf24" strokeOpacity="0.45" strokeWidth="1" strokeDasharray="3 3" />
+              <text x="19" y="25" fill="#fbbf24" fontSize="7" fontFamily="serif" fontStyle="italic">W = mgh</text>
+              <text x="67" y="82" fill={secondary} fontSize="7" fontFamily="serif" fontStyle="italic">t</text>
+            </g>
+            <g style={layerStyle(3.2, 2.2)}>
+              {/* High power steep slope vs low power gentle slope */}
+              <path
+                d="M16 74 L38 28"
+                fill="none"
+                stroke={primary}
+                strokeWidth="2.1"
+                strokeLinecap="round"
+              />
+              <path
+                d="M16 74 L68 28"
+                fill="none"
+                stroke="#38bdf8"
+                strokeWidth="1.7"
+                strokeDasharray="4 2"
+                strokeLinecap="round"
+              />
+              <text x="27" y="45" fill={highlight} fontSize="7" fontFamily="monospace">P_A</text>
+              <text x="51" y="54" fill="#7dd3fc" fontSize="7" fontFamily="monospace">P_B</text>
+              {/* Right side gantry hoist & mass */}
+              <line x1="88" y1="22" x2="114" y2="22" stroke={secondary} strokeWidth="2" strokeLinecap="round" />
+              <line x1="101" y1="22" x2="101" y2="54" stroke="#fbbf24" strokeWidth="1.5" />
+            </g>
+            <g style={layerStyle(6.4, 4.8)}>
+              <circle cx="101" cy="60" r="10" fill={`url(#${glowId})`} />
+              <rect x="93" y="54" width="16" height="12" rx="2" fill={blockFill} stroke={highlight} strokeWidth="1.4" />
+              <line x1="101" y1="52" x2="101" y2="34" stroke={highlight} strokeWidth="1.8" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
+              <text x="106" y="42" fill={highlight} fontSize="7.2" fontFamily="serif" fontStyle="italic">v</text>
+            </g>
+          </>
+        )}
+
         {/* 8.1 Electric Charge & Coulomb Force */}
         {subtopicId === 'sub-8-1' && (
           <>
