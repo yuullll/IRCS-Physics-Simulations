@@ -1021,6 +1021,70 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
     </span>
   ),
 
+  // Simulation 9.2: Electric Potential
+  'sim-potential92': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Var>V</Var> <Op>=</Op>{' '}
+        <Frac num={<>1</>} den={<>4<Var>πε</Var><Sub>0</Sub></>} />{' '}
+        <BigInt />{' '}
+        <Frac num={<><Var>d</Var><Var>q</Var></>} den={<Var>r</Var>} />
+      </span>
+      <span className="text-slate-500 font-sans mx-1">,</span>
+      <span>
+        <Var>E</Var><Sub>x</Sub> <Op>=</Op> <Op>−</Op>
+        <Frac num={<><Var>d</Var><Var>V</Var></>} den={<><Var>d</Var><Var>x</Var></>} />
+      </span>
+    </span>
+  ),
+
+  'sim-potential92-header': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.0em]">
+      <span>
+        <Var>V</Var> <Op>=</Op>{' '}
+        <Frac num={<>1</>} den={<>4<Var>πε</Var><Sub>0</Sub></>} />{' '}
+        <BigInt />{' '}
+        <Frac num={<><Var>d</Var><Var>q</Var></>} den={<Var>r</Var>} />
+      </span>
+      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span>
+        <Var>E</Var><Sub>x</Sub> <Op>=</Op> <Op>−</Op>
+        <Frac num={<><Var>d</Var><Var>V</Var></>} den={<><Var>d</Var><Var>x</Var></>} />
+      </span>
+    </span>
+  ),
+
+  'sim-potential92-point': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Var>V</Var> <Op>=</Op>{' '}
+        <Frac num={<>1</>} den={<>4<Var>πε</Var><Sub>0</Sub></>} />{' '}
+        <BigSum /><Sub>i</Sub>{' '}
+        <Frac num={<><Var>q</Var><Sub>i</Sub></>} den={<><Var>r</Var><Sub>i</Sub></>} />
+      </span>
+    </span>
+  ),
+
+  'sim-potential92-diff': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Var>Δ</Var><Var>V</Var> <Op>=</Op>{' '}
+        <Frac num={<><Var>Δ</Var><Var>U</Var><Sub>E</Sub></>} den={<Var>q</Var>} />{' '}
+        <Op>=</Op> <Op>−</Op>
+        <BigInt sub="a" sup="b" /> <Vec>E</Vec> <Dot /> <Var>d</Var><Vec>r</Vec>
+      </span>
+    </span>
+  ),
+
+  'sim-potential92-grad': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Var>E</Var><Sub>x</Sub> <Op>=</Op> <Op>−</Op>
+        <Frac num={<><Var>d</Var><Var>V</Var></>} den={<><Var>d</Var><Var>x</Var></>} />
+      </span>
+    </span>
+  ),
+
   // Simulation 11.S: 3D Circuit Workbench
   'sim-circuit': (
     <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
@@ -1239,6 +1303,9 @@ function parseSimpleMathStringToJSX(text: string): React.ReactNode {
   }
   if (text.includes('q₁q₂ / r') || (text.includes('U_E') && text.includes('4πε₀'))) {
     return AP_MATH_FORMULAS['sim-potential91'];
+  }
+  if (text.includes('dq / r') && text.includes('dV/dx')) {
+    return AP_MATH_FORMULAS['sim-potential92'];
   }
 
   // If text has multiple sub-equations separated by ' · ' or ','

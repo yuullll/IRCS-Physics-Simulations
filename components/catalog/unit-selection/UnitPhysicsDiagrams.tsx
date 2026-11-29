@@ -744,6 +744,35 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
           </>
         )}
 
+        {/* 9.2 Electric Potential: Concentric Isolines & Perpendicular E-Field */}
+        {subtopicId === 'sub-9-2' && (
+          <>
+            <g style={layerStyle(-2, -1.4)}>
+              {/* Outer equipotential isolines (dashed V = const rings) */}
+              <circle cx="52" cy="45" r="33" fill="none" stroke={muted} strokeWidth="1.2" strokeDasharray="3.5 2.5" />
+              <circle cx="52" cy="45" r="22" fill="none" stroke={secondary} strokeWidth="1.3" strokeDasharray="3 2.2" />
+              <circle cx="52" cy="45" r="12.5" fill="none" stroke={highlight} strokeWidth="1.4" strokeDasharray="2.5 2" />
+            </g>
+            <g style={layerStyle(3.2, 2.2)}>
+              {/* Perpendicular E field arrows pointing outward toward lower V */}
+              <line x1="65" y1="45" x2="96" y2="45" stroke={primary} strokeWidth="1.8" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
+              <line x1="52" y1="32" x2="52" y2="12" stroke={primary} strokeWidth="1.5" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
+              <line x1="52" y1="58" x2="52" y2="78" stroke={primary} strokeWidth="1.5" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
+              <line x1="39" y1="45" x2="18" y2="45" stroke={primary} strokeWidth="1.5" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
+            </g>
+            <g style={layerStyle(6.4, 4.6)}>
+              {/* Central positive source charge +Q */}
+              <circle cx="52" cy="45" r="10.5" fill={`url(#${glowId})`} />
+              <circle cx="52" cy="45" r="5.4" fill={blockFill} stroke={highlight} strokeWidth="1.5" />
+              <path d="M50 45 H54 M52 43 V47" stroke={highlight} strokeWidth="1.2" strokeLinecap="round" />
+              {/* V1 > V2 and E labels */}
+              <text x="89" y="25" fill={highlight} fontSize="7.2" fontFamily="serif" fontStyle="italic">V₁ &gt; V₂</text>
+              <text x="98" y="42" fill={primary} fontSize="7.8" fontFamily="serif" fontStyle="italic">E</text>
+              <text x="88" y="69" fill={secondary} fontSize="6.8" fontFamily="serif" fontStyle="italic">E ⊥ iso</text>
+            </g>
+          </>
+        )}
+
         {/* Unit 11 Summary: 3D Circuit Workbench & MNA Solver */}
         {subtopicId === 'sub-11-summary' && (
           <>

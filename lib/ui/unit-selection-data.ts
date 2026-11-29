@@ -300,6 +300,13 @@ export const ALL_SUBTOPIC_DISPLAY: Record<string, Unit1SubtopicDisplay> = {
       'Assemble point charges from infinity, track signed potential wells, and sum pairwise electrostatic energies across geometries.',
     diagramLabel: 'Two point charges separated by distance r beside repulsive and attractive electric potential energy curves',
   },
+  'sub-9-2': {
+    code: '9.2',
+    title: 'Electric Potential',
+    description:
+      'Map scalar potential surfaces, integrate rings, arcs, rods, and wires, derive electric fields from voltage gradients, and verify path independence.',
+    diagramLabel: 'Concentric dashed equipotential isolines around a positive charge with perpendicular outward electric field vectors pointing to lower potential',
+  },
 
   // Unit 11 Summary: 3D Circuit Workbench
   'sub-11-summary': {

@@ -30,7 +30,7 @@ export interface PhysicsModelSlot {
   equation: string;
   description: string;
   status: 'live' | 'blank';
-  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91';
+  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92';
   accentColor: 'cyan' | 'amber' | 'emerald' | 'rose' | 'sky';
   metrics: string[];
 }
@@ -56,7 +56,7 @@ export interface PhysicsUnitModule {
 }
 
 export const LIVE_SIMULATION_SLOTS: Record<
-  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91',
+  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92',
   PhysicsModelSlot
 > = {
   vectors: {
@@ -464,6 +464,21 @@ export const LIVE_SIMULATION_SLOTS: Record<
     accentColor: 'cyan',
     metrics: ['Work from ∞ (W_ext = U_E)', 'Signed 2-Charge U_E(r) Well', 'Pairwise Sum ∑ k q_i q_j / r_ij'],
   },
+  potential92: {
+    id: 'em-electric-potential-9-2',
+    course: 'em',
+    code: '9.2',
+    title: 'Electric Potential',
+    subtitle: 'Scalar Superposition, Continuous Integrals, E = −dV/dx & Path Independence',
+    unit: 'Unit 9 · Electric Potential (9.2 Electric Potential)',
+    equation: 'V = (1 / 4πε₀) ∫ dq / r · E_x = −dV/dx',
+    description:
+      'Interactive 2D/3D workbench for AP Physics C Topic 9.2: sculpt scalar potential surfaces and perpendicular equipotential isolines, integrate rings, arcs, finite rods, and infinite wires, extract electric field from voltage gradients and battery plates, and verify path independence of ΔV = −∫ E · dr.',
+    status: 'live',
+    simulationMode: 'potential92',
+    accentColor: 'sky',
+    metrics: ['Scalar V & Isolines (E ⊥ iso)', '5 Continuous ∫ dq/r Geometries', 'Gradient E_x = −dV/dx & −∫ E·dr'],
+  },
   circuit: {
     id: 'model-circuit',
     course: 'em',
@@ -778,7 +793,12 @@ export const EM_UNITS: PhysicsUnitModule[] = [
         title: '9.1 Electric Potential Energy',
         simulation: LIVE_SIMULATION_SLOTS.potential91,
       },
-      { id: 'sub-9-2', code: '9.2', title: 'Under Development' },
+      {
+        id: 'sub-9-2',
+        code: '9.2',
+        title: '9.2 Electric Potential',
+        simulation: LIVE_SIMULATION_SLOTS.potential92,
+      },
       { id: 'sub-9-3', code: '9.3', title: 'Under Development' },
       { id: 'sub-9-4', code: '9.4', title: 'Under Development' },
     ],
@@ -926,6 +946,7 @@ export const PHYSICS_MODEL_SLOTS: PhysicsModelSlot[] = [
   LIVE_SIMULATION_SLOTS.flux85,
   LIVE_SIMULATION_SLOTS.gauss86,
   LIVE_SIMULATION_SLOTS.potential91,
+  LIVE_SIMULATION_SLOTS.potential92,
 ];
 
 /**
