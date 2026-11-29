@@ -773,6 +773,43 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
           </>
         )}
 
+        {/* 9.3 Conservation of Electric Energy: Parallel-Plate Accelerator & Energy Bars */}
+        {subtopicId === 'sub-9-3' && (
+          <>
+            <g style={layerStyle(-2, -1.4)}>
+              {/* Left high-potential plate (+V) & right low-potential plate (0 V) */}
+              <rect x="16" y="16" width="5" height="58" rx="1.5" fill={blockFill} stroke={highlight} strokeWidth="1.4" />
+              <rect x="74" y="16" width="5" height="58" rx="1.5" fill={blockFill} stroke={muted} strokeWidth="1.4" />
+              {/* Equipotential dashed lines between plates */}
+              <line x1="36" y1="20" x2="36" y2="70" stroke={muted} strokeWidth="1" strokeDasharray="2.5 2.5" />
+              <line x1="56" y1="20" x2="56" y2="70" stroke={muted} strokeWidth="1" strokeDasharray="2.5 2.5" />
+              {/* Constant E_tot dashed bar baseline on right */}
+              <line x1="88" y1="24" x2="118" y2="24" stroke={highlight} strokeWidth="1.1" strokeDasharray="2.5 2" />
+              <line x1="88" y1="70" x2="118" y2="70" stroke={muted} strokeWidth="1.1" />
+            </g>
+            <g style={layerStyle(3.2, 2.2)}>
+              {/* Accelerating particle path + velocity vector */}
+              <line x1="25" y1="45" x2="66" y2="45" stroke={primary} strokeWidth="1.9" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
+              {/* Complementary U_E and K energy conservation bars */}
+              <rect x="91" y="48" width="9" height="22" rx="1.5" fill={blockFill} stroke={secondary} strokeWidth="1.2" />
+              <rect x="104" y="34" width="9" height="36" rx="1.5" fill={primary} fillOpacity="0.35" stroke={primary} strokeWidth="1.3" />
+            </g>
+            <g style={layerStyle(6.4, 4.6)}>
+              {/* Glowing accelerated charge +q */}
+              <circle cx="42" cy="45" r="9.5" fill={`url(#${glowId})`} />
+              <circle cx="42" cy="45" r="4.8" fill={blockFill} stroke={highlight} strokeWidth="1.5" />
+              <path d="M40 45 H44 M42 43 V47" stroke={highlight} strokeWidth="1.2" strokeLinecap="round" />
+              {/* Crisp physics notation labels */}
+              <text x="14" y="13" fill={highlight} fontSize="6.8" fontFamily="serif" fontStyle="italic">+V</text>
+              <text x="72" y="13" fill={secondary} fontSize="6.8" fontFamily="serif" fontStyle="italic">0V</text>
+              <text x="53" y="39" fill={primary} fontSize="7.4" fontFamily="serif" fontStyle="italic">v</text>
+              <text x="92" y="80" fill={secondary} fontSize="6.6" fontFamily="serif" fontStyle="italic">U</text>
+              <text x="106" y="80" fill={primary} fontSize="6.6" fontFamily="serif" fontStyle="italic">K</text>
+              <text x="96" y="20" fill={highlight} fontSize="6.6" fontFamily="serif" fontStyle="italic">E</text>
+            </g>
+          </>
+        )}
+
         {/* Unit 11 Summary: 3D Circuit Workbench & MNA Solver */}
         {subtopicId === 'sub-11-summary' && (
           <>

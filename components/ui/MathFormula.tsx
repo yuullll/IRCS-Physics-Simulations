@@ -1085,6 +1085,51 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
     </span>
   ),
 
+  // Simulation 9.3: Conservation of Electric Energy
+  'sim-energy93': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Var>Δ</Var><Var>U</Var><Sub>E</Sub> <Op>=</Op> <Var>q</Var><Var>Δ</Var><Var>V</Var>
+      </span>
+      <span className="text-slate-500 font-sans mx-1">,</span>
+      <span>
+        <Var>Δ</Var><Var>K</Var> <Op>+</Op> <Var>Δ</Var><Var>U</Var><Sub>E</Sub> <Op>=</Op> 0
+      </span>
+    </span>
+  ),
+
+  'sim-energy93-header': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.0em]">
+      <span>
+        <Var>Δ</Var><Var>U</Var><Sub>E</Sub> <Op>=</Op> <Var>q</Var><Var>Δ</Var><Var>V</Var>
+      </span>
+      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span>
+        <Var>Δ</Var><Var>K</Var> <Op>+</Op> <Var>Δ</Var><Var>U</Var><Sub>E</Sub> <Op>=</Op> 0
+      </span>
+    </span>
+  ),
+
+  'sim-energy93-du': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Var>Δ</Var><Var>U</Var><Sub>E</Sub> <Op>=</Op> <Var>q</Var><Var>Δ</Var><Var>V</Var>
+      </span>
+    </span>
+  ),
+
+  'sim-energy93-cons': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Var>Δ</Var><Var>K</Var> <Op>+</Op> <Var>Δ</Var><Var>U</Var><Sub>E</Sub> <Op>=</Op> 0
+      </span>
+      <span className="text-slate-500 font-sans mx-1">⇒</span>
+      <span>
+        <Var>K</Var><Sub>i</Sub> <Op>+</Op> <Var>q</Var><Var>V</Var><Sub>i</Sub> <Op>=</Op> <Var>K</Var><Sub>f</Sub> <Op>+</Op> <Var>q</Var><Var>V</Var><Sub>f</Sub>
+      </span>
+    </span>
+  ),
+
   // Simulation 11.S: 3D Circuit Workbench
   'sim-circuit': (
     <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
@@ -1365,6 +1410,10 @@ function parseSimpleMathStringToJSX(text: string): React.ReactNode {
   // Unit 7: d²x/dt² + ω₀² x = 0
   if (text.includes('d²x/dt²')) {
     return AP_MATH_FORMULAS['unit-7'];
+  }
+  // Topic 9.3: ΔU_E = qΔV · ΔK + ΔU_E = 0
+  if (text.includes('ΔU_E = q') || text.includes('ΔK + ΔU_E')) {
+    return AP_MATH_FORMULAS['sim-energy93'];
   }
   // Unit 9: ΔV = -∫ E · dr · E = -∇V
   if (text.includes('∇V')) {

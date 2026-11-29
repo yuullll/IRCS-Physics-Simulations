@@ -307,6 +307,13 @@ export const ALL_SUBTOPIC_DISPLAY: Record<string, Unit1SubtopicDisplay> = {
       'Map scalar potential surfaces, integrate rings, arcs, rods, and wires, derive electric fields from voltage gradients, and verify path independence.',
     diagramLabel: 'Concentric dashed equipotential isolines around a positive charge with perpendicular outward electric field vectors pointing to lower potential',
   },
+  'sub-9-3': {
+    code: '9.3',
+    title: 'Conservation of Electric Energy',
+    description:
+      'Accelerate charges across parallel plates, race different charge-to-mass ratios, find Coulomb turning radii, and invert potential landscapes with charge sign.',
+    diagramLabel: 'Charged particle accelerating between high and low potential plates beside complementary electric potential and kinetic energy bars',
+  },
 
   // Unit 11 Summary: 3D Circuit Workbench
   'sub-11-summary': {

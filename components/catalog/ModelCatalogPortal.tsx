@@ -30,7 +30,7 @@ export interface PhysicsModelSlot {
   equation: string;
   description: string;
   status: 'live' | 'blank';
-  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92';
+  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93';
   accentColor: 'cyan' | 'amber' | 'emerald' | 'rose' | 'sky';
   metrics: string[];
 }
@@ -56,7 +56,7 @@ export interface PhysicsUnitModule {
 }
 
 export const LIVE_SIMULATION_SLOTS: Record<
-  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92',
+  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93',
   PhysicsModelSlot
 > = {
   vectors: {
@@ -479,6 +479,21 @@ export const LIVE_SIMULATION_SLOTS: Record<
     accentColor: 'sky',
     metrics: ['Scalar V & Isolines (E ⊥ iso)', '5 Continuous ∫ dq/r Geometries', 'Gradient E_x = −dV/dx & −∫ E·dr'],
   },
+  energy93: {
+    id: 'em-conservation-electric-energy-9-3',
+    course: 'em',
+    code: '9.3',
+    title: 'Conservation of Electric Energy',
+    subtitle: 'Parallel-Plate Accelerator, Particle Races, Closest Approach & Turning Points',
+    unit: 'Unit 9 · Electric Potential (9.3 Conservation of Electric Energy)',
+    equation: 'ΔU_E = q ΔV · ΔK + ΔU_E = 0',
+    description:
+      'Interactive 2D/3D workbench for AP Physics C Topic 9.3: verify ΔU_E = qΔV and ΔK + ΔU_E = 0 in accelerating and braking plates, race protons against alpha particles across identical ΔV, measure Coulomb closest-approach turning radii, and flip charge sign to invert potential landscapes.',
+    status: 'live',
+    simulationMode: 'energy93',
+    accentColor: 'sky',
+    metrics: ['ΔU_E = qΔV & ΔK = −qΔV', 'Proton vs. Alpha Race (2.C/2.D)', 'Coulomb r_min & Lab Designer'],
+  },
   circuit: {
     id: 'model-circuit',
     course: 'em',
@@ -799,8 +814,12 @@ export const EM_UNITS: PhysicsUnitModule[] = [
         title: '9.2 Electric Potential',
         simulation: LIVE_SIMULATION_SLOTS.potential92,
       },
-      { id: 'sub-9-3', code: '9.3', title: 'Under Development' },
-      { id: 'sub-9-4', code: '9.4', title: 'Under Development' },
+      {
+        id: 'sub-9-3',
+        code: '9.3',
+        title: '9.3 Conservation of Electric Energy',
+        simulation: LIVE_SIMULATION_SLOTS.energy93,
+      },
     ],
   },
   {
@@ -947,6 +966,7 @@ export const PHYSICS_MODEL_SLOTS: PhysicsModelSlot[] = [
   LIVE_SIMULATION_SLOTS.gauss86,
   LIVE_SIMULATION_SLOTS.potential91,
   LIVE_SIMULATION_SLOTS.potential92,
+  LIVE_SIMULATION_SLOTS.energy93,
 ];
 
 /**
