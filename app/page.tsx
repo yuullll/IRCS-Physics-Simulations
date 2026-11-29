@@ -155,6 +155,10 @@ const ElectricGauss86Workbench = dynamic(
   () => import('@/components/simulation/ElectricGauss86Workbench').then(m => m.ElectricGauss86Workbench),
   { ssr: false, loading: WorkbenchLoadingFallback }
 );
+const Potential91Workbench = dynamic(
+  () => import('@/components/simulation/Potential91Workbench').then(m => m.Potential91Workbench),
+  { ssr: false, loading: WorkbenchLoadingFallback }
+);
 const CalculusTheoryModal = dynamic(
   () => import('@/components/ui/CalculusTheoryModal').then(m => m.CalculusTheoryModal),
   { ssr: false }
@@ -205,7 +209,7 @@ type LayerRoute =
   | { layer: 'unit'; unit: PhysicsUnitModule }
     | {
       layer: 'workspace';
-      mode: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86';
+      mode: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91';
       modelTitle: string;
       unit?: PhysicsUnitModule;
     }
@@ -222,7 +226,7 @@ export default function SimulationCockpit() {
   ]);
   const [navIndex, setNavIndex] = useState<number>(0);
   // Active simulation mode when in workspace layer
-  const [activeMode, setActiveMode] = useState<'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86'>('projectile');
+  const [activeMode, setActiveMode] = useState<'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91'>('projectile');
   const [projectileViewMode, setProjectileViewMode] = useState<'3d' | '2d'>('3d');
   const [vectorsViewMode, setVectorsViewMode] = useState<'3d' | '2d'>('3d');
   const [kinematics12ViewMode, setKinematics12ViewMode] = useState<'3d' | '2d'>('3d');
@@ -247,6 +251,7 @@ export default function SimulationCockpit() {
   const [distributions84ViewMode, setDistributions84ViewMode] = useState<'3d' | '2d'>('3d');
   const [flux85ViewMode, setFlux85ViewMode] = useState<'3d' | '2d'>('3d');
   const [gauss86ViewMode, setGauss86ViewMode] = useState<'3d' | '2d'>('3d');
+  const [potential91ViewMode, setPotential91ViewMode] = useState<'3d' | '2d'>('3d');
   const [vectorsSubMode, setVectorsSubMode] = useState<string>('vector_sum');
 
   const currentRoute = navHistory[navIndex] || { layer: 'catalog', course: 'mechanics' };
@@ -310,6 +315,8 @@ export default function SimulationCockpit() {
           activeMode === 'flux85' ||
           currentRoute.mode === 'gauss86' ||
           activeMode === 'gauss86' ||
+          currentRoute.mode === 'potential91' ||
+          activeMode === 'potential91' ||
           currentRoute.mode === 'field' ||
           activeMode === 'field' ||
           currentRoute.mode === 'circuit' ||
@@ -565,6 +572,14 @@ export default function SimulationCockpit() {
           timestamp: now,
           title,
           mode: 'gauss86',
+        };
+      } else if (activeMode === 'potential91') {
+        return {
+          id,
+          version: '1.0',
+          timestamp: now,
+          title,
+          mode: 'potential91',
         };
       } else if (activeMode === 'vectors') {
         return {
@@ -1290,6 +1305,8 @@ export default function SimulationCockpit() {
                     ? '8.5 Electric Flux'
                     : activeMode === 'gauss86'
                     ? '8.6 Gauss’s Law'
+                    : activeMode === 'potential91'
+                    ? '9.1 Electric Potential Energy'
                     : activeMode === 'vectors'
                     ? '1.1 Scalars and Vectors'
                     : activeMode === 'kinematics12'
@@ -1422,6 +1439,8 @@ export default function SimulationCockpit() {
                     ? flux85ViewMode === '3d'
                     : activeMode === 'gauss86'
                     ? gauss86ViewMode === '3d'
+                    : activeMode === 'potential91'
+                    ? potential91ViewMode === '3d'
                     : (activeMode === 'field' ? fieldControls.viewMode : circuitControls.viewMode) === '3d');
                 const is2DActive = is3DDisabled || !is3DActive;
 
@@ -1481,6 +1500,8 @@ export default function SimulationCockpit() {
                           setFlux85ViewMode('3d');
                         else if (activeMode === 'gauss86')
                           setGauss86ViewMode('3d');
+                        else if (activeMode === 'potential91')
+                          setPotential91ViewMode('3d');
                         else
                           setProjectileViewMode('3d');
                       }}
@@ -1555,6 +1576,8 @@ export default function SimulationCockpit() {
                           setFlux85ViewMode('2d');
                         else if (activeMode === 'gauss86')
                           setGauss86ViewMode('2d');
+                        else if (activeMode === 'potential91')
+                          setPotential91ViewMode('2d');
                         else
                           setProjectileViewMode('2d');
                       }}
@@ -1699,7 +1722,7 @@ export default function SimulationCockpit() {
         <div
           className={`fixed ${
             currentRoute.layer === 'workspace' &&
-            (currentRoute.mode === 'friction27' || currentRoute.mode === 'springs28' || currentRoute.mode === 'resistive29' || currentRoute.mode === 'circular210' || currentRoute.mode === 'kinetic31' || currentRoute.mode === 'work32' || currentRoute.mode === 'potential33' || currentRoute.mode === 'conservation34' || currentRoute.mode === 'power35')
+            (currentRoute.mode === 'friction27' || currentRoute.mode === 'springs28' || currentRoute.mode === 'resistive29' || currentRoute.mode === 'circular210' || currentRoute.mode === 'kinetic31' || currentRoute.mode === 'work32' || currentRoute.mode === 'potential33' || currentRoute.mode === 'conservation34' || currentRoute.mode === 'power35' || currentRoute.mode === 'potential91')
               ? 'bottom-20'
               : 'bottom-6'
           } left-1/2 -translate-x-1/2 z-50 backdrop-blur-xl text-xs py-2.5 px-4 rounded-xl shadow-2xl transition-all duration-300 ${
@@ -1923,6 +1946,12 @@ export default function SimulationCockpit() {
                 onToast={showToast}
                 externalViewMode={gauss86ViewMode}
                 onViewModeChange={setGauss86ViewMode}
+              />
+            ) : activeMode === 'potential91' ? (
+              <Potential91Workbench
+                onToast={showToast}
+                externalViewMode={potential91ViewMode}
+                onViewModeChange={setPotential91ViewMode}
               />
             ) : activeMode === 'vectors' ? (
               <ScalarsVectorsWorkbench

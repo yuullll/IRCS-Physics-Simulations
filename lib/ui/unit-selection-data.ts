@@ -292,6 +292,15 @@ export const ALL_SUBTOPIC_DISPLAY: Record<string, Unit1SubtopicDisplay> = {
     diagramLabel: 'Dashed Gaussian sphere enclosing a central charge with outward radial electric field vectors',
   },
 
+  // Unit 9: Electric Potential
+  'sub-9-1': {
+    code: '9.1',
+    title: 'Electric Potential Energy',
+    description:
+      'Assemble point charges from infinity, track signed potential wells, and sum pairwise electrostatic energies across geometries.',
+    diagramLabel: 'Two point charges separated by distance r beside repulsive and attractive electric potential energy curves',
+  },
+
   // Unit 11 Summary: 3D Circuit Workbench
   'sub-11-summary': {
     code: 'Summary',

@@ -768,6 +768,58 @@ export const UnitSubtopicEquation: React.FC<{
         </div>
       );
 
+    // ── Unit 9: Electric Potential ──────────────────────────────────────
+    case 'sub-9-1':
+      return (
+        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.9rem] text-slate-100 leading-snug">
+          <div className="whitespace-nowrap">
+            <Var>U</Var>
+            <Sub>E</Sub> <TightOp>=</TightOp>{' '}
+            <Frac
+              num={<>1</>}
+              den={
+                <>
+                  4<Var>πε</Var>
+                  <Sub>0</Sub>
+                </>
+              }
+            />{' '}
+            <Frac
+              num={
+                <>
+                  <Var>q</Var>
+                  <Sub>1</Sub>
+                  <Var>q</Var>
+                  <Sub>2</Sub>
+                </>
+              }
+              den={<Var>r</Var>}
+            />
+          </div>
+          <div className={`text-[0.8rem] ${secondaryTone} whitespace-nowrap`}>
+            <Var>U</Var>
+            <Sub>sys</Sub> <TightOp>=</TightOp> <BigSum />
+            <Sub>i&lt;j</Sub> <Var>k</Var>
+            <Frac
+              num={
+                <>
+                  <Var>q</Var>
+                  <Sub>i</Sub>
+                  <Var>q</Var>
+                  <Sub>j</Sub>
+                </>
+              }
+              den={
+                <>
+                  <Var>r</Var>
+                  <Sub>ij</Sub>
+                </>
+              }
+            />
+          </div>
+        </div>
+      );
+
     // ── Unit 11 Summary: 3D Circuit Workbench & MNA Solver ──────────────
     case 'sub-11-summary':
       return (

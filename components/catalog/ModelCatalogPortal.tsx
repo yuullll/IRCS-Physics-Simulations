@@ -30,7 +30,7 @@ export interface PhysicsModelSlot {
   equation: string;
   description: string;
   status: 'live' | 'blank';
-  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86';
+  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91';
   accentColor: 'cyan' | 'amber' | 'emerald' | 'rose' | 'sky';
   metrics: string[];
 }
@@ -56,7 +56,7 @@ export interface PhysicsUnitModule {
 }
 
 export const LIVE_SIMULATION_SLOTS: Record<
-  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86',
+  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91',
   PhysicsModelSlot
 > = {
   vectors: {
@@ -449,6 +449,21 @@ export const LIVE_SIMULATION_SLOTS: Record<
     accentColor: 'sky',
     metrics: ['Size-Invariance & External q', '∫ρ(r)dV Radial Integrals', 'Spherical · Cylindrical · Planar'],
   },
+  potential91: {
+    id: 'em-potential-energy-9-1',
+    course: 'em',
+    code: '9.1',
+    title: 'Electric Potential Energy',
+    subtitle: 'Work from Infinity, Signed Two-Charge Wells & Pairwise Multi-Charge Sums',
+    unit: 'Unit 9 · Electric Potential (9.1 Electric Potential Energy)',
+    equation: 'U_E = (1 / 4πε₀) q₁q₂ / r · U_sys = ∑ k q_i q_j / r_ij',
+    description:
+      'Interactive 2D/3D workbench for AP Physics C Topic 9.1: assemble charges from infinity to equate external work with electric potential energy, compare repulsive hills and attractive wells upon release, sum pairwise interactions across triangle, line, and square arrays, and analyze 3-charge axis landscapes.',
+    status: 'live',
+    simulationMode: 'potential91',
+    accentColor: 'cyan',
+    metrics: ['Work from ∞ (W_ext = U_E)', 'Signed 2-Charge U_E(r) Well', 'Pairwise Sum ∑ k q_i q_j / r_ij'],
+  },
   circuit: {
     id: 'model-circuit',
     course: 'em',
@@ -757,7 +772,12 @@ export const EM_UNITS: PhysicsUnitModule[] = [
     equation: 'ΔV = -∫ E · dr · E = -∇V',
     accentColor: 'cyan',
     subtopics: [
-      { id: 'sub-9-1', code: '9.1', title: 'Under Development' },
+      {
+        id: 'sub-9-1',
+        code: '9.1',
+        title: '9.1 Electric Potential Energy',
+        simulation: LIVE_SIMULATION_SLOTS.potential91,
+      },
       { id: 'sub-9-2', code: '9.2', title: 'Under Development' },
       { id: 'sub-9-3', code: '9.3', title: 'Under Development' },
       { id: 'sub-9-4', code: '9.4', title: 'Under Development' },
@@ -905,6 +925,7 @@ export const PHYSICS_MODEL_SLOTS: PhysicsModelSlot[] = [
   LIVE_SIMULATION_SLOTS.distributions84,
   LIVE_SIMULATION_SLOTS.flux85,
   LIVE_SIMULATION_SLOTS.gauss86,
+  LIVE_SIMULATION_SLOTS.potential91,
 ];
 
 /**

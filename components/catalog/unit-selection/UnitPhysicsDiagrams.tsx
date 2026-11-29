@@ -700,6 +700,50 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
           </>
         )}
 
+        {/* 9.1 Electric Potential Energy */}
+        {subtopicId === 'sub-9-1' && (
+          <>
+            <g style={layerStyle(-2, -1.4)}>
+              {/* Axes & U_E = 0 reference line */}
+              <line x1="20" y1="45" x2="114" y2="45" stroke={muted} strokeWidth="1.2" strokeDasharray="3 2.5" />
+              <line x1="26" y1="12" x2="26" y2="78" stroke={muted} strokeWidth="1.2" />
+              <text x="109" y="42" fill={muted} fontSize="7.5" fontFamily="serif" fontStyle="italic">r</text>
+              <text x="15" y="18" fill={muted} fontSize="7.5" fontFamily="serif" fontStyle="italic">U</text>
+            </g>
+            <g style={layerStyle(3.2, 2.2)}>
+              {/* Repulsive +U_E(r) = +k q1 q2 / r curve */}
+              <path
+                d="M32 15 Q42 36 108 42"
+                fill="none"
+                stroke={highlight}
+                strokeWidth="1.8"
+                strokeLinecap="round"
+              />
+              {/* Attractive -U_E(r) = -k |q1 q2| / r curve */}
+              <path
+                d="M32 75 Q42 54 108 48"
+                fill="none"
+                stroke={primary}
+                strokeWidth="1.8"
+                strokeLinecap="round"
+              />
+              {/* Separation brace between q1 and q2 */}
+              <line x1="56" y1="24" x2="90" y2="24" stroke={secondary} strokeWidth="1.2" strokeDasharray="2.5 2" />
+              <text x="71" y="20" fill={secondary} fontSize="7.5" fontFamily="serif" fontStyle="italic">r</text>
+            </g>
+            <g style={layerStyle(6.4, 4.6)}>
+              {/* Interacting point charges q1 (+) and q2 (+) */}
+              <circle cx="52" cy="24" r="9.5" fill={`url(#${glowId})`} />
+              <circle cx="52" cy="24" r="5.2" fill={blockFill} stroke={highlight} strokeWidth="1.5" />
+              <path d="M50 24 H54 M52 22 V26" stroke={highlight} strokeWidth="1.2" strokeLinecap="round" />
+              <circle cx="94" cy="24" r="5.2" fill={blockFill} stroke={primary} strokeWidth="1.5" />
+              <path d="M92 24 H96 M94 22 V26" stroke={primary} strokeWidth="1.2" strokeLinecap="round" />
+              <text x="97" y="64" fill={primary} fontSize="7" fontFamily="serif" fontStyle="italic">−U</text>
+              <text x="97" y="34" fill={highlight} fontSize="7" fontFamily="serif" fontStyle="italic">+U</text>
+            </g>
+          </>
+        )}
+
         {/* Unit 11 Summary: 3D Circuit Workbench & MNA Solver */}
         {subtopicId === 'sub-11-summary' && (
           <>
