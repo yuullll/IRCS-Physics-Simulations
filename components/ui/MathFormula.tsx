@@ -1165,6 +1165,43 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
     </span>
   ),
 
+  // Simulation 10.2: Redistribution of Charge Between Conductors
+  'sim-redistribution102': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Var>V</Var><Sub>1</Sub> <Op>=</Op> <Var>V</Var><Sub>2</Sub>
+      </span>
+      <span className="text-slate-500 font-sans mx-1">,</span>
+      <span>
+        <Frac num={<><Var>Q</Var><Sub>1</Sub></>} den={<><Var>R</Var><Sub>1</Sub></>} />{' '}
+        <Op>=</Op>{' '}
+        <Frac num={<><Var>Q</Var><Sub>2</Sub></>} den={<><Var>R</Var><Sub>2</Sub></>} />
+      </span>
+      <span className="text-slate-500 font-sans mx-1">,</span>
+      <span>
+        <Var>V</Var><Sub>ground</Sub> <Op>=</Op> 0
+      </span>
+    </span>
+  ),
+
+  'sim-redistribution102-header': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.0em]">
+      <span>
+        <Var>V</Var><Sub>1</Sub> <Op>=</Op> <Var>V</Var><Sub>2</Sub>
+      </span>
+      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span>
+        <Frac num={<><Var>Q</Var><Sub>1</Sub></>} den={<><Var>R</Var><Sub>1</Sub></>} />{' '}
+        <Op>=</Op>{' '}
+        <Frac num={<><Var>Q</Var><Sub>2</Sub></>} den={<><Var>R</Var><Sub>2</Sub></>} />
+      </span>
+      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span>
+        <Var>V</Var><Sub>ground</Sub> <Op>=</Op> 0
+      </span>
+    </span>
+  ),
+
   // Simulation 11.S: 3D Circuit Workbench
   'sim-circuit': (
     <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
@@ -1457,6 +1494,10 @@ function parseSimpleMathStringToJSX(text: string): React.ReactNode {
   // Topic 10.1: E_in = 0 · E_⊥ = σ/ε₀ · V = const
   if (text.includes('E_in = 0') || (text.includes('σ / ε₀') && text.includes('V = const'))) {
     return AP_MATH_FORMULAS['sim-conductors101'];
+  }
+  // Topic 10.2: V₁ = V₂ · Q₁/R₁ = Q₂/R₂ · V_ground = 0
+  if (text.includes('V₁ = V₂') || text.includes('V_ground = 0')) {
+    return AP_MATH_FORMULAS['sim-redistribution102'];
   }
   // Unit 10: Q = C ΔV · U_C = ½ C (ΔV)²
   if (text.includes('U_C') || text.includes('Q = C ΔV')) {

@@ -30,7 +30,7 @@ export interface PhysicsModelSlot {
   equation: string;
   description: string;
   status: 'live' | 'blank';
-  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101';
+  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102';
   accentColor: 'cyan' | 'amber' | 'emerald' | 'rose' | 'sky';
   metrics: string[];
 }
@@ -56,7 +56,7 @@ export interface PhysicsUnitModule {
 }
 
 export const LIVE_SIMULATION_SLOTS: Record<
-  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101',
+  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102',
   PhysicsModelSlot
 > = {
   vectors: {
@@ -509,6 +509,21 @@ export const LIVE_SIMULATION_SLOTS: Record<
     accentColor: 'sky',
     metrics: ['Surface Equilibrium & E_in=0', 'Sharp Points & Wired Spheres', 'Polarization & Faraday Shield'],
   },
+  redistribution102: {
+    id: 'em-redistribution-10-2',
+    course: 'em',
+    code: '10.2',
+    title: 'Redistribution of Charge Between Conductors',
+    subtitle: 'Contact Equipotential, 3-Sphere Touching Chains, Grounding Induction & Concentric Shells',
+    unit: 'Unit 10 · Conductors and Capacitors (10.2 Redistribution of Charge Between Conductors)',
+    equation: 'V₁ = V₂ · Q₁/R₁ = Q₂/R₂ · V_ground = 0',
+    description:
+      'Interactive 2D/3D workbench for AP Physics C Topic 10.2: equalize electric potential between touching spheres of arbitrary radii, run sequential three-sphere contact chains, induce net charge with an external field and Earth ground (V = 0), and switch concentric shells between isolated, wired, and grounded states.',
+    status: 'live',
+    simulationMode: 'redistribution102',
+    accentColor: 'sky',
+    metrics: ['Equipotential V₁ = V₂', '3-Sphere Contact Chains', 'Grounding & Induction Lab'],
+  },
   circuit: {
     id: 'model-circuit',
     course: 'em',
@@ -854,7 +869,12 @@ export const EM_UNITS: PhysicsUnitModule[] = [
         title: '10.1 Electrostatics with Conductors',
         simulation: LIVE_SIMULATION_SLOTS.conductors101,
       },
-      { id: 'sub-10-2', code: '10.2', title: 'Under Development' },
+      {
+        id: 'sub-10-2',
+        code: '10.2',
+        title: '10.2 Redistribution of Charge Between Conductors',
+        simulation: LIVE_SIMULATION_SLOTS.redistribution102,
+      },
       { id: 'sub-10-3', code: '10.3', title: 'Under Development' },
       { id: 'sub-10-4', code: '10.4', title: 'Under Development' },
     ],
@@ -988,6 +1008,7 @@ export const PHYSICS_MODEL_SLOTS: PhysicsModelSlot[] = [
   LIVE_SIMULATION_SLOTS.potential92,
   LIVE_SIMULATION_SLOTS.energy93,
   LIVE_SIMULATION_SLOTS.conductors101,
+  LIVE_SIMULATION_SLOTS.redistribution102,
 ];
 
 /**

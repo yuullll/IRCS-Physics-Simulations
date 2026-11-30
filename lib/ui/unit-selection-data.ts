@@ -323,6 +323,13 @@ export const ALL_SUBTOPIC_DISPLAY: Record<string, Unit1SubtopicDisplay> = {
       'Inspect surface charge equilibrium, high-curvature charge concentration, external-field polarization, and hollow-shell Faraday shielding.',
     diagramLabel: 'Cutaway conducting shell showing zero interior field, surface charges, and perpendicular outward electric field arrows',
   },
+  'sub-10-2': {
+    code: '10.2',
+    title: 'Charge Redistribution Between Conductors',
+    description:
+      'Equalize electric potential between touching spheres, trace three-sphere contact chains, induce charge via grounding, and switch concentric shells to Earth.',
+    diagramLabel: 'Two conducting spheres joined by a wire equalizing potential beside an Earth ground symbol',
+  },
 
   // Unit 11 Summary: 3D Circuit Workbench
   'sub-11-summary': {

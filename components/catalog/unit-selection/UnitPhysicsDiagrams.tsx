@@ -855,6 +855,73 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
           </>
         )}
 
+        {/* 10.2 Redistribution of Charge Between Conductors: Equipotential Spheres, Wire & Earth Ground */}
+        {subtopicId === 'sub-10-2' && (
+          <>
+            <g style={layerStyle(-2, -1.4)}>
+              {/* Connecting conducting wire arch between unequal spheres */}
+              <path
+                d="M36 27 Q62 10 88 33"
+                fill="none"
+                stroke={secondary}
+                strokeWidth="1.9"
+                strokeLinecap="round"
+              />
+              {/* Ground lead down from right sphere to 3-bar IEC Earth symbol */}
+              <path
+                d="M88 57 V69"
+                fill="none"
+                stroke={muted}
+                strokeWidth="1.5"
+                strokeDasharray="2.5 2"
+                strokeLinecap="round"
+              />
+              <line x1="79" y1="69" x2="97" y2="69" stroke={secondary} strokeWidth="1.8" strokeLinecap="round" />
+              <line x1="82.5" y1="73.5" x2="93.5" y2="73.5" stroke={secondary} strokeWidth="1.5" strokeLinecap="round" />
+              <line x1="85.5" y1="78" x2="90.5" y2="78" stroke={secondary} strokeWidth="1.3" strokeLinecap="round" />
+            </g>
+            <g style={layerStyle(3.2, 2.2)}>
+              {/* Left larger sphere R1 and right smaller sphere R2 */}
+              <circle cx="36" cy="45" r="18" fill={blockFill} stroke={primary} strokeWidth="2.1" />
+              <circle cx="88" cy="45" r="12" fill={blockFill} stroke={highlight} strokeWidth="2.1" />
+              {/* Charge transfer direction arrow along the wire */}
+              <path
+                d="M52 21 L72 22.5"
+                fill="none"
+                stroke={primary}
+                strokeWidth="1.7"
+                strokeLinecap="round"
+                markerEnd={`url(#${arrowPrimary})`}
+              />
+            </g>
+            <g style={layerStyle(6.4, 4.6)}>
+              {/* Surface charge markers on R1 and R2 */}
+              {[
+                { cx: 24, cy: 36 },
+                { cx: 24, cy: 54 },
+                { cx: 48, cy: 36 },
+                { cx: 48, cy: 54 },
+                { cx: 88, cy: 35.5 },
+                { cx: 97, cy: 45 },
+              ].map((pt, idx) => (
+                <g key={idx}>
+                  <circle cx={pt.cx} cy={pt.cy} r="2.9" fill={highlight} />
+                  <path
+                    d={`M${pt.cx - 1.3} ${pt.cy} H${pt.cx + 1.3} M${pt.cx} ${pt.cy - 1.3} V${pt.cy + 1.3}`}
+                    stroke={darkFill}
+                    strokeWidth="0.9"
+                    strokeLinecap="round"
+                  />
+                </g>
+              ))}
+              <text x="30" y="47.5" fill={primary} fontSize="7.4" fontFamily="serif" fontStyle="italic">R₁</text>
+              <text x="82.5" y="47.5" fill={highlight} fontSize="7.2" fontFamily="serif" fontStyle="italic">R₂</text>
+              <text x="48.5" y="13.5" fill={primary} fontSize="6.7" fontFamily="serif" fontStyle="italic">V₁ = V₂</text>
+              <text x="100" y="75.5" fill={secondary} fontSize="6.6" fontFamily="serif" fontStyle="italic">V=0</text>
+            </g>
+          </>
+        )}
+
         {/* Unit 11 Summary: 3D Circuit Workbench & MNA Solver */}
         {subtopicId === 'sub-11-summary' && (
           <>
