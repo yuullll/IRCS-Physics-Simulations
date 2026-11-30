@@ -1202,6 +1202,43 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
     </span>
   ),
 
+  // Simulation 10.3: Capacitors
+  'sim-capacitors103': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Var>C</Var> <Op>=</Op>{' '}
+        <Frac num={<><Var>κ</Var><Var>ε</Var><Sub>0</Sub><Var>A</Var></>} den={<Var>d</Var>} />
+      </span>
+      <span className="text-slate-500 font-sans mx-1">,</span>
+      <span>
+        <Var>E</Var> <Op>=</Op>{' '}
+        <Frac num={<Var>Q</Var>} den={<><Var>ε</Var><Sub>0</Sub><Var>A</Var></>} />
+      </span>
+      <span className="text-slate-500 font-sans mx-1">,</span>
+      <span>
+        <Var>U</Var><Sub>C</Sub> <Op>=</Op> <Frac num="1" den="2" /><Var>Q</Var><Var>Δ</Var><Var>V</Var>
+      </span>
+    </span>
+  ),
+
+  'sim-capacitors103-header': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.0em]">
+      <span>
+        <Var>C</Var> <Op>=</Op>{' '}
+        <Frac num={<><Var>κ</Var><Var>ε</Var><Sub>0</Sub><Var>A</Var></>} den={<Var>d</Var>} />
+      </span>
+      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span>
+        <Var>E</Var> <Op>=</Op>{' '}
+        <Frac num={<Var>Q</Var>} den={<><Var>ε</Var><Sub>0</Sub><Var>A</Var></>} />
+      </span>
+      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span>
+        <Var>U</Var><Sub>C</Sub> <Op>=</Op> <Frac num="1" den="2" /><Var>Q</Var><Var>Δ</Var><Var>V</Var>
+      </span>
+    </span>
+  ),
+
   // Simulation 11.S: 3D Circuit Workbench
   'sim-circuit': (
     <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
@@ -1498,6 +1535,10 @@ function parseSimpleMathStringToJSX(text: string): React.ReactNode {
   // Topic 10.2: V₁ = V₂ · Q₁/R₁ = Q₂/R₂ · V_ground = 0
   if (text.includes('V₁ = V₂') || text.includes('V_ground = 0')) {
     return AP_MATH_FORMULAS['sim-redistribution102'];
+  }
+  // Topic 10.3: C = κε₀A/d · E = Q/(ε₀A) · U_C = ½QΔV
+  if (text.includes('κε₀A/d') || text.includes('Q/(ε₀A)')) {
+    return AP_MATH_FORMULAS['sim-capacitors103'];
   }
   // Unit 10: Q = C ΔV · U_C = ½ C (ΔV)²
   if (text.includes('U_C') || text.includes('Q = C ΔV')) {

@@ -956,6 +956,55 @@ export const UnitSubtopicEquation: React.FC<{
         </div>
       );
 
+    case 'sub-10-3':
+      return (
+        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.91rem] text-slate-100 leading-snug">
+          <div className="whitespace-nowrap">
+            <Var>C</Var> <TightOp>=</TightOp>{' '}
+            <Frac
+              num={<Var>Q</Var>}
+              den={
+                <>
+                  <Var>Δ</Var>
+                  <Var>V</Var>
+                </>
+              }
+            />{' '}
+            <TightOp>=</TightOp>{' '}
+            <Frac
+              num={
+                <>
+                  <Var>κ</Var>
+                  <Var>ε</Var>
+                  <Sub>0</Sub>
+                  <Var>A</Var>
+                </>
+              }
+              den={<Var>d</Var>}
+            />
+          </div>
+          <div className={`text-[0.8rem] ${secondaryTone} whitespace-nowrap`}>
+            <Var>U</Var>
+            <Sub>C</Sub> <TightOp>=</TightOp> <Frac num="1" den="2" />
+            <Var>Q</Var>
+            <Var>Δ</Var>
+            <Var>V</Var>
+            <span className="text-slate-500 font-sans mx-1.5">,</span>
+            <Var>E</Var> <TightOp>=</TightOp>{' '}
+            <Frac
+              num={<Var>Q</Var>}
+              den={
+                <>
+                  <Var>ε</Var>
+                  <Sub>0</Sub>
+                  <Var>A</Var>
+                </>
+              }
+            />
+          </div>
+        </div>
+      );
+
     // ── Unit 11 Summary: 3D Circuit Workbench & MNA Solver ──────────────
     case 'sub-11-summary':
       return (

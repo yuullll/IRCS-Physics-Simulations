@@ -330,6 +330,13 @@ export const ALL_SUBTOPIC_DISPLAY: Record<string, Unit1SubtopicDisplay> = {
       'Equalize electric potential between touching spheres, trace three-sphere contact chains, induce charge via grounding, and switch concentric shells to Earth.',
     diagramLabel: 'Two conducting spheres joined by a wire equalizing potential beside an Earth ground symbol',
   },
+  'sub-10-3': {
+    code: '10.3',
+    title: 'Capacitors',
+    description:
+      'Tune plate geometry and dielectrics, deflect charged particles in uniform fields, compare battery versus isolated work, and contrast parallel, cylindrical, and spherical capacitors.',
+    diagramLabel: 'Parallel conducting plates holding equal and opposite charges with uniform vertical electric field arrows and dielectric spacing',
+  },
 
   // Unit 11 Summary: 3D Circuit Workbench
   'sub-11-summary': {

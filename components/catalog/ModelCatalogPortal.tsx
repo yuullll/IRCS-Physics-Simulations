@@ -30,7 +30,7 @@ export interface PhysicsModelSlot {
   equation: string;
   description: string;
   status: 'live' | 'blank';
-  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102';
+  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103';
   accentColor: 'cyan' | 'amber' | 'emerald' | 'rose' | 'sky';
   metrics: string[];
 }
@@ -56,7 +56,7 @@ export interface PhysicsUnitModule {
 }
 
 export const LIVE_SIMULATION_SLOTS: Record<
-  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102',
+  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103',
   PhysicsModelSlot
 > = {
   vectors: {
@@ -524,6 +524,21 @@ export const LIVE_SIMULATION_SLOTS: Record<
     accentColor: 'sky',
     metrics: ['Equipotential V₁ = V₂', '3-Sphere Contact Chains', 'Grounding & Induction Lab'],
   },
+  capacitors103: {
+    id: 'em-capacitors-10-3',
+    course: 'em',
+    code: '10.3',
+    title: 'Capacitors',
+    subtitle: 'Parallel-Plate Capacitance, Uniform-Field Deflection, Stored Energy & Coaxial/Spherical Geometries',
+    unit: 'Unit 10 · Conductors and Capacitors (10.3 Capacitors)',
+    equation: 'C = κε₀A/d · E = Q/(ε₀A) · U_C = ½QΔV',
+    description:
+      'Interactive 2D/3D workbench for AP Physics C Topic 10.3: investigate how plate area, separation, and dielectrics determine C = κε₀A/d, launch charged particles through uniform electric fields in parabolic paths, compare battery versus isolated energy work, and contrast parallel-plate, coaxial cylindrical, and concentric spherical capacitors.',
+    status: 'live',
+    simulationMode: 'capacitors103',
+    accentColor: 'sky',
+    metrics: ['C = κε₀A/d & Uniform E', 'Parabolic Plate Deflection', 'Parallel, Coaxial & Spherical'],
+  },
   circuit: {
     id: 'model-circuit',
     course: 'em',
@@ -875,7 +890,12 @@ export const EM_UNITS: PhysicsUnitModule[] = [
         title: '10.2 Redistribution of Charge Between Conductors',
         simulation: LIVE_SIMULATION_SLOTS.redistribution102,
       },
-      { id: 'sub-10-3', code: '10.3', title: 'Under Development' },
+      {
+        id: 'sub-10-3',
+        code: '10.3',
+        title: '10.3 Capacitors',
+        simulation: LIVE_SIMULATION_SLOTS.capacitors103,
+      },
       { id: 'sub-10-4', code: '10.4', title: 'Under Development' },
     ],
   },
@@ -1009,6 +1029,7 @@ export const PHYSICS_MODEL_SLOTS: PhysicsModelSlot[] = [
   LIVE_SIMULATION_SLOTS.energy93,
   LIVE_SIMULATION_SLOTS.conductors101,
   LIVE_SIMULATION_SLOTS.redistribution102,
+  LIVE_SIMULATION_SLOTS.capacitors103,
 ];
 
 /**

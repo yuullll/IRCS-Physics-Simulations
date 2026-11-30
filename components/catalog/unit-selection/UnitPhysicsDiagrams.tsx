@@ -922,6 +922,104 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
           </>
         )}
 
+        {/* 10.3 Capacitors: Parallel Plates (±Q), Uniform Electric Field, Dielectric & Separation d */}
+        {subtopicId === 'sub-10-3' && (
+          <>
+            <g style={layerStyle(-2, -1.4)}>
+              {/* Subtle dielectric slab region between plates */}
+              <rect
+                x="24"
+                y="29"
+                width="64"
+                height="30"
+                rx="3"
+                fill={blockFill}
+                stroke={muted}
+                strokeWidth="1"
+                strokeDasharray="2.5 2"
+                opacity="0.78"
+              />
+              {/* Edge fringing field arcs */}
+              <path
+                d="M21 29 Q13 44 21 59"
+                fill="none"
+                stroke={muted}
+                strokeWidth="1.15"
+                strokeDasharray="2 2"
+                strokeLinecap="round"
+              />
+              <path
+                d="M91 29 Q99 44 91 59"
+                fill="none"
+                stroke={muted}
+                strokeWidth="1.15"
+                strokeDasharray="2 2"
+                strokeLinecap="round"
+              />
+              {/* Plate separation dimension bracket d */}
+              <path
+                d="M104 26 H108 V62 H104"
+                fill="none"
+                stroke={secondary}
+                strokeWidth="1.2"
+                strokeLinecap="round"
+              />
+              {/* Top & bottom terminal leads */}
+              <line x1="56" y1="10" x2="56" y2="23" stroke={muted} strokeWidth="1.5" strokeLinecap="round" />
+              <line x1="56" y1="65" x2="56" y2="78" stroke={muted} strokeWidth="1.5" strokeLinecap="round" />
+            </g>
+            <g style={layerStyle(3.2, 2.2)}>
+              {/* Top (+Q) and bottom (-Q) conducting plates */}
+              <rect x="20" y="22.5" width="72" height="5" rx="2" fill={blockFill} stroke={highlight} strokeWidth="1.9" />
+              <rect x="20" y="60.5" width="72" height="5" rx="2" fill={blockFill} stroke={primary} strokeWidth="1.9" />
+              {/* Uniform vertical electric field arrows from +Q to -Q */}
+              {[34, 56, 78].map((xPos) => (
+                <line
+                  key={xPos}
+                  x1={xPos}
+                  y1="32"
+                  x2={xPos}
+                  y2="54.5"
+                  stroke={primary}
+                  strokeWidth="1.75"
+                  strokeLinecap="round"
+                  markerEnd={`url(#${arrowPrimary})`}
+                />
+              ))}
+            </g>
+            <g style={layerStyle(6.4, 4.6)}>
+              {/* + charge markers on top plate */}
+              {[29, 47, 65, 83].map((cx) => (
+                <g key={`p-${cx}`}>
+                  <circle cx={cx} cy="25" r="2.7" fill={highlight} />
+                  <path
+                    d={`M${cx - 1.2} 25 H${cx + 1.2} M${cx} 23.8 V26.2`}
+                    stroke={darkFill}
+                    strokeWidth="0.9"
+                    strokeLinecap="round"
+                  />
+                </g>
+              ))}
+              {/* - charge markers on bottom plate */}
+              {[29, 47, 65, 83].map((cx) => (
+                <g key={`n-${cx}`}>
+                  <circle cx={cx} cy="63" r="2.7" fill={primary} />
+                  <path
+                    d={`M${cx - 1.2} 63 H${cx + 1.2}`}
+                    stroke={darkFill}
+                    strokeWidth="0.9"
+                    strokeLinecap="round"
+                  />
+                </g>
+              ))}
+              <text x="64" y="16.5" fill={highlight} fontSize="7.2" fontFamily="serif" fontStyle="italic">+Q</text>
+              <text x="64" y="76" fill={primary} fontSize="7.2" fontFamily="serif" fontStyle="italic">−Q</text>
+              <text x="60.5" y="46.5" fill={primary} fontSize="7.4" fontFamily="serif" fontStyle="italic">E</text>
+              <text x="111.5" y="46.5" fill={secondary} fontSize="7.3" fontFamily="serif" fontStyle="italic">d</text>
+            </g>
+          </>
+        )}
+
         {/* Unit 11 Summary: 3D Circuit Workbench & MNA Solver */}
         {subtopicId === 'sub-11-summary' && (
           <>
