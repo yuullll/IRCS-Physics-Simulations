@@ -532,6 +532,47 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
           </>
         )}
 
+        {/* 4.1 Linear Momentum: Two Dynamics Carts, Co-Aligned p = mv Vectors & Internal Impact */}
+        {subtopicId === 'sub-4-1' && (
+          <>
+            <g style={layerStyle(-2, -1.3)}>
+              {/* Optical air track rail + scale ticks */}
+              <line x1="12" y1="64" x2="118" y2="64" stroke={muted} strokeWidth="2.2" strokeLinecap="round" />
+              {[22, 38, 54, 70, 86, 102].map(xPos => (
+                <line key={xPos} x1={xPos} y1="64" x2={xPos} y2="68" stroke={muted} strokeWidth="1" />
+              ))}
+              {/* Center-of-mass vertical reference */}
+              <line x1="65" y1="18" x2="65" y2="74" stroke="#fbbf24" strokeOpacity="0.45" strokeWidth="1.1" strokeDasharray="3 2.5" />
+              <text x="58" y="80" fill="#fbbf24" fontSize="6.8" fontFamily="monospace">COM</text>
+            </g>
+            <g style={layerStyle(3.2, 2.2)}>
+              {/* Left Cart m1 (emerald) */}
+              <rect x="20" y="47" width="24" height="14" rx="3" fill={blockFill} stroke={primary} strokeWidth="1.7" />
+              <circle cx="26" cy="62" r="2.2" fill={secondary} />
+              <circle cx="38" cy="62" r="2.2" fill={secondary} />
+              <text x="27.5" y="56.5" fill={highlight} fontSize="7.2" fontFamily="serif" fontStyle="italic">m₁</text>
+              {/* Right Cart m2 (amber) */}
+              <rect x="84" y="45" width="26" height="16" rx="3" fill={blockFill} stroke="#fbbf24" strokeWidth="1.7" />
+              <circle cx="90" cy="62" r="2.2" fill={secondary} />
+              <circle cx="104" cy="62" r="2.2" fill={secondary} />
+              <text x="92" y="56" fill="#fde68a" fontSize="7.2" fontFamily="serif" fontStyle="italic">m₂</text>
+              {/* Co-aligned velocity arrows above carts */}
+              <line x1="25" y1="40" x2="43" y2="40" stroke="#38bdf8" strokeWidth="1.5" strokeLinecap="round" markerEnd={`url(#${arrowSecondary})`} />
+              <line x1="103" y1="39" x2="86" y2="39" stroke="#38bdf8" strokeWidth="1.5" strokeLinecap="round" markerEnd={`url(#${arrowSecondary})`} />
+            </g>
+            <g style={layerStyle(6.4, 4.8)}>
+              <circle cx="65" cy="52" r="10" fill={`url(#${glowId})`} />
+              {/* Primary momentum vectors p1 (right) and p2 (left) */}
+              <line x1="22" y1="31" x2="54" y2="31" stroke={primary} strokeWidth="2.1" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
+              <line x1="108" y1="31" x2="76" y2="31" stroke="#fbbf24" strokeWidth="2.1" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
+              <text x="33" y="25" fill={highlight} fontSize="7.8" fontFamily="serif" fontStyle="italic">p₁</text>
+              <text x="89" y="25" fill="#fde68a" fontSize="7.8" fontFamily="serif" fontStyle="italic">p₂</text>
+              {/* Opposing internal contact burst spark */}
+              <circle cx="65" cy="53" r="3" fill={highlight} />
+            </g>
+          </>
+        )}
+
         {/* 8.1 Electric Charge & Coulomb Force */}
         {subtopicId === 'sub-8-1' && (
           <>

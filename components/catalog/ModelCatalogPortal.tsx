@@ -30,7 +30,7 @@ export interface PhysicsModelSlot {
   equation: string;
   description: string;
   status: 'live' | 'blank';
-  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104';
+  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104';
   accentColor: 'cyan' | 'amber' | 'emerald' | 'rose' | 'sky';
   metrics: string[];
 }
@@ -56,7 +56,7 @@ export interface PhysicsUnitModule {
 }
 
 export const LIVE_SIMULATION_SLOTS: Record<
-  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104',
+  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104',
   PhysicsModelSlot
 > = {
   vectors: {
@@ -358,6 +358,21 @@ export const LIVE_SIMULATION_SLOTS: Record<
     simulationMode: 'power35',
     accentColor: 'emerald',
     metrics: ['Dual Winch Lift Race', 'P = Fv cosθ Angle Sweep', 'dW/dt Calculus & Hill Cruise'],
+  },
+  momentum41: {
+    id: 'mech-linear-momentum-4-1',
+    course: 'mechanics',
+    code: '4.1',
+    title: 'Linear Momentum Workbench',
+    subtitle: 'Vector Definition p = mv, Collision Force Thresholds, Object Model & Internal Explosions',
+    unit: 'Unit 4 · Linear Momentum (4.1 Linear Momentum)',
+    equation: 'p = mv · p_sys = Σ m_i v_i',
+    description:
+      'Interactive 2D/3D workbench for AP Physics C Topic 4.1: verify vector momentum alignment p = mv across 1-body and 2-body systems, test the collision model threshold |F_int| ≫ |F_ext| against external drift, prove why the point-mass object model predicts identical initial and final states, and trigger internal spring-latch explosions while tracking constant center-of-mass motion.',
+    status: 'live',
+    simulationMode: 'momentum41',
+    accentColor: 'emerald',
+    metrics: ['2D Vector Air Table (p = mv)', 'Collision |F_int| ≫ |F_ext| Audit', 'Object Model & Explosion Recoil'],
   },
   coulomb: {
     id: 'model-coulomb-force',
@@ -742,7 +757,12 @@ export const MECHANICS_UNITS: PhysicsUnitModule[] = [
     equation: 'J = ∫ F(t) dt = Δp',
     accentColor: 'rose',
     subtopics: [
-      { id: 'sub-4-1', code: '4.1', title: 'Under Development' },
+      {
+        id: 'sub-4-1',
+        code: '4.1',
+        title: '4.1 Linear Momentum',
+        simulation: LIVE_SIMULATION_SLOTS.momentum41,
+      },
       { id: 'sub-4-2', code: '4.2', title: 'Under Development' },
       { id: 'sub-4-3', code: '4.3', title: 'Under Development' },
       { id: 'sub-4-4', code: '4.4', title: 'Under Development' },
@@ -1037,6 +1057,7 @@ export const PHYSICS_MODEL_SLOTS: PhysicsModelSlot[] = [
   LIVE_SIMULATION_SLOTS.potential33,
   LIVE_SIMULATION_SLOTS.conservation34,
   LIVE_SIMULATION_SLOTS.power35,
+  LIVE_SIMULATION_SLOTS.momentum41,
   LIVE_SIMULATION_SLOTS.field,
   LIVE_SIMULATION_SLOTS.circuit,
   LIVE_SIMULATION_SLOTS.coulomb,

@@ -891,6 +891,47 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
     </span>
   ),
 
+  // Simulation 4.1: Linear Momentum
+  'sim-momentum41': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Vec>p</Vec> <Op>=</Op> <Var>m</Var><Vec>v</Vec>
+      </span>
+      <span className="text-slate-500 font-sans mx-1">,</span>
+      <span>
+        <Vec>p</Vec><Sub>sys</Sub> <Op>=</Op> <BigSum /><Var>m</Var><Sub>i</Sub><Vec>v</Vec><Sub>i</Sub>
+      </span>
+    </span>
+  ),
+
+  'sim-momentum41-header': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Vec>p</Vec> <Op>=</Op> <Var>m</Var><Vec>v</Vec>
+      </span>
+      <span className="text-slate-500 font-sans mx-1">·</span>
+      <span>
+        <Vec>p</Vec><Sub>sys</Sub> <Op>=</Op> <BigSum /><Var>m</Var><Sub>i</Sub><Vec>v</Vec><Sub>i</Sub>
+      </span>
+    </span>
+  ),
+
+  'sim-momentum41-def': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Vec>p</Vec> <Op>=</Op> <Var>m</Var><Vec>v</Vec>
+      </span>
+    </span>
+  ),
+
+  'sim-momentum41-sys': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Vec>p</Vec><Sub>sys</Sub> <Op>=</Op> <BigSum /><Var>m</Var><Sub>i</Sub><Vec>v</Vec><Sub>i</Sub>
+      </span>
+    </span>
+  ),
+
   // Simulation 8.2: Conservation of Electric Charge & Process of Charging
   'sim-charging82': (
     <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
@@ -1483,6 +1524,12 @@ function parseSimpleMathStringToJSX(text: string): React.ReactNode {
   }
   if (text.includes('P_inst = dW/dt')) {
     return AP_MATH_FORMULAS['sim-power35-inst'];
+  }
+  if (text.includes('p = mv') && text.includes('p_sys')) {
+    return AP_MATH_FORMULAS['sim-momentum41'];
+  }
+  if (text.includes('p = mv')) {
+    return AP_MATH_FORMULAS['sim-momentum41-def'];
   }
   if (text.includes('q₁q₂ / r') || (text.includes('U_E') && text.includes('4πε₀'))) {
     return AP_MATH_FORMULAS['sim-potential91'];

@@ -636,6 +636,25 @@ export const UnitSubtopicEquation: React.FC<{
         </div>
       );
 
+    // ── Unit 4: Linear Momentum ─────────────────────────────────────────
+    case 'sub-4-1':
+      return (
+        <div className="flex flex-col items-center gap-1 font-serif text-[0.92rem] text-slate-100 leading-tight">
+          <div className="whitespace-nowrap">
+            <Vec>p</Vec> <TightOp>=</TightOp> <Var>m</Var>
+            <Vec>v</Vec>
+          </div>
+          <div className={`text-[0.79rem] ${secondaryTone} whitespace-nowrap`}>
+            <Vec>p</Vec>
+            <Sub>sys</Sub> <TightOp>=</TightOp> <BigSum />
+            <Var>m</Var>
+            <Sub>i</Sub>
+            <Vec>v</Vec>
+            <Sub>i</Sub>
+          </div>
+        </div>
+      );
+
     // ── Unit 8: Electric Charges, Fields, and Gauss's Law ───────────────
     case 'sub-8-1':
       return (

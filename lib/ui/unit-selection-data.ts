@@ -248,6 +248,15 @@ export const ALL_SUBTOPIC_DISPLAY: Record<string, Unit1SubtopicDisplay> = {
     diagramLabel: 'Steep high-power versus gradual work-time curves paired with a hoisted load and parallel force-velocity vectors',
   },
 
+  // Unit 4: Linear Momentum (4.1)
+  'sub-4-1': {
+    code: '4.1',
+    title: 'Linear Momentum',
+    description:
+      'Explore vector momentum alignment, test internal-versus-external collision thresholds, validate the object model, and trigger internal explosions.',
+    diagramLabel: 'Two carts on an air track displaying co-aligned velocity and momentum vectors with opposing internal impact arrows',
+  },
+
   // Unit 8: Electric Charges, Fields, and Gauss's Law (8.1 – 8.6)
   'sub-8-1': {
     code: '8.1',
