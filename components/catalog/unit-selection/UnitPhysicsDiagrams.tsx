@@ -1020,6 +1020,72 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
           </>
         )}
 
+        {/* 10.4 Dielectrics */}
+        {subtopicId === 'sub-10-4' && (
+          <>
+            <g style={layerStyle(-2, -1.4)}>
+              {/* Terminal leads */}
+              <line x1="60" y1="7" x2="60" y2="19" stroke={muted} strokeWidth="1.5" strokeLinecap="round" />
+              <line x1="60" y1="69" x2="60" y2="81" stroke={muted} strokeWidth="1.5" strokeLinecap="round" />
+              {/* Inserted dielectric slab */}
+              <rect
+                x="24"
+                y="27"
+                width="72"
+                height="34"
+                rx="3.5"
+                fill={primary}
+                fillOpacity="0.14"
+                stroke={secondary}
+                strokeWidth="1.35"
+                strokeDasharray="3 2"
+              />
+            </g>
+            <g style={layerStyle(3.2, 2.2)}>
+              {/* Top (+Q) and bottom (-Q) conducting plates */}
+              <rect x="18" y="18.5" width="84" height="5" rx="2" fill={blockFill} stroke={highlight} strokeWidth="1.9" />
+              <rect x="18" y="64.5" width="84" height="5" rx="2" fill={blockFill} stroke={primary} strokeWidth="1.9" />
+              {/* External downward E₀ arrow on left */}
+              <line
+                x1="31"
+                y1="30"
+                x2="31"
+                y2="56"
+                stroke={primary}
+                strokeWidth="1.75"
+                strokeLinecap="round"
+                markerEnd={`url(#${arrowPrimary})`}
+              />
+              {/* Opposing upward induced field E_ind arrow on right */}
+              <line
+                x1="89"
+                y1="56"
+                x2="89"
+                y2="34"
+                stroke={highlight}
+                strokeWidth="1.75"
+                strokeLinecap="round"
+                markerEnd={`url(#${arrowPrimary})`}
+              />
+              {/* Aligned bound molecular dipoles inside slab (- facing up, + facing down) */}
+              {[48, 60, 72].map((dx) => (
+                <g key={dx}>
+                  <line x1={dx} y1="35" x2={dx} y2="53" stroke={muted} strokeWidth="1.4" strokeLinecap="round" />
+                  <circle cx={dx} cy="34" r="3.1" fill={primary} />
+                  <circle cx={dx} cy="54" r="3.1" fill={highlight} />
+                </g>
+              ))}
+            </g>
+            <g style={layerStyle(6.4, 4.6)}>
+              <text x="67" y="14.5" fill={highlight} fontSize="7.2" fontFamily="serif" fontStyle="italic">+Q</text>
+              <text x="67" y="79" fill={primary} fontSize="7.2" fontFamily="serif" fontStyle="italic">−Q</text>
+              <text x="15" y="46.5" fill={primary} fontSize="7" fontFamily="serif" fontStyle="italic">E₀</text>
+              <text x="95" y="46.5" fill={highlight} fontSize="6.8" fontFamily="serif" fontStyle="italic">E_ind</text>
+              <text x="103" y="32" fill={secondary} fontSize="7.8" fontFamily="serif" fontStyle="italic">κ</text>
+            </g>
+          </>
+        )}
+
         {/* Unit 11 Summary: 3D Circuit Workbench & MNA Solver */}
         {subtopicId === 'sub-11-summary' && (
           <>

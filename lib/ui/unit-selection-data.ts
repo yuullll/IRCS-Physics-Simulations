@@ -337,6 +337,13 @@ export const ALL_SUBTOPIC_DISPLAY: Record<string, Unit1SubtopicDisplay> = {
       'Tune plate geometry and dielectrics, deflect charged particles in uniform fields, compare battery versus isolated work, and contrast parallel, cylindrical, and spherical capacitors.',
     diagramLabel: 'Parallel conducting plates holding equal and opposite charges with uniform vertical electric field arrows and dielectric spacing',
   },
+  'sub-10-4': {
+    code: '10.4',
+    title: 'Dielectrics',
+    description:
+      'Polarize bound molecular dipoles, compare isolated versus battery-held fields and energy, measure partial-slab pull forces, and determine unknown dielectric constants from slope data.',
+    diagramLabel: 'Parallel capacitor plates with an inserted dielectric slab showing aligned bound dipoles, downward external field, and opposing induced field',
+  },
 
   // Unit 11 Summary: 3D Circuit Workbench
   'sub-11-summary': {

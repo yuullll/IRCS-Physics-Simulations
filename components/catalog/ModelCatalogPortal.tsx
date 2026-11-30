@@ -30,7 +30,7 @@ export interface PhysicsModelSlot {
   equation: string;
   description: string;
   status: 'live' | 'blank';
-  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103';
+  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104';
   accentColor: 'cyan' | 'amber' | 'emerald' | 'rose' | 'sky';
   metrics: string[];
 }
@@ -56,7 +56,7 @@ export interface PhysicsUnitModule {
 }
 
 export const LIVE_SIMULATION_SLOTS: Record<
-  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103',
+  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104',
   PhysicsModelSlot
 > = {
   vectors: {
@@ -539,6 +539,21 @@ export const LIVE_SIMULATION_SLOTS: Record<
     accentColor: 'sky',
     metrics: ['C = κε₀A/d & Uniform E', 'Parabolic Plate Deflection', 'Parallel, Coaxial & Spherical'],
   },
+  dielectrics104: {
+    id: 'em-dielectrics-10-4',
+    course: 'em',
+    code: '10.4',
+    title: 'Dielectrics',
+    subtitle: 'Bound Dipole Polarization, Opposing Induced Field, Isolated vs. Battery Constraints & Unknown κ Lab',
+    unit: 'Unit 10 · Conductors and Capacitors (10.4 Dielectrics)',
+    equation: 'κ = ε/ε₀ · κ = E₀/E · C = κC₀',
+    description:
+      'Interactive 2D/3D workbench for AP Physics C Topic 10.4: visualize bound molecular dipole polarization versus conductor free charges, inspect the opposing induced electric field E_ind, compare isolated versus battery-connected dielectric insertion, measure partial-slab pull-in forces, and extract an unknown dielectric constant κ from experimental slope data.',
+    status: 'live',
+    simulationMode: 'dielectrics104',
+    accentColor: 'sky',
+    metrics: ['Bound Dipoles & E_ind ↑', 'Isolated vs. Battery (C = κC₀)', 'Unknown κ Experimental Lab'],
+  },
   circuit: {
     id: 'model-circuit',
     course: 'em',
@@ -896,7 +911,12 @@ export const EM_UNITS: PhysicsUnitModule[] = [
         title: '10.3 Capacitors',
         simulation: LIVE_SIMULATION_SLOTS.capacitors103,
       },
-      { id: 'sub-10-4', code: '10.4', title: 'Under Development' },
+      {
+        id: 'sub-10-4',
+        code: '10.4',
+        title: '10.4 Dielectrics',
+        simulation: LIVE_SIMULATION_SLOTS.dielectrics104,
+      },
     ],
   },
   {
@@ -1030,6 +1050,7 @@ export const PHYSICS_MODEL_SLOTS: PhysicsModelSlot[] = [
   LIVE_SIMULATION_SLOTS.conductors101,
   LIVE_SIMULATION_SLOTS.redistribution102,
   LIVE_SIMULATION_SLOTS.capacitors103,
+  LIVE_SIMULATION_SLOTS.dielectrics104,
 ];
 
 /**

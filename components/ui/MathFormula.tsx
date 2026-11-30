@@ -1239,6 +1239,35 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
     </span>
   ),
 
+  // Simulation 10.4: Dielectrics
+  'sim-dielectrics104': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Var>κ</Var> <Op>=</Op> <Frac num={<Var>ε</Var>} den={<><Var>ε</Var><Sub>0</Sub></>} /> <Op>=</Op> <Frac num={<><Var>E</Var><Sub>0</Sub></>} den={<Var>E</Var>} />
+      </span>
+      <span className="text-slate-500 font-sans mx-1">,</span>
+      <span>
+        <Var>C</Var> <Op>=</Op> <Var>κ</Var><Var>C</Var><Sub>0</Sub>
+      </span>
+    </span>
+  ),
+
+  'sim-dielectrics104-header': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.0em]">
+      <span>
+        <Var>κ</Var> <Op>=</Op> <Frac num={<Var>ε</Var>} den={<><Var>ε</Var><Sub>0</Sub></>} />
+      </span>
+      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span>
+        <Var>κ</Var> <Op>=</Op> <Frac num={<><Var>E</Var><Sub>0</Sub></>} den={<Var>E</Var>} />
+      </span>
+      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span>
+        <Var>C</Var> <Op>=</Op> <Var>κ</Var><Var>C</Var><Sub>0</Sub>
+      </span>
+    </span>
+  ),
+
   // Simulation 11.S: 3D Circuit Workbench
   'sim-circuit': (
     <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
@@ -1539,6 +1568,10 @@ function parseSimpleMathStringToJSX(text: string): React.ReactNode {
   // Topic 10.3: C = κε₀A/d · E = Q/(ε₀A) · U_C = ½QΔV
   if (text.includes('κε₀A/d') || text.includes('Q/(ε₀A)')) {
     return AP_MATH_FORMULAS['sim-capacitors103'];
+  }
+  // Topic 10.4: κ = ε/ε₀ · κ = E₀/E · C = κC₀
+  if (text.includes('ε/ε₀') || text.includes('E₀/E') || text.includes('C = κC₀')) {
+    return AP_MATH_FORMULAS['sim-dielectrics104'];
   }
   // Unit 10: Q = C ΔV · U_C = ½ C (ΔV)²
   if (text.includes('U_C') || text.includes('Q = C ΔV')) {
