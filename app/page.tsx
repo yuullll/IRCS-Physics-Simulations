@@ -167,6 +167,10 @@ const Energy93Workbench = dynamic(
   () => import('@/components/simulation/Energy93Workbench').then(m => m.Energy93Workbench),
   { ssr: false, loading: WorkbenchLoadingFallback }
 );
+const Conductors101Workbench = dynamic(
+  () => import('@/components/simulation/Conductors101Workbench').then(m => m.Conductors101Workbench),
+  { ssr: false, loading: WorkbenchLoadingFallback }
+);
 const CalculusTheoryModal = dynamic(
   () => import('@/components/ui/CalculusTheoryModal').then(m => m.CalculusTheoryModal),
   { ssr: false }
@@ -217,7 +221,7 @@ type LayerRoute =
   | { layer: 'unit'; unit: PhysicsUnitModule }
     | {
       layer: 'workspace';
-      mode: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93';
+      mode: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101';
       modelTitle: string;
       unit?: PhysicsUnitModule;
     }
@@ -234,7 +238,7 @@ export default function SimulationCockpit() {
   ]);
   const [navIndex, setNavIndex] = useState<number>(0);
   // Active simulation mode when in workspace layer
-  const [activeMode, setActiveMode] = useState<'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93'>('projectile');
+  const [activeMode, setActiveMode] = useState<'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101'>('projectile');
   const [projectileViewMode, setProjectileViewMode] = useState<'3d' | '2d'>('3d');
   const [vectorsViewMode, setVectorsViewMode] = useState<'3d' | '2d'>('3d');
   const [kinematics12ViewMode, setKinematics12ViewMode] = useState<'3d' | '2d'>('3d');
@@ -262,6 +266,7 @@ export default function SimulationCockpit() {
   const [potential91ViewMode, setPotential91ViewMode] = useState<'3d' | '2d'>('3d');
   const [potential92ViewMode, setPotential92ViewMode] = useState<'3d' | '2d'>('3d');
   const [energy93ViewMode, setEnergy93ViewMode] = useState<'3d' | '2d'>('3d');
+  const [conductors101ViewMode, setConductors101ViewMode] = useState<'3d' | '2d'>('3d');
   const [vectorsSubMode, setVectorsSubMode] = useState<string>('vector_sum');
 
   const currentRoute = navHistory[navIndex] || { layer: 'catalog', course: 'mechanics' };
@@ -331,6 +336,8 @@ export default function SimulationCockpit() {
           activeMode === 'potential92' ||
           currentRoute.mode === 'energy93' ||
           activeMode === 'energy93' ||
+          currentRoute.mode === 'conductors101' ||
+          activeMode === 'conductors101' ||
           currentRoute.mode === 'field' ||
           activeMode === 'field' ||
           currentRoute.mode === 'circuit' ||
@@ -610,6 +617,14 @@ export default function SimulationCockpit() {
           timestamp: now,
           title,
           mode: 'energy93',
+        };
+      } else if (activeMode === 'conductors101') {
+        return {
+          id,
+          version: '1.0',
+          timestamp: now,
+          title,
+          mode: 'conductors101',
         };
       } else if (activeMode === 'vectors') {
         return {
@@ -1341,6 +1356,8 @@ export default function SimulationCockpit() {
                     ? '9.2 Electric Potential'
                     : activeMode === 'energy93'
                     ? '9.3 Conservation of Electric Energy'
+                    : activeMode === 'conductors101'
+                    ? '10.1 Electrostatics with Conductors'
                     : activeMode === 'vectors'
                     ? '1.1 Scalars and Vectors'
                     : activeMode === 'kinematics12'
@@ -1479,6 +1496,8 @@ export default function SimulationCockpit() {
                     ? potential92ViewMode === '3d'
                     : activeMode === 'energy93'
                     ? energy93ViewMode === '3d'
+                    : activeMode === 'conductors101'
+                    ? conductors101ViewMode === '3d'
                     : (activeMode === 'field' ? fieldControls.viewMode : circuitControls.viewMode) === '3d');
                 const is2DActive = is3DDisabled || !is3DActive;
 
@@ -1544,6 +1563,8 @@ export default function SimulationCockpit() {
                           setPotential92ViewMode('3d');
                         else if (activeMode === 'energy93')
                           setEnergy93ViewMode('3d');
+                        else if (activeMode === 'conductors101')
+                          setConductors101ViewMode('3d');
                         else
                           setProjectileViewMode('3d');
                       }}
@@ -1624,6 +1645,8 @@ export default function SimulationCockpit() {
                           setPotential92ViewMode('2d');
                         else if (activeMode === 'energy93')
                           setEnergy93ViewMode('2d');
+                        else if (activeMode === 'conductors101')
+                          setConductors101ViewMode('2d');
                         else
                           setProjectileViewMode('2d');
                       }}
@@ -1768,7 +1791,7 @@ export default function SimulationCockpit() {
         <div
           className={`fixed ${
             currentRoute.layer === 'workspace' &&
-            (currentRoute.mode === 'friction27' || currentRoute.mode === 'springs28' || currentRoute.mode === 'resistive29' || currentRoute.mode === 'circular210' || currentRoute.mode === 'kinetic31' || currentRoute.mode === 'work32' || currentRoute.mode === 'potential33' || currentRoute.mode === 'conservation34' || currentRoute.mode === 'power35' || currentRoute.mode === 'potential91' || currentRoute.mode === 'potential92' || currentRoute.mode === 'energy93')
+            (currentRoute.mode === 'friction27' || currentRoute.mode === 'springs28' || currentRoute.mode === 'resistive29' || currentRoute.mode === 'circular210' || currentRoute.mode === 'kinetic31' || currentRoute.mode === 'work32' || currentRoute.mode === 'potential33' || currentRoute.mode === 'conservation34' || currentRoute.mode === 'power35' || currentRoute.mode === 'potential91' || currentRoute.mode === 'potential92' || currentRoute.mode === 'energy93' || currentRoute.mode === 'conductors101')
               ? 'bottom-20'
               : 'bottom-6'
           } left-1/2 -translate-x-1/2 z-50 backdrop-blur-xl text-xs py-2.5 px-4 rounded-xl shadow-2xl transition-all duration-300 ${
@@ -2010,6 +2033,12 @@ export default function SimulationCockpit() {
                 onToast={showToast}
                 externalViewMode={energy93ViewMode}
                 onViewModeChange={setEnergy93ViewMode}
+              />
+            ) : activeMode === 'conductors101' ? (
+              <Conductors101Workbench
+                onToast={showToast}
+                externalViewMode={conductors101ViewMode}
+                onViewModeChange={setConductors101ViewMode}
               />
             ) : activeMode === 'vectors' ? (
               <ScalarsVectorsWorkbench

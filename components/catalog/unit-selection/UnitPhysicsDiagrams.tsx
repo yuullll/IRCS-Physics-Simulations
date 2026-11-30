@@ -810,6 +810,51 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
           </>
         )}
 
+        {/* 10.1 Electrostatics with Conductors: Surface Charges, E_in = 0 & E ⊥ Surface */}
+        {subtopicId === 'sub-10-1' && (
+          <>
+            <g style={layerStyle(-2, -1.4)}>
+              {/* Outer equipotential dashed ring */}
+              <circle cx="64" cy="45" r="34" fill="none" stroke={muted} strokeWidth="1.1" strokeDasharray="3 3" />
+              {/* Conducting metal shell ring & E=0 interior */}
+              <circle cx="64" cy="45" r="22" fill={blockFill} stroke={secondary} strokeWidth="2.4" />
+              <circle cx="64" cy="45" r="15" fill={darkFill} stroke={muted} strokeWidth="1" />
+            </g>
+            <g style={layerStyle(3.2, 2.2)}>
+              {/* Perpendicular normal outward E field arrows around conductor */}
+              <line x1="88" y1="45" x2="108" y2="45" stroke={primary} strokeWidth="1.6" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
+              <line x1="40" y1="45" x2="20" y2="45" stroke={primary} strokeWidth="1.6" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
+              <line x1="64" y1="21" x2="64" y2="8" stroke={primary} strokeWidth="1.6" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
+              <line x1="64" y1="69" x2="64" y2="82" stroke={primary} strokeWidth="1.6" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
+              <line x1="81" y1="28" x2="94" y2="15" stroke={primary} strokeWidth="1.35" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
+              <line x1="47" y1="62" x2="34" y2="75" stroke={primary} strokeWidth="1.35" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
+            </g>
+            <g style={layerStyle(6.4, 4.6)}>
+              {/* Surface excess charge markers residing strictly on outer surface */}
+              {[0, 60, 120, 180, 240, 300].map(deg => {
+                const rad = (deg * Math.PI) / 180;
+                const sx = 64 + Math.cos(rad) * 22;
+                const sy = 45 + Math.sin(rad) * 22;
+                return (
+                  <g key={deg}>
+                    <circle cx={sx} cy={sy} r="3.4" fill={highlight} />
+                    <path
+                      d={`M${sx - 1.5} ${sy} H${sx + 1.5} M${sx} ${sy - 1.5} V${sy + 1.5}`}
+                      stroke={darkFill}
+                      strokeWidth="0.95"
+                      strokeLinecap="round"
+                    />
+                  </g>
+                );
+              })}
+              {/* Crisp physics labels */}
+              <text x="53.5" y="47.5" fill={secondary} fontSize="7.4" fontFamily="serif" fontStyle="italic">E=0</text>
+              <text x="95" y="38" fill={primary} fontSize="7.2" fontFamily="serif" fontStyle="italic">E⊥</text>
+              <text x="92" y="75" fill={highlight} fontSize="6.6" fontFamily="serif" fontStyle="italic">V=const</text>
+            </g>
+          </>
+        )}
+
         {/* Unit 11 Summary: 3D Circuit Workbench & MNA Solver */}
         {subtopicId === 'sub-11-summary' && (
           <>

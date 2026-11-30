@@ -315,6 +315,15 @@ export const ALL_SUBTOPIC_DISPLAY: Record<string, Unit1SubtopicDisplay> = {
     diagramLabel: 'Charged particle accelerating between high and low potential plates beside complementary electric potential and kinetic energy bars',
   },
 
+  // Unit 10: Conductors and Capacitors
+  'sub-10-1': {
+    code: '10.1',
+    title: 'Electrostatics with Conductors',
+    description:
+      'Inspect surface charge equilibrium, high-curvature charge concentration, external-field polarization, and hollow-shell Faraday shielding.',
+    diagramLabel: 'Cutaway conducting shell showing zero interior field, surface charges, and perpendicular outward electric field arrows',
+  },
+
   // Unit 11 Summary: 3D Circuit Workbench
   'sub-11-summary': {
     code: 'Summary',

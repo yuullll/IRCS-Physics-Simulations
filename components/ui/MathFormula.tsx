@@ -1130,6 +1130,41 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
     </span>
   ),
 
+  // Simulation 10.1: Electrostatics with Conductors
+  'sim-conductors101': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Vec>E</Vec><Sub>in</Sub> <Op>=</Op> 0
+      </span>
+      <span className="text-slate-500 font-sans mx-1">,</span>
+      <span>
+        <Var>E</Var><Sub>⊥</Sub> <Op>=</Op>{' '}
+        <Frac num={<Var>σ</Var>} den={<><Var>ε</Var><Sub>0</Sub></>} />
+      </span>
+      <span className="text-slate-500 font-sans mx-1">,</span>
+      <span>
+        <Var>V</Var> <Op>=</Op> const
+      </span>
+    </span>
+  ),
+
+  'sim-conductors101-header': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.0em]">
+      <span>
+        <Var>E</Var><Sub>in</Sub> <Op>=</Op> 0
+      </span>
+      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span>
+        <Var>E</Var><Sub>⊥</Sub> <Op>=</Op>{' '}
+        <Frac num={<Var>σ</Var>} den={<><Var>ε</Var><Sub>0</Sub></>} />
+      </span>
+      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span>
+        <Var>V</Var> <Op>=</Op> const
+      </span>
+    </span>
+  ),
+
   // Simulation 11.S: 3D Circuit Workbench
   'sim-circuit': (
     <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
@@ -1418,6 +1453,10 @@ function parseSimpleMathStringToJSX(text: string): React.ReactNode {
   // Unit 9: ΔV = -∫ E · dr · E = -∇V
   if (text.includes('∇V')) {
     return AP_MATH_FORMULAS['unit-9'];
+  }
+  // Topic 10.1: E_in = 0 · E_⊥ = σ/ε₀ · V = const
+  if (text.includes('E_in = 0') || (text.includes('σ / ε₀') && text.includes('V = const'))) {
+    return AP_MATH_FORMULAS['sim-conductors101'];
   }
   // Unit 10: Q = C ΔV · U_C = ½ C (ΔV)²
   if (text.includes('U_C') || text.includes('Q = C ΔV')) {

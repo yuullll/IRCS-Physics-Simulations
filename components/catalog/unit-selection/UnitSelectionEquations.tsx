@@ -885,6 +885,32 @@ export const UnitSubtopicEquation: React.FC<{
         </div>
       );
 
+    // ── Unit 10: Conductors and Capacitors ─────────────────────────────
+    case 'sub-10-1':
+      return (
+        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.91rem] text-slate-100 leading-snug">
+          <div className="whitespace-nowrap">
+            <Vec>E</Vec>
+            <Sub>in</Sub> <TightOp>=</TightOp> 0<span className="text-slate-500 font-sans mx-1.5">,</span>
+            <Var>E</Var>
+            <Sub>⊥</Sub> <TightOp>=</TightOp>{' '}
+            <Frac
+              num={<Var>σ</Var>}
+              den={
+                <>
+                  <Var>ε</Var>
+                  <Sub>0</Sub>
+                </>
+              }
+            />
+          </div>
+          <div className={`text-[0.8rem] ${secondaryTone} whitespace-nowrap`}>
+            <Var>V</Var>
+            <Sub>surf</Sub> <TightOp>=</TightOp> const
+          </div>
+        </div>
+      );
+
     // ── Unit 11 Summary: 3D Circuit Workbench & MNA Solver ──────────────
     case 'sub-11-summary':
       return (

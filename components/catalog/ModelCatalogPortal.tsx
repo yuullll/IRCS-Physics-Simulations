@@ -30,7 +30,7 @@ export interface PhysicsModelSlot {
   equation: string;
   description: string;
   status: 'live' | 'blank';
-  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93';
+  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101';
   accentColor: 'cyan' | 'amber' | 'emerald' | 'rose' | 'sky';
   metrics: string[];
 }
@@ -56,7 +56,7 @@ export interface PhysicsUnitModule {
 }
 
 export const LIVE_SIMULATION_SLOTS: Record<
-  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93',
+  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101',
   PhysicsModelSlot
 > = {
   vectors: {
@@ -494,6 +494,21 @@ export const LIVE_SIMULATION_SLOTS: Record<
     accentColor: 'sky',
     metrics: ['ΔU_E = qΔV & ΔK = −qΔV', 'Proton vs. Alpha Race (2.C/2.D)', 'Coulomb r_min & Lab Designer'],
   },
+  conductors101: {
+    id: 'em-conductors-10-1',
+    course: 'em',
+    code: '10.1',
+    title: 'Electrostatics with Conductors',
+    subtitle: 'Surface Equilibrium, Curvature Charge Concentration, Polarization & Faraday Shielding',
+    unit: 'Unit 10 · Conductors and Capacitors (10.1 Electrostatics with Conductors)',
+    equation: 'E_in = 0 · E_⊥ = σ / ε₀ · V = const',
+    description:
+      'Interactive 2D/3D workbench for AP Physics C Topic 10.1: watch excess charges relax to the outer surface with E_in = 0 and constant equipotential V, compare charge density at sharp points and across wired spheres, visualize external-field polarization cancellation E_ext + E_ind = 0, and test Faraday cage electrostatic shielding.',
+    status: 'live',
+    simulationMode: 'conductors101',
+    accentColor: 'sky',
+    metrics: ['Surface Equilibrium & E_in=0', 'Sharp Points & Wired Spheres', 'Polarization & Faraday Shield'],
+  },
   circuit: {
     id: 'model-circuit',
     course: 'em',
@@ -833,7 +848,12 @@ export const EM_UNITS: PhysicsUnitModule[] = [
     equation: 'Q = C ΔV · U_C = ½ C (ΔV)²',
     accentColor: 'emerald',
     subtopics: [
-      { id: 'sub-10-1', code: '10.1', title: 'Under Development' },
+      {
+        id: 'sub-10-1',
+        code: '10.1',
+        title: '10.1 Electrostatics with Conductors',
+        simulation: LIVE_SIMULATION_SLOTS.conductors101,
+      },
       { id: 'sub-10-2', code: '10.2', title: 'Under Development' },
       { id: 'sub-10-3', code: '10.3', title: 'Under Development' },
       { id: 'sub-10-4', code: '10.4', title: 'Under Development' },
@@ -967,6 +987,7 @@ export const PHYSICS_MODEL_SLOTS: PhysicsModelSlot[] = [
   LIVE_SIMULATION_SLOTS.potential91,
   LIVE_SIMULATION_SLOTS.potential92,
   LIVE_SIMULATION_SLOTS.energy93,
+  LIVE_SIMULATION_SLOTS.conductors101,
 ];
 
 /**
