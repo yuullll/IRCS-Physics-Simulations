@@ -573,6 +573,42 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
           </>
         )}
 
+        {/* 4.2 Change in Momentum and Impulse */}
+        {subtopicId === 'sub-4-2' && (
+          <>
+            <g style={layerStyle(-2, -1.3)}>
+              {/* F(t) axes on the left */}
+              <line x1="14" y1="70" x2="72" y2="70" stroke={muted} strokeWidth="1.2" />
+              <line x1="14" y1="70" x2="14" y2="18" stroke={muted} strokeWidth="1.2" />
+              <text x="68" y="79" fill={secondary} fontSize="7" fontFamily="serif" fontStyle="italic">t</text>
+              <text x="8" y="23" fill={secondary} fontSize="7" fontFamily="serif" fontStyle="italic">F</text>
+            </g>
+            <g style={layerStyle(3.2, 2.2)}>
+              {/* Shaded force pulse area J = ∫F dt */}
+              <path
+                d="M18 70 Q 41 16 64 70 Z"
+                fill={primary}
+                fillOpacity="0.24"
+                stroke={primary}
+                strokeWidth="1.8"
+                strokeLinejoin="round"
+              />
+              <text x="37" y="57" fill={highlight} fontSize="7.8" fontFamily="serif" fontStyle="italic">J</text>
+              {/* Right side cart track */}
+              <line x1="74" y1="68" x2="122" y2="68" stroke={muted} strokeWidth="1.8" strokeLinecap="round" />
+              <rect x="86" y="49" width="22" height="14" rx="3" fill={blockFill} stroke={secondary} strokeWidth="1.5" />
+              <circle cx="91" cy="65" r="2.2" fill={secondary} />
+              <circle cx="103" cy="65" r="2.2" fill={secondary} />
+            </g>
+            <g style={layerStyle(6.4, 4.8)}>
+              <circle cx="97" cy="44" r="9.5" fill={`url(#${glowId})`} />
+              {/* Impulse / Momentum change arrow */}
+              <line x1="78" y1="36" x2="115" y2="36" stroke="#fbbf24" strokeWidth="2.1" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
+              <text x="89" y="29" fill="#fde68a" fontSize="7.6" fontFamily="serif" fontStyle="italic">Δp = J</text>
+            </g>
+          </>
+        )}
+
         {/* 8.1 Electric Charge & Coulomb Force */}
         {subtopicId === 'sub-8-1' && (
           <>

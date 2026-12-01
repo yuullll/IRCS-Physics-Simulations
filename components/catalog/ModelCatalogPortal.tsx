@@ -30,7 +30,7 @@ export interface PhysicsModelSlot {
   equation: string;
   description: string;
   status: 'live' | 'blank';
-  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104';
+  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104';
   accentColor: 'cyan' | 'amber' | 'emerald' | 'rose' | 'sky';
   metrics: string[];
 }
@@ -56,7 +56,7 @@ export interface PhysicsUnitModule {
 }
 
 export const LIVE_SIMULATION_SLOTS: Record<
-  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104',
+  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104',
   PhysicsModelSlot
 > = {
   vectors: {
@@ -373,6 +373,21 @@ export const LIVE_SIMULATION_SLOTS: Record<
     simulationMode: 'momentum41',
     accentColor: 'emerald',
     metrics: ['2D Vector Air Table (p = mv)', 'Collision |F_int| ≫ |F_ext| Audit', 'Object Model & Explosion Recoil'],
+  },
+  impulse42: {
+    id: 'mech-impulse-momentum-4-2',
+    course: 'mechanics',
+    code: '4.2',
+    title: 'Change in Momentum & Impulse Lab',
+    subtitle: 'Force–Time Area ∫F dt, Momentum Slope dp/dt, 2D Vector Δp & Variable Mass (dm/dt)v',
+    unit: 'Unit 4 · Linear Momentum (4.2 Change in Momentum and Impulse)',
+    equation: 'J = ∫ F_net(t) dt = Δp · F_net = dp/dt',
+    description:
+      'Interactive 2D/3D workbench for AP Physics C Topic 4.2: integrate signed force-time areas across constant, triangular, sinusoidal, and biphasic pulses (4.2.A.2 & 4.2.A.4), inspect live p(t) tangent slopes F_net = dp/dt (4.2.A.1 & 4.2.A.5), construct 2D vector triangles J = p_f − p_0 aligned with F_net (4.2.A.3), compare cushioned versus rigid impacts, and model variable-mass constant-velocity systems F_net = (dm/dt)v (4.2.B.2.iii).',
+    status: 'live',
+    simulationMode: 'impulse42',
+    accentColor: 'emerald',
+    metrics: ['∫F(t)dt Area & dp/dt Slope', '2D Vector Δp & Cushioning', 'Variable Mass F = (dm/dt)v'],
   },
   coulomb: {
     id: 'model-coulomb-force',
@@ -763,7 +778,12 @@ export const MECHANICS_UNITS: PhysicsUnitModule[] = [
         title: '4.1 Linear Momentum',
         simulation: LIVE_SIMULATION_SLOTS.momentum41,
       },
-      { id: 'sub-4-2', code: '4.2', title: 'Under Development' },
+      {
+        id: 'sub-4-2',
+        code: '4.2',
+        title: '4.2 Change in Momentum and Impulse',
+        simulation: LIVE_SIMULATION_SLOTS.impulse42,
+      },
       { id: 'sub-4-3', code: '4.3', title: 'Under Development' },
       { id: 'sub-4-4', code: '4.4', title: 'Under Development' },
     ],
@@ -1058,6 +1078,7 @@ export const PHYSICS_MODEL_SLOTS: PhysicsModelSlot[] = [
   LIVE_SIMULATION_SLOTS.conservation34,
   LIVE_SIMULATION_SLOTS.power35,
   LIVE_SIMULATION_SLOTS.momentum41,
+  LIVE_SIMULATION_SLOTS.impulse42,
   LIVE_SIMULATION_SLOTS.field,
   LIVE_SIMULATION_SLOTS.circuit,
   LIVE_SIMULATION_SLOTS.coulomb,

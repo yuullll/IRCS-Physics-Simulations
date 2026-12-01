@@ -932,6 +932,51 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
     </span>
   ),
 
+  // Simulation 4.2: Change in Momentum and Impulse
+  'sim-impulse42': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Vec>J</Vec> <Op>=</Op> <BigInt /><Vec>F</Vec><Sub>net</Sub>(<Var>t</Var>)<Var>d</Var><Var>t</Var> <Op>=</Op> Δ<Vec>p</Vec>
+      </span>
+    </span>
+  ),
+
+  'sim-impulse42-header': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Vec>J</Vec> <Op>=</Op> <BigInt /><Vec>F</Vec><Sub>net</Sub><Var>d</Var><Var>t</Var> <Op>=</Op> Δ<Vec>p</Vec>
+      </span>
+      <span className="text-slate-500 font-sans mx-1">·</span>
+      <span>
+        <Vec>F</Vec><Sub>net</Sub> <Op>=</Op> <Frac num={<><Var>d</Var><Vec>p</Vec></>} den={<><Var>d</Var><Var>t</Var></>} />
+      </span>
+    </span>
+  ),
+
+  'sim-impulse42-integral': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Vec>J</Vec> <Op>=</Op> <BigInt sub={<><Var>t</Var><Sub>1</Sub></>} sup={<><Var>t</Var><Sub>2</Sub></>} /> <Vec>F</Vec><Sub>net</Sub>(<Var>t</Var>)<Var>d</Var><Var>t</Var>
+      </span>
+    </span>
+  ),
+
+  'sim-impulse42-dpdt': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Vec>F</Vec><Sub>net</Sub> <Op>=</Op> <Frac num={<><Var>d</Var><Vec>p</Vec></>} den={<><Var>d</Var><Var>t</Var></>} /> <Op>=</Op> <Var>m</Var><Vec>a</Vec>
+      </span>
+    </span>
+  ),
+
+  'sim-impulse42-varmass': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Vec>F</Vec><Sub>net</Sub> <Op>=</Op> <Frac num={<><Var>d</Var><Vec>p</Vec></>} den={<><Var>d</Var><Var>t</Var></>} /> <Op>=</Op> <Frac num={<><Var>d</Var><Var>m</Var></>} den={<><Var>d</Var><Var>t</Var></>} /><Vec>v</Vec>
+      </span>
+    </span>
+  ),
+
   // Simulation 8.2: Conservation of Electric Charge & Process of Charging
   'sim-charging82': (
     <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
@@ -1530,6 +1575,12 @@ function parseSimpleMathStringToJSX(text: string): React.ReactNode {
   }
   if (text.includes('p = mv')) {
     return AP_MATH_FORMULAS['sim-momentum41-def'];
+  }
+  if (text.includes('F_net(t) dt = Δp') || (text.includes('J = ∫') && text.includes('dp/dt'))) {
+    return AP_MATH_FORMULAS['sim-impulse42-header'];
+  }
+  if (text.includes('(dm/dt) v') || text.includes('dm/dt')) {
+    return AP_MATH_FORMULAS['sim-impulse42-varmass'];
   }
   if (text.includes('q₁q₂ / r') || (text.includes('U_E') && text.includes('4πε₀'))) {
     return AP_MATH_FORMULAS['sim-potential91'];
