@@ -248,7 +248,7 @@ export const ALL_SUBTOPIC_DISPLAY: Record<string, Unit1SubtopicDisplay> = {
     diagramLabel: 'Steep high-power versus gradual work-time curves paired with a hoisted load and parallel force-velocity vectors',
   },
 
-  // Unit 4: Linear Momentum (4.1 – 4.3)
+  // Unit 4: Linear Momentum (4.1 – 4.4)
   'sub-4-1': {
     code: '4.1',
     title: 'Linear Momentum',
@@ -269,6 +269,13 @@ export const ALL_SUBTOPIC_DISPLAY: Record<string, Unit1SubtopicDisplay> = {
     description:
       'Track invariant center-of-mass velocity, switch system boundaries to audit external impulses, and solve 1D or 2D collisions and explosions.',
     diagramLabel: 'Dashed system boundary enclosing two colliding carts with opposing impulse arrows and constant center-of-mass velocity',
+  },
+  'sub-4-4': {
+    code: '4.4',
+    title: 'Elastic and Inelastic Collisions',
+    description:
+      'Compare kinetic energy conservation across elastic springs, damped inelastic impacts, sticky couplers, ballistic pendulums, and mystery trials.',
+    diagramLabel: 'Two carts colliding through a bumper paired with live kinetic energy and nonconservative thermal loss bar columns',
   },
 
   // Unit 8: Electric Charges, Fields, and Gauss's Law (8.1 – 8.6)

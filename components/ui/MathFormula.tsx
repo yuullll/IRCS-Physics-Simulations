@@ -1026,6 +1026,63 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
     </span>
   ),
 
+  // Simulation 4.4: Elastic and Inelastic Collisions
+  'sim-collisions44': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Var>K</Var><Sub>sys,i</Sub> <Op>=</Op> <Var>K</Var><Sub>sys,f</Sub>
+      </span>
+      <span className="text-slate-500 font-sans mx-1">,</span>
+      <span>
+        Δ<Var>E</Var><Sub>nc</Sub> <Op>=</Op> <Var>K</Var><Sub>i</Sub> <Op>−</Op> <Var>K</Var><Sub>f</Sub>
+      </span>
+    </span>
+  ),
+
+  'sim-collisions44-header': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Var>K</Var><Sub>sys,i</Sub> <Op>=</Op> <Var>K</Var><Sub>sys,f</Sub>
+      </span>
+      <span className="text-slate-500 font-sans mx-1">·</span>
+      <span>
+        <Var>K</Var><Sub>sys,f</Sub> <Op>&lt;</Op> <Var>K</Var><Sub>sys,i</Sub>
+      </span>
+    </span>
+  ),
+
+  'sim-collisions44-elastic': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Var>K</Var><Sub>sys,i</Sub> <Op>=</Op> <Var>K</Var><Sub>sys,f</Sub>
+      </span>
+    </span>
+  ),
+
+  'sim-collisions44-inelastic': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Var>K</Var><Sub>sys,f</Sub> <Op>&lt;</Op> <Var>K</Var><Sub>sys,i</Sub>
+      </span>
+      <span className="text-slate-500 font-sans mx-1">,</span>
+      <span>
+        Δ<Var>E</Var><Sub>nc</Sub> <Op>=</Op> −Δ<Var>K</Var><Sub>sys</Sub>
+      </span>
+    </span>
+  ),
+
+  'sim-collisions44-sticky': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Var>v</Var><Sub>f</Sub> <Op>=</Op>{' '}
+        <Frac
+          num={<><Var>m</Var><Sub>1</Sub><Var>v</Var><Sub>1i</Sub> <Op>+</Op> <Var>m</Var><Sub>2</Sub><Var>v</Var><Sub>2i</Sub></>}
+          den={<><Var>m</Var><Sub>1</Sub> <Op>+</Op> <Var>m</Var><Sub>2</Sub></>}
+        />
+      </span>
+    </span>
+  ),
+
   // Simulation 8.2: Conservation of Electric Charge & Process of Charging
   'sim-charging82': (
     <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
@@ -1633,6 +1690,9 @@ function parseSimpleMathStringToJSX(text: string): React.ReactNode {
   }
   if (text.includes('v_cm = Σp_i') || (text.includes('v_cm') && text.includes('Σp_f'))) {
     return AP_MATH_FORMULAS['sim-conservation43-header'];
+  }
+  if (text.includes('K_sys,i = K_sys,f') || (text.includes('K_sys,f < K_sys,i') && text.includes('ΔE_nc'))) {
+    return AP_MATH_FORMULAS['sim-collisions44'];
   }
   if (text.includes('q₁q₂ / r') || (text.includes('U_E') && text.includes('4πε₀'))) {
     return AP_MATH_FORMULAS['sim-potential91'];

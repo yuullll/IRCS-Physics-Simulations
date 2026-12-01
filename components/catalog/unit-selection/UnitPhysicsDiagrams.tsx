@@ -649,6 +649,40 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
           </>
         )}
 
+        {/* 4.4 Elastic and Inelastic Collisions */}
+        {subtopicId === 'sub-4-4' && (
+          <>
+            <g style={layerStyle(-2, -1.3)}>
+              {/* Track baseline and K_i reference ceiling */}
+              <line x1="14" y1="68" x2="118" y2="68" stroke={muted} strokeWidth="1.8" strokeLinecap="round" />
+              <line x1="20" y1="18" x2="112" y2="18" stroke="#38bdf8" strokeWidth="1" strokeDasharray="3 3" strokeOpacity="0.7" />
+              <text x="98" y="15" fill="#bae6fd" fontSize="6.5" fontFamily="serif" fontStyle="italic">K_i</text>
+            </g>
+            <g style={layerStyle(3.2, 2.2)}>
+              {/* Two carts separated by coiled spring bumper */}
+              <rect x="20" y="49" width="24" height="15" rx="3" fill={blockFill} stroke={primary} strokeWidth="1.6" />
+              <rect x="82" y="47" width="26" height="17" rx="3" fill={blockFill} stroke="#fbbf24" strokeWidth="1.6" />
+              <path
+                d="M44 56 L49 51 L54 61 L59 51 L64 61 L69 51 L74 61 L78 56 L82 56"
+                fill="none"
+                stroke="#34d399"
+                strokeWidth="1.4"
+                strokeLinejoin="round"
+              />
+              <text x="27" y="59" fill={highlight} fontSize="7.5" fontFamily="serif" fontStyle="italic">m₁</text>
+              <text x="91" y="58" fill="#fde68a" fontSize="7.5" fontFamily="serif" fontStyle="italic">m₂</text>
+            </g>
+            <g style={layerStyle(6.4, 4.6)}>
+              {/* Live Kinetic vs Nonconservative Energy bars */}
+              <rect x="30" y="21" width="12" height="20" rx="2" fill="#38bdf8" fillOpacity="0.82" />
+              <rect x="48" y="29" width="12" height="12" rx="2" fill={primary} fillOpacity="0.85" />
+              <rect x="66" y="33" width="12" height="8" rx="2" fill="#fb7185" fillOpacity="0.88" />
+              <text x="30" y="16" fill="#bae6fd" fontSize="6.5" fontFamily="serif" fontStyle="italic">K_sys</text>
+              <text x="64" y="29" fill="#fda4af" fontSize="6.5" fontFamily="serif" fontStyle="italic">E_nc</text>
+            </g>
+          </>
+        )}
+
         {/* 8.1 Electric Charge & Coulomb Force */}
         {subtopicId === 'sub-8-1' && (
           <>

@@ -30,7 +30,7 @@ export interface PhysicsModelSlot {
   equation: string;
   description: string;
   status: 'live' | 'blank';
-  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104';
+  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104';
   accentColor: 'cyan' | 'amber' | 'emerald' | 'rose' | 'sky';
   metrics: string[];
 }
@@ -56,7 +56,7 @@ export interface PhysicsUnitModule {
 }
 
 export const LIVE_SIMULATION_SLOTS: Record<
-  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104',
+  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104',
   PhysicsModelSlot
 > = {
   vectors: {
@@ -403,6 +403,21 @@ export const LIVE_SIMULATION_SLOTS: Record<
     simulationMode: 'conservation43',
     accentColor: 'emerald',
     metrics: ['1D Collisions & COM Beacon', 'Dynamic System Boundary 4.3.B', 'Explosions & 2D/3D Boundary'],
+  },
+  collisions44: {
+    id: 'mech-elastic-inelastic-4-4',
+    course: 'mechanics',
+    code: '4.4',
+    title: 'Elastic and Inelastic Collisions Lab',
+    subtitle: 'Kinetic Energy Audit, Nonconservative Loss ΔE_nc, Sticky Couplers & Ballistic Pendulum',
+    unit: 'Unit 4 · Linear Momentum (4.4 Elastic and Inelastic Collisions)',
+    equation: 'K_sys,i = K_sys,f · K_sys,f < K_sys,i (ΔE_nc > 0)',
+    description:
+      'Interactive 2D/3D workbench for AP Physics C Topic 4.4: verify total kinetic energy conservation during elastic spring collisions while individual K₁ and K₂ transfer, sweep restitution e from 1 to 0 to track nonconservative thermal and deformation dissipation, latch carts or fire a ballistic pendulum in perfectly inelastic capture, and classify mystery experimental trials using quantitative K_i vs K_f evidence.',
+    status: 'live',
+    simulationMode: 'collisions44',
+    accentColor: 'emerald',
+    metrics: ['Elastic K_sys Audit & Exchange', 'Restitution e & ΔE_nc Heat Towers', 'Ballistic Pendulum & Classifier'],
   },
   coulomb: {
     id: 'model-coulomb-force',
@@ -805,7 +820,12 @@ export const MECHANICS_UNITS: PhysicsUnitModule[] = [
         title: '4.3 Conservation of Linear Momentum',
         simulation: LIVE_SIMULATION_SLOTS.conservation43,
       },
-      { id: 'sub-4-4', code: '4.4', title: 'Under Development' },
+      {
+        id: 'sub-4-4',
+        code: '4.4',
+        title: '4.4 Elastic and Inelastic Collisions',
+        simulation: LIVE_SIMULATION_SLOTS.collisions44,
+      },
     ],
   },
   {
@@ -1100,6 +1120,7 @@ export const PHYSICS_MODEL_SLOTS: PhysicsModelSlot[] = [
   LIVE_SIMULATION_SLOTS.momentum41,
   LIVE_SIMULATION_SLOTS.impulse42,
   LIVE_SIMULATION_SLOTS.conservation43,
+  LIVE_SIMULATION_SLOTS.collisions44,
   LIVE_SIMULATION_SLOTS.field,
   LIVE_SIMULATION_SLOTS.circuit,
   LIVE_SIMULATION_SLOTS.coulomb,
