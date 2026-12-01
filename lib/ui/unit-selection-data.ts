@@ -248,7 +248,7 @@ export const ALL_SUBTOPIC_DISPLAY: Record<string, Unit1SubtopicDisplay> = {
     diagramLabel: 'Steep high-power versus gradual work-time curves paired with a hoisted load and parallel force-velocity vectors',
   },
 
-  // Unit 4: Linear Momentum (4.1 – 4.2)
+  // Unit 4: Linear Momentum (4.1 – 4.3)
   'sub-4-1': {
     code: '4.1',
     title: 'Linear Momentum',
@@ -262,6 +262,13 @@ export const ALL_SUBTOPIC_DISPLAY: Record<string, Unit1SubtopicDisplay> = {
     description:
       'Integrate force-time areas, inspect momentum-time slopes, compare cushioned impacts, and model variable-mass systems.',
     diagramLabel: 'Shaded force-time impulse area curve paired with a cart receiving an impulse vector',
+  },
+  'sub-4-3': {
+    code: '4.3',
+    title: 'Conservation of Linear Momentum',
+    description:
+      'Track invariant center-of-mass velocity, switch system boundaries to audit external impulses, and solve 1D or 2D collisions and explosions.',
+    diagramLabel: 'Dashed system boundary enclosing two colliding carts with opposing impulse arrows and constant center-of-mass velocity',
   },
 
   // Unit 8: Electric Charges, Fields, and Gauss's Law (8.1 – 8.6)

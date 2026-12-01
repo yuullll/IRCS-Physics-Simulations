@@ -30,7 +30,7 @@ export interface PhysicsModelSlot {
   equation: string;
   description: string;
   status: 'live' | 'blank';
-  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104';
+  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104';
   accentColor: 'cyan' | 'amber' | 'emerald' | 'rose' | 'sky';
   metrics: string[];
 }
@@ -56,7 +56,7 @@ export interface PhysicsUnitModule {
 }
 
 export const LIVE_SIMULATION_SLOTS: Record<
-  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104',
+  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104',
   PhysicsModelSlot
 > = {
   vectors: {
@@ -388,6 +388,21 @@ export const LIVE_SIMULATION_SLOTS: Record<
     simulationMode: 'impulse42',
     accentColor: 'emerald',
     metrics: ['∫F(t)dt Area & dp/dt Slope', '2D Vector Δp & Cushioning', 'Variable Mass F = (dm/dt)v'],
+  },
+  conservation43: {
+    id: 'mech-conservation-momentum-4-3',
+    course: 'mechanics',
+    code: '4.3',
+    title: 'Conservation of Linear Momentum Lab',
+    subtitle: 'Center-of-Mass Invariance v_cm, System Boundaries, Explosions & 2D/3D Collisions',
+    unit: 'Unit 4 · Linear Momentum (4.3 Conservation of Linear Momentum)',
+    equation: 'v_cm = Σp_i / Σm_i · Σp_i = Σp_f',
+    description:
+      'Interactive 2D/3D workbench for AP Physics C Topic 4.3: track invariant center-of-mass velocity v_cm across 1D elastic and inelastic collisions (4.3.A.1 & 4.3.A.3.i), switch system boundaries dynamically between {Cart 1 Only}, {Cart 2 Only}, {Cart 1 + 2}, and {Carts + Environment} to verify LO 4.3.B momentum transfer, trigger 1D/2D explosions where ΔK > 0 while Δp = 0, and analyze 2D glancing collisions alongside the 3D qualitative boundary.',
+    status: 'live',
+    simulationMode: 'conservation43',
+    accentColor: 'emerald',
+    metrics: ['1D Collisions & COM Beacon', 'Dynamic System Boundary 4.3.B', 'Explosions & 2D/3D Boundary'],
   },
   coulomb: {
     id: 'model-coulomb-force',
@@ -784,7 +799,12 @@ export const MECHANICS_UNITS: PhysicsUnitModule[] = [
         title: '4.2 Change in Momentum and Impulse',
         simulation: LIVE_SIMULATION_SLOTS.impulse42,
       },
-      { id: 'sub-4-3', code: '4.3', title: 'Under Development' },
+      {
+        id: 'sub-4-3',
+        code: '4.3',
+        title: '4.3 Conservation of Linear Momentum',
+        simulation: LIVE_SIMULATION_SLOTS.conservation43,
+      },
       { id: 'sub-4-4', code: '4.4', title: 'Under Development' },
     ],
   },
@@ -1079,6 +1099,7 @@ export const PHYSICS_MODEL_SLOTS: PhysicsModelSlot[] = [
   LIVE_SIMULATION_SLOTS.power35,
   LIVE_SIMULATION_SLOTS.momentum41,
   LIVE_SIMULATION_SLOTS.impulse42,
+  LIVE_SIMULATION_SLOTS.conservation43,
   LIVE_SIMULATION_SLOTS.field,
   LIVE_SIMULATION_SLOTS.circuit,
   LIVE_SIMULATION_SLOTS.coulomb,

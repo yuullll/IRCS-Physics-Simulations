@@ -977,6 +977,55 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
     </span>
   ),
 
+  // Simulation 4.3: Conservation of Linear Momentum
+  'sim-conservation43': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Vec>v</Vec><Sub>cm</Sub> <Op>=</Op> <Frac num={<><BigSum /><Var>m</Var><Sub>i</Sub><Vec>v</Vec><Sub>i</Sub></>} den={<><BigSum /><Var>m</Var><Sub>i</Sub></>} />
+      </span>
+      <span className="text-slate-500 font-sans mx-1">,</span>
+      <span>
+        <BigSum /><Vec>p</Vec><Sub>i</Sub> <Op>=</Op> <BigSum /><Vec>p</Vec><Sub>f</Sub>
+      </span>
+    </span>
+  ),
+
+  'sim-conservation43-header': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Vec>v</Vec><Sub>cm</Sub> <Op>=</Op> <Frac num={<><BigSum /><Var>m</Var><Sub>i</Sub><Vec>v</Vec><Sub>i</Sub></>} den={<><BigSum /><Var>m</Var><Sub>i</Sub></>} />
+      </span>
+      <span className="text-slate-500 font-sans mx-1">·</span>
+      <span>
+        <BigSum /><Vec>p</Vec><Sub>i</Sub> <Op>=</Op> <BigSum /><Vec>p</Vec><Sub>f</Sub>
+      </span>
+    </span>
+  ),
+
+  'sim-conservation43-vcm': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Vec>v</Vec><Sub>cm</Sub> <Op>=</Op> <Frac num={<><BigSum /><Vec>p</Vec><Sub>i</Sub></>} den={<><BigSum /><Var>m</Var><Sub>i</Sub></>} /> <Op>=</Op> <Frac num={<><BigSum /><Var>m</Var><Sub>i</Sub><Vec>v</Vec><Sub>i</Sub></>} den={<><BigSum /><Var>m</Var><Sub>i</Sub></>} />
+      </span>
+    </span>
+  ),
+
+  'sim-conservation43-cons': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <BigSum /><Vec>p</Vec><Sub>i</Sub> <Op>=</Op> <BigSum /><Vec>p</Vec><Sub>f</Sub>
+      </span>
+    </span>
+  ),
+
+  'sim-conservation43-j': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Vec>J</Vec> <Op>=</Op> Δ<Vec>p</Vec>
+      </span>
+    </span>
+  ),
+
   // Simulation 8.2: Conservation of Electric Charge & Process of Charging
   'sim-charging82': (
     <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
@@ -1581,6 +1630,9 @@ function parseSimpleMathStringToJSX(text: string): React.ReactNode {
   }
   if (text.includes('(dm/dt) v') || text.includes('dm/dt')) {
     return AP_MATH_FORMULAS['sim-impulse42-varmass'];
+  }
+  if (text.includes('v_cm = Σp_i') || (text.includes('v_cm') && text.includes('Σp_f'))) {
+    return AP_MATH_FORMULAS['sim-conservation43-header'];
   }
   if (text.includes('q₁q₂ / r') || (text.includes('U_E') && text.includes('4πε₀'))) {
     return AP_MATH_FORMULAS['sim-potential91'];

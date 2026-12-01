@@ -609,6 +609,46 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
           </>
         )}
 
+        {/* 4.3 Conservation of Linear Momentum */}
+        {subtopicId === 'sub-4-3' && (
+          <>
+            <g style={layerStyle(-2, -1.3)}>
+              {/* Dashed closed system boundary box */}
+              <rect
+                x="14"
+                y="24"
+                width="104"
+                height="48"
+                rx="8"
+                fill={primary}
+                fillOpacity="0.06"
+                stroke={primary}
+                strokeWidth="1.4"
+                strokeDasharray="4 3"
+              />
+              {/* Track rail */}
+              <line x1="18" y1="64" x2="114" y2="64" stroke={muted} strokeWidth="1.8" strokeLinecap="round" />
+            </g>
+            <g style={layerStyle(3.2, 2.2)}>
+              {/* Cart 1 and Cart 2 */}
+              <rect x="26" y="45" width="22" height="15" rx="3" fill={blockFill} stroke={primary} strokeWidth="1.6" />
+              <rect x="82" y="43" width="24" height="17" rx="3" fill={blockFill} stroke="#fbbf24" strokeWidth="1.6" />
+              <text x="33" y="55" fill={highlight} fontSize="7.5" fontFamily="serif" fontStyle="italic">m₁</text>
+              <text x="90" y="54" fill="#fde68a" fontSize="7.5" fontFamily="serif" fontStyle="italic">m₂</text>
+              {/* Equal & opposite internal impulses */}
+              <line x1="60" y1="52" x2="50" y2="52" stroke="#fb7185" strokeWidth="1.7" strokeLinecap="round" markerEnd={`url(#${arrowSecondary})`} />
+              <line x1="70" y1="52" x2="80" y2="52" stroke="#fb7185" strokeWidth="1.7" strokeLinecap="round" markerEnd={`url(#${arrowSecondary})`} />
+            </g>
+            <g style={layerStyle(6.4, 4.8)}>
+              <circle cx="65" cy="18" r="9" fill={`url(#${glowId})`} />
+              {/* Invariant COM velocity beacon & vector */}
+              <circle cx="65" cy="18" r="3.4" fill="#38bdf8" stroke={darkFill} strokeWidth="1.2" />
+              <line x1="69" y1="18" x2="96" y2="18" stroke="#38bdf8" strokeWidth="1.8" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
+              <text x="77" y="13" fill="#bae6fd" fontSize="7.5" fontFamily="serif" fontStyle="italic">v_cm</text>
+            </g>
+          </>
+        )}
+
         {/* 8.1 Electric Charge & Coulomb Force */}
         {subtopicId === 'sub-8-1' && (
           <>
