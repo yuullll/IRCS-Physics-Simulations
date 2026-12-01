@@ -683,6 +683,43 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
           </>
         )}
 
+        {/* 5.1 Rotational Kinematics */}
+        {subtopicId === 'sub-5-1' && (
+          <>
+            <g style={layerStyle(-2, -1.4)}>
+              {/* Protractor reference line and swept Δθ sector */}
+              <line x1="66" y1="46" x2="104" y2="46" stroke={muted} strokeWidth="1.1" strokeDasharray="3 3" />
+              <path d="M66 46 L94 46 A28 28 0 0 0 82 23 Z" fill={primary} fillOpacity="0.22" stroke={primary} strokeWidth="1.2" />
+              <text x="86" y="39" fill={highlight} fontSize="7" fontFamily="serif" fontStyle="italic">Δθ</text>
+            </g>
+            <g style={layerStyle(3.2, 2.3)}>
+              {/* Rigid flywheel rim, hub, and spokes */}
+              <circle cx="66" cy="46" r="26" fill={blockFill} stroke={primary} strokeWidth="2.1" />
+              <line x1="66" y1="46" x2="82" y2="25" stroke={highlight} strokeWidth="1.7" strokeLinecap="round" />
+              <line x1="66" y1="46" x2="50" y2="67" stroke={muted} strokeWidth="1.4" strokeLinecap="round" />
+              <circle cx="66" cy="46" r="4" fill={primary} />
+              {/* Probe points A (rim) and C (opposite rim) */}
+              <circle cx="82" cy="25" r="3" fill={highlight} />
+              <circle cx="50" cy="67" r="3" fill="#fbbf24" />
+            </g>
+            <g style={layerStyle(6.4, 4.6)}>
+              {/* Curved CCW ω indicator arc */}
+              <path
+                d="M44 21 A33 33 0 0 1 88 21"
+                fill="none"
+                stroke="#38bdf8"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                markerStart={`url(#${arrowPrimary})`}
+              />
+              <text x="61" y="13" fill="#bae6fd" fontSize="7.5" fontFamily="serif" fontStyle="italic">ω (CCW)</text>
+              {/* Opposing tangential velocity vectors */}
+              <line x1="82" y1="25" x2="70" y2="16" stroke={highlight} strokeWidth="1.5" markerEnd={`url(#${arrowPrimary})`} />
+              <line x1="50" y1="67" x2="62" y2="76" stroke="#fbbf24" strokeWidth="1.5" markerEnd={`url(#${arrowSecondary})`} />
+            </g>
+          </>
+        )}
+
         {/* 8.1 Electric Charge & Coulomb Force */}
         {subtopicId === 'sub-8-1' && (
           <>

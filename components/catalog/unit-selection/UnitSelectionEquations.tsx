@@ -707,6 +707,26 @@ export const UnitSubtopicEquation: React.FC<{
         </div>
       );
 
+    // ── Unit 5: Torque and Rotational Dynamics ──────────────────────────
+    case 'sub-5-1':
+      return (
+        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-slate-100 leading-tight">
+          <div className="whitespace-nowrap">
+            <Var>ω</Var> <TightOp>=</TightOp> <Frac num={<>d<Var>θ</Var></>} den={<>d<Var>t</Var></>} />
+            <span className="mx-1.5 text-slate-500">·</span>
+            <Var>α</Var> <TightOp>=</TightOp> <Frac num={<>d<Var>ω</Var></>} den={<>d<Var>t</Var></>} />
+          </div>
+          <div className={`text-[0.78rem] ${secondaryTone} whitespace-nowrap`}>
+            Δ<Var>θ</Var> <TightOp>=</TightOp> <Var>ω</Var>
+            <Sub>0</Sub>
+            <Var>t</Var> <TightOp>+</TightOp> <Frac num="1" den="2" />
+            <Var>α</Var>
+            <Var>t</Var>
+            <Sup>2</Sup>
+          </div>
+        </div>
+      );
+
     // ── Unit 8: Electric Charges, Fields, and Gauss's Law ───────────────
     case 'sub-8-1':
       return (

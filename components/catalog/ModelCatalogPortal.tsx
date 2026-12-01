@@ -30,7 +30,7 @@ export interface PhysicsModelSlot {
   equation: string;
   description: string;
   status: 'live' | 'blank';
-  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104';
+  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104';
   accentColor: 'cyan' | 'amber' | 'emerald' | 'rose' | 'sky';
   metrics: string[];
 }
@@ -56,7 +56,7 @@ export interface PhysicsUnitModule {
 }
 
 export const LIVE_SIMULATION_SLOTS: Record<
-  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104',
+  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104',
   PhysicsModelSlot
 > = {
   vectors: {
@@ -418,6 +418,21 @@ export const LIVE_SIMULATION_SLOTS: Record<
     simulationMode: 'collisions44',
     accentColor: 'emerald',
     metrics: ['Elastic K_sys Audit & Exchange', 'Restitution e & ΔE_nc Heat Towers', 'Ballistic Pendulum & Classifier'],
+  },
+  rotkin51: {
+    id: 'mech-rotational-kinematics-5-1',
+    course: 'mechanics',
+    code: '5.1',
+    title: 'Rotational Kinematics Workbench',
+    subtitle: 'Angular Δθ, ω, α · CW/CCW Conventions · 1D Analogy · Calculus Curves & Orbital Model',
+    unit: 'Unit 5 · Torque and Rotational Dynamics (5.1 Rotational Kinematics)',
+    equation: 'ω = dθ/dt · α = dω/dt · Δθ = ω₀t + ½αt²',
+    description:
+      'Interactive 2D/3D workbench for AP Physics C Topic 5.1: measure angular displacement Δθ in radians on a precision flywheel, compare opposing linear velocities of rigid-body points sharing ω, switch between CCW+ and CW+ sign conventions, synchronize constant-α rotation with 1D linear motion, analyze non-constant α(t) via synchronized θ–ω–α graphs, and test the Earth–Sun center-of-mass object model.',
+    status: 'live',
+    simulationMode: 'rotkin51',
+    accentColor: 'emerald',
+    metrics: ['Rigid Flywheel & CW/CCW Sign Toggle', '1D Analogy & Calculus θ–ω–α Suite', 'Earth–Sun Object Model Lab'],
   },
   coulomb: {
     id: 'model-coulomb-force',
@@ -839,7 +854,12 @@ export const MECHANICS_UNITS: PhysicsUnitModule[] = [
     equation: '∑ τ = I α · τ = r × F',
     accentColor: 'emerald',
     subtopics: [
-      { id: 'sub-5-1', code: '5.1', title: 'Under Development' },
+      {
+        id: 'sub-5-1',
+        code: '5.1',
+        title: '5.1 Rotational Kinematics',
+        simulation: LIVE_SIMULATION_SLOTS.rotkin51,
+      },
       { id: 'sub-5-2', code: '5.2', title: 'Under Development' },
       { id: 'sub-5-3', code: '5.3', title: 'Under Development' },
       { id: 'sub-5-4', code: '5.4', title: 'Under Development' },
@@ -1121,6 +1141,7 @@ export const PHYSICS_MODEL_SLOTS: PhysicsModelSlot[] = [
   LIVE_SIMULATION_SLOTS.impulse42,
   LIVE_SIMULATION_SLOTS.conservation43,
   LIVE_SIMULATION_SLOTS.collisions44,
+  LIVE_SIMULATION_SLOTS.rotkin51,
   LIVE_SIMULATION_SLOTS.field,
   LIVE_SIMULATION_SLOTS.circuit,
   LIVE_SIMULATION_SLOTS.coulomb,

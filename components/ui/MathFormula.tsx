@@ -1083,6 +1083,60 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
     </span>
   ),
 
+  // Simulation 5.1: Rotational Kinematics
+  'sim-rotkin51': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Var>ω</Var> <Op>=</Op> <Frac num={<>d<Var>θ</Var></>} den={<>d<Var>t</Var></>} />
+      </span>
+      <span className="text-slate-500 font-sans mx-1">,</span>
+      <span>
+        <Var>α</Var> <Op>=</Op> <Frac num={<>d<Var>ω</Var></>} den={<>d<Var>t</Var></>} />
+      </span>
+    </span>
+  ),
+
+  'sim-rotkin51-header': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        Δ<Var>θ</Var> <Op>=</Op> <Var>ω</Var><Sub>0</Sub><Var>t</Var> <Op>+</Op>{' '}
+        <Frac num="1" den="2" /><Var>α</Var><Var>t</Var><Sup>2</Sup>
+      </span>
+      <span className="text-slate-500 font-sans mx-1">·</span>
+      <span>
+        <Var>ω</Var> <Op>=</Op> <Frac num={<>d<Var>θ</Var></>} den={<>d<Var>t</Var></>} />
+      </span>
+    </span>
+  ),
+
+  'sim-rotkin51-def': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        Δ<Var>θ</Var> <Op>=</Op> <Var>θ</Var> <Op>−</Op> <Var>θ</Var><Sub>0</Sub>
+      </span>
+      <span className="text-slate-500 font-sans mx-1">,</span>
+      <span>
+        <Var>ω</Var> <Op>=</Op> <Frac num={<>d<Var>θ</Var></>} den={<>d<Var>t</Var></>} />
+      </span>
+      <span className="text-slate-500 font-sans mx-1">,</span>
+      <span>
+        <Var>α</Var> <Op>=</Op> <Frac num={<>d<Var>ω</Var></>} den={<>d<Var>t</Var></>} />
+      </span>
+    </span>
+  ),
+
+  'sim-rotkin51-const': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Var>ω</Var> <Op>=</Op> <Var>ω</Var><Sub>0</Sub> <Op>+</Op> <Var>α</Var><Var>t</Var>
+      </span>
+      <span className="text-slate-500 font-sans mx-1">,</span>
+      <span>
+        <Var>ω</Var><Sup>2</Sup> <Op>=</Op> <Var>ω</Var><Sub>0</Sub><Sup>2</Sup> <Op>+</Op> 2<Var>α</Var>Δ<Var>θ</Var>
+      </span>
+    </span>
+  ),
+
   // Simulation 8.2: Conservation of Electric Charge & Process of Charging
   'sim-charging82': (
     <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
@@ -1693,6 +1747,9 @@ function parseSimpleMathStringToJSX(text: string): React.ReactNode {
   }
   if (text.includes('K_sys,i = K_sys,f') || (text.includes('K_sys,f < K_sys,i') && text.includes('ΔE_nc'))) {
     return AP_MATH_FORMULAS['sim-collisions44'];
+  }
+  if (text.includes('ω = dθ/dt') || (text.includes('α = dω/dt') && text.includes('Δθ'))) {
+    return AP_MATH_FORMULAS['sim-rotkin51'];
   }
   if (text.includes('q₁q₂ / r') || (text.includes('U_E') && text.includes('4πε₀'))) {
     return AP_MATH_FORMULAS['sim-potential91'];
