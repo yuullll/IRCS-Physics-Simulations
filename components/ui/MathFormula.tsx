@@ -1137,6 +1137,67 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
     </span>
   ),
 
+  // Simulation 5.2: Connecting Linear and Rotational Motion
+  'sim-linrot52': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        Δ<Var>s</Var> <Op>=</Op> <Var>r</Var>Δ<Var>θ</Var>
+      </span>
+      <span className="text-slate-500 font-sans mx-1">,</span>
+      <span>
+        <Var>v</Var> <Op>=</Op> <Var>r</Var><Var>ω</Var>
+      </span>
+      <span className="text-slate-500 font-sans mx-1">,</span>
+      <span>
+        <Var>a</Var><Sub>T</Sub> <Op>=</Op> <Var>r</Var><Var>α</Var>
+      </span>
+    </span>
+  ),
+
+  'sim-linrot52-header': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        Δ<Var>s</Var> <Op>=</Op> <Var>r</Var>Δ<Var>θ</Var>
+      </span>
+      <span className="text-slate-500 font-sans mx-1">·</span>
+      <span>
+        <Var>v</Var> <Op>=</Op> <Var>r</Var><Var>ω</Var>
+      </span>
+      <span className="text-slate-500 font-sans mx-1">·</span>
+      <span>
+        <Var>a</Var><Sub>T</Sub> <Op>=</Op> <Var>r</Var><Var>α</Var>
+      </span>
+    </span>
+  ),
+
+  'sim-linrot52-arc': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        Δ<Var>s</Var> <Op>=</Op> <Var>r</Var>Δ<Var>θ</Var>
+      </span>
+      <span className="text-slate-500 font-sans mx-1">,</span>
+      <span>
+        <Var>s</Var> <Op>=</Op> <Var>r</Var><Var>θ</Var>
+      </span>
+    </span>
+  ),
+
+  'sim-linrot52-rates': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Var>v</Var> <Op>=</Op> <Var>r</Var><Var>ω</Var>
+      </span>
+      <span className="text-slate-500 font-sans mx-1">,</span>
+      <span>
+        <Var>a</Var><Sub>T</Sub> <Op>=</Op> <Var>r</Var><Var>α</Var>
+      </span>
+      <span className="text-slate-500 font-sans mx-1">,</span>
+      <span>
+        <Var>a</Var><Sub>c</Sub> <Op>=</Op> <Var>r</Var><Var>ω</Var><Sup>2</Sup>
+      </span>
+    </span>
+  ),
+
   // Simulation 8.2: Conservation of Electric Charge & Process of Charging
   'sim-charging82': (
     <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
@@ -1750,6 +1811,9 @@ function parseSimpleMathStringToJSX(text: string): React.ReactNode {
   }
   if (text.includes('ω = dθ/dt') || (text.includes('α = dω/dt') && text.includes('Δθ'))) {
     return AP_MATH_FORMULAS['sim-rotkin51'];
+  }
+  if (text.includes('Δs = rΔθ') || (text.includes('v = rω') && text.includes('a_T = rα'))) {
+    return AP_MATH_FORMULAS['sim-linrot52'];
   }
   if (text.includes('q₁q₂ / r') || (text.includes('U_E') && text.includes('4πε₀'))) {
     return AP_MATH_FORMULAS['sim-potential91'];

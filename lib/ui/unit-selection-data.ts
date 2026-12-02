@@ -278,13 +278,20 @@ export const ALL_SUBTOPIC_DISPLAY: Record<string, Unit1SubtopicDisplay> = {
     diagramLabel: 'Two carts colliding through a bumper paired with live kinetic energy and nonconservative thermal loss bar columns',
   },
 
-  // Unit 5: Torque and Rotational Dynamics (5.1)
+  // Unit 5: Torque and Rotational Dynamics (5.1 – 5.2)
   'sub-5-1': {
     code: '5.1',
     title: 'Rotational Kinematics',
     description:
       'Track angular displacement, velocity, and acceleration in CW and CCW conventions across rigid flywheels, linear analogies, calculus curves, and planetary orbits.',
     diagramLabel: 'Rotating flywheel with a swept angular displacement sector, curved CCW angular velocity arc, and opposing rim velocity vectors',
+  },
+  'sub-5-2': {
+    code: '5.2',
+    title: 'Connecting Linear and Rotational Motion',
+    description:
+      'Unroll arc length onto a linear ruler, compare multi-radius rigid probes, decompose tangential and centripetal acceleration, and drive belt-coupled pulleys.',
+    diagramLabel: 'Rotating drum unwinding a linear arc ribbon alongside proportional tangential velocity arrows along a rigid spoke',
   },
 
   // Unit 8: Electric Charges, Fields, and Gauss's Law (8.1 – 8.6)

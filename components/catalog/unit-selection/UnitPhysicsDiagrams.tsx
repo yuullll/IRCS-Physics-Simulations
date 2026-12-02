@@ -720,6 +720,44 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
           </>
         )}
 
+        {/* 5.2 Connecting Linear and Rotational Motion */}
+        {subtopicId === 'sub-5-2' && (
+          <>
+            <g style={layerStyle(-2, -1.4)}>
+              {/* Calibrated linear track below wheel showing unwound Δs = rΔθ */}
+              <line x1="22" y1="76" x2="112" y2="76" stroke={muted} strokeWidth="1.4" strokeLinecap="round" />
+              <line x1="36" y1="73" x2="36" y2="79" stroke={muted} strokeWidth="1.1" />
+              <line x1="60" y1="73" x2="60" y2="79" stroke={muted} strokeWidth="1.1" />
+              <line x1="84" y1="73" x2="84" y2="79" stroke={muted} strokeWidth="1.1" />
+              <line x1="36" y1="76" x2="92" y2="76" stroke={primary} strokeWidth="3.2" strokeLinecap="round" />
+              <text x="54" y="87" fill={highlight} fontSize="7" fontFamily="serif" fontStyle="italic">Δs = rΔθ</text>
+              {/* Dashed drop link from rim to unrolled ribbon */}
+              <line x1="56" y1="64" x2="92" y2="76" stroke={primary} strokeWidth="1" strokeDasharray="2.5 2.5" opacity="0.7" />
+            </g>
+            <g style={layerStyle(3.2, 2.3)}>
+              {/* Rotating drum & concentric inner probe ring */}
+              <circle cx="56" cy="40" r="24" fill={blockFill} stroke={primary} strokeWidth="2" />
+              <circle cx="56" cy="40" r="12" fill="none" stroke="#38bdf8" strokeWidth="1.1" strokeDasharray="2.5 2.5" opacity="0.7" />
+              {/* Swept rim arc */}
+              <path d="M80 40 A24 24 0 0 0 68 19" fill="none" stroke="#fbbf24" strokeWidth="2.4" strokeLinecap="round" />
+              {/* Shared rigid spoke with inner and outer probes */}
+              <line x1="56" y1="40" x2="68" y2="19" stroke={highlight} strokeWidth="1.7" strokeLinecap="round" />
+              <circle cx="56" cy="40" r="3.5" fill={primary} />
+              <circle cx="62" cy="29.5" r="2.6" fill="#38bdf8" />
+              <circle cx="68" cy="19" r="3.2" fill={highlight} />
+            </g>
+            <g style={layerStyle(6.4, 4.6)}>
+              {/* Proportional tangential velocity arrows v = rω */}
+              <line x1="62" y1="29.5" x2="52" y2="24" stroke="#38bdf8" strokeWidth="1.4" markerEnd={`url(#${arrowPrimary})`} />
+              <line x1="68" y1="19" x2="48" y2="8" stroke={highlight} strokeWidth="1.7" markerEnd={`url(#${arrowPrimary})`} />
+              {/* Linear speed envelope from axis through arrow tips */}
+              <line x1="56" y1="40" x2="48" y2="8" stroke="#38bdf8" strokeWidth="1" strokeDasharray="2 2" opacity="0.75" />
+              <text x="80" y="21" fill="#bae6fd" fontSize="7.2" fontFamily="serif" fontStyle="italic">v = rω</text>
+              <text x="84" y="34" fill="#fde68a" fontSize="7" fontFamily="serif" fontStyle="italic">a_T = rα</text>
+            </g>
+          </>
+        )}
+
         {/* 8.1 Electric Charge & Coulomb Force */}
         {subtopicId === 'sub-8-1' && (
           <>
