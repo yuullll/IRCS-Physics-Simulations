@@ -1247,6 +1247,51 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
     </span>
   ),
 
+  // Simulation 5.4: Rotational Inertia
+  'sim-inertia54': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Var>I</Var> <Op>=</Op> <BigInt /><Var>r</Var><Sup>2</Sup><Var>dm</Var>
+      </span>
+      <span className="text-slate-500 font-sans mx-1">,</span>
+      <span>
+        <Var>I</Var>′ <Op>=</Op> <Var>I</Var><Sub>cm</Sub> <Op>+</Op> <Var>M</Var><Var>d</Var><Sup>2</Sup>
+      </span>
+    </span>
+  ),
+
+  'sim-inertia54-header': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Var>I</Var> <Op>=</Op> <BigSum /><Var>m</Var><Sub>i</Sub><Var>r</Var><Sub>i</Sub><Sup>2</Sup> <Op>=</Op> <BigInt /><Var>r</Var><Sup>2</Sup><Var>dm</Var>
+      </span>
+      <span className="text-slate-500 font-sans mx-1">·</span>
+      <span>
+        <Var>I</Var>′ <Op>=</Op> <Var>I</Var><Sub>cm</Sub> <Op>+</Op> <Var>M</Var><Var>d</Var><Sup>2</Sup>
+      </span>
+    </span>
+  ),
+
+  'sim-inertia54-int': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Var>I</Var><Sub>tot</Sub> <Op>=</Op> <BigSum /><Var>m</Var><Sub>i</Sub><Var>r</Var><Sub>i</Sub><Sup>2</Sup>
+      </span>
+      <span className="text-slate-500 font-sans mx-1">,</span>
+      <span>
+        <Var>I</Var> <Op>=</Op> <BigInt /><Var>r</Var><Sup>2</Sup><Var>dm</Var>
+      </span>
+    </span>
+  ),
+
+  'sim-inertia54-pat': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Var>I</Var>′ <Op>=</Op> <Var>I</Var><Sub>cm</Sub> <Op>+</Op> <Var>M</Var><Var>d</Var><Sup>2</Sup>
+      </span>
+    </span>
+  ),
+
   // Simulation 8.2: Conservation of Electric Charge & Process of Charging
   'sim-charging82': (
     <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
@@ -1866,6 +1911,9 @@ function parseSimpleMathStringToJSX(text: string): React.ReactNode {
   }
   if (text.includes('τ = r × F') || (text.includes('rF sin θ') && text.includes('r_⊥'))) {
     return AP_MATH_FORMULAS['sim-torque53'];
+  }
+  if (text.includes('∫ r² dm') || (text.includes('I_cm + Md²') && text.includes('mᵢrᵢ²'))) {
+    return AP_MATH_FORMULAS['sim-inertia54'];
   }
   if (text.includes('q₁q₂ / r') || (text.includes('U_E') && text.includes('4πε₀'))) {
     return AP_MATH_FORMULAS['sim-potential91'];

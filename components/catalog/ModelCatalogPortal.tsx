@@ -30,7 +30,7 @@ export interface PhysicsModelSlot {
   equation: string;
   description: string;
   status: 'live' | 'blank';
-  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104';
+  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104';
   accentColor: 'cyan' | 'amber' | 'emerald' | 'rose' | 'sky';
   metrics: string[];
 }
@@ -56,7 +56,7 @@ export interface PhysicsUnitModule {
 }
 
 export const LIVE_SIMULATION_SLOTS: Record<
-  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104',
+  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104',
   PhysicsModelSlot
 > = {
   vectors: {
@@ -463,6 +463,21 @@ export const LIVE_SIMULATION_SLOTS: Record<
     simulationMode: 'torque53',
     accentColor: 'emerald',
     metrics: ['Wrench & Lever Arm r_⊥', 'Rigid Force Diagram vs FBD', '3D Cross Product & RHR'],
+  },
+  inertia54: {
+    id: 'mech-inertia-5-4',
+    course: 'mechanics',
+    code: '5.4',
+    title: 'Rotational Inertia',
+    subtitle: 'Discrete Σmr² · Thin Rod ∫r²dm · Coaxial Disk, Hoop & Annulus · Parallel Axis I_cm + Md²',
+    unit: 'Unit 5 · Torque and Rotational Dynamics (5.4 Rotational Inertia)',
+    equation: "I = ∫ r² dm · I_tot = Σ mᵢrᵢ² · I' = I_cm + Md²",
+    description:
+      'Interactive 2D/3D workbench for AP Physics C Topic 5.4: sum discrete point-mass rotational inertias I = Σmr², integrate uniform and nonuniform thin rods about arbitrary perpendicular axes, race equal-mass hoops, solid disks, and coaxial annular rings, and verify the parallel axis theorem minimum at the center of mass.',
+    status: 'live',
+    simulationMode: 'inertia54',
+    accentColor: 'emerald',
+    metrics: ['Discrete Σmr² & Spin Test', 'Thin Rod & Annulus ∫r²dm', 'Parallel Axis I_cm + Md²'],
   },
   coulomb: {
     id: 'model-coulomb-force',
@@ -902,7 +917,12 @@ export const MECHANICS_UNITS: PhysicsUnitModule[] = [
         title: '5.3 Torque',
         simulation: LIVE_SIMULATION_SLOTS.torque53,
       },
-      { id: 'sub-5-4', code: '5.4', title: 'Under Development' },
+      {
+        id: 'sub-5-4',
+        code: '5.4',
+        title: '5.4 Rotational Inertia',
+        simulation: LIVE_SIMULATION_SLOTS.inertia54,
+      },
     ],
   },
   {
@@ -1184,6 +1204,7 @@ export const PHYSICS_MODEL_SLOTS: PhysicsModelSlot[] = [
   LIVE_SIMULATION_SLOTS.rotkin51,
   LIVE_SIMULATION_SLOTS.linrot52,
   LIVE_SIMULATION_SLOTS.torque53,
+  LIVE_SIMULATION_SLOTS.inertia54,
   LIVE_SIMULATION_SLOTS.field,
   LIVE_SIMULATION_SLOTS.circuit,
   LIVE_SIMULATION_SLOTS.coulomb,

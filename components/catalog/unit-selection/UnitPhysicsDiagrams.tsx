@@ -793,6 +793,41 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
           </>
         )}
 
+        {/* 5.4 Rotational Inertia */}
+        {subtopicId === 'sub-5-4' && (
+          <>
+            <g style={layerStyle(-2, -1.4)}>
+              {/* Center of mass vertical axis */}
+              <line x1="48" y1="16" x2="48" y2="82" stroke="#38bdf8" strokeWidth="1.4" strokeDasharray="3 2.5" />
+              {/* Parallel offset axis separated by d */}
+              <line x1="88" y1="16" x2="88" y2="82" stroke="#fbbf24" strokeWidth="1.6" strokeDasharray="3 2.5" />
+              {/* Horizontal d bridge between axes */}
+              <line x1="48" y1="24" x2="88" y2="24" stroke="#fbbf24" strokeWidth="1.5" />
+              <text x="65" y="20" fill="#fde68a" fontSize="7.8" fontFamily="serif" fontStyle="italic">d</text>
+              <text x="35" y="13" fill="#7dd3fc" fontSize="6.8" fontFamily="serif">CM</text>
+              <text x="82" y="13" fill="#fde68a" fontSize="6.8" fontFamily="serif">I′</text>
+            </g>
+            <g style={layerStyle(3.2, 2.3)}>
+              {/* Annular ring / disk body centered on CM axis */}
+              <circle cx="48" cy="52" r="24" fill={blockFill} stroke={primary} strokeWidth="2.2" />
+              <circle cx="48" cy="52" r="14" fill="none" stroke={secondary} strokeWidth="1.4" strokeDasharray="2.5 2" />
+              {/* Highlighted differential ring element dm */}
+              <circle cx="48" cy="52" r="19" fill="none" stroke="#fbbf24" strokeWidth="2.4" opacity="0.85" />
+              {/* CM pivot dot */}
+              <circle cx="48" cy="52" r="3" fill="#38bdf8" />
+            </g>
+            <g style={layerStyle(6.4, 4.6)}>
+              {/* Radius arrow r to differential ring dm */}
+              <line x1="48" y1="52" x2="64" y2="41" stroke={highlight} strokeWidth="1.6" markerEnd={`url(#${arrowPrimary})`} />
+              {/* Offset axis hub pin */}
+              <circle cx="88" cy="52" r="4" fill={blockFill} stroke="#fbbf24" strokeWidth="1.6" />
+              <circle cx="88" cy="52" r="1.6" fill="#fbbf24" />
+              <text x="58" y="42" fill={highlight} fontSize="7.4" fontFamily="serif" fontStyle="italic">r</text>
+              <text x="74" y="76" fill="#a7f3d0" fontSize="7.2" fontFamily="serif" fontStyle="italic">dm</text>
+            </g>
+          </>
+        )}
+
         {/* 8.1 Electric Charge & Coulomb Force */}
         {subtopicId === 'sub-8-1' && (
           <>

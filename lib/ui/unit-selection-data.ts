@@ -278,7 +278,7 @@ export const ALL_SUBTOPIC_DISPLAY: Record<string, Unit1SubtopicDisplay> = {
     diagramLabel: 'Two carts colliding through a bumper paired with live kinetic energy and nonconservative thermal loss bar columns',
   },
 
-  // Unit 5: Torque and Rotational Dynamics (5.1 – 5.3)
+  // Unit 5: Torque and Rotational Dynamics (5.1 – 5.4)
   'sub-5-1': {
     code: '5.1',
     title: 'Rotational Kinematics',
@@ -299,6 +299,13 @@ export const ALL_SUBTOPIC_DISPLAY: Record<string, Unit1SubtopicDisplay> = {
     description:
       'Decompose perpendicular force and lever arms on a calibrated wrench, build extended rigid-body force diagrams, visualize 3D cross products with the right-hand rule, and balance pivoted beams.',
     diagramLabel: 'Pivoted wrench with position vector r, angled force F, perpendicular lever arm r_perp to the line of action, and curved torque arc',
+  },
+  'sub-5-4': {
+    code: '5.4',
+    title: 'Rotational Inertia',
+    description:
+      'Sum discrete point-mass inertias, integrate uniform and nonuniform thin rods, compare coaxial hoops and solid disks, and verify the parallel axis theorem minimum at the center of mass.',
+    diagramLabel: 'Concentric hoop and annular disk paired with a center-of-mass pin and an offset parallel rotation axis separated by distance d',
   },
 
   // Unit 8: Electric Charges, Fields, and Gauss's Law (8.1 – 8.6)
