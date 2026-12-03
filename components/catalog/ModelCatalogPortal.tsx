@@ -30,7 +30,7 @@ export interface PhysicsModelSlot {
   equation: string;
   description: string;
   status: 'live' | 'blank';
-  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104';
+  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104';
   accentColor: 'cyan' | 'amber' | 'emerald' | 'rose' | 'sky';
   metrics: string[];
 }
@@ -56,7 +56,7 @@ export interface PhysicsUnitModule {
 }
 
 export const LIVE_SIMULATION_SLOTS: Record<
-  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104',
+  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104',
   PhysicsModelSlot
 > = {
   vectors: {
@@ -448,6 +448,21 @@ export const LIVE_SIMULATION_SLOTS: Record<
     simulationMode: 'linrot52',
     accentColor: 'emerald',
     metrics: ['Arc Unroller Δs = rΔθ', 'Rigid Multi-Radius v = rω', 'Belt-Coupled Pulley Drive'],
+  },
+  torque53: {
+    id: 'mech-torque-5-3',
+    course: 'mechanics',
+    code: '5.3',
+    title: 'Torque',
+    subtitle: 'Perpendicular Force & Lever Arm · Rigid Force Diagrams · 3D Cross Product & RHR · Balance Lab',
+    unit: 'Unit 5 · Torque and Rotational Dynamics (5.3 Torque)',
+    equation: 'τ = r × F · τ = rF sin θ = r_⊥ F',
+    description:
+      'Interactive 2D/3D workbench for AP Physics C Topic 5.3: compare perpendicular force components F_⊥ and lever arms r_⊥ on a calibrated wrench, construct extended rigid-body force diagrams contrasted against point-mass FBDs, explore 3D cross products τ = r × F with the right-hand rule, and balance pivoted beams.',
+    status: 'live',
+    simulationMode: 'torque53',
+    accentColor: 'emerald',
+    metrics: ['Wrench & Lever Arm r_⊥', 'Rigid Force Diagram vs FBD', '3D Cross Product & RHR'],
   },
   coulomb: {
     id: 'model-coulomb-force',
@@ -881,7 +896,12 @@ export const MECHANICS_UNITS: PhysicsUnitModule[] = [
         title: '5.2 Connecting Linear and Rotational Motion',
         simulation: LIVE_SIMULATION_SLOTS.linrot52,
       },
-      { id: 'sub-5-3', code: '5.3', title: 'Under Development' },
+      {
+        id: 'sub-5-3',
+        code: '5.3',
+        title: '5.3 Torque',
+        simulation: LIVE_SIMULATION_SLOTS.torque53,
+      },
       { id: 'sub-5-4', code: '5.4', title: 'Under Development' },
     ],
   },
@@ -1163,6 +1183,7 @@ export const PHYSICS_MODEL_SLOTS: PhysicsModelSlot[] = [
   LIVE_SIMULATION_SLOTS.collisions44,
   LIVE_SIMULATION_SLOTS.rotkin51,
   LIVE_SIMULATION_SLOTS.linrot52,
+  LIVE_SIMULATION_SLOTS.torque53,
   LIVE_SIMULATION_SLOTS.field,
   LIVE_SIMULATION_SLOTS.circuit,
   LIVE_SIMULATION_SLOTS.coulomb,

@@ -278,7 +278,7 @@ export const ALL_SUBTOPIC_DISPLAY: Record<string, Unit1SubtopicDisplay> = {
     diagramLabel: 'Two carts colliding through a bumper paired with live kinetic energy and nonconservative thermal loss bar columns',
   },
 
-  // Unit 5: Torque and Rotational Dynamics (5.1 – 5.2)
+  // Unit 5: Torque and Rotational Dynamics (5.1 – 5.3)
   'sub-5-1': {
     code: '5.1',
     title: 'Rotational Kinematics',
@@ -292,6 +292,13 @@ export const ALL_SUBTOPIC_DISPLAY: Record<string, Unit1SubtopicDisplay> = {
     description:
       'Unroll arc length onto a linear ruler, compare multi-radius rigid probes, decompose tangential and centripetal acceleration, and drive belt-coupled pulleys.',
     diagramLabel: 'Rotating drum unwinding a linear arc ribbon alongside proportional tangential velocity arrows along a rigid spoke',
+  },
+  'sub-5-3': {
+    code: '5.3',
+    title: 'Torque',
+    description:
+      'Decompose perpendicular force and lever arms on a calibrated wrench, build extended rigid-body force diagrams, visualize 3D cross products with the right-hand rule, and balance pivoted beams.',
+    diagramLabel: 'Pivoted wrench with position vector r, angled force F, perpendicular lever arm r_perp to the line of action, and curved torque arc',
   },
 
   // Unit 8: Electric Charges, Fields, and Gauss's Law (8.1 – 8.6)

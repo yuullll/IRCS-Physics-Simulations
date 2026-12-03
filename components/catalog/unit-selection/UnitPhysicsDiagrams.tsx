@@ -758,6 +758,41 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
           </>
         )}
 
+        {/* 5.3 Torque */}
+        {subtopicId === 'sub-5-3' && (
+          <>
+            <g style={layerStyle(-2, -1.4)}>
+              {/* Dashed infinite line of action of F */}
+              <line x1="60" y1="84" x2="112" y2="14" stroke="#fbbf24" strokeWidth="1.2" strokeDasharray="3 2.5" opacity="0.8" />
+              {/* Perpendicular lever arm r_perp from pivot (32,54) to line of action */}
+              <line x1="32" y1="54" x2="71" y2="69" stroke="#fbbf24" strokeWidth="1.8" strokeLinecap="round" />
+              {/* Right angle box */}
+              <path d="M67 67.5 L69 62.5 L74 64.5" fill="none" stroke="#fbbf24" strokeWidth="1.1" />
+              <text x="45" y="75" fill="#fde68a" fontSize="7.5" fontFamily="serif" fontStyle="italic">r_⊥</text>
+            </g>
+            <g style={layerStyle(3.2, 2.3)}>
+              {/* Rigid wrench bar pivoted at (32, 54) */}
+              <rect x="30" y="49" width="60" height="10" rx="4" fill={blockFill} stroke={primary} strokeWidth="1.6" />
+              {/* Hex pivot hub */}
+              <circle cx="32" cy="54" r="7" fill={blockFill} stroke="#fbbf24" strokeWidth="1.7" />
+              <circle cx="32" cy="54" r="2.6" fill="#fbbf24" />
+              {/* Position vector r along wrench */}
+              <line x1="32" y1="54" x2="82" y2="54" stroke="#38bdf8" strokeWidth="1.6" markerEnd={`url(#${arrowPrimary})`} />
+              <text x="55" y="46" fill="#bae6fd" fontSize="7.5" fontFamily="serif" fontStyle="italic">r</text>
+            </g>
+            <g style={layerStyle(6.4, 4.6)}>
+              {/* Angled applied force F at x=82, y=54 */}
+              <line x1="82" y1="54" x2="104" y2="24" stroke={highlight} strokeWidth="2" markerEnd={`url(#${arrowPrimary})`} />
+              {/* Perpendicular force component F_perp */}
+              <line x1="82" y1="54" x2="82" y2="24" stroke={primary} strokeWidth="1.4" strokeDasharray="2 2" markerEnd={`url(#${arrowPrimary})`} />
+              {/* Curved CCW torque tendency arc around pivot */}
+              <path d="M39 43 A14 14 0 0 0 21 44" fill="none" stroke="#c4b5fd" strokeWidth="1.8" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
+              <text x="103" y="23" fill={highlight} fontSize="8" fontFamily="serif" fontStyle="italic">F</text>
+              <text x="15" y="34" fill="#ddd6fe" fontSize="8" fontFamily="serif" fontStyle="italic">τ</text>
+            </g>
+          </>
+        )}
+
         {/* 8.1 Electric Charge & Coulomb Force */}
         {subtopicId === 'sub-8-1' && (
           <>

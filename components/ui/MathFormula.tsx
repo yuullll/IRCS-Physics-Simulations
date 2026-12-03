@@ -1198,6 +1198,55 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
     </span>
   ),
 
+  // Simulation 5.3: Torque
+  'sim-torque53': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Vec>τ</Vec> <Op>=</Op> <Vec>r</Vec> <Op>×</Op> <Vec>F</Vec>
+      </span>
+      <span className="text-slate-500 font-sans mx-1">,</span>
+      <span>
+        <Var>τ</Var> <Op>=</Op> <Var>r</Var><Var>F</Var>sin<Var>θ</Var> <Op>=</Op> <Var>r</Var><Sub>⊥</Sub><Var>F</Var>
+      </span>
+    </span>
+  ),
+
+  'sim-torque53-header': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Vec>τ</Vec> <Op>=</Op> <Vec>r</Vec> <Op>×</Op> <Vec>F</Vec>
+      </span>
+      <span className="text-slate-500 font-sans mx-1">·</span>
+      <span>
+        <Var>τ</Var> <Op>=</Op> <Var>r</Var><Var>F</Var><Sub>⊥</Sub> <Op>=</Op> <Var>r</Var><Sub>⊥</Sub><Var>F</Var>
+      </span>
+    </span>
+  ),
+
+  'sim-torque53-cross': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Vec>τ</Vec> <Op>=</Op> <Vec>r</Vec> <Op>×</Op> <Vec>F</Vec>
+      </span>
+      <span className="text-slate-500 font-sans mx-1">,</span>
+      <span>
+        |<Vec>r</Vec> <Op>×</Op> <Vec>F</Vec>| <Op>=</Op> <Var>r</Var><Var>F</Var>sin<Var>θ</Var>
+      </span>
+    </span>
+  ),
+
+  'sim-torque53-lever': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Var>F</Var><Sub>⊥</Sub> <Op>=</Op> <Var>F</Var>sin<Var>θ</Var>
+      </span>
+      <span className="text-slate-500 font-sans mx-1">,</span>
+      <span>
+        <Var>r</Var><Sub>⊥</Sub> <Op>=</Op> <Var>r</Var>sin<Var>θ</Var>
+      </span>
+    </span>
+  ),
+
   // Simulation 8.2: Conservation of Electric Charge & Process of Charging
   'sim-charging82': (
     <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
@@ -1814,6 +1863,9 @@ function parseSimpleMathStringToJSX(text: string): React.ReactNode {
   }
   if (text.includes('Δs = rΔθ') || (text.includes('v = rω') && text.includes('a_T = rα'))) {
     return AP_MATH_FORMULAS['sim-linrot52'];
+  }
+  if (text.includes('τ = r × F') || (text.includes('rF sin θ') && text.includes('r_⊥'))) {
+    return AP_MATH_FORMULAS['sim-torque53'];
   }
   if (text.includes('q₁q₂ / r') || (text.includes('U_E') && text.includes('4πε₀'))) {
     return AP_MATH_FORMULAS['sim-potential91'];
