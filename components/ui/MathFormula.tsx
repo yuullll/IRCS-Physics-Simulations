@@ -1292,6 +1292,27 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
     </span>
   ),
 
+  // Simulation 5.5: Rotational Equilibrium and Newton's First Law in Rotational Form
+  'sim-roteq55': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <BigSum /><Var>τ</Var><Sub>i</Sub> <Op>=</Op> 0
+      </span>
+    </span>
+  ),
+
+  'sim-roteq55-header': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <BigSum /><Var>τ</Var><Sub>i</Sub> <Op>=</Op> 0
+      </span>
+      <span className="text-slate-500 font-sans mx-1">⇔</span>
+      <span>
+        <Var>ω</Var> <Op>=</Op> const
+      </span>
+    </span>
+  ),
+
   // Simulation 8.2: Conservation of Electric Charge & Process of Charging
   'sim-charging82': (
     <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
@@ -1914,6 +1935,9 @@ function parseSimpleMathStringToJSX(text: string): React.ReactNode {
   }
   if (text.includes('∫ r² dm') || (text.includes('I_cm + Md²') && text.includes('mᵢrᵢ²'))) {
     return AP_MATH_FORMULAS['sim-inertia54'];
+  }
+  if (text.includes('Στᵢ = 0') || (text.includes('Στ') && text.includes('ω = const'))) {
+    return AP_MATH_FORMULAS['sim-roteq55-header'];
   }
   if (text.includes('q₁q₂ / r') || (text.includes('U_E') && text.includes('4πε₀'))) {
     return AP_MATH_FORMULAS['sim-potential91'];

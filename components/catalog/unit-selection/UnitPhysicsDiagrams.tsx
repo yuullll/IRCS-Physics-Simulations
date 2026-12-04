@@ -828,6 +828,76 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
           </>
         )}
 
+        {/* 5.5 Rotational Equilibrium & Newton's First Law in Rotational Form */}
+        {subtopicId === 'sub-5-5' && (
+          <>
+            <g style={layerStyle(-2, -1.4)}>
+              {/* Horizontal equilibrium reference line */}
+              <line x1="16" y1="52" x2="116" y2="52" stroke={muted} strokeWidth="1.1" strokeDasharray="3 3" />
+              {/* Fulcrum / pivot base */}
+              <polygon points="66,54 57,74 75,74" fill={blockFill} stroke={secondary} strokeWidth="1.5" />
+              <line x1="48" y1="74" x2="84" y2="74" stroke={muted} strokeWidth="1.5" strokeLinecap="round" />
+              {/* Constant-omega circular guide around pivot */}
+              <path
+                d="M 54 39 A 16 16 0 0 1 78 39"
+                fill="none"
+                stroke="#38bdf8"
+                strokeWidth="1.5"
+                strokeDasharray="3 2"
+                markerEnd={`url(#${arrowPrimary})`}
+              />
+              <text x="53" y="29" fill="#7dd3fc" fontSize="7.2" fontFamily="serif" fontStyle="italic">
+                ω = const
+              </text>
+            </g>
+            <g style={layerStyle(3.2, 2.3)}>
+              {/* Rigid balanced beam */}
+              <rect
+                x="22"
+                y="48"
+                width="88"
+                height="7.5"
+                rx="3.5"
+                fill={blockFill}
+                stroke={primary}
+                strokeWidth="2"
+              />
+              {/* Lever arm ticks */}
+              <line x1="34" y1="45" x2="34" y2="58" stroke="#fbbf24" strokeWidth="1.2" opacity="0.7" />
+              <line x1="98" y1="45" x2="98" y2="58" stroke="#34d399" strokeWidth="1.2" opacity="0.7" />
+              {/* Pivot pin */}
+              <circle cx="66" cy="51.8" r="3.4" fill="#fbbf24" stroke="#04100d" strokeWidth="1" />
+            </g>
+            <g style={layerStyle(6.4, 4.6)}>
+              {/* Left balanced upward force F1 (CW torque) */}
+              <line
+                x1="34"
+                y1="47"
+                x2="34"
+                y2="24"
+                stroke="#38bdf8"
+                strokeWidth="2"
+                strokeLinecap="round"
+                markerEnd={`url(#${arrowPrimary})`}
+              />
+              {/* Right balanced upward force F2 (CCW torque) */}
+              <line
+                x1="98"
+                y1="47"
+                x2="98"
+                y2="24"
+                stroke="#34d399"
+                strokeWidth="2"
+                strokeLinecap="round"
+                markerEnd={`url(#${arrowPrimary})`}
+              />
+              <text x="20" y="27" fill="#7dd3fc" fontSize="7.6" fontFamily="serif" fontStyle="italic">F₁</text>
+              <text x="103" y="27" fill="#a7f3d0" fontSize="7.6" fontFamily="serif" fontStyle="italic">F₂</text>
+              <text x="51" y="84" fill="#fde68a" fontSize="7.6" fontFamily="serif">Στ = 0</text>
+            </g>
+          </>
+        )}
+
         {/* 8.1 Electric Charge & Coulomb Force */}
         {subtopicId === 'sub-8-1' && (
           <>

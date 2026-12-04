@@ -307,6 +307,13 @@ export const ALL_SUBTOPIC_DISPLAY: Record<string, Unit1SubtopicDisplay> = {
       'Sum discrete point-mass inertias, integrate uniform and nonuniform thin rods, compare coaxial hoops and solid disks, and verify the parallel axis theorem minimum at the center of mass.',
     diagramLabel: 'Concentric hoop and annular disk paired with a center-of-mass pin and an offset parallel rotation axis separated by distance d',
   },
+  'sub-5-5': {
+    code: '5.5',
+    title: 'Rotational Equilibrium & Newton’s 1st Law',
+    description:
+      'Test rotational and translational equilibrium separately, maintain constant angular velocity when net torque vanishes, and balance dual-support beams and wall-mounted struts.',
+    diagramLabel: 'Balanced rigid beam on a central pivot with opposing equal-torque forces and a steady constant-omega rotation arc showing zero net torque',
+  },
 
   // Unit 8: Electric Charges, Fields, and Gauss's Law (8.1 – 8.6)
   'sub-8-1': {

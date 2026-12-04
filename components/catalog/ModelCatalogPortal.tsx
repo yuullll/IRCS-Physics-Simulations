@@ -30,7 +30,7 @@ export interface PhysicsModelSlot {
   equation: string;
   description: string;
   status: 'live' | 'blank';
-  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104';
+  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104';
   accentColor: 'cyan' | 'amber' | 'emerald' | 'rose' | 'sky';
   metrics: string[];
 }
@@ -56,7 +56,7 @@ export interface PhysicsUnitModule {
 }
 
 export const LIVE_SIMULATION_SLOTS: Record<
-  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104',
+  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104',
   PhysicsModelSlot
 > = {
   vectors: {
@@ -478,6 +478,21 @@ export const LIVE_SIMULATION_SLOTS: Record<
     simulationMode: 'inertia54',
     accentColor: 'emerald',
     metrics: ['Discrete Σmr² & Spin Test', 'Thin Rod & Annulus ∫r²dm', 'Parallel Axis I_cm + Md²'],
+  },
+  roteq55: {
+    id: 'mech-roteq-5-5',
+    course: 'mechanics',
+    code: '5.5',
+    title: 'Rotational Equilibrium and Newton’s First Law in Rotational Form',
+    subtitle: '2×2 Equilibrium Matrix · Constant-ω Flywheel · Dual-Support Beam · Cantilever Cable Strut',
+    unit: 'Unit 5 · Torque and Rotational Dynamics (5.5 Rotational Equilibrium)',
+    equation: 'Στᵢ = 0 · ω = const ⇔ α = 0',
+    description:
+      'Interactive 2D/3D workbench for AP Physics C Topic 5.5: distinguish rotational equilibrium from translational equilibrium across all four force-torque quadrants, verify Newton’s first law in rotational form (constant angular velocity when Στ = 0), test pivot-independent dual-support beams, and balance wall-hinged cantilever struts.',
+    status: 'live',
+    simulationMode: 'roteq55',
+    accentColor: 'emerald',
+    metrics: ['2×2 Eq. Matrix (ΣF vs Στ)', 'Constant-ω 1st Law Lab', 'Beam & Cantilever Balance'],
   },
   coulomb: {
     id: 'model-coulomb-force',
@@ -923,6 +938,12 @@ export const MECHANICS_UNITS: PhysicsUnitModule[] = [
         title: '5.4 Rotational Inertia',
         simulation: LIVE_SIMULATION_SLOTS.inertia54,
       },
+      {
+        id: 'sub-5-5',
+        code: '5.5',
+        title: '5.5 Rotational Equilibrium and Newton’s First Law in Rotational Form',
+        simulation: LIVE_SIMULATION_SLOTS.roteq55,
+      },
     ],
   },
   {
@@ -1205,6 +1226,7 @@ export const PHYSICS_MODEL_SLOTS: PhysicsModelSlot[] = [
   LIVE_SIMULATION_SLOTS.linrot52,
   LIVE_SIMULATION_SLOTS.torque53,
   LIVE_SIMULATION_SLOTS.inertia54,
+  LIVE_SIMULATION_SLOTS.roteq55,
   LIVE_SIMULATION_SLOTS.field,
   LIVE_SIMULATION_SLOTS.circuit,
   LIVE_SIMULATION_SLOTS.coulomb,
