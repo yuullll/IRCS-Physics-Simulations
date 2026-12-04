@@ -30,7 +30,7 @@ export interface PhysicsModelSlot {
   equation: string;
   description: string;
   status: 'live' | 'blank';
-  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104';
+  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104';
   accentColor: 'cyan' | 'amber' | 'emerald' | 'rose' | 'sky';
   metrics: string[];
 }
@@ -56,7 +56,7 @@ export interface PhysicsUnitModule {
 }
 
 export const LIVE_SIMULATION_SLOTS: Record<
-  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104',
+  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104',
   PhysicsModelSlot
 > = {
   vectors: {
@@ -493,6 +493,21 @@ export const LIVE_SIMULATION_SLOTS: Record<
     simulationMode: 'roteq55',
     accentColor: 'emerald',
     metrics: ['2×2 Eq. Matrix (ΣF vs Στ)', 'Constant-ω 1st Law Lab', 'Beam & Cantilever Balance'],
+  },
+  rotdyn56: {
+    id: 'mech-rotdyn-5-6',
+    course: 'mechanics',
+    code: '5.6',
+    title: 'Newton’s Second Law in Rotational Form',
+    subtitle: 'α = Στ/I Rotor Lab · Massive Pulley Atwood · Rolling Incline Race · Pivoted Falling Rod',
+    unit: 'Unit 5 · Torque and Rotational Dynamics (5.6 Newton’s Second Law in Rotational Form)',
+    equation: 'α_sys = Στ / I_sys = τ_net / I_sys',
+    description:
+      'Interactive 2D/3D workbench for AP Physics C Topic 5.6: verify how angular acceleration scales directly with net torque and inversely with rotational inertia, solve coupled linear and rotational dynamics in massive Atwood pulleys and rolling inclines, and measure tip accelerations exceeding g on hinged falling rods.',
+    status: 'live',
+    simulationMode: 'rotdyn56',
+    accentColor: 'emerald',
+    metrics: ['α = Στ/I Torque-Inertia Lab', 'Massive Pulley Atwood (T₂≠T₁)', 'Rolling Incline & Hinged Rod'],
   },
   coulomb: {
     id: 'model-coulomb-force',
@@ -944,6 +959,12 @@ export const MECHANICS_UNITS: PhysicsUnitModule[] = [
         title: '5.5 Rotational Equilibrium and Newton’s First Law in Rotational Form',
         simulation: LIVE_SIMULATION_SLOTS.roteq55,
       },
+      {
+        id: 'sub-5-6',
+        code: '5.6',
+        title: '5.6 Newton’s Second Law in Rotational Form',
+        simulation: LIVE_SIMULATION_SLOTS.rotdyn56,
+      },
     ],
   },
   {
@@ -1227,6 +1248,7 @@ export const PHYSICS_MODEL_SLOTS: PhysicsModelSlot[] = [
   LIVE_SIMULATION_SLOTS.torque53,
   LIVE_SIMULATION_SLOTS.inertia54,
   LIVE_SIMULATION_SLOTS.roteq55,
+  LIVE_SIMULATION_SLOTS.rotdyn56,
   LIVE_SIMULATION_SLOTS.field,
   LIVE_SIMULATION_SLOTS.circuit,
   LIVE_SIMULATION_SLOTS.coulomb,

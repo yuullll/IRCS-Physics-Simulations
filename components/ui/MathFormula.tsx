@@ -1313,6 +1313,60 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
     </span>
   ),
 
+  // Simulation 5.6: Newton's Second Law in Rotational Form
+  'sim-rotdyn56': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Var>α</Var><Sub>sys</Sub> <Op>=</Op>{' '}
+        <Frac
+          num={
+            <>
+              <BigSum /><Var>τ</Var>
+            </>
+          }
+          den={
+            <>
+              <Var>I</Var><Sub>sys</Sub>
+            </>
+          }
+        />{' '}
+        <Op>=</Op>{' '}
+        <Frac
+          num={
+            <>
+              <Var>τ</Var><Sub>net</Sub>
+            </>
+          }
+          den={
+            <>
+              <Var>I</Var><Sub>sys</Sub>
+            </>
+          }
+        />
+      </span>
+    </span>
+  ),
+
+  'sim-rotdyn56-header': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Var>α</Var><Sub>sys</Sub> <Op>=</Op>{' '}
+        <Frac
+          num={
+            <>
+              <BigSum /><Var>τ</Var>
+            </>
+          }
+          den={
+            <>
+              <Var>I</Var><Sub>sys</Sub>
+            </>
+          }
+        />
+      </span>
+    </span>
+  ),
+
   // Simulation 8.2: Conservation of Electric Charge & Process of Charging
   'sim-charging82': (
     <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
@@ -1938,6 +1992,9 @@ function parseSimpleMathStringToJSX(text: string): React.ReactNode {
   }
   if (text.includes('Στᵢ = 0') || (text.includes('Στ') && text.includes('ω = const'))) {
     return AP_MATH_FORMULAS['sim-roteq55-header'];
+  }
+  if (text.includes('α_sys = Στ / I_sys') || (text.includes('Στ / I_sys') && text.includes('τ_net'))) {
+    return AP_MATH_FORMULAS['sim-rotdyn56'];
   }
   if (text.includes('q₁q₂ / r') || (text.includes('U_E') && text.includes('4πε₀'))) {
     return AP_MATH_FORMULAS['sim-potential91'];

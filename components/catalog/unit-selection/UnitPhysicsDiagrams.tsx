@@ -898,6 +898,60 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
           </>
         )}
 
+        {/* 5.6 Newton's Second Law in Rotational Form */}
+        {subtopicId === 'sub-5-6' && (
+          <>
+            <g style={layerStyle(-2, -1.4)}>
+              {/* Vertical guide & support bracket */}
+              <line x1="56" y1="14" x2="56" y2="38" stroke={muted} strokeWidth="1.4" />
+              <line x1="42" y1="14" x2="70" y2="14" stroke={muted} strokeWidth="1.6" strokeLinecap="round" />
+              {/* Reference dashed radius */}
+              <line x1="56" y1="42" x2="80" y2="42" stroke="#fbbf24" strokeWidth="1.2" strokeDasharray="3 2" />
+              <text x="64" y="38.5" fill="#fde68a" fontSize="7.4" fontFamily="serif" fontStyle="italic">R</text>
+            </g>
+            <g style={layerStyle(3.2, 2.3)}>
+              {/* Massive rotating pulley / rotor disk */}
+              <circle cx="56" cy="42" r="22" fill={blockFill} stroke={primary} strokeWidth="2.1" />
+              <circle cx="56" cy="42" r="14" fill="none" stroke={secondary} strokeWidth="1" strokeDasharray="3 2.5" opacity="0.7" />
+              {/* Spoke index lines */}
+              <line x1="56" y1="22" x2="56" y2="62" stroke={secondary} strokeWidth="1" opacity="0.45" />
+              <line x1="36" y1="42" x2="76" y2="42" stroke={secondary} strokeWidth="1" opacity="0.45" />
+              {/* Axle pin */}
+              <circle cx="56" cy="42" r="3.4" fill="#fbbf24" stroke="#04100d" strokeWidth="1" />
+              {/* Cord descending from right rim to hanging mass */}
+              <line x1="78" y1="42" x2="78" y2="63" stroke="#e2e8f0" strokeWidth="1.6" />
+              {/* Hanging mass block */}
+              <rect x="70" y="63" width="16" height="14" rx="2.5" fill={blockFill} stroke="#fbbf24" strokeWidth="1.6" />
+              <text x="74.5" y="72.8" fill="#fef3c7" fontSize="7.6" fontFamily="serif" fontStyle="italic">m</text>
+            </g>
+            <g style={layerStyle(6.4, 4.6)}>
+              {/* Tangential torque force vector F */}
+              <line
+                x1="78"
+                y1="44"
+                x2="78"
+                y2="58"
+                stroke="#34d399"
+                strokeWidth="2.1"
+                strokeLinecap="round"
+                markerEnd={`url(#${arrowPrimary})`}
+              />
+              {/* Angular acceleration arc alpha */}
+              <path
+                d="M 41 26 A 22 22 0 0 1 70 25"
+                fill="none"
+                stroke="#38bdf8"
+                strokeWidth="2"
+                strokeLinecap="round"
+                markerEnd={`url(#${arrowPrimary})`}
+              />
+              <text x="30" y="21" fill="#7dd3fc" fontSize="8.2" fontFamily="serif" fontStyle="italic">α</text>
+              <text x="84" y="54" fill="#a7f3d0" fontSize="7.8" fontFamily="serif" fontStyle="italic">T</text>
+              <text x="16" y="83" fill="#fde68a" fontSize="7.5" fontFamily="serif">α = Στ / I</text>
+            </g>
+          </>
+        )}
+
         {/* 8.1 Electric Charge & Coulomb Force */}
         {subtopicId === 'sub-8-1' && (
           <>

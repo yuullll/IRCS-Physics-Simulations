@@ -314,6 +314,13 @@ export const ALL_SUBTOPIC_DISPLAY: Record<string, Unit1SubtopicDisplay> = {
       'Test rotational and translational equilibrium separately, maintain constant angular velocity when net torque vanishes, and balance dual-support beams and wall-mounted struts.',
     diagramLabel: 'Balanced rigid beam on a central pivot with opposing equal-torque forces and a steady constant-omega rotation arc showing zero net torque',
   },
+  'sub-5-6': {
+    code: '5.6',
+    title: 'Newton’s Second Law in Rotational Form',
+    description:
+      'Drive angular acceleration from net torque and rotational inertia, couple massive Atwood pulleys, compare rolling inclines, and measure hinged rod tip accelerations.',
+    diagramLabel: 'Rotating disk pulley driven by tangential force and hanging mass with an angular acceleration arc illustrating alpha equals net torque divided by rotational inertia',
+  },
 
   // Unit 8: Electric Charges, Fields, and Gauss's Law (8.1 – 8.6)
   'sub-8-1': {
