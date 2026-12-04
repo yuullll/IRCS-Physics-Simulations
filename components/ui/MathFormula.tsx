@@ -1765,6 +1765,68 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
     </span>
   ),
 
+  // Simulation 11.2: Simple Circuits
+  'sim-circuits112': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Var>I</Var><Sub>open</Sub> <Op>=</Op> 0
+      </span>
+      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span>
+        <Op>Δ</Op><Var>V</Var><Sub>short</Sub> <Op>=</Op> 0
+      </span>
+      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span>
+        <Var>I</Var> : + <Op>→</Op> −
+      </span>
+    </span>
+  ),
+
+  'sim-circuits112-header': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.0em]">
+      <span>
+        <Var>I</Var><Sub>open</Sub> <Op>=</Op> 0
+      </span>
+      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span>
+        <Op>Δ</Op><Var>V</Var><Sub>short</Sub> <Op>=</Op> 0
+      </span>
+      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span>
+        Conventional <Var>I</Var> (+ <Op>→</Op> −)
+      </span>
+    </span>
+  ),
+
+  // Simulation 11.3: Resistance, Resistivity, and Ohm's Law
+  'sim-resistance113': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Var>R</Var> <Op>=</Op> <Frac num={<><Var>ρ</Var><Var>ℓ</Var></>} den={<Var>A</Var>} />
+      </span>
+      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span>
+        <Var>I</Var> <Op>=</Op> <Frac num={<><Op>Δ</Op><Var>V</Var></>} den={<Var>R</Var>} />
+      </span>
+    </span>
+  ),
+
+  'sim-resistance113-header': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.0em]">
+      <span>
+        <Var>R</Var> <Op>=</Op> <Frac num={<><Var>ρ</Var><Var>ℓ</Var></>} den={<Var>A</Var>} />
+      </span>
+      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span>
+        <Var>R</Var> <Op>=</Op> <BigInt /> <Frac num={<><Var>ρ</Var>(<Var>ℓ</Var>)<Var>d</Var><Var>ℓ</Var></>} den={<Var>A</Var>} />
+      </span>
+      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span>
+        <Var>I</Var> <Op>=</Op> <Frac num={<><Op>Δ</Op><Var>V</Var></>} den={<Var>R</Var>} />
+      </span>
+    </span>
+  ),
+
   // Simulation 11.S: 3D Circuit Workbench
   'sim-circuit': (
     <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
@@ -2109,6 +2171,14 @@ function parseSimpleMathStringToJSX(text: string): React.ReactNode {
   // Topic 11.1: I = dq/dt = nqv_dA · E = ρJ
   if (text.includes('dq/dt') || text.includes('nqv_d') || text.includes('E = ρJ')) {
     return AP_MATH_FORMULAS['sim-current111'];
+  }
+  // Topic 11.2: I_open = 0 · ΔV_short = 0 · Conventional I (+ → −)
+  if (text.includes('I_open') || text.includes('ΔV_short') || text.includes('Conventional I')) {
+    return AP_MATH_FORMULAS['sim-circuits112'];
+  }
+  // Topic 11.3: R = ρℓ/A · R = ∫ρ(ℓ)dℓ/A · I = ΔV/R
+  if (text.includes('ρℓ/A') || text.includes('ρ(ℓ)dℓ') || text.includes('I = ΔV/R')) {
+    return AP_MATH_FORMULAS['sim-resistance113'];
   }
   // Unit 10: Q = C ΔV · U_C = ½ C (ΔV)²
   if (text.includes('U_C') || text.includes('Q = C ΔV')) {

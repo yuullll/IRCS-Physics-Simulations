@@ -427,6 +427,20 @@ export const ALL_SUBTOPIC_DISPLAY: Record<string, Unit1SubtopicDisplay> = {
       'Inspect microscopic carrier drift and thermal motion, integrate time-varying and nonuniform current density, and verify scalar junction conservation.',
     diagramLabel: 'Cylindrical conductor showing electric field, conventional current arrow to the right, and drifting electrons moving to the left',
   },
+  'sub-11-2': {
+    code: '11.2',
+    title: 'Simple Circuits',
+    description:
+      'Explore closed, open, and short-circuit loops, trace elements shared across multiple loops, compare physical arrangements, and decode standard schematic symbols.',
+    diagramLabel: 'Simple closed electrical loop with a battery, knife switch, glowing incandescent lightbulb, series ammeter, and clockwise conventional current arrow',
+  },
+  'sub-11-3': {
+    code: '11.3',
+    title: "Resistance, Resistivity, and Ohm's Law",
+    description:
+      'Scale conductor geometry and temperature, integrate spatially varying resistivity along a bar, and contrast linear ohmic and curved non-ohmic current-voltage graphs.',
+    diagramLabel: 'Cylindrical resistor with length and cross-sectional area markers alongside a linear current versus potential difference graph whose slope equals reciprocal resistance',
+  },
 
   // Unit 11 Summary: 3D Circuit Workbench
   'sub-11-summary': {

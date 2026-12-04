@@ -1581,6 +1581,103 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
           </>
         )}
 
+        {/* 11.2 Simple Circuits */}
+        {subtopicId === 'sub-11-2' && (
+          <>
+            <g style={layerStyle(-2, -1.4)}>
+              {/* Outer closed electrical loop */}
+              <path
+                d="M22 36 V20 H102 V68 H22 V52"
+                fill="none"
+                stroke={muted}
+                strokeWidth="1.7"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              {/* Soft glow halo around lightbulb */}
+              <circle cx="102" cy="44" r="14" fill={`url(#${glowId})`} />
+            </g>
+            <g style={layerStyle(3.2, 2.2)}>
+              {/* Official CED Battery plates on left */}
+              <line x1="14" y1="36" x2="30" y2="36" stroke={primary} strokeWidth="2.1" strokeLinecap="round" />
+              <line x1="18" y1="42" x2="26" y2="42" stroke={secondary} strokeWidth="2.6" strokeLinecap="round" />
+              <line x1="14" y1="47" x2="30" y2="47" stroke={primary} strokeWidth="2.1" strokeLinecap="round" />
+              <line x1="18" y1="52" x2="26" y2="52" stroke={secondary} strokeWidth="2.6" strokeLinecap="round" />
+              {/* Knife switch on top-left */}
+              <rect x="38" y="16" width="22" height="8" fill={darkFill} />
+              <circle cx="40" cy="20" r="2" fill={secondary} />
+              <circle cx="58" cy="20" r="2" fill={secondary} />
+              <line x1="40" y1="20" x2="57" y2="14" stroke={highlight} strokeWidth="1.8" strokeLinecap="round" />
+              {/* Official CED Lightbulb on right */}
+              <circle cx="102" cy="44" r="9.5" fill={blockFill} stroke={highlight} strokeWidth="1.7" />
+              <path d="M97 48 C97 38, 107 38, 107 48" fill="none" stroke={primary} strokeWidth="1.5" />
+              {/* Ammeter circle (A) on bottom rail */}
+              <circle cx="62" cy="68" r="8.5" fill={blockFill} stroke={primary} strokeWidth="1.7" />
+              <text x="62" y="71" textAnchor="middle" fill={highlight} fontSize="8.5" fontWeight="700" fontFamily="sans-serif">
+                A
+              </text>
+            </g>
+            <g style={layerStyle(6.4, 4.6)}>
+              {/* Clockwise conventional current I arrow */}
+              <line
+                x1="68"
+                y1="20"
+                x2="90"
+                y2="20"
+                stroke={primary}
+                strokeWidth="1.9"
+                strokeLinecap="round"
+                markerEnd={`url(#${arrowPrimary})`}
+              />
+              <text x="77" y="13.5" fill={highlight} fontSize="7.6" fontFamily="serif" fontStyle="italic">I</text>
+              <text x="8" y="37" fill={highlight} fontSize="7.2" fontWeight="700">+</text>
+              <text x="9" y="55" fill={secondary} fontSize="7.5" fontWeight="700">−</text>
+            </g>
+          </>
+        )}
+
+        {/* 11.3 Resistance, Resistivity, and Ohm's Law */}
+        {subtopicId === 'sub-11-3' && (
+          <>
+            <g style={layerStyle(-2, -1.4)}>
+              {/* Cylindrical resistor body */}
+              <rect
+                x="14"
+                y="26"
+                width="54"
+                height="28"
+                rx="3"
+                fill={primary}
+                fillOpacity="0.16"
+                stroke={secondary}
+                strokeWidth="1.5"
+              />
+              {/* Mini I vs ΔV graph box on right */}
+              <line x1="78" y1="68" x2="112" y2="68" stroke={muted} strokeWidth="1.4" />
+              <line x1="78" y1="68" x2="78" y2="20" stroke={muted} strokeWidth="1.4" />
+            </g>
+            <g style={layerStyle(3.2, 2.2)}>
+              {/* Cylinder end caps */}
+              <ellipse cx="14" cy="40" rx="4.5" ry="14" fill={blockFill} stroke={secondary} strokeWidth="1.5" />
+              <ellipse cx="68" cy="40" rx="4.5" ry="14" fill={primary} fillOpacity="0.28" stroke={highlight} strokeWidth="1.6" />
+              {/* Length caliper line below cylinder */}
+              <line x1="14" y1="63" x2="68" y2="63" stroke={primary} strokeWidth="1.5" strokeLinecap="round" />
+              <line x1="14" y1="59" x2="14" y2="67" stroke={primary} strokeWidth="1.4" />
+              <line x1="68" y1="59" x2="68" y2="67" stroke={primary} strokeWidth="1.4" />
+              {/* Ohmic straight line + non-ohmic dashed curve on I vs ΔV plot */}
+              <line x1="78" y1="68" x2="109" y2="26" stroke={highlight} strokeWidth="1.8" strokeLinecap="round" />
+              <path d="M78 68 Q94 42, 110 39" fill="none" stroke={primary} strokeWidth="1.4" strokeDasharray="3 2" />
+            </g>
+            <g style={layerStyle(6.4, 4.6)}>
+              <text x="38" y="42.5" textAnchor="middle" fill={highlight} fontSize="8" fontFamily="serif" fontStyle="italic">ρ(ℓ)</text>
+              <text x="68" y="21" textAnchor="middle" fill={secondary} fontSize="7.4" fontFamily="serif" fontStyle="italic">A</text>
+              <text x="41" y="75" textAnchor="middle" fill={primary} fontSize="7.6" fontFamily="serif" fontStyle="italic">ℓ</text>
+              <text x="78" y="16" textAnchor="middle" fill={highlight} fontSize="7.2" fontFamily="serif" fontStyle="italic">I</text>
+              <text x="108" y="77" textAnchor="middle" fill={secondary} fontSize="7" fontFamily="serif" fontStyle="italic">ΔV</text>
+            </g>
+          </>
+        )}
+
         {/* Unit 11 Summary: 3D Circuit Workbench & MNA Solver */}
         {subtopicId === 'sub-11-summary' && (
           <>

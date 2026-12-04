@@ -1262,6 +1262,64 @@ export const UnitSubtopicEquation: React.FC<{
         </div>
       );
 
+    case 'sub-11-2':
+      return (
+        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.91rem] text-slate-100 leading-snug">
+          <div className="whitespace-nowrap">
+            <Var>I</Var>
+            <Sub>open</Sub> <TightOp>=</TightOp> 0{' '}
+            <span className="font-sans text-sky-400/70 mx-1">·</span>{' '}
+            <TightOp>Δ</TightOp>
+            <Var>V</Var>
+            <Sub>short</Sub> <TightOp>=</TightOp> 0
+          </div>
+          <div className={`text-[0.8rem] ${secondaryTone} whitespace-nowrap`}>
+            Conventional <Var>I</Var> (+ <TightOp>→</TightOp> −)
+          </div>
+        </div>
+      );
+
+    case 'sub-11-3':
+      return (
+        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.91rem] text-slate-100 leading-snug">
+          <div className="whitespace-nowrap">
+            <Var>R</Var> <TightOp>=</TightOp>{' '}
+            <Frac
+              num={
+                <>
+                  <Var>ρ</Var>
+                  <Var>ℓ</Var>
+                </>
+              }
+              den={<Var>A</Var>}
+            />
+            <span className="font-sans text-sky-400/70 mx-1.5">·</span>
+            <Var>I</Var> <TightOp>=</TightOp>{' '}
+            <Frac
+              num={
+                <>
+                  <TightOp>Δ</TightOp>
+                  <Var>V</Var>
+                </>
+              }
+              den={<Var>R</Var>}
+            />
+          </div>
+          <div className={`text-[0.8rem] ${secondaryTone} whitespace-nowrap`}>
+            <Var>R</Var> <TightOp>=</TightOp> <BigInt />{' '}
+            <Frac
+              num={
+                <>
+                  <Var>ρ</Var>(<Var>ℓ</Var>)<Var>d</Var>
+                  <Var>ℓ</Var>
+                </>
+              }
+              den={<Var>A</Var>}
+            />
+          </div>
+        </div>
+      );
+
     // ── Unit 11 Summary: 3D Circuit Workbench & MNA Solver ──────────────
     case 'sub-11-summary':
       return (

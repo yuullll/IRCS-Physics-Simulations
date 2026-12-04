@@ -30,7 +30,7 @@ export interface PhysicsModelSlot {
   equation: string;
   description: string;
   status: 'live' | 'blank';
-  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111';
+  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113';
   accentColor: 'cyan' | 'amber' | 'emerald' | 'rose' | 'sky';
   metrics: string[];
 }
@@ -56,7 +56,7 @@ export interface PhysicsUnitModule {
 }
 
 export const LIVE_SIMULATION_SLOTS: Record<
-  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111',
+  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113',
   PhysicsModelSlot
 > = {
   vectors: {
@@ -719,6 +719,36 @@ export const LIVE_SIMULATION_SLOTS: Record<
     accentColor: 'sky',
     metrics: ['Drift v_d vs. Thermal Motion', 'Nonuniform ∫ J(r)·dA', 'Scalar Junction & Series Step'],
   },
+  circuits112: {
+    id: 'em-circuits-11-2',
+    course: 'em',
+    code: '11.2',
+    title: 'Simple Circuits',
+    subtitle: 'Closed, Open & Short Loops, Shared Multi-Loop Elements, Physical Arrangements & CED Symbols',
+    unit: 'Unit 11 · Electric Circuits (11.2 Simple Circuits)',
+    equation: 'I_open = 0 · ΔV_short = 0 · Conventional I (+ → −)',
+    description:
+      'Interactive 2D/3D laboratory for AP Physics C Topic 11.2: test closed, open, and short-circuit loops (ΔV = 0), trace shared circuit elements belonging to multiple loops simultaneously, compare series, parallel, combo, and meter-wiring arrangements, and explore all eight official CED schematic symbols with variable diagonal arrows.',
+    status: 'live',
+    simulationMode: 'circuits112',
+    accentColor: 'sky',
+    metrics: ['Closed / Open / Short (ΔV = 0)', 'Multi-Loop Shared Elements', 'All 8 CED Symbols & Variable ↗'],
+  },
+  resistance113: {
+    id: 'em-resistance-11-3',
+    course: 'em',
+    code: '11.3',
+    title: "Resistance, Resistivity, and Ohm's Law",
+    subtitle: "Geometric R = ρℓ/A, Nonuniform ∫ρ(ℓ)dℓ/A, Ohmic vs. Non-Ohmic I–ΔV Curves & Unknown ρ Lab",
+    unit: "Unit 11 · Electric Circuits (11.3 Resistance, Resistivity, and Ohm's Law)",
+    equation: 'R = ρℓ/A · R = ∫ρ(ℓ)dℓ/A · I = ΔV/R',
+    description:
+      "Interactive 2D/3D laboratory for AP Physics C Topic 11.3: scale conductor geometry and temperature-dependent resistivity ρ(T), integrate spatially graded resistivity R = ∫ρ(ℓ)dℓ/A, contrast linear ohmic I vs. ΔV slopes (1/R) with self-heating non-ohmic filaments, and measure unknown alloy resistivity from experimental R vs. ℓ slopes.",
+    status: 'live',
+    simulationMode: 'resistance113',
+    accentColor: 'sky',
+    metrics: ['R = ρ(T)ℓ/A & Thermal Lattice', 'Graded Integral ∫ρ(ℓ)dℓ/A', 'Ohmic vs. Non-Ohmic I–ΔV Slope'],
+  },
   circuit: {
     id: 'model-circuit',
     course: 'em',
@@ -1157,11 +1187,13 @@ export const EM_UNITS: PhysicsUnitModule[] = [
         id: 'sub-11-2',
         code: '11.2',
         title: '11.2 Simple Circuits',
+        simulation: LIVE_SIMULATION_SLOTS.circuits112,
       },
       {
         id: 'sub-11-3',
         code: '11.3',
         title: "11.3 Resistance, Resistivity, and Ohm's Law",
+        simulation: LIVE_SIMULATION_SLOTS.resistance113,
       },
       {
         id: 'sub-11-4',
@@ -1280,6 +1312,8 @@ export const PHYSICS_MODEL_SLOTS: PhysicsModelSlot[] = [
   LIVE_SIMULATION_SLOTS.capacitors103,
   LIVE_SIMULATION_SLOTS.dielectrics104,
   LIVE_SIMULATION_SLOTS.current111,
+  LIVE_SIMULATION_SLOTS.circuits112,
+  LIVE_SIMULATION_SLOTS.resistance113,
 ];
 
 /**
