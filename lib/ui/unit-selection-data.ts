@@ -419,6 +419,15 @@ export const ALL_SUBTOPIC_DISPLAY: Record<string, Unit1SubtopicDisplay> = {
     diagramLabel: 'Parallel capacitor plates with an inserted dielectric slab showing aligned bound dipoles, downward external field, and opposing induced field',
   },
 
+  // Unit 11: Electric Circuits
+  'sub-11-1': {
+    code: '11.1',
+    title: 'Electric Current',
+    description:
+      'Inspect microscopic carrier drift and thermal motion, integrate time-varying and nonuniform current density, and verify scalar junction conservation.',
+    diagramLabel: 'Cylindrical conductor showing electric field, conventional current arrow to the right, and drifting electrons moving to the left',
+  },
+
   // Unit 11 Summary: 3D Circuit Workbench
   'sub-11-summary': {
     code: 'Summary',

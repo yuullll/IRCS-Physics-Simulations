@@ -1506,6 +1506,81 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
           </>
         )}
 
+        {/* 11.1 Electric Current */}
+        {subtopicId === 'sub-11-1' && (
+          <>
+            <g style={layerStyle(-2, -1.4)}>
+              {/* Cylindrical wire body */}
+              <rect
+                x="18"
+                y="26"
+                width="84"
+                height="36"
+                rx="3"
+                fill={primary}
+                fillOpacity="0.13"
+                stroke={secondary}
+                strokeWidth="1.5"
+              />
+              {/* Central cross-sectional area A slice */}
+              <ellipse
+                cx="60"
+                cy="44"
+                rx="6.5"
+                ry="18"
+                fill={primary}
+                fillOpacity="0.18"
+                stroke={highlight}
+                strokeWidth="1.25"
+                strokeDasharray="3 2"
+              />
+            </g>
+            <g style={layerStyle(3.2, 2.2)}>
+              {/* Wire end caps */}
+              <ellipse cx="18" cy="44" rx="5.5" ry="18" fill={blockFill} stroke={secondary} strokeWidth="1.6" />
+              <ellipse cx="102" cy="44" rx="5.5" ry="18" fill={blockFill} stroke={secondary} strokeWidth="1.6" />
+              {/* Conventional current I & internal E field pointing right */}
+              <line
+                x1="28"
+                y1="15"
+                x2="92"
+                y2="15"
+                stroke={highlight}
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                markerEnd={`url(#${arrowPrimary})`}
+              />
+              {/* Drifting electrons (e-) inside conductor */}
+              {[
+                { x: 37, y: 37 },
+                { x: 60, y: 47 },
+                { x: 82, y: 39 },
+              ].map((e, idx) => (
+                <g key={idx}>
+                  <circle cx={e.x} cy={e.y} r="4.2" fill={primary} stroke={darkFill} strokeWidth="1.1" />
+                  <line x1={e.x - 2} y1={e.y} x2={e.x + 2} y2={e.y} stroke={darkFill} strokeWidth="1.25" strokeLinecap="round" />
+                </g>
+              ))}
+              {/* Electron drift velocity v_d arrow pointing left */}
+              <line
+                x1="86"
+                y1="73"
+                x2="34"
+                y2="73"
+                stroke={primary}
+                strokeWidth="1.75"
+                strokeLinecap="round"
+                markerEnd={`url(#${arrowPrimary})`}
+              />
+            </g>
+            <g style={layerStyle(6.4, 4.6)}>
+              <text x="53" y="10.5" fill={highlight} fontSize="7.4" fontFamily="serif" fontStyle="italic">I, E</text>
+              <text x="67.5" y="34" fill={secondary} fontSize="7.2" fontFamily="serif" fontStyle="italic">A</text>
+              <text x="55" y="83.5" fill={primary} fontSize="7.3" fontFamily="serif" fontStyle="italic">v_d (e⁻)</text>
+            </g>
+          </>
+        )}
+
         {/* Unit 11 Summary: 3D Circuit Workbench & MNA Solver */}
         {subtopicId === 'sub-11-summary' && (
           <>

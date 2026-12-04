@@ -30,7 +30,7 @@ export interface PhysicsModelSlot {
   equation: string;
   description: string;
   status: 'live' | 'blank';
-  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104';
+  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111';
   accentColor: 'cyan' | 'amber' | 'emerald' | 'rose' | 'sky';
   metrics: string[];
 }
@@ -56,7 +56,7 @@ export interface PhysicsUnitModule {
 }
 
 export const LIVE_SIMULATION_SLOTS: Record<
-  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104',
+  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111',
   PhysicsModelSlot
 > = {
   vectors: {
@@ -704,6 +704,21 @@ export const LIVE_SIMULATION_SLOTS: Record<
     accentColor: 'sky',
     metrics: ['Bound Dipoles & E_ind ↑', 'Isolated vs. Battery (C = κC₀)', 'Unknown κ Experimental Lab'],
   },
+  current111: {
+    id: 'em-current-11-1',
+    course: 'em',
+    code: '11.1',
+    title: 'Electric Current',
+    subtitle: 'Microscopic Drift Velocity, I = dq/dt, Nonuniform Current Density ∫J·dA & Scalar Junctions',
+    unit: 'Unit 11 · Electric Circuits (11.1 Electric Current)',
+    equation: 'I = dq/dt = nqv_dA · E = ρJ',
+    description:
+      'Interactive 2D/3D workbench for AP Physics C Topic 11.1: visualize microscopic carrier drift and thermal motion at zero emf, differentiate and integrate time-varying charge flow I = dq/dt, compute I_tot = ∫J(r)·dA for radial current density profiles, and prove that current adds as a scalar across angled wire junctions and stepped conductors.',
+    status: 'live',
+    simulationMode: 'current111',
+    accentColor: 'sky',
+    metrics: ['Drift v_d vs. Thermal Motion', 'Nonuniform ∫ J(r)·dA', 'Scalar Junction & Series Step'],
+  },
   circuit: {
     id: 'model-circuit',
     course: 'em',
@@ -1136,6 +1151,7 @@ export const EM_UNITS: PhysicsUnitModule[] = [
         id: 'sub-11-1',
         code: '11.1',
         title: '11.1 Electric Current',
+        simulation: LIVE_SIMULATION_SLOTS.current111,
       },
       {
         id: 'sub-11-2',
@@ -1263,6 +1279,7 @@ export const PHYSICS_MODEL_SLOTS: PhysicsModelSlot[] = [
   LIVE_SIMULATION_SLOTS.redistribution102,
   LIVE_SIMULATION_SLOTS.capacitors103,
   LIVE_SIMULATION_SLOTS.dielectrics104,
+  LIVE_SIMULATION_SLOTS.current111,
 ];
 
 /**
