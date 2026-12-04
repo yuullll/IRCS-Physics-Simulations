@@ -1827,6 +1827,31 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
     </span>
   ),
 
+  // Simulation 11.4: Electric Power
+  'sim-power114': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Var>P</Var> <Op>=</Op> <Var>I</Var><Op>Δ</Op><Var>V</Var>
+      </span>
+      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span>
+        <Var>P</Var> <Op>=</Op> <Var>I</Var><Sup>2</Sup><Var>R</Var> <Op>=</Op> <Frac num={<><Op>Δ</Op><Var>V</Var><Sup>2</Sup></>} den={<Var>R</Var>} />
+      </span>
+    </span>
+  ),
+
+  'sim-power114-header': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.0em]">
+      <span>
+        <Var>P</Var> <Op>=</Op> <Var>I</Var><Op>Δ</Op><Var>V</Var>
+      </span>
+      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span>
+        <Var>P</Var> <Op>=</Op> <Var>I</Var><Sup>2</Sup><Var>R</Var> <Op>=</Op> <Frac num={<><Op>Δ</Op><Var>V</Var><Sup>2</Sup></>} den={<Var>R</Var>} />
+      </span>
+    </span>
+  ),
+
   // Simulation 11.S: 3D Circuit Workbench
   'sim-circuit': (
     <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
@@ -2179,6 +2204,10 @@ function parseSimpleMathStringToJSX(text: string): React.ReactNode {
   // Topic 11.3: R = ρℓ/A · R = ∫ρ(ℓ)dℓ/A · I = ΔV/R
   if (text.includes('ρℓ/A') || text.includes('ρ(ℓ)dℓ') || text.includes('I = ΔV/R')) {
     return AP_MATH_FORMULAS['sim-resistance113'];
+  }
+  // Topic 11.4: P = I ΔV · P = I²R = ΔV²/R
+  if (text.includes('P = I ΔV') || text.includes('P = I²R') || text.includes('ΔV²/R')) {
+    return AP_MATH_FORMULAS['sim-power114'];
   }
   // Unit 10: Q = C ΔV · U_C = ½ C (ΔV)²
   if (text.includes('U_C') || text.includes('Q = C ΔV')) {

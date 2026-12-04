@@ -441,6 +441,13 @@ export const ALL_SUBTOPIC_DISPLAY: Record<string, Unit1SubtopicDisplay> = {
       'Scale conductor geometry and temperature, integrate spatially varying resistivity along a bar, and contrast linear ohmic and curved non-ohmic current-voltage graphs.',
     diagramLabel: 'Cylindrical resistor with length and cross-sectional area markers alongside a linear current versus potential difference graph whose slope equals reciprocal resistance',
   },
+  'sub-11-4': {
+    code: '11.4',
+    title: 'Electric Power',
+    description:
+      'Analyze electrical power across ohmic elements, compare series and parallel lightbulb brightness, and audit mechanical-electrical and real-battery energy transfer.',
+    diagramLabel: 'Glowing incandescent lightbulb driven by a voltage source alongside parallel power scaling curves illustrating brightness increasing with dissipated power',
+  },
 
   // Unit 11 Summary: 3D Circuit Workbench
   'sub-11-summary': {

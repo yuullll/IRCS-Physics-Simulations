@@ -30,7 +30,7 @@ export interface PhysicsModelSlot {
   equation: string;
   description: string;
   status: 'live' | 'blank';
-  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113';
+  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113' | 'power114';
   accentColor: 'cyan' | 'amber' | 'emerald' | 'rose' | 'sky';
   metrics: string[];
 }
@@ -56,7 +56,7 @@ export interface PhysicsUnitModule {
 }
 
 export const LIVE_SIMULATION_SLOTS: Record<
-  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113',
+  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113' | 'power114',
   PhysicsModelSlot
 > = {
   vectors: {
@@ -749,6 +749,21 @@ export const LIVE_SIMULATION_SLOTS: Record<
     accentColor: 'sky',
     metrics: ['R = ρ(T)ℓ/A & Thermal Lattice', 'Graded Integral ∫ρ(ℓ)dℓ/A', 'Ohmic vs. Non-Ohmic I–ΔV Slope'],
   },
+  power114: {
+    id: 'em-power-11-4',
+    course: 'em',
+    code: '11.4',
+    title: 'Electric Power',
+    subtitle: 'P = IΔV = I²R = ΔV²/R, Series vs. Parallel Bulb Brightness, Motor–Generator Transfer & Max Power',
+    unit: 'Unit 11 · Electric Circuits (11.4 Electric Power)',
+    equation: 'P = I ΔV · P = I²R = ΔV²/R',
+    description:
+      'Interactive 2D/3D laboratory for AP Physics C Topic 11.4: test electrical power under constant-voltage vs. constant-current sources, predict lightbulb brightness rankings across series, parallel, and switchable combo circuits, audit mechanical-electrical-thermal energy transfer in a DC motor hoist and falling-mass generator, and locate peak load power at R_L = r.',
+    status: 'live',
+    simulationMode: 'power114',
+    accentColor: 'sky',
+    metrics: ['P = IΔV = I²R = ΔV²/R', 'Series vs. Parallel Brightness', 'Motor / Generator & Max Power'],
+  },
   circuit: {
     id: 'model-circuit',
     course: 'em',
@@ -1199,6 +1214,7 @@ export const EM_UNITS: PhysicsUnitModule[] = [
         id: 'sub-11-4',
         code: '11.4',
         title: '11.4 Electric Power',
+        simulation: LIVE_SIMULATION_SLOTS.power114,
       },
       {
         id: 'sub-11-5',
@@ -1314,6 +1330,7 @@ export const PHYSICS_MODEL_SLOTS: PhysicsModelSlot[] = [
   LIVE_SIMULATION_SLOTS.current111,
   LIVE_SIMULATION_SLOTS.circuits112,
   LIVE_SIMULATION_SLOTS.resistance113,
+  LIVE_SIMULATION_SLOTS.power114,
 ];
 
 /**

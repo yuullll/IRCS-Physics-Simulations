@@ -1678,6 +1678,49 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
           </>
         )}
 
+        {/* 11.4 Electric Power */}
+        {subtopicId === 'sub-11-4' && (
+          <>
+            <g style={layerStyle(-2, -1.4)}>
+              {/* Simple circuit loop connecting battery on left to glowing bulb on center-left */}
+              <path
+                d="M20 35 V20 H56 V28 M56 60 V68 H20 V51"
+                fill="none"
+                stroke={muted}
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              {/* Right mini P vs ΔV parabola axes */}
+              <line x1="78" y1="68" x2="112" y2="68" stroke={muted} strokeWidth="1.4" />
+              <line x1="78" y1="68" x2="78" y2="20" stroke={muted} strokeWidth="1.4" />
+            </g>
+            <g style={layerStyle(3.2, 2.2)}>
+              {/* Battery terminals */}
+              <line x1="13" y1="38" x2="27" y2="38" stroke={primary} strokeWidth="2.1" strokeLinecap="round" />
+              <line x1="16.5" y1="45" x2="23.5" y2="45" stroke={secondary} strokeWidth="1.7" strokeLinecap="round" />
+              {/* Glowing lightbulb envelope & filament */}
+              <circle cx="56" cy="43" r="15.5" fill={`url(#${glowId})`} />
+              <circle cx="56" cy="43" r="10.5" fill={primary} fillOpacity="0.22" stroke={highlight} strokeWidth="1.6" />
+              <path d="M51 45 L53.5 39 L56 44 L58.5 39 L61 45" fill="none" stroke="#fde047" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              {/* Radiating brightness rays */}
+              <line x1="56" y1="28" x2="56" y2="24" stroke="#fde047" strokeWidth="1.3" strokeLinecap="round" />
+              <line x1="43" y1="34" x2="40" y2="31" stroke="#fde047" strokeWidth="1.3" strokeLinecap="round" />
+              <line x1="69" y1="34" x2="72" y2="31" stroke="#fde047" strokeWidth="1.3" strokeLinecap="round" />
+              {/* Quadratic P = ΔV²/R curve on right */}
+              <path d="M78 68 Q96 66, 110 24" fill="none" stroke={highlight} strokeWidth="1.9" strokeLinecap="round" />
+              <circle cx="102" cy="45" r="2.6" fill="#fde047" stroke={darkFill} strokeWidth="1" />
+            </g>
+            <g style={layerStyle(6.4, 4.6)}>
+              <line x1="30" y1="20" x2="45" y2="20" stroke={primary} strokeWidth="1.7" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
+              <text x="36" y="14" textAnchor="middle" fill={highlight} fontSize="7.4" fontFamily="serif" fontStyle="italic">I</text>
+              <text x="56" y="76" textAnchor="middle" fill="#fde047" fontSize="7.4" fontFamily="serif" fontStyle="italic">P = IΔV</text>
+              <text x="78" y="16" textAnchor="middle" fill={highlight} fontSize="7.3" fontFamily="serif" fontStyle="italic">P</text>
+              <text x="108" y="77" textAnchor="middle" fill={secondary} fontSize="7" fontFamily="serif" fontStyle="italic">ΔV</text>
+            </g>
+          </>
+        )}
+
         {/* Unit 11 Summary: 3D Circuit Workbench & MNA Solver */}
         {subtopicId === 'sub-11-summary' && (
           <>
