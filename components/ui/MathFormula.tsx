@@ -1885,6 +1885,56 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
     </span>
   ),
 
+  // Simulation 11.6: Kirchhoff's Loop Rule
+  'sim-loop116': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <BigSum /> <Op>Δ</Op><Var>V</Var> <Op>=</Op> 0
+      </span>
+      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span>
+        <Op>Δ</Op><Var>U</Var><Sub>E</Sub> <Op>=</Op> <Var>q</Var><Op>Δ</Op><Var>V</Var>
+      </span>
+    </span>
+  ),
+
+  'sim-loop116-header': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.0em]">
+      <span>
+        <BigSum /> <Op>Δ</Op><Var>V</Var> <Op>=</Op> 0
+      </span>
+      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span>
+        <Op>Δ</Op><Var>U</Var><Sub>E</Sub> <Op>=</Op> <Var>q</Var><Op>Δ</Op><Var>V</Var>
+      </span>
+    </span>
+  ),
+
+  // Simulation 11.7: Kirchhoff's Junction Rule
+  'sim-junction117': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <BigSum /> <Var>I</Var><Sub>in</Sub> <Op>=</Op> <BigSum /> <Var>I</Var><Sub>out</Sub>
+      </span>
+      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span>
+        <Frac num={<span>d<Var>Q</Var><Sub>node</Sub></span>} den={<span>d<Var>t</Var></span>} /> <Op>=</Op> 0
+      </span>
+    </span>
+  ),
+
+  'sim-junction117-header': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.0em]">
+      <span>
+        <BigSum /> <Var>I</Var><Sub>in</Sub> <Op>=</Op> <BigSum /> <Var>I</Var><Sub>out</Sub>
+      </span>
+      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span>
+        <Op>Δ</Op><Var>Q</Var><Sub>in</Sub> <Op>=</Op> <Op>Δ</Op><Var>Q</Var><Sub>out</Sub>
+      </span>
+    </span>
+  ),
+
   // Simulation 11.S: 3D Circuit Workbench
   'sim-circuit': (
     <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
@@ -2245,6 +2295,14 @@ function parseSimpleMathStringToJSX(text: string): React.ReactNode {
   // Topic 11.5: R_eq,s = ∑R_i · 1/R_eq,p = ∑1/R_i · ΔV_term = ℰ − Ir
   if (text.includes('R_eq,s') || text.includes('R_eq,p') || text.includes('ΔV_term')) {
     return AP_MATH_FORMULAS['sim-compound115'];
+  }
+  // Topic 11.6: ∑ΔV = 0 · ΔU_E = qΔV
+  if ((text.includes('ΣΔV = 0') || text.includes('∑ΔV = 0')) && text.includes('qΔV')) {
+    return AP_MATH_FORMULAS['sim-loop116'];
+  }
+  // Topic 11.7: ∑I_in = ∑I_out · dQ_node/dt = 0
+  if (text.includes('I_in') && text.includes('I_out') && !text.includes('ΔV')) {
+    return AP_MATH_FORMULAS['sim-junction117'];
   }
   // Unit 10: Q = C ΔV · U_C = ½ C (ΔV)²
   if (text.includes('U_C') || text.includes('Q = C ΔV')) {

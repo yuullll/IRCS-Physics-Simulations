@@ -1758,6 +1758,81 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
           </>
         )}
 
+        {/* 11.6 Kirchhoff's Loop Rule */}
+        {subtopicId === 'sub-11-6' && (
+          <>
+            <g style={layerStyle(-2, -1.4)}>
+              {/* Closed loop schematic on left */}
+              <path
+                d="M16 36 V20 H56 V66 H16 V48"
+                fill="none"
+                stroke={muted}
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              {/* Mini V(s) graph axes on right */}
+              <line x1="72" y1="64" x2="118" y2="64" stroke={muted} strokeWidth="1.2" />
+              <line x1="72" y1="18" x2="72" y2="64" stroke={muted} strokeWidth="1.2" />
+            </g>
+            <g style={layerStyle(3.2, 2.2)}>
+              {/* Battery on left branch */}
+              <line x1="10" y1="38" x2="22" y2="38" stroke="#fbbf24" strokeWidth="2.1" strokeLinecap="round" />
+              <line x1="13" y1="44" x2="19" y2="44" stroke={secondary} strokeWidth="1.7" strokeLinecap="round" />
+              {/* Top & right resistors */}
+              <path d="M26 20 L29 16 L33 24 L37 16 L41 24 L44 20" fill="none" stroke="#fb7185" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M56 32 L60 35 L52 40 L60 45 L52 50 L56 53" fill="none" stroke="#a78bfa" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              {/* Stepped V(s) potential profile returning to start level */}
+              <path
+                d="M72 58 H78 V24 H91 V42 H104 V58 H115"
+                fill="none"
+                stroke="#fbbf24"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </g>
+            <g style={layerStyle(6.4, 4.6)}>
+              {/* Loop traversal curved arrow inside circuit */}
+              <path d="M29 49 A9 9 0 1 1 43 49" fill="none" stroke={primary} strokeWidth="1.4" markerEnd={`url(#${arrowPrimary})`} />
+              <text x="36" y="47" textAnchor="middle" fill={highlight} fontSize="6.6" fontFamily="serif" fontStyle="italic">ΣΔV=0</text>
+              {/* Start & return dots on V(s) */}
+              <circle cx="72" cy="58" r="2.2" fill="#34d399" />
+              <circle cx="115" cy="58" r="2.2" fill="#34d399" />
+              <text x="95" y="75" textAnchor="middle" fill={secondary} fontSize="7" fontFamily="serif" fontStyle="italic">V(s)</text>
+            </g>
+          </>
+        )}
+
+        {/* 11.7 Kirchhoff's Junction Rule */}
+        {subtopicId === 'sub-11-7' && (
+          <>
+            <g style={layerStyle(-2, -1.4)}>
+              {/* Inbound trunk & three outbound branch rails */}
+              <line x1="12" y1="44" x2="54" y2="44" stroke={muted} strokeWidth="2.1" strokeLinecap="round" />
+              <path d="M54 44 L80 22 H116" fill="none" stroke={muted} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+              <line x1="54" y1="44" x2="116" y2="44" stroke={muted} strokeWidth="1.6" strokeLinecap="round" />
+              <path d="M54 44 L80 66 H116" fill="none" stroke={muted} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+            </g>
+            <g style={layerStyle(3.2, 2.2)}>
+              {/* Directional current arrows entering and splitting out */}
+              <line x1="18" y1="44" x2="43" y2="44" stroke="#fbbf24" strokeWidth="2.2" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
+              <line x1="78" y1="22" x2="105" y2="22" stroke="#fb7185" strokeWidth="1.9" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
+              <line x1="74" y1="44" x2="105" y2="44" stroke="#a78bfa" strokeWidth="1.7" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
+              <line x1="78" y1="66" x2="105" y2="66" stroke="#34d399" strokeWidth="1.5" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
+            </g>
+            <g style={layerStyle(6.4, 4.6)}>
+              {/* Glowing central charge-conservation junction node */}
+              <circle cx="54" cy="44" r="10.5" fill={`url(#${glowId})`} />
+              <circle cx="54" cy="44" r="4.2" fill={highlight} stroke={darkFill} strokeWidth="1.4" />
+              <text x="27" y="36" textAnchor="middle" fill="#fde047" fontSize="7.4" fontFamily="serif" fontStyle="italic">I_in</text>
+              <text x="108" y="16" textAnchor="middle" fill="#fda4af" fontSize="7" fontFamily="serif" fontStyle="italic">I₁</text>
+              <text x="108" y="38" textAnchor="middle" fill="#c4b5fd" fontSize="7" fontFamily="serif" fontStyle="italic">I₂</text>
+              <text x="108" y="77" textAnchor="middle" fill="#6ee7b7" fontSize="7" fontFamily="serif" fontStyle="italic">I₃</text>
+            </g>
+          </>
+        )}
+
         {/* Unit 11 Summary: 3D Circuit Workbench & MNA Solver */}
         {subtopicId === 'sub-11-summary' && (
           <>

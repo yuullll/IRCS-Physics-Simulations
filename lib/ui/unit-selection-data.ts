@@ -455,6 +455,20 @@ export const ALL_SUBTOPIC_DISPLAY: Record<string, Unit1SubtopicDisplay> = {
       'Reduce series and parallel resistor networks to equivalent resistance, measure real battery terminal voltage and wire drop, and diagnose ideal versus nonideal ammeters and voltmeters.',
     diagramLabel: 'Compound series-parallel resistor circuit powered by a real battery with internal resistance alongside series ammeter and parallel voltmeter symbols',
   },
+  'sub-11-6': {
+    code: '11.6',
+    title: "Kirchhoff's Loop Rule",
+    description:
+      'Trace electric potential rises and drops around closed single-loop and multi-loop circuits, compare opposing batteries and traversal directions, and verify energy conservation.',
+    diagramLabel: 'Closed rectangular circuit loop with a battery, resistors, and a stepped electric potential versus position staircase graph returning to its starting potential',
+  },
+  'sub-11-7': {
+    code: '11.7',
+    title: "Kirchhoff's Junction Rule",
+    description:
+      'Balance inbound and outbound branch currents at circuit junctions, solve unknown flows by charge conservation, track current reversals, and verify ammeter data quantitatively.',
+    diagramLabel: 'Central circuit junction node where inbound trunk current splits into three proportional outbound branches obeying charge conservation',
+  },
 
   // Unit 11 Summary: 3D Circuit Workbench
   'sub-11-summary': {

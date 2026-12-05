@@ -30,7 +30,7 @@ export interface PhysicsModelSlot {
   equation: string;
   description: string;
   status: 'live' | 'blank';
-  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113' | 'power114' | 'compound115';
+  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113' | 'power114' | 'compound115' | 'loop116' | 'junction117';
   accentColor: 'cyan' | 'amber' | 'emerald' | 'rose' | 'sky';
   metrics: string[];
 }
@@ -56,7 +56,7 @@ export interface PhysicsUnitModule {
 }
 
 export const LIVE_SIMULATION_SLOTS: Record<
-  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113' | 'power114' | 'compound115',
+  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113' | 'power114' | 'compound115' | 'loop116' | 'junction117',
   PhysicsModelSlot
 > = {
   vectors: {
@@ -779,6 +779,36 @@ export const LIVE_SIMULATION_SLOTS: Record<
     accentColor: 'sky',
     metrics: ['Series/Parallel & Stepwise R_eq', 'Nonideal Battery ΔV_term = ℰ − Ir', 'Ideal vs. Nonideal A & V Meters'],
   },
+  loop116: {
+    id: 'em-loop-11-6',
+    course: 'em',
+    code: '11.6',
+    title: "Kirchhoff's Loop Rule",
+    subtitle: 'ΣΔV = 0, ΔU_E = qΔV, 3D Potential Elevation V(s), Opposing EMFs & Multi-Loop Conservation',
+    unit: "Unit 11 · Electric Circuits (11.6 Kirchhoff's Loop Rule)",
+    equation: '∑ΔV = 0 · ΔU_E = qΔV',
+    description:
+      "Interactive 2D/3D laboratory for AP Physics C Topic 11.6: visualize electric potential rises and drops as a 3D elevation landscape around closed loops, reverse CW vs. CCW traversal across opposing batteries, trace inner and outer paths of a two-loop circuit, and verify conservation of energy via ΔU_E = qΔV.",
+    status: 'live',
+    simulationMode: 'loop116',
+    accentColor: 'sky',
+    metrics: ['3D V(s) Potential Elevation', 'Opposing EMFs & CW/CCW Walk', 'Two-Loop & ΔU_E = qΔV Energy Audit'],
+  },
+  junction117: {
+    id: 'em-junction-11-7',
+    course: 'em',
+    code: '11.7',
+    title: "Kirchhoff's Junction Rule",
+    subtitle: 'Σ I_in = Σ I_out, Charge Conservation, 5-Way Node Solver, Current Reversal & Ammeter Lab',
+    unit: "Unit 11 · Electric Circuits (11.7 Kirchhoff's Junction Rule)",
+    equation: '∑ I_in = ∑ I_out · dQ_node/dt = 0',
+    description:
+      "Interactive 2D/3D laboratory for AP Physics C Topic 11.7: visualize conservation of electric charge through glowing junction chambers and proportional current-flux conduits, solve unknown currents at a 5-way node, track branch reversal in a two-battery network, and run quantitative series-ammeter trials.",
+    status: 'live',
+    simulationMode: 'junction117',
+    accentColor: 'sky',
+    metrics: ['3D Current-Flux Junctions', '5-Way Unknown I_x Solver', 'Two-Battery Reversal & Ammeter Lab'],
+  },
   circuit: {
     id: 'model-circuit',
     course: 'em',
@@ -1241,11 +1271,13 @@ export const EM_UNITS: PhysicsUnitModule[] = [
         id: 'sub-11-6',
         code: '11.6',
         title: "11.6 Kirchhoff's Loop Rule",
+        simulation: LIVE_SIMULATION_SLOTS.loop116,
       },
       {
         id: 'sub-11-7',
         code: '11.7',
         title: "11.7 Kirchhoff's Junction Rule",
+        simulation: LIVE_SIMULATION_SLOTS.junction117,
       },
       {
         id: 'sub-11-8',
@@ -1348,6 +1380,8 @@ export const PHYSICS_MODEL_SLOTS: PhysicsModelSlot[] = [
   LIVE_SIMULATION_SLOTS.resistance113,
   LIVE_SIMULATION_SLOTS.power114,
   LIVE_SIMULATION_SLOTS.compound115,
+  LIVE_SIMULATION_SLOTS.loop116,
+  LIVE_SIMULATION_SLOTS.junction117,
 ];
 
 /**
