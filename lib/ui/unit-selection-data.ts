@@ -448,6 +448,13 @@ export const ALL_SUBTOPIC_DISPLAY: Record<string, Unit1SubtopicDisplay> = {
       'Analyze electrical power across ohmic elements, compare series and parallel lightbulb brightness, and audit mechanical-electrical and real-battery energy transfer.',
     diagramLabel: 'Glowing incandescent lightbulb driven by a voltage source alongside parallel power scaling curves illustrating brightness increasing with dissipated power',
   },
+  'sub-11-5': {
+    code: '11.5',
+    title: 'Compound Direct Current Circuits',
+    description:
+      'Reduce series and parallel resistor networks to equivalent resistance, measure real battery terminal voltage and wire drop, and diagnose ideal versus nonideal ammeters and voltmeters.',
+    diagramLabel: 'Compound series-parallel resistor circuit powered by a real battery with internal resistance alongside series ammeter and parallel voltmeter symbols',
+  },
 
   // Unit 11 Summary: 3D Circuit Workbench
   'sub-11-summary': {

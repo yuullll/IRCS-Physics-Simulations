@@ -1721,6 +1721,43 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
           </>
         )}
 
+        {/* 11.5 Compound Direct Current Circuits */}
+        {subtopicId === 'sub-11-5' && (
+          <>
+            <g style={layerStyle(-2, -1.4)}>
+              {/* Compound series + parallel circuit tracks */}
+              <path
+                d="M18 35 V20 H108 V68 H18 V50"
+                fill="none"
+                stroke={muted}
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <line x1="74" y1="20" x2="74" y2="68" stroke={muted} strokeWidth="1.4" />
+            </g>
+            <g style={layerStyle(3.2, 2.2)}>
+              {/* Nonideal battery with internal r */}
+              <line x1="11" y1="38" x2="25" y2="38" stroke={primary} strokeWidth="2.1" strokeLinecap="round" />
+              <line x1="14.5" y1="45" x2="21.5" y2="45" stroke={secondary} strokeWidth="1.7" strokeLinecap="round" />
+              {/* Series resistor R1 on top */}
+              <path d="M32 20 L35 15 L39 25 L43 15 L47 25 L51 20" fill="none" stroke="#fbbf24" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+              {/* Parallel branch R2 & R3 */}
+              <path d="M74 32 L79 36 L69 41 L79 46 L69 51 L74 55" fill="none" stroke={highlight} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M108 32 L113 36 L103 41 L113 46 L103 51 L108 55" fill="none" stroke={secondary} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+            </g>
+            <g style={layerStyle(6.4, 4.6)}>
+              {/* Series Ammeter (A) and Parallel Voltmeter (V) */}
+              <circle cx="62" cy="20" r="6.2" fill={blockFill} stroke="#34d399" strokeWidth="1.4" />
+              <text x="62" y="22.4" textAnchor="middle" fill="#6ee7b7" fontSize="6.6" fontWeight="700">A</text>
+              <circle cx="91" cy="44" r="6.2" fill={blockFill} stroke={highlight} strokeWidth="1.4" />
+              <text x="91" y="46.4" textAnchor="middle" fill={highlight} fontSize="6.6" fontWeight="700">V</text>
+              <text x="19" y="61" textAnchor="middle" fill="#fb923c" fontSize="7" fontFamily="serif" fontStyle="italic">ℰ−Ir</text>
+              <text x="64" y="77" textAnchor="middle" fill={primary} fontSize="7.4" fontFamily="serif" fontStyle="italic">R_eq</text>
+            </g>
+          </>
+        )}
+
         {/* Unit 11 Summary: 3D Circuit Workbench & MNA Solver */}
         {subtopicId === 'sub-11-summary' && (
           <>

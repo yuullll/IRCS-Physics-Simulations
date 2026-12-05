@@ -1852,6 +1852,39 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
     </span>
   ),
 
+  // Simulation 11.5: Compound Direct Current Circuits
+  'sim-compound115': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Var>R</Var><Sub>eq,s</Sub> <Op>=</Op> <BigSum /> <Var>R</Var><Sub>i</Sub>
+      </span>
+      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span>
+        <Frac num="1" den={<><Var>R</Var><Sub>eq,p</Sub></>} /> <Op>=</Op> <BigSum /> <Frac num="1" den={<><Var>R</Var><Sub>i</Sub></>} />
+      </span>
+      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span>
+        <Op>Δ</Op><Var>V</Var><Sub>term</Sub> <Op>=</Op> <Var>ℰ</Var> <Op>−</Op> <Var>I</Var><Var>r</Var>
+      </span>
+    </span>
+  ),
+
+  'sim-compound115-header': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.0em]">
+      <span>
+        <Var>R</Var><Sub>eq,s</Sub> <Op>=</Op> <BigSum /> <Var>R</Var><Sub>i</Sub>
+      </span>
+      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span>
+        <Frac num="1" den={<><Var>R</Var><Sub>eq,p</Sub></>} /> <Op>=</Op> <BigSum /> <Frac num="1" den={<><Var>R</Var><Sub>i</Sub></>} />
+      </span>
+      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span>
+        <Op>Δ</Op><Var>V</Var><Sub>term</Sub> <Op>=</Op> <Var>ℰ</Var> <Op>−</Op> <Var>I</Var><Var>r</Var>
+      </span>
+    </span>
+  ),
+
   // Simulation 11.S: 3D Circuit Workbench
   'sim-circuit': (
     <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
@@ -2208,6 +2241,10 @@ function parseSimpleMathStringToJSX(text: string): React.ReactNode {
   // Topic 11.4: P = I ΔV · P = I²R = ΔV²/R
   if (text.includes('P = I ΔV') || text.includes('P = I²R') || text.includes('ΔV²/R')) {
     return AP_MATH_FORMULAS['sim-power114'];
+  }
+  // Topic 11.5: R_eq,s = ∑R_i · 1/R_eq,p = ∑1/R_i · ΔV_term = ℰ − Ir
+  if (text.includes('R_eq,s') || text.includes('R_eq,p') || text.includes('ΔV_term')) {
+    return AP_MATH_FORMULAS['sim-compound115'];
   }
   // Unit 10: Q = C ΔV · U_C = ½ C (ΔV)²
   if (text.includes('U_C') || text.includes('Q = C ΔV')) {

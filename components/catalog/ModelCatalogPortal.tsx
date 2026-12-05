@@ -30,7 +30,7 @@ export interface PhysicsModelSlot {
   equation: string;
   description: string;
   status: 'live' | 'blank';
-  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113' | 'power114';
+  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113' | 'power114' | 'compound115';
   accentColor: 'cyan' | 'amber' | 'emerald' | 'rose' | 'sky';
   metrics: string[];
 }
@@ -56,7 +56,7 @@ export interface PhysicsUnitModule {
 }
 
 export const LIVE_SIMULATION_SLOTS: Record<
-  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113' | 'power114',
+  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113' | 'power114' | 'compound115',
   PhysicsModelSlot
 > = {
   vectors: {
@@ -764,6 +764,21 @@ export const LIVE_SIMULATION_SLOTS: Record<
     accentColor: 'sky',
     metrics: ['P = IΔV = I²R = ΔV²/R', 'Series vs. Parallel Brightness', 'Motor / Generator & Max Power'],
   },
+  compound115: {
+    id: 'em-compound-11-5',
+    course: 'em',
+    code: '11.5',
+    title: 'Compound Direct Current Circuits',
+    subtitle: 'Series/Parallel R_eq, Stepwise Network Reduction, ΔV_term = ℰ − Ir, Resistive Wires & Meter Loading',
+    unit: 'Unit 11 · Electric Circuits (11.5 Compound Direct Current Circuits)',
+    equation: 'R_eq,s = ∑R_i · 1/R_eq,p = ∑1/R_i · ΔV_term = ℰ − Ir',
+    description:
+      'Interactive 2D/3D laboratory for AP Physics C Topic 11.5: prove how parallel paths lower equivalent resistance below the smallest branch, step through 3D reduction of multi-resistor networks, measure battery terminal voltage and wire drop, and test ideal versus nonideal ammeters and voltmeters including miswiring hazards.',
+    status: 'live',
+    simulationMode: 'compound115',
+    accentColor: 'sky',
+    metrics: ['Series/Parallel & Stepwise R_eq', 'Nonideal Battery ΔV_term = ℰ − Ir', 'Ideal vs. Nonideal A & V Meters'],
+  },
   circuit: {
     id: 'model-circuit',
     course: 'em',
@@ -1220,6 +1235,7 @@ export const EM_UNITS: PhysicsUnitModule[] = [
         id: 'sub-11-5',
         code: '11.5',
         title: '11.5 Compound Direct Current Circuits',
+        simulation: LIVE_SIMULATION_SLOTS.compound115,
       },
       {
         id: 'sub-11-6',
@@ -1331,6 +1347,7 @@ export const PHYSICS_MODEL_SLOTS: PhysicsModelSlot[] = [
   LIVE_SIMULATION_SLOTS.circuits112,
   LIVE_SIMULATION_SLOTS.resistance113,
   LIVE_SIMULATION_SLOTS.power114,
+  LIVE_SIMULATION_SLOTS.compound115,
 ];
 
 /**
