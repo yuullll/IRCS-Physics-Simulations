@@ -469,6 +469,13 @@ export const ALL_SUBTOPIC_DISPLAY: Record<string, Unit1SubtopicDisplay> = {
       'Balance inbound and outbound branch currents at circuit junctions, solve unknown flows by charge conservation, track current reversals, and verify ammeter data quantitatively.',
     diagramLabel: 'Central circuit junction node where inbound trunk current splits into three proportional outbound branches obeying charge conservation',
   },
+  'sub-11-8': {
+    code: '11.8',
+    title: 'Resistor-Capacitor (RC) Circuits',
+    description:
+      'Reduce series and parallel capacitor networks, analyze exponential charging and discharging transients across time constants, and contrast initial wire-like versus steady-state open-switch limits.',
+    diagramLabel: 'RC charging circuit with series resistor and parallel-plate capacitor paired with an exponential voltage rise curve marked at one time constant',
+  },
 
   // Unit 11 Summary: 3D Circuit Workbench
   'sub-11-summary': {

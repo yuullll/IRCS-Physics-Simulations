@@ -251,6 +251,10 @@ const Junction117Workbench = dynamic(
   () => import('@/components/simulation/Junction117Workbench'),
   { ssr: false, loading: WorkbenchLoadingFallback }
 );
+const Rc118Workbench = dynamic(
+  () => import('@/components/simulation/Rc118Workbench'),
+  { ssr: false, loading: WorkbenchLoadingFallback }
+);
 const CalculusTheoryModal = dynamic(
   () => import('@/components/ui/CalculusTheoryModal').then(m => m.CalculusTheoryModal),
   { ssr: false }
@@ -301,7 +305,7 @@ type LayerRoute =
   | { layer: 'unit'; unit: PhysicsUnitModule }
     | {
       layer: 'workspace';
-      mode: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113' | 'power114' | 'compound115' | 'loop116' | 'junction117';
+      mode: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113' | 'power114' | 'compound115' | 'loop116' | 'junction117' | 'rc118';
       modelTitle: string;
       unit?: PhysicsUnitModule;
     }
@@ -318,7 +322,7 @@ export default function SimulationCockpit() {
   ]);
   const [navIndex, setNavIndex] = useState<number>(0);
   // Active simulation mode when in workspace layer
-  const [activeMode, setActiveMode] = useState<'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113' | 'power114' | 'compound115' | 'loop116' | 'junction117'>('projectile');
+  const [activeMode, setActiveMode] = useState<'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113' | 'power114' | 'compound115' | 'loop116' | 'junction117' | 'rc118'>('projectile');
   const [projectileViewMode, setProjectileViewMode] = useState<'3d' | '2d'>('3d');
   const [vectorsViewMode, setVectorsViewMode] = useState<'3d' | '2d'>('3d');
   const [kinematics12ViewMode, setKinematics12ViewMode] = useState<'3d' | '2d'>('3d');
@@ -367,6 +371,7 @@ export default function SimulationCockpit() {
   const [compound115ViewMode, setCompound115ViewMode] = useState<'3d' | '2d'>('3d');
   const [loop116ViewMode, setLoop116ViewMode] = useState<'3d' | '2d'>('3d');
   const [junction117ViewMode, setJunction117ViewMode] = useState<'3d' | '2d'>('3d');
+  const [rc118ViewMode, setRc118ViewMode] = useState<'3d' | '2d'>('3d');
   const [vectorsSubMode, setVectorsSubMode] = useState<string>('vector_sum');
 
   const currentRoute = navHistory[navIndex] || { layer: 'catalog', course: 'mechanics' };
@@ -478,6 +483,8 @@ export default function SimulationCockpit() {
           activeMode === 'loop116' ||
           currentRoute.mode === 'junction117' ||
           activeMode === 'junction117' ||
+          currentRoute.mode === 'rc118' ||
+          activeMode === 'rc118' ||
           currentRoute.mode === 'field' ||
           activeMode === 'field' ||
           currentRoute.mode === 'circuit' ||
@@ -855,6 +862,14 @@ export default function SimulationCockpit() {
           timestamp: now,
           title,
           mode: 'junction117',
+        };
+      } else if (activeMode === 'rc118') {
+        return {
+          id,
+          version: '1.0',
+          timestamp: now,
+          title,
+          mode: 'rc118',
         };
       } else if (activeMode === 'vectors') {
         return {
@@ -1688,6 +1703,8 @@ export default function SimulationCockpit() {
                     ? "11.6 Kirchhoff's Loop Rule"
                     : activeMode === 'junction117'
                     ? "11.7 Kirchhoff's Junction Rule"
+                    : activeMode === 'rc118'
+                    ? '11.8 Resistor-Capacitor (RC) Circuits'
                     : activeMode === 'vectors'
                     ? '1.1 Scalars and Vectors'
                     : activeMode === 'kinematics12'
@@ -1888,6 +1905,8 @@ export default function SimulationCockpit() {
                     ? loop116ViewMode === '3d'
                     : activeMode === 'junction117'
                     ? junction117ViewMode === '3d'
+                    : activeMode === 'rc118'
+                    ? rc118ViewMode === '3d'
                     : (activeMode === 'field' ? fieldControls.viewMode : circuitControls.viewMode) === '3d');
                 const is2DActive = is3DDisabled || !is3DActive;
 
@@ -1995,6 +2014,8 @@ export default function SimulationCockpit() {
                           setLoop116ViewMode('3d');
                         else if (activeMode === 'junction117')
                           setJunction117ViewMode('3d');
+                        else if (activeMode === 'rc118')
+                          setRc118ViewMode('3d');
                         else
                           setProjectileViewMode('3d');
                       }}
@@ -2117,6 +2138,8 @@ export default function SimulationCockpit() {
                           setLoop116ViewMode('2d');
                         else if (activeMode === 'junction117')
                           setJunction117ViewMode('2d');
+                        else if (activeMode === 'rc118')
+                          setRc118ViewMode('2d');
                         else
                           setProjectileViewMode('2d');
                       }}
@@ -2261,7 +2284,7 @@ export default function SimulationCockpit() {
         <div
           className={`fixed ${
             currentRoute.layer === 'workspace' &&
-            (currentRoute.mode === 'friction27' || currentRoute.mode === 'springs28' || currentRoute.mode === 'resistive29' || currentRoute.mode === 'circular210' || currentRoute.mode === 'kinetic31' || currentRoute.mode === 'work32' || currentRoute.mode === 'potential33' || currentRoute.mode === 'conservation34' || currentRoute.mode === 'power35' || currentRoute.mode === 'momentum41' || currentRoute.mode === 'impulse42' || currentRoute.mode === 'conservation43' || currentRoute.mode === 'collisions44' || currentRoute.mode === 'rotkin51' || currentRoute.mode === 'linrot52' || currentRoute.mode === 'torque53' || currentRoute.mode === 'inertia54' || currentRoute.mode === 'roteq55' || currentRoute.mode === 'rotdyn56' || currentRoute.mode === 'potential91' || currentRoute.mode === 'potential92' || currentRoute.mode === 'energy93' || currentRoute.mode === 'conductors101' || currentRoute.mode === 'redistribution102' || currentRoute.mode === 'capacitors103' || currentRoute.mode === 'dielectrics104' || currentRoute.mode === 'current111' || currentRoute.mode === 'circuits112' || currentRoute.mode === 'resistance113' || currentRoute.mode === 'power114' || currentRoute.mode === 'compound115' || currentRoute.mode === 'loop116' || currentRoute.mode === 'junction117')
+            (currentRoute.mode === 'friction27' || currentRoute.mode === 'springs28' || currentRoute.mode === 'resistive29' || currentRoute.mode === 'circular210' || currentRoute.mode === 'kinetic31' || currentRoute.mode === 'work32' || currentRoute.mode === 'potential33' || currentRoute.mode === 'conservation34' || currentRoute.mode === 'power35' || currentRoute.mode === 'momentum41' || currentRoute.mode === 'impulse42' || currentRoute.mode === 'conservation43' || currentRoute.mode === 'collisions44' || currentRoute.mode === 'rotkin51' || currentRoute.mode === 'linrot52' || currentRoute.mode === 'torque53' || currentRoute.mode === 'inertia54' || currentRoute.mode === 'roteq55' || currentRoute.mode === 'rotdyn56' || currentRoute.mode === 'potential91' || currentRoute.mode === 'potential92' || currentRoute.mode === 'energy93' || currentRoute.mode === 'conductors101' || currentRoute.mode === 'redistribution102' || currentRoute.mode === 'capacitors103' || currentRoute.mode === 'dielectrics104' || currentRoute.mode === 'current111' || currentRoute.mode === 'circuits112' || currentRoute.mode === 'resistance113' || currentRoute.mode === 'power114' || currentRoute.mode === 'compound115' || currentRoute.mode === 'loop116' || currentRoute.mode === 'junction117' || currentRoute.mode === 'rc118')
               ? 'bottom-20'
               : 'bottom-6'
           } left-1/2 -translate-x-1/2 z-50 backdrop-blur-xl text-xs py-2.5 px-4 rounded-xl shadow-2xl transition-all duration-300 ${
@@ -2542,6 +2565,8 @@ export default function SimulationCockpit() {
               <Loop116Workbench viewMode={loop116ViewMode} onViewModeChange={setLoop116ViewMode} />
             ) : activeMode === 'junction117' ? (
               <Junction117Workbench viewMode={junction117ViewMode} onViewModeChange={setJunction117ViewMode} />
+            ) : activeMode === 'rc118' ? (
+              <Rc118Workbench viewMode={rc118ViewMode} onViewModeChange={setRc118ViewMode} />
             ) : activeMode === 'vectors' ? (
               <ScalarsVectorsWorkbench
                 onToast={showToast}

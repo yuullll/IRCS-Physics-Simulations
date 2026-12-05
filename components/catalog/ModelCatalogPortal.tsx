@@ -30,7 +30,7 @@ export interface PhysicsModelSlot {
   equation: string;
   description: string;
   status: 'live' | 'blank';
-  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113' | 'power114' | 'compound115' | 'loop116' | 'junction117';
+  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113' | 'power114' | 'compound115' | 'loop116' | 'junction117' | 'rc118';
   accentColor: 'cyan' | 'amber' | 'emerald' | 'rose' | 'sky';
   metrics: string[];
 }
@@ -56,7 +56,7 @@ export interface PhysicsUnitModule {
 }
 
 export const LIVE_SIMULATION_SLOTS: Record<
-  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113' | 'power114' | 'compound115' | 'loop116' | 'junction117',
+  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113' | 'power114' | 'compound115' | 'loop116' | 'junction117' | 'rc118',
   PhysicsModelSlot
 > = {
   vectors: {
@@ -809,6 +809,21 @@ export const LIVE_SIMULATION_SLOTS: Record<
     accentColor: 'sky',
     metrics: ['3D Current-Flux Junctions', '5-Way Unknown I_x Solver', 'Two-Battery Reversal & Ammeter Lab'],
   },
+  rc118: {
+    id: 'em-rc-11-8',
+    course: 'em',
+    code: '11.8',
+    title: 'Resistor-Capacitor (RC) Circuits',
+    subtitle: 'Equivalent Capacitance C_eq, τ = R_eq C_eq Transients, ODE Derivation & Multi-Branch Limits',
+    unit: 'Unit 11 · Electric Circuits (11.8 Resistor-Capacitor (RC) Circuits)',
+    equation: 'ℰ = (dq/dt)R + q/C · τ = R_eq C_eq',
+    description:
+      'Interactive 2D/3D laboratory for AP Physics C Topic 11.8: compare series, parallel, and mixed capacitor networks, trace exponential charging and discharging across time constants with linearized ln(V_C) fits, and analyze compound multi-branch RC circuits from t = 0⁺ wire behavior to steady-state open-switch limits.',
+    status: 'live',
+    simulationMode: 'rc118',
+    accentColor: 'sky',
+    metrics: ['Charging & Discharging τ = RC', 'Series/Parallel C_eq & Q Equality', 'Compound t=0⁺ Wire & t→∞ Open'],
+  },
   circuit: {
     id: 'model-circuit',
     course: 'em',
@@ -1282,7 +1297,8 @@ export const EM_UNITS: PhysicsUnitModule[] = [
       {
         id: 'sub-11-8',
         code: '11.8',
-        title: '11.8 Resistor Capacitor (RC) Circuits',
+        title: '11.8 Resistor-Capacitor (RC) Circuits',
+        simulation: LIVE_SIMULATION_SLOTS.rc118,
       },
       {
         id: 'sub-11-summary',
@@ -1382,6 +1398,7 @@ export const PHYSICS_MODEL_SLOTS: PhysicsModelSlot[] = [
   LIVE_SIMULATION_SLOTS.compound115,
   LIVE_SIMULATION_SLOTS.loop116,
   LIVE_SIMULATION_SLOTS.junction117,
+  LIVE_SIMULATION_SLOTS.rc118,
 ];
 
 /**

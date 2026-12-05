@@ -1833,6 +1833,39 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
           </>
         )}
 
+        {/* 11.8 Resistor-Capacitor (RC) Circuits */}
+        {subtopicId === 'sub-11-8' && (
+          <>
+            <g style={layerStyle(-2, -1.4)}>
+              {/* Compact RC loop on left */}
+              <path d="M14 38 V22 H56 V66 H14 V50" fill="none" stroke={muted} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              {/* Quantitative V_C(t) axes on right */}
+              <path d="M72 20 V66 H118" fill="none" stroke={muted} strokeWidth="1.3" strokeLinecap="round" />
+              <line x1="72" y1="24" x2="116" y2="24" stroke={muted} strokeWidth="1" strokeDasharray="2.5 2.5" />
+              <line x1="87" y1="24" x2="87" y2="66" stroke="#fbbf24" strokeOpacity="0.6" strokeWidth="1" strokeDasharray="2 2" />
+            </g>
+            <g style={layerStyle(3.2, 2.2)}>
+              {/* Battery, Resistor zigzag, and Parallel-Plate Capacitor */}
+              <line x1="9" y1="38" x2="19" y2="38" stroke="#fbbf24" strokeWidth="2.1" strokeLinecap="round" />
+              <line x1="11.5" y1="45" x2="16.5" y2="45" stroke={secondary} strokeWidth="1.6" strokeLinecap="round" />
+              <path d="M24 22 L27 17 L32 27 L37 17 L42 27 L45 22" fill="none" stroke="#fb7185" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+              <line x1="49" y1="41" x2="63" y2="41" stroke={primary} strokeWidth="2.1" strokeLinecap="round" />
+              <line x1="49" y1="48" x2="63" y2="48" stroke={primary} strokeWidth="2.1" strokeLinecap="round" />
+              {/* Exponential charging rise curve */}
+              <path d="M72 66 Q 82 32 116 25" fill="none" stroke="#38bdf8" strokeWidth="2" strokeLinecap="round" />
+            </g>
+            <g style={layerStyle(6.4, 4.6)}>
+              {/* Glowing 1-tau (63%) marker */}
+              <circle cx="87" cy="40" r="8" fill={`url(#${glowId})`} />
+              <circle cx="87" cy="40" r="2.8" fill="#fbbf24" stroke={darkFill} strokeWidth="1.2" />
+              <text x="35" y="13" textAnchor="middle" fill="#fda4af" fontSize="6.8" fontFamily="serif" fontStyle="italic">R</text>
+              <text x="64" y="57" textAnchor="middle" fill={highlight} fontSize="6.8" fontFamily="serif" fontStyle="italic">C</text>
+              <text x="87" y="75" textAnchor="middle" fill="#fde047" fontSize="7" fontFamily="serif" fontStyle="italic">τ</text>
+              <text x="108" y="75" textAnchor="middle" fill={secondary} fontSize="6.8" fontFamily="serif" fontStyle="italic">V_C(t)</text>
+            </g>
+          </>
+        )}
+
         {/* Unit 11 Summary: 3D Circuit Workbench & MNA Solver */}
         {subtopicId === 'sub-11-summary' && (
           <>

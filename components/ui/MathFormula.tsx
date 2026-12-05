@@ -1935,6 +1935,31 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
     </span>
   ),
 
+  // Simulation 11.8: Resistor-Capacitor (RC) Circuits
+  'sim-rc118': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Var>ℰ</Var> <Op>=</Op> <Frac num={<span>d<Var>q</Var></span>} den={<span>d<Var>t</Var></span>} /><Var>R</Var> <Op>+</Op> <Frac num={<Var>q</Var>} den={<Var>C</Var>} />
+      </span>
+      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span>
+        <Var>τ</Var> <Op>=</Op> <Var>R</Var><Sub>eq</Sub><Var>C</Var><Sub>eq</Sub>
+      </span>
+    </span>
+  ),
+
+  'sim-rc118-header': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.0em]">
+      <span>
+        <Var>τ</Var> <Op>=</Op> <Var>R</Var><Sub>eq</Sub><Var>C</Var><Sub>eq</Sub>
+      </span>
+      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span>
+        <Var>ℰ</Var> <Op>=</Op> <Var>R</Var><Frac num={<span>d<Var>q</Var></span>} den={<span>d<Var>t</Var></span>} /> <Op>+</Op> <Frac num={<Var>q</Var>} den={<Var>C</Var>} />
+      </span>
+    </span>
+  ),
+
   // Simulation 11.S: 3D Circuit Workbench
   'sim-circuit': (
     <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
@@ -2303,6 +2328,10 @@ function parseSimpleMathStringToJSX(text: string): React.ReactNode {
   // Topic 11.7: ∑I_in = ∑I_out · dQ_node/dt = 0
   if (text.includes('I_in') && text.includes('I_out') && !text.includes('ΔV')) {
     return AP_MATH_FORMULAS['sim-junction117'];
+  }
+  // Topic 11.8: ℰ = (dq/dt)R + q/C · τ = R_eq C_eq
+  if (text.includes('R_eq C_eq') || (text.includes('dq/dt') && text.includes('q/C'))) {
+    return AP_MATH_FORMULAS['sim-rc118'];
   }
   // Unit 10: Q = C ΔV · U_C = ½ C (ΔV)²
   if (text.includes('U_C') || text.includes('Q = C ΔV')) {
