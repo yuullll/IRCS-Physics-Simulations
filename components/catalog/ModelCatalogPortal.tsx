@@ -30,7 +30,7 @@ export interface PhysicsModelSlot {
   equation: string;
   description: string;
   status: 'live' | 'blank';
-  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113' | 'power114' | 'compound115' | 'loop116' | 'junction117' | 'rc118';
+  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'rotke61' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113' | 'power114' | 'compound115' | 'loop116' | 'junction117' | 'rc118';
   accentColor: 'cyan' | 'amber' | 'emerald' | 'rose' | 'sky';
   metrics: string[];
 }
@@ -56,7 +56,7 @@ export interface PhysicsUnitModule {
 }
 
 export const LIVE_SIMULATION_SLOTS: Record<
-  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113' | 'power114' | 'compound115' | 'loop116' | 'junction117' | 'rc118',
+  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'rotke61' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113' | 'power114' | 'compound115' | 'loop116' | 'junction117' | 'rc118',
   PhysicsModelSlot
 > = {
   vectors: {
@@ -508,6 +508,21 @@ export const LIVE_SIMULATION_SLOTS: Record<
     simulationMode: 'rotdyn56',
     accentColor: 'emerald',
     metrics: ['α = Στ/I Torque-Inertia Lab', 'Massive Pulley Atwood (T₂≠T₁)', 'Rolling Incline & Hinged Rod'],
+  },
+  rotke61: {
+    id: 'mech-rotke-6-1',
+    course: 'mechanics',
+    code: '6.1',
+    title: 'Rotational Kinetic Energy',
+    subtitle: 'Stationary-CM Rotor Elements · Fixed-Axis Equivalence · Rolling K_tr + K_rot Split · Scalar Comparison',
+    unit: 'Unit 6 · Energy and Momentum of Rotating Systems (6.1 Rotational Kinetic Energy)',
+    equation: 'K_rot = ½Iω² · K_tot = ½Mv_cm² + ½I_cmω²',
+    description:
+      'Interactive 2D/3D workbench for AP Physics C Topic 6.1: prove why spinning rotors store scalar K_rot = ½Iω² while their center of mass stays at rest, verify fixed-axis translational equivalence ½(mr²)ω² ≡ ½mv², partition rolling energy across shapes, and compare opposite-spin scalar addition.',
+    status: 'live',
+    simulationMode: 'rotke61',
+    accentColor: 'emerald',
+    metrics: ['Stationary-CM Mass Elements', 'Fixed-Axis ½Iω² ≡ ½mv²', 'Rolling Energy Split & Scalar Sum'],
   },
   coulomb: {
     id: 'model-coulomb-force',
@@ -1098,7 +1113,12 @@ export const MECHANICS_UNITS: PhysicsUnitModule[] = [
     equation: 'L = I ω = r × p · K_rot = ½ I ω²',
     accentColor: 'sky',
     subtopics: [
-      { id: 'sub-6-1', code: '6.1', title: 'Under Development' },
+      {
+        id: 'sub-6-1',
+        code: '6.1',
+        title: '6.1 Rotational Kinetic Energy',
+        simulation: LIVE_SIMULATION_SLOTS.rotke61,
+      },
       { id: 'sub-6-2', code: '6.2', title: 'Under Development' },
       { id: 'sub-6-3', code: '6.3', title: 'Under Development' },
       { id: 'sub-6-4', code: '6.4', title: 'Under Development' },
@@ -1377,6 +1397,7 @@ export const PHYSICS_MODEL_SLOTS: PhysicsModelSlot[] = [
   LIVE_SIMULATION_SLOTS.inertia54,
   LIVE_SIMULATION_SLOTS.roteq55,
   LIVE_SIMULATION_SLOTS.rotdyn56,
+  LIVE_SIMULATION_SLOTS.rotke61,
   LIVE_SIMULATION_SLOTS.field,
   LIVE_SIMULATION_SLOTS.circuit,
   LIVE_SIMULATION_SLOTS.coulomb,

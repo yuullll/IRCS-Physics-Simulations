@@ -952,6 +952,66 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
           </>
         )}
 
+        {/* 6.1 Rotational Kinetic Energy */}
+        {subtopicId === 'sub-6-1' && (
+          <>
+            <g style={layerStyle(-2, -1.4)}>
+              {/* Stationary CM reference crosshairs */}
+              <line x1="28" y1="44" x2="96" y2="44" stroke={muted} strokeWidth="1" strokeDasharray="3 3" opacity="0.6" />
+              <line x1="62" y1="14" x2="62" y2="74" stroke={muted} strokeWidth="1" strokeDasharray="3 3" opacity="0.6" />
+              {/* Pedestal stem */}
+              <line x1="62" y1="68" x2="62" y2="80" stroke={muted} strokeWidth="2.2" />
+              <line x1="48" y1="80" x2="76" y2="80" stroke={muted} strokeWidth="2.2" strokeLinecap="round" />
+            </g>
+            <g style={layerStyle(3.2, 2.3)}>
+              {/* Outer flywheel and concentric energy rings */}
+              <circle cx="62" cy="44" r="23" fill={blockFill} stroke={primary} strokeWidth="2.1" />
+              <circle cx="62" cy="44" r="15.5" fill="none" stroke="#34d399" strokeWidth="1.2" strokeDasharray="3 2.5" opacity="0.85" />
+              <circle cx="62" cy="44" r="8.5" fill="none" stroke="#38bdf8" strokeWidth="1" opacity="0.7" />
+              {/* Stationary CM hub pin */}
+              <circle cx="62" cy="44" r="3.4" fill="#38bdf8" stroke="#04100d" strokeWidth="1" />
+              {/* Moving outer mass element nodes */}
+              <circle cx="85" cy="44" r="2.8" fill="#fbbf24" />
+              <circle cx="39" cy="44" r="2.8" fill="#fbbf24" />
+            </g>
+            <g style={layerStyle(6.4, 4.6)}>
+              {/* Opposing tangential rim velocity arrows v = Rω */}
+              <line
+                x1="85"
+                y1="41"
+                x2="85"
+                y2="24"
+                stroke="#fbbf24"
+                strokeWidth="2"
+                strokeLinecap="round"
+                markerEnd={`url(#${arrowPrimary})`}
+              />
+              <line
+                x1="39"
+                y1="47"
+                x2="39"
+                y2="64"
+                stroke="#fbbf24"
+                strokeWidth="2"
+                strokeLinecap="round"
+                markerEnd={`url(#${arrowPrimary})`}
+              />
+              {/* Curved ω spin arc */}
+              <path
+                d="M 48 24 A 24 24 0 0 1 76 24"
+                fill="none"
+                stroke="#34d399"
+                strokeWidth="1.9"
+                strokeLinecap="round"
+                markerEnd={`url(#${arrowPrimary})`}
+              />
+              <text x="58" y="16" fill="#6ee7b7" fontSize="8" fontFamily="serif" fontStyle="italic">ω</text>
+              <text x="90" y="34" fill="#fde68a" fontSize="7.4" fontFamily="serif" fontStyle="italic">v=Rω</text>
+              <text x="14" y="83" fill="#a7f3d0" fontSize="7.3" fontFamily="serif">K = ½Iω²</text>
+            </g>
+          </>
+        )}
+
         {/* 8.1 Electric Charge & Coulomb Force */}
         {subtopicId === 'sub-8-1' && (
           <>

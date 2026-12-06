@@ -322,6 +322,15 @@ export const ALL_SUBTOPIC_DISPLAY: Record<string, Unit1SubtopicDisplay> = {
     diagramLabel: 'Rotating disk pulley driven by tangential force and hanging mass with an angular acceleration arc illustrating alpha equals net torque divided by rotational inertia',
   },
 
+  // Unit 6: Energy and Momentum of Rotating Systems (6.1)
+  'sub-6-1': {
+    code: '6.1',
+    title: 'Rotational Kinetic Energy',
+    description:
+      'Explore scalar rotational kinetic energy for stationary-center-of-mass rotors, verify fixed-axis equivalence, partition rolling translational and rotational energy, and compare opposing spins.',
+    diagramLabel: 'Spinning flywheel with a stationary center-of-mass pin, concentric energy rings, tangential rim velocity arrows, and rotational kinetic energy formula',
+  },
+
   // Unit 8: Electric Charges, Fields, and Gauss's Law (8.1 – 8.6)
   'sub-8-1': {
     code: '8.1',

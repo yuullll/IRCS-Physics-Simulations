@@ -1367,6 +1367,35 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
     </span>
   ),
 
+  // Simulation 6.1: Rotational Kinetic Energy
+  'sim-rotke61': (
+    <span className="inline-flex items-center flex-wrap gap-x-2 font-serif text-[1.05em]">
+      <span>
+        <Var>K</Var><Sub>rot</Sub> <Op>=</Op>{' '}
+        <Frac num="1" den="2" />
+        <Var>I</Var><Var>ω</Var><Sup>2</Sup>
+      </span>
+      <span className="text-slate-500 font-sans">·</span>
+      <span>
+        <Var>K</Var><Sub>tot</Sub> <Op>=</Op>{' '}
+        <Frac num="1" den="2" />
+        <Var>M</Var><Var>v</Var><Sub>cm</Sub><Sup>2</Sup> <Op>+</Op>{' '}
+        <Frac num="1" den="2" />
+        <Var>I</Var><Sub>cm</Sub><Var>ω</Var><Sup>2</Sup>
+      </span>
+    </span>
+  ),
+
+  'sim-rotke61-header': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Var>K</Var><Sub>rot</Sub> <Op>=</Op>{' '}
+        <Frac num="1" den="2" />
+        <Var>I</Var><Var>ω</Var><Sup>2</Sup>
+      </span>
+    </span>
+  ),
+
   // Simulation 8.2: Conservation of Electric Charge & Process of Charging
   'sim-charging82': (
     <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
@@ -2211,6 +2240,12 @@ function parseSimpleMathStringToJSX(text: string): React.ReactNode {
   }
   if (text.includes('α_sys = Στ / I_sys') || (text.includes('Στ / I_sys') && text.includes('τ_net'))) {
     return AP_MATH_FORMULAS['sim-rotdyn56'];
+  }
+  if (text.includes('K_rot = ½Iω²') && text.includes('K_tot')) {
+    return AP_MATH_FORMULAS['sim-rotke61'];
+  }
+  if (text.includes('L = I ω') && text.includes('K_rot')) {
+    return AP_MATH_FORMULAS['unit-6'];
   }
   if (text.includes('q₁q₂ / r') || (text.includes('U_E') && text.includes('4πε₀'))) {
     return AP_MATH_FORMULAS['sim-potential91'];
