@@ -1523,6 +1523,35 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
     </span>
   ),
 
+  // Simulation 6.5: Rolling
+  'sim-rolling65': (
+    <span className="inline-flex items-center flex-wrap gap-x-2 font-serif text-[1.05em]">
+      <span>
+        <Var>K</Var><Sub>tot</Sub> <Op>=</Op> <Var>K</Var><Sub>trans</Sub> <Op>+</Op> <Var>K</Var><Sub>rot</Sub>
+      </span>
+      <span className="text-slate-500 font-sans">·</span>
+      <span>
+        <Var>v</Var><Sub>cm</Sub> <Op>=</Op> <Var>r</Var><Var>ω</Var>
+      </span>
+    </span>
+  ),
+
+  'sim-rolling65-header': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.02em]">
+      <span>
+        <Var>K</Var><Sub>tot</Sub> <Op>=</Op> <Var>K</Var><Sub>trans</Sub> <Op>+</Op> <Var>K</Var><Sub>rot</Sub>
+      </span>
+      <span className="text-slate-500 font-sans">·</span>
+      <span>
+        <Var>v</Var><Sub>cm</Sub> <Op>=</Op> <Var>r</Var><Var>ω</Var>
+      </span>
+      <span className="text-slate-500 font-sans">·</span>
+      <span>
+        <Var>a</Var><Sub>cm</Sub> <Op>=</Op> <Var>r</Var><Var>α</Var>
+      </span>
+    </span>
+  ),
+
   // Simulation 8.2: Conservation of Electric Charge & Process of Charging
   'sim-charging82': (
     <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
@@ -2379,6 +2408,9 @@ function parseSimpleMathStringToJSX(text: string): React.ReactNode {
   }
   if (text.includes('I₀ω₀ = I_fω_f') || text.includes('∑L_i = ∑L_f')) {
     return AP_MATH_FORMULAS['sim-angcons64'];
+  }
+  if (text.includes('K_tot = K_trans + K_rot') || text.includes('v_cm = rω')) {
+    return AP_MATH_FORMULAS['sim-rolling65'];
   }
   if (text.includes('L = I ω') && text.includes('K_rot')) {
     return AP_MATH_FORMULAS['unit-6'];

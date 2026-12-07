@@ -1157,6 +1157,32 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
           </>
         )}
 
+        {/* 6.5 Rolling */}
+        {subtopicId === 'sub-6-5' && (
+          <>
+            <g style={layerStyle(-2, -1.4)}>
+              {/* Horizontal track & faint cycloid cusp arc */}
+              <line x1="12" y1="68" x2="120" y2="68" stroke={muted} strokeWidth="1.5" strokeLinecap="round" />
+              <path d="M 16 68 Q 36 22, 58 68 Q 82 22, 108 68" fill="none" stroke="#facc15" strokeOpacity="0.45" strokeWidth="1.2" strokeDasharray="3 2" />
+            </g>
+            <g style={layerStyle(3.2, 2.4)}>
+              {/* Rolling disk with spokes */}
+              <circle cx="58" cy="48" r="19" fill={blockFill} stroke="#34d399" strokeWidth="1.8" />
+              <line x1="58" y1="29" x2="58" y2="67" stroke="#6ee7b7" strokeWidth="1.1" strokeOpacity="0.65" />
+              <line x1="39" y1="48" x2="77" y2="48" stroke="#6ee7b7" strokeWidth="1.1" strokeOpacity="0.65" />
+              <circle cx="58" cy="67" r="3" fill="#34d399" />
+            </g>
+            <g style={layerStyle(6.4, 4.6)}>
+              {/* Top 2v arrow and center v_cm arrow */}
+              <line x1="58" y1="29" x2="94" y2="29" stroke="#fbbf24" strokeWidth="1.8" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
+              <line x1="58" y1="48" x2="78" y2="48" stroke="#38bdf8" strokeWidth="1.8" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
+              <text x="98" y="31" fill="#fde68a" fontSize="7" fontFamily="serif" fontStyle="italic">2v</text>
+              <text x="82" y="50" fill="#7dd3fc" fontSize="7" fontFamily="serif" fontStyle="italic">v_cm</text>
+              <text x="58" y="80" textAnchor="middle" fill="#a7f3d0" fontSize="7" fontFamily="serif">v_contact = 0 · v_cm = rω</text>
+            </g>
+          </>
+        )}
+
         {/* 8.1 Electric Charge & Coulomb Force */}
         {subtopicId === 'sub-8-1' && (
           <>

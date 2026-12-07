@@ -30,7 +30,7 @@ export interface PhysicsModelSlot {
   equation: string;
   description: string;
   status: 'live' | 'blank';
-  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'rotke61' | 'torquework62' | 'angmom63' | 'angcons64' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113' | 'power114' | 'compound115' | 'loop116' | 'junction117' | 'rc118';
+  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'rotke61' | 'torquework62' | 'angmom63' | 'angcons64' | 'rolling65' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113' | 'power114' | 'compound115' | 'loop116' | 'junction117' | 'rc118';
   accentColor: 'cyan' | 'amber' | 'emerald' | 'rose' | 'sky';
   metrics: string[];
 }
@@ -56,7 +56,7 @@ export interface PhysicsUnitModule {
 }
 
 export const LIVE_SIMULATION_SLOTS: Record<
-  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'rotke61' | 'torquework62' | 'angmom63' | 'angcons64' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113' | 'power114' | 'compound115' | 'loop116' | 'junction117' | 'rc118',
+  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'rotke61' | 'torquework62' | 'angmom63' | 'angcons64' | 'rolling65' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113' | 'power114' | 'compound115' | 'loop116' | 'junction117' | 'rc118',
   PhysicsModelSlot
 > = {
   vectors: {
@@ -568,6 +568,21 @@ export const LIVE_SIMULATION_SLOTS: Record<
     simulationMode: 'angcons64',
     accentColor: 'emerald',
     metrics: ['Nonrigid Shape I₀ω₀ = I_fω_f', 'Clutch Drop J₂→₁ = −J₁→₂', 'System Boundary & Dart–Rod Lab'],
+  },
+  rolling65: {
+    id: 'mech-rolling-6-5',
+    course: 'mechanics',
+    code: '6.5',
+    title: 'Rolling',
+    subtitle: 'K_tot = K_trans + K_rot · Pure Rolling v_cm = rω · Incline Race · Slipping-to-Rolling Transition',
+    unit: 'Unit 6 · Energy and Momentum of Rotating Systems (6.5 Rolling)',
+    equation: 'K_tot = K_trans + K_rot · v_cm = rω · a_cm = rα',
+    description:
+      'Interactive 2D/3D workbench for AP Physics C Topic 6.5: inspect pure-rolling velocity superposition and cycloid contact motion with zero friction dissipation, race geometries down an incline with static friction limits, track kinetic-friction energy loss during bowling-ball slipping transitions, and determine mystery inertia factors from linearized ramp slopes.',
+    status: 'live',
+    simulationMode: 'rolling65',
+    accentColor: 'emerald',
+    metrics: ['K_tot = K_trans + K_rot & Cycloid', 'Incline Race & μ_s Threshold', 'Slipping → Pure Rolling & Mystery c'],
   },
   coulomb: {
     id: 'model-coulomb-force',
@@ -1182,6 +1197,12 @@ export const MECHANICS_UNITS: PhysicsUnitModule[] = [
         title: '6.4 Conservation of Angular Momentum',
         simulation: LIVE_SIMULATION_SLOTS.angcons64,
       },
+      {
+        id: 'sub-6-5',
+        code: '6.5',
+        title: '6.5 Rolling',
+        simulation: LIVE_SIMULATION_SLOTS.rolling65,
+      },
     ],
   },
   {
@@ -1461,6 +1482,7 @@ export const PHYSICS_MODEL_SLOTS: PhysicsModelSlot[] = [
   LIVE_SIMULATION_SLOTS.torquework62,
   LIVE_SIMULATION_SLOTS.angmom63,
   LIVE_SIMULATION_SLOTS.angcons64,
+  LIVE_SIMULATION_SLOTS.rolling65,
   LIVE_SIMULATION_SLOTS.field,
   LIVE_SIMULATION_SLOTS.circuit,
   LIVE_SIMULATION_SLOTS.coulomb,

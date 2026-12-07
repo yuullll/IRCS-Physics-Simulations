@@ -322,7 +322,7 @@ export const ALL_SUBTOPIC_DISPLAY: Record<string, Unit1SubtopicDisplay> = {
     diagramLabel: 'Rotating disk pulley driven by tangential force and hanging mass with an angular acceleration arc illustrating alpha equals net torque divided by rotational inertia',
   },
 
-  // Unit 6: Energy and Momentum of Rotating Systems (6.1 – 6.4)
+  // Unit 6: Energy and Momentum of Rotating Systems (6.1 – 6.5)
   'sub-6-1': {
     code: '6.1',
     title: 'Rotational Kinetic Energy',
@@ -350,6 +350,13 @@ export const ALL_SUBTOPIC_DISPLAY: Record<string, Unit1SubtopicDisplay> = {
     description:
       'Spin nonrigid rotors with sliding weights, verify equal-and-opposite impulses during coaxial disk locks, analyze dart-rod collisions, and test how system boundaries govern angular momentum transfer.',
     diagramLabel: 'Nonrigid spinning rotor pulling symmetric masses inward along a bar beside a constant angular momentum line and rising angular speed curve',
+  },
+  'sub-6-5': {
+    code: '6.5',
+    title: 'Rolling',
+    description:
+      'Partition translational and rotational rolling energy, compare pure-rolling velocity superposition and incline races, track kinetic-friction slipping transitions, and determine mystery inertia factors from linearized ramp data.',
+    diagramLabel: 'Rolling wheel on a horizontal track showing double center-of-mass speed at the top, zero speed at the bottom contact point, and a cycloid rim trajectory',
   },
 
   // Unit 8: Electric Charges, Fields, and Gauss's Law (8.1 – 8.6)
