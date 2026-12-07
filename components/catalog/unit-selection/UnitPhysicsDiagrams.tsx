@@ -1069,6 +1069,62 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
           </>
         )}
 
+        {/* 6.3 Angular Momentum and Angular Impulse */}
+        {subtopicId === 'sub-6-3' && (
+          <>
+            <g style={layerStyle(-2, -1.4)}>
+              {/* Subtle reference axes for τ(t) impulse graph on right */}
+              <line x1="74" y1="22" x2="74" y2="70" stroke={muted} strokeWidth="1" />
+              <line x1="70" y1="62" x2="122" y2="62" stroke={muted} strokeWidth="1" />
+              {/* Straight-line trajectory & perpendicular lever arm r_perp on left */}
+              <line x1="14" y1="54" x2="64" y2="54" stroke={muted} strokeWidth="1.1" strokeDasharray="2.5 2" />
+              <line x1="36" y1="31" x2="36" y2="54" stroke="#38bdf8" strokeWidth="1.1" strokeDasharray="2.5 2" />
+            </g>
+            <g style={layerStyle(3.2, 2.4)}>
+              {/* Pivot P and straight-line puck with position vector r */}
+              <line x1="36" y1="31" x2="54" y2="54" stroke="#fbbf24" strokeWidth="1.4" />
+              <circle cx="36" cy="31" r="4" fill="#064e3b" stroke="#fbbf24" strokeWidth="1.4" />
+              <circle cx="54" cy="54" r="4.5" fill={blockFill} stroke="#38bdf8" strokeWidth="1.5" />
+              {/* Triangular angular impulse area under τ(t) on right */}
+              <path
+                d="M 74 62 L 97 29 L 120 62 Z"
+                fill="rgba(52, 211, 153, 0.34)"
+                stroke="#34d399"
+                strokeWidth="1.5"
+              />
+            </g>
+            <g style={layerStyle(6.4, 4.6)}>
+              {/* Momentum vector p = mv */}
+              <line
+                x1="58"
+                y1="54"
+                x2="68"
+                y2="54"
+                stroke="#38bdf8"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                markerEnd={`url(#${arrowPrimary})`}
+              />
+              {/* Curved L / ω arc around pivot P */}
+              <path
+                d="M 27 33 A 10 10 0 1 1 39 21"
+                fill="none"
+                stroke="#34d399"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                markerEnd={`url(#${arrowPrimary})`}
+              />
+              <text x="27" y="21" fill="#6ee7b7" fontSize="7.4" fontFamily="serif" fontStyle="italic">L</text>
+              <text x="46" y="42" fill="#fde68a" fontSize="7.2" fontFamily="serif" fontStyle="italic">r</text>
+              <text x="23" y="47" fill="#7dd3fc" fontSize="6.6" fontFamily="serif" fontStyle="italic">r⊥</text>
+              <text x="69" y="19" fill="#a7f3d0" fontSize="7.2" fontFamily="serif" fontStyle="italic">τ(t)</text>
+              <text x="118" y="70" fill="#94a3b8" fontSize="7" fontFamily="serif" fontStyle="italic">t</text>
+              <text x="89" y="55" fill="#6ee7b7" fontSize="6.8" fontFamily="serif">J=ΔL</text>
+              <text x="14" y="83" fill="#a7f3d0" fontSize="7.1" fontFamily="serif">ΔL = ∫ τ dt</text>
+            </g>
+          </>
+        )}
+
         {/* 8.1 Electric Charge & Coulomb Force */}
         {subtopicId === 'sub-8-1' && (
           <>

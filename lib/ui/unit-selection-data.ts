@@ -322,7 +322,7 @@ export const ALL_SUBTOPIC_DISPLAY: Record<string, Unit1SubtopicDisplay> = {
     diagramLabel: 'Rotating disk pulley driven by tangential force and hanging mass with an angular acceleration arc illustrating alpha equals net torque divided by rotational inertia',
   },
 
-  // Unit 6: Energy and Momentum of Rotating Systems (6.1 – 6.2)
+  // Unit 6: Energy and Momentum of Rotating Systems (6.1 – 6.3)
   'sub-6-1': {
     code: '6.1',
     title: 'Rotational Kinetic Energy',
@@ -336,6 +336,13 @@ export const ALL_SUBTOPIC_DISPLAY: Record<string, Unit1SubtopicDisplay> = {
     description:
       'Investigate rotational energy transfer from constant and variable torques, compute work as the signed area under torque-versus-angle curves, and sum multi-torque work on rigid rotors.',
     diagramLabel: 'Rotating flywheel with an applied torque arc over a swept angular displacement beside a torque-versus-angle graph shaded for positive and negative work',
+  },
+  'sub-6-3': {
+    code: '6.3',
+    title: 'Angular Momentum and Angular Impulse',
+    description:
+      'Measure rigid-body and straight-line particle angular momentum across chosen axes, integrate torque-time graphs for angular impulse, and link net torque to angular momentum slope.',
+    diagramLabel: 'Straight-line moving particle with position vector and perpendicular lever arm about a pivot beside a triangular torque-versus-time impulse area graph',
   },
 
   // Unit 8: Electric Charges, Fields, and Gauss's Law (8.1 – 8.6)

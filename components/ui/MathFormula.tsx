@@ -1443,6 +1443,57 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
     </span>
   ),
 
+  // Simulation 6.3: Angular Momentum and Angular Impulse
+  'sim-angmom63': (
+    <span className="inline-flex items-center flex-wrap gap-x-2 font-serif text-[1.05em]">
+      <span>
+        <Var>L</Var> <Op>=</Op> <Var>I</Var><Var>ω</Var> <Op>=</Op> <Var>r</Var> <Op>×</Op> <Var>p</Var>
+      </span>
+      <span className="text-slate-500 font-sans">·</span>
+      <span>
+        <Var>Δ</Var><Var>L</Var> <Op>=</Op>{' '}
+        <BigInt
+          sub={
+            <>
+              <Var>t</Var><Sub>1</Sub>
+            </>
+          }
+          sup={
+            <>
+              <Var>t</Var><Sub>2</Sub>
+            </>
+          }
+        />
+        <Var>τ</Var> <Var>d</Var><Var>t</Var>
+      </span>
+    </span>
+  ),
+
+  'sim-angmom63-header': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Var>L</Var> <Op>=</Op> <Var>I</Var><Var>ω</Var>
+      </span>
+      <span className="text-slate-500 font-sans">·</span>
+      <span>
+        <Var>Δ</Var><Var>L</Var> <Op>=</Op>{' '}
+        <BigInt
+          sub={
+            <>
+              <Var>t</Var><Sub>1</Sub>
+            </>
+          }
+          sup={
+            <>
+              <Var>t</Var><Sub>2</Sub>
+            </>
+          }
+        />
+        <Var>τ</Var> <Var>d</Var><Var>t</Var>
+      </span>
+    </span>
+  ),
+
   // Simulation 8.2: Conservation of Electric Charge & Process of Charging
   'sim-charging82': (
     <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
@@ -2293,6 +2344,9 @@ function parseSimpleMathStringToJSX(text: string): React.ReactNode {
   }
   if (text.includes('∫ τ dθ') || (text.includes('W =') && text.includes('ΔK_rot'))) {
     return AP_MATH_FORMULAS['sim-torquework62'];
+  }
+  if (text.includes('∫ τ dt') || (text.includes('ΔL =') && text.includes('r × p'))) {
+    return AP_MATH_FORMULAS['sim-angmom63'];
   }
   if (text.includes('L = I ω') && text.includes('K_rot')) {
     return AP_MATH_FORMULAS['unit-6'];

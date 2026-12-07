@@ -30,7 +30,7 @@ export interface PhysicsModelSlot {
   equation: string;
   description: string;
   status: 'live' | 'blank';
-  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'rotke61' | 'torquework62' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113' | 'power114' | 'compound115' | 'loop116' | 'junction117' | 'rc118';
+  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'rotke61' | 'torquework62' | 'angmom63' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113' | 'power114' | 'compound115' | 'loop116' | 'junction117' | 'rc118';
   accentColor: 'cyan' | 'amber' | 'emerald' | 'rose' | 'sky';
   metrics: string[];
 }
@@ -56,7 +56,7 @@ export interface PhysicsUnitModule {
 }
 
 export const LIVE_SIMULATION_SLOTS: Record<
-  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'rotke61' | 'torquework62' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113' | 'power114' | 'compound115' | 'loop116' | 'junction117' | 'rc118',
+  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'rotke61' | 'torquework62' | 'angmom63' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113' | 'power114' | 'compound115' | 'loop116' | 'junction117' | 'rc118',
   PhysicsModelSlot
 > = {
   vectors: {
@@ -538,6 +538,21 @@ export const LIVE_SIMULATION_SLOTS: Record<
     simulationMode: 'torquework62',
     accentColor: 'emerald',
     metrics: ['Energy Transfer (+W / −W / Δθ=0)', 'Variable ∫τ dθ & Riemann Sums', 'Collection ΣWᵢ & Signed Area Lab'],
+  },
+  angmom63: {
+    id: 'mech-angmom-6-3',
+    course: 'mechanics',
+    code: '6.3',
+    title: 'Angular Momentum and Angular Impulse',
+    subtitle: 'Rigid L = Iω & Axis Shift · Straight-Line r × p · Impulse ΔL = ∫ τ dt · Slope & Area Comparison',
+    unit: 'Unit 6 · Energy and Momentum of Rotating Systems (6.3 Angular Momentum and Angular Impulse)',
+    equation: 'L = Iω = r × p · ΔL = ∫ τ dt',
+    description:
+      'Interactive 2D/3D workbench for AP Physics C Topic 6.3: explore rigid-system angular momentum L = Iω across shifted axes, verify constant straight-line particle L = r × p = r_⊥mv, integrate torque-time graphs for angular impulse ΔL = ∫ τ dt, and connect net torque to the slope dL/dt.',
+    status: 'live',
+    simulationMode: 'angmom63',
+    accentColor: 'emerald',
+    metrics: ['Rigid L = Iω & Parallel-Axis Shift', 'Straight-Line Particle L = r × p', 'Impulse Area ∫τ dt & Slope dL/dt'],
   },
   coulomb: {
     id: 'model-coulomb-force',
@@ -1140,7 +1155,12 @@ export const MECHANICS_UNITS: PhysicsUnitModule[] = [
         title: '6.2 Torque and Work',
         simulation: LIVE_SIMULATION_SLOTS.torquework62,
       },
-      { id: 'sub-6-3', code: '6.3', title: 'Under Development' },
+      {
+        id: 'sub-6-3',
+        code: '6.3',
+        title: '6.3 Angular Momentum and Angular Impulse',
+        simulation: LIVE_SIMULATION_SLOTS.angmom63,
+      },
       { id: 'sub-6-4', code: '6.4', title: 'Under Development' },
     ],
   },
@@ -1419,6 +1439,7 @@ export const PHYSICS_MODEL_SLOTS: PhysicsModelSlot[] = [
   LIVE_SIMULATION_SLOTS.rotdyn56,
   LIVE_SIMULATION_SLOTS.rotke61,
   LIVE_SIMULATION_SLOTS.torquework62,
+  LIVE_SIMULATION_SLOTS.angmom63,
   LIVE_SIMULATION_SLOTS.field,
   LIVE_SIMULATION_SLOTS.circuit,
   LIVE_SIMULATION_SLOTS.coulomb,
