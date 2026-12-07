@@ -1396,6 +1396,53 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
     </span>
   ),
 
+  // Simulation 6.2: Torque and Work
+  'sim-torquework62': (
+    <span className="inline-flex items-center flex-wrap gap-x-2 font-serif text-[1.05em]">
+      <span>
+        <Var>W</Var> <Op>=</Op>{' '}
+        <BigInt
+          sub={
+            <>
+              <Var>θ</Var><Sub>1</Sub>
+            </>
+          }
+          sup={
+            <>
+              <Var>θ</Var><Sub>2</Sub>
+            </>
+          }
+        />
+        <Var>τ</Var> <Var>d</Var><Var>θ</Var>
+      </span>
+      <span className="text-slate-500 font-sans">·</span>
+      <span>
+        <Var>W</Var><Sub>net</Sub> <Op>=</Op> <Var>Δ</Var><Var>K</Var><Sub>rot</Sub>
+      </span>
+    </span>
+  ),
+
+  'sim-torquework62-header': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <Var>W</Var> <Op>=</Op>{' '}
+        <BigInt
+          sub={
+            <>
+              <Var>θ</Var><Sub>1</Sub>
+            </>
+          }
+          sup={
+            <>
+              <Var>θ</Var><Sub>2</Sub>
+            </>
+          }
+        />
+        <Var>τ</Var> <Var>d</Var><Var>θ</Var>
+      </span>
+    </span>
+  ),
+
   // Simulation 8.2: Conservation of Electric Charge & Process of Charging
   'sim-charging82': (
     <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
@@ -2243,6 +2290,9 @@ function parseSimpleMathStringToJSX(text: string): React.ReactNode {
   }
   if (text.includes('K_rot = ½Iω²') && text.includes('K_tot')) {
     return AP_MATH_FORMULAS['sim-rotke61'];
+  }
+  if (text.includes('∫ τ dθ') || (text.includes('W =') && text.includes('ΔK_rot'))) {
+    return AP_MATH_FORMULAS['sim-torquework62'];
   }
   if (text.includes('L = I ω') && text.includes('K_rot')) {
     return AP_MATH_FORMULAS['unit-6'];

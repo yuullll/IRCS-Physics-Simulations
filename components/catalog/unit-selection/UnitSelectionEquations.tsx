@@ -830,6 +830,31 @@ export const UnitSubtopicEquation: React.FC<{
         </div>
       );
 
+    case 'sub-6-2':
+      return (
+        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-slate-100 leading-tight">
+          <div className="whitespace-nowrap inline-flex items-center">
+            <Var>W</Var> <TightOp>=</TightOp>{' '}
+            <BigInt
+              sub={
+                <>
+                  <Var>θ</Var><Sub>1</Sub>
+                </>
+              }
+              sup={
+                <>
+                  <Var>θ</Var><Sub>2</Sub>
+                </>
+              }
+            />
+            <Var>τ</Var> <Var>d</Var><Var>θ</Var>
+          </div>
+          <div className={`text-[0.76rem] ${secondaryTone} whitespace-nowrap`}>
+            <Var>W</Var><Sub>net</Sub> <TightOp>=</TightOp> <Var>Δ</Var><Var>K</Var><Sub>rot</Sub> <TightOp>=</TightOp> <Var>τ</Var><Var>Δ</Var><Var>θ</Var>
+          </div>
+        </div>
+      );
+
     // ── Unit 8: Electric Charges, Fields, and Gauss's Law ───────────────
     case 'sub-8-1':
       return (

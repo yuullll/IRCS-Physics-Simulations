@@ -30,7 +30,7 @@ export interface PhysicsModelSlot {
   equation: string;
   description: string;
   status: 'live' | 'blank';
-  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'rotke61' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113' | 'power114' | 'compound115' | 'loop116' | 'junction117' | 'rc118';
+  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'rotke61' | 'torquework62' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113' | 'power114' | 'compound115' | 'loop116' | 'junction117' | 'rc118';
   accentColor: 'cyan' | 'amber' | 'emerald' | 'rose' | 'sky';
   metrics: string[];
 }
@@ -56,7 +56,7 @@ export interface PhysicsUnitModule {
 }
 
 export const LIVE_SIMULATION_SLOTS: Record<
-  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'rotke61' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113' | 'power114' | 'compound115' | 'loop116' | 'junction117' | 'rc118',
+  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'rotke61' | 'torquework62' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113' | 'power114' | 'compound115' | 'loop116' | 'junction117' | 'rc118',
   PhysicsModelSlot
 > = {
   vectors: {
@@ -523,6 +523,21 @@ export const LIVE_SIMULATION_SLOTS: Record<
     simulationMode: 'rotke61',
     accentColor: 'emerald',
     metrics: ['Stationary-CM Mass Elements', 'Fixed-Axis ½Iω² ≡ ½mv²', 'Rolling Energy Split & Scalar Sum'],
+  },
+  torquework62: {
+    id: 'mech-torquework-6-2',
+    course: 'mechanics',
+    code: '6.2',
+    title: 'Torque and Work',
+    subtitle: 'Energy Transfer W = τΔθ · Variable ∫τ dθ Integral · Collection of Torques · Signed Area Graph Lab',
+    unit: 'Unit 6 · Energy and Momentum of Rotating Systems (6.2 Torque and Work)',
+    equation: 'W = ∫ τ dθ · W_net = ΔK_rot',
+    description:
+      'Interactive 2D/3D workbench for AP Physics C Topic 6.2: explore how torque transfers energy into or out of a rigid system over an angular displacement, evaluate variable-torque integrals W = ∫ τ dθ with live Riemann sums, compare net work from a collection of torques, and interpret signed areas under τ(θ) curves.',
+    status: 'live',
+    simulationMode: 'torquework62',
+    accentColor: 'emerald',
+    metrics: ['Energy Transfer (+W / −W / Δθ=0)', 'Variable ∫τ dθ & Riemann Sums', 'Collection ΣWᵢ & Signed Area Lab'],
   },
   coulomb: {
     id: 'model-coulomb-force',
@@ -1119,7 +1134,12 @@ export const MECHANICS_UNITS: PhysicsUnitModule[] = [
         title: '6.1 Rotational Kinetic Energy',
         simulation: LIVE_SIMULATION_SLOTS.rotke61,
       },
-      { id: 'sub-6-2', code: '6.2', title: 'Under Development' },
+      {
+        id: 'sub-6-2',
+        code: '6.2',
+        title: '6.2 Torque and Work',
+        simulation: LIVE_SIMULATION_SLOTS.torquework62,
+      },
       { id: 'sub-6-3', code: '6.3', title: 'Under Development' },
       { id: 'sub-6-4', code: '6.4', title: 'Under Development' },
     ],
@@ -1398,6 +1418,7 @@ export const PHYSICS_MODEL_SLOTS: PhysicsModelSlot[] = [
   LIVE_SIMULATION_SLOTS.roteq55,
   LIVE_SIMULATION_SLOTS.rotdyn56,
   LIVE_SIMULATION_SLOTS.rotke61,
+  LIVE_SIMULATION_SLOTS.torquework62,
   LIVE_SIMULATION_SLOTS.field,
   LIVE_SIMULATION_SLOTS.circuit,
   LIVE_SIMULATION_SLOTS.coulomb,

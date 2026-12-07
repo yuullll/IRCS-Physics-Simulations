@@ -1012,6 +1012,63 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
           </>
         )}
 
+        {/* 6.2 Torque and Work */}
+        {subtopicId === 'sub-6-2' && (
+          <>
+            <g style={layerStyle(-2, -1.4)}>
+              {/* Subtle reference axes for τ(θ) signed area graph on right */}
+              <line x1="72" y1="22" x2="72" y2="70" stroke={muted} strokeWidth="1" />
+              <line x1="69" y1="52" x2="122" y2="52" stroke={muted} strokeWidth="1" />
+              {/* Swept angle sector on left rotor */}
+              <path
+                d="M 38 46 L 56 46 A 18 18 0 0 0 47 30 Z"
+                fill="rgba(52, 211, 153, 0.22)"
+                stroke="rgba(52, 211, 153, 0.55)"
+                strokeWidth="1"
+              />
+            </g>
+            <g style={layerStyle(3.2, 2.4)}>
+              {/* Rotating flywheel on left */}
+              <circle cx="38" cy="46" r="18" fill={blockFill} stroke={primary} strokeWidth="1.7" />
+              <circle cx="38" cy="46" r="11" fill="none" stroke="rgba(52, 211, 153, 0.4)" strokeWidth="1" strokeDasharray="2.5 2" />
+              <line x1="38" y1="46" x2="56" y2="46" stroke={secondary} strokeWidth="1.2" />
+              <line x1="38" y1="46" x2="47" y2="30" stroke="#34d399" strokeWidth="1.4" />
+              <circle cx="38" cy="46" r="3.1" fill="#064e3b" stroke="#6ee7b7" strokeWidth="1.3" />
+              {/* Shaded positive and negative area under τ(θ) curve */}
+              <path
+                d="M 72 52 L 72 34 Q 88 26 101 52 Z"
+                fill="rgba(52, 211, 153, 0.34)"
+                stroke="#34d399"
+                strokeWidth="1.4"
+              />
+              <path
+                d="M 101 52 Q 110 66 119 60 L 119 52 Z"
+                fill="rgba(251, 113, 133, 0.32)"
+                stroke="#fb7185"
+                strokeWidth="1.3"
+              />
+            </g>
+            <g style={layerStyle(6.4, 4.6)}>
+              {/* Curved applied torque arc τ */}
+              <path
+                d="M 55 36 A 21 21 0 0 0 42 25"
+                fill="none"
+                stroke="#fbbf24"
+                strokeWidth="1.9"
+                strokeLinecap="round"
+                markerEnd={`url(#${arrowPrimary})`}
+              />
+              <text x="53" y="25" fill="#fde68a" fontSize="8" fontFamily="serif" fontStyle="italic">τ</text>
+              <text x="45" y="42" fill="#6ee7b7" fontSize="7" fontFamily="serif" fontStyle="italic">Δθ</text>
+              <text x="66" y="19" fill="#a7f3d0" fontSize="7.4" fontFamily="serif" fontStyle="italic">τ(θ)</text>
+              <text x="118" y="49" fill="#94a3b8" fontSize="7" fontFamily="serif" fontStyle="italic">θ</text>
+              <text x="77" y="46" fill="#6ee7b7" fontSize="6.8" fontFamily="serif">+W</text>
+              <text x="103" y="61" fill="#fda4af" fontSize="6.4" fontFamily="serif">−W</text>
+              <text x="15" y="83" fill="#a7f3d0" fontSize="7.2" fontFamily="serif">W = ∫ τ dθ</text>
+            </g>
+          </>
+        )}
+
         {/* 8.1 Electric Charge & Coulomb Force */}
         {subtopicId === 'sub-8-1' && (
           <>
