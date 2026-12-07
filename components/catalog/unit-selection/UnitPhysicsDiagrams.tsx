@@ -1125,6 +1125,38 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
           </>
         )}
 
+        {/* 6.4 Conservation of Angular Momentum */}
+        {subtopicId === 'sub-6-4' && (
+          <>
+            <g style={layerStyle(-2, -1.4)}>
+              {/* Vertical spin axis & system boundary dashed ring on left */}
+              <line x1="39" y1="16" x2="39" y2="74" stroke={muted} strokeWidth="1.2" strokeDasharray="2.5 2" />
+              <ellipse cx="39" cy="48" rx="26" ry="11" fill="none" stroke="#34d399" strokeOpacity="0.45" strokeWidth="1.2" strokeDasharray="3 2.5" />
+              {/* Qualitative graph axes on right */}
+              <line x1="76" y1="22" x2="76" y2="68" stroke={muted} strokeWidth="1.1" />
+              <line x1="76" y1="68" x2="118" y2="68" stroke={muted} strokeWidth="1.1" />
+            </g>
+            <g style={layerStyle(3.2, 2.4)}>
+              {/* Horizontal nonrigid rotor bar + inward-sliding golden weights */}
+              <line x1="17" y1="48" x2="61" y2="48" stroke="#94a3b8" strokeWidth="2.2" strokeLinecap="round" />
+              <circle cx="39" cy="48" r="5" fill="#065f46" stroke="#34d399" strokeWidth="1.5" />
+              <circle cx="24" cy="48" r="4.5" fill="#f59e0b" stroke="#fde68a" strokeWidth="1.2" />
+              <circle cx="54" cy="48" r="4.5" fill="#f59e0b" stroke="#fde68a" strokeWidth="1.2" />
+              {/* Flat constant L(t) line & rising ω(t) curve */}
+              <line x1="76" y1="36" x2="116" y2="36" stroke="#34d399" strokeWidth="2" />
+              <path d="M 76 58 Q 95 57, 116 26" fill="none" stroke="#38bdf8" strokeWidth="1.8" strokeLinecap="round" />
+            </g>
+            <g style={layerStyle(6.4, 4.6)}>
+              {/* Upward L vector along spin axis */}
+              <line x1="39" y1="40" x2="39" y2="21" stroke="#34d399" strokeWidth="1.9" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
+              <text x="45" y="25" fill="#6ee7b7" fontSize="7.5" fontFamily="serif" fontStyle="italic">L</text>
+              <text x="86" y="32" fill="#6ee7b7" fontSize="6.8" fontFamily="serif">L=const</text>
+              <text x="108" y="24" fill="#7dd3fc" fontSize="7.2" fontFamily="serif" fontStyle="italic">ω↑</text>
+              <text x="39" y="82" textAnchor="middle" fill="#a7f3d0" fontSize="7" fontFamily="serif">I₀ω₀ = I_fω_f</text>
+            </g>
+          </>
+        )}
+
         {/* 8.1 Electric Charge & Coulomb Force */}
         {subtopicId === 'sub-8-1' && (
           <>

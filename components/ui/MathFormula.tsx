@@ -1494,6 +1494,35 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
     </span>
   ),
 
+  // Simulation 6.4: Conservation of Angular Momentum
+  'sim-angcons64': (
+    <span className="inline-flex items-center flex-wrap gap-x-2 font-serif text-[1.05em]">
+      <span>
+        <BigSum /><Var>L</Var><Sub>i</Sub> <Op>=</Op> <BigSum /><Var>L</Var><Sub>f</Sub>
+      </span>
+      <span className="text-slate-500 font-sans">·</span>
+      <span>
+        <Var>I</Var><Sub>0</Sub><Var>ω</Var><Sub>0</Sub> <Op>=</Op> <Var>I</Var><Sub>f</Sub><Var>ω</Var><Sub>f</Sub>
+      </span>
+    </span>
+  ),
+
+  'sim-angcons64-header': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.02em]">
+      <span>
+        <BigSum /><Var>L</Var><Sub>i</Sub> <Op>=</Op> <BigSum /><Var>L</Var><Sub>f</Sub>
+      </span>
+      <span className="text-slate-500 font-sans">·</span>
+      <span>
+        <Var>I</Var><Sub>0</Sub><Var>ω</Var><Sub>0</Sub> <Op>=</Op> <Var>I</Var><Sub>f</Sub><Var>ω</Var><Sub>f</Sub>
+      </span>
+      <span className="text-slate-500 font-sans">·</span>
+      <span>
+        <Var>J</Var><Sub>2→1</Sub> <Op>=</Op> <Op>−</Op><Var>J</Var><Sub>1→2</Sub>
+      </span>
+    </span>
+  ),
+
   // Simulation 8.2: Conservation of Electric Charge & Process of Charging
   'sim-charging82': (
     <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
@@ -2347,6 +2376,9 @@ function parseSimpleMathStringToJSX(text: string): React.ReactNode {
   }
   if (text.includes('∫ τ dt') || (text.includes('ΔL =') && text.includes('r × p'))) {
     return AP_MATH_FORMULAS['sim-angmom63'];
+  }
+  if (text.includes('I₀ω₀ = I_fω_f') || text.includes('∑L_i = ∑L_f')) {
+    return AP_MATH_FORMULAS['sim-angcons64'];
   }
   if (text.includes('L = I ω') && text.includes('K_rot')) {
     return AP_MATH_FORMULAS['unit-6'];

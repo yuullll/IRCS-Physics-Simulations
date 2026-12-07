@@ -322,7 +322,7 @@ export const ALL_SUBTOPIC_DISPLAY: Record<string, Unit1SubtopicDisplay> = {
     diagramLabel: 'Rotating disk pulley driven by tangential force and hanging mass with an angular acceleration arc illustrating alpha equals net torque divided by rotational inertia',
   },
 
-  // Unit 6: Energy and Momentum of Rotating Systems (6.1 – 6.3)
+  // Unit 6: Energy and Momentum of Rotating Systems (6.1 – 6.4)
   'sub-6-1': {
     code: '6.1',
     title: 'Rotational Kinetic Energy',
@@ -343,6 +343,13 @@ export const ALL_SUBTOPIC_DISPLAY: Record<string, Unit1SubtopicDisplay> = {
     description:
       'Measure rigid-body and straight-line particle angular momentum across chosen axes, integrate torque-time graphs for angular impulse, and link net torque to angular momentum slope.',
     diagramLabel: 'Straight-line moving particle with position vector and perpendicular lever arm about a pivot beside a triangular torque-versus-time impulse area graph',
+  },
+  'sub-6-4': {
+    code: '6.4',
+    title: 'Conservation of Angular Momentum',
+    description:
+      'Spin nonrigid rotors with sliding weights, verify equal-and-opposite impulses during coaxial disk locks, analyze dart-rod collisions, and test how system boundaries govern angular momentum transfer.',
+    diagramLabel: 'Nonrigid spinning rotor pulling symmetric masses inward along a bar beside a constant angular momentum line and rising angular speed curve',
   },
 
   // Unit 8: Electric Charges, Fields, and Gauss's Law (8.1 – 8.6)
