@@ -1552,6 +1552,35 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
     </span>
   ),
 
+  // Simulation 6.6: Motion of Orbiting Satellites
+  'sim-orbits66': (
+    <span className="inline-flex items-center flex-wrap gap-x-2 font-serif text-[1.05em]">
+      <span>
+        <Var>U</Var><Sub>g</Sub> <Op>=</Op> <Op>−</Op><Frac num={<><Var>G</Var><Var>M</Var><Var>m</Var></>} den={<Var>r</Var>} />
+      </span>
+      <span className="text-slate-500 font-sans">·</span>
+      <span>
+        <Var>E</Var><Sub>tot</Sub> <Op>=</Op> <Op>−</Op><Frac num={<><Var>G</Var><Var>M</Var><Var>m</Var></>} den={<>2<Var>r</Var></>} />
+      </span>
+    </span>
+  ),
+
+  'sim-orbits66-header': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.0em]">
+      <span>
+        <Var>E</Var><Sub>tot</Sub> <Op>=</Op> <Op>−</Op><Frac num={<><Var>G</Var><Var>M</Var><Var>m</Var></>} den={<>2<Var>r</Var></>} />
+      </span>
+      <span className="text-slate-500 font-sans">·</span>
+      <span>
+        <Var>K</Var> <Op>=</Op> <Op>−</Op>½<Var>U</Var>
+      </span>
+      <span className="text-slate-500 font-sans">·</span>
+      <span>
+        <Var>v</Var><Sub>esc</Sub> <Op>=</Op> √(2<Var>G</Var><Var>M</Var>/<Var>r</Var>)
+      </span>
+    </span>
+  ),
+
   // Simulation 8.2: Conservation of Electric Charge & Process of Charging
   'sim-charging82': (
     <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
@@ -2411,6 +2440,9 @@ function parseSimpleMathStringToJSX(text: string): React.ReactNode {
   }
   if (text.includes('K_tot = K_trans + K_rot') || text.includes('v_cm = rω')) {
     return AP_MATH_FORMULAS['sim-rolling65'];
+  }
+  if (text.includes('v_esc = √(2GM/r)') || (text.includes('U_g = −GMm/r') && text.includes('E_tot'))) {
+    return AP_MATH_FORMULAS['sim-orbits66'];
   }
   if (text.includes('L = I ω') && text.includes('K_rot')) {
     return AP_MATH_FORMULAS['unit-6'];

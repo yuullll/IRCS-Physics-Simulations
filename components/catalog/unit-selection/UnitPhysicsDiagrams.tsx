@@ -1183,6 +1183,35 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
           </>
         )}
 
+        {/* 6.6 Motion of Orbiting Satellites */}
+        {subtopicId === 'sub-6-6' && (
+          <>
+            <g style={layerStyle(-2, -1.4)}>
+              {/* Elliptical orbit path & dashed parabolic escape branch */}
+              <ellipse cx="52" cy="46" rx="34" ry="20" fill="none" stroke="#34d399" strokeOpacity="0.65" strokeWidth="1.5" />
+              <path d="M 86 46 Q 94 22, 118 16" fill="none" stroke="#facc15" strokeWidth="1.4" strokeDasharray="3 2" />
+            </g>
+            <g style={layerStyle(3.2, 2.4)}>
+              {/* Central focal planet M */}
+              <circle cx="68" cy="46" r="10.5" fill={`url(#${glowId})`} />
+              <circle cx="68" cy="46" r="6.8" fill="#0284c7" stroke="#7dd3fc" strokeWidth="1.4" />
+              {/* Orbiting satellite at upper left */}
+              <circle cx="32" cy="30" r="3.4" fill="#f59e0b" stroke="#fef08a" strokeWidth="1.2" />
+              {/* Kepler swept sector shading */}
+              <path d="M 68 46 L 86 46 A 34 20 0 0 0 78 32 Z" fill="rgba(52, 211, 153, 0.25)" />
+            </g>
+            <g style={layerStyle(6.4, 4.6)}>
+              {/* Gravity F_g vector toward planet & velocity v tangent */}
+              <line x1="35" y1="31.5" x2="56" y2="41" stroke="#fb7185" strokeWidth="1.5" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
+              <line x1="32" y1="30" x2="18" y2="39" stroke="#38bdf8" strokeWidth="1.6" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
+              <text x="68" y="48.5" textAnchor="middle" fill="#e0f2fe" fontSize="6.8" fontFamily="serif" fontStyle="italic">M</text>
+              <text x="15" y="34" fill="#7dd3fc" fontSize="7" fontFamily="serif" fontStyle="italic">v</text>
+              <text x="108" y="27" fill="#fde047" fontSize="6.8" fontFamily="serif" fontStyle="italic">v_esc</text>
+              <text x="64" y="79" textAnchor="middle" fill="#a7f3d0" fontSize="7" fontFamily="serif">E = −GMm/(2r) · E = 0</text>
+            </g>
+          </>
+        )}
+
         {/* 8.1 Electric Charge & Coulomb Force */}
         {subtopicId === 'sub-8-1' && (
           <>

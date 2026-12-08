@@ -322,7 +322,7 @@ export const ALL_SUBTOPIC_DISPLAY: Record<string, Unit1SubtopicDisplay> = {
     diagramLabel: 'Rotating disk pulley driven by tangential force and hanging mass with an angular acceleration arc illustrating alpha equals net torque divided by rotational inertia',
   },
 
-  // Unit 6: Energy and Momentum of Rotating Systems (6.1 – 6.5)
+  // Unit 6: Energy and Momentum of Rotating Systems (6.1 – 6.6)
   'sub-6-1': {
     code: '6.1',
     title: 'Rotational Kinetic Energy',
@@ -357,6 +357,13 @@ export const ALL_SUBTOPIC_DISPLAY: Record<string, Unit1SubtopicDisplay> = {
     description:
       'Partition translational and rotational rolling energy, compare pure-rolling velocity superposition and incline races, track kinetic-friction slipping transitions, and determine mystery inertia factors from linearized ramp data.',
     diagramLabel: 'Rolling wheel on a horizontal track showing double center-of-mass speed at the top, zero speed at the bottom contact point, and a cycloid rim trajectory',
+  },
+  'sub-6-6': {
+    code: '6.6',
+    title: 'Motion of Orbiting Satellites',
+    description:
+      'Analyze circular orbital energy identities, sweep elliptical orbits conserving total energy and angular momentum, launch satellites at escape velocity, and execute Hohmann transfers between circular orbits.',
+    diagramLabel: 'Satellite orbiting a central planet on an elliptical trajectory with radial gravity arrow, tangential velocity arrow, and parabolic escape curve',
   },
 
   // Unit 8: Electric Charges, Fields, and Gauss's Law (8.1 – 8.6)
