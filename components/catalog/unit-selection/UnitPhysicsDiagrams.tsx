@@ -1212,6 +1212,47 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
           </>
         )}
 
+        {/* 7.1 Defining Simple Harmonic Motion (SHM) */}
+        {subtopicId === 'sub-7-1' && (
+          <>
+            <g style={layerStyle(-2, -1.4)}>
+              {/* Anchor wall & horizontal track */}
+              <rect x="10" y="34" width="5" height="28" rx="1" fill={blockFill} stroke={muted} strokeWidth="1.2" />
+              <line x1="14" y1="62" x2="92" y2="62" stroke={muted} strokeWidth="1.4" strokeLinecap="round" />
+              {/* Equilibrium dashed reference line x_eq = 0 */}
+              <line x1="48" y1="22" x2="48" y2="68" stroke={primary} strokeWidth="1.2" strokeDasharray="3 2.5" />
+              {/* Mini F_x vs Δx linear graph inset on right */}
+              <line x1="94" y1="42" x2="124" y2="42" stroke={muted} strokeWidth="0.9" />
+              <line x1="109" y1="25" x2="109" y2="59" stroke={muted} strokeWidth="0.9" />
+              <line x1="97" y1="29" x2="121" y2="55" stroke={primary} strokeWidth="1.6" strokeLinecap="round" />
+            </g>
+            <g style={layerStyle(3.2, 2.2)}>
+              {/* Stretched helical spring zig-zag from wall to displaced block */}
+              <path
+                d="M15 48 L21 48 L24 41 L29 55 L34 41 L39 55 L44 41 L49 55 L54 41 L59 55 L63 48 L67 48"
+                fill="none"
+                stroke={secondary}
+                strokeWidth="1.5"
+                strokeLinejoin="round"
+                strokeLinecap="round"
+              />
+              {/* Displaced mass block at +Δx */}
+              <rect x="67" y="38" width="18" height="20" rx="3" fill={blockFill} stroke={highlight} strokeWidth="1.6" />
+              <text x="76" y="51" textAnchor="middle" fill={highlight} fontSize="7.5" fontFamily="serif" fontStyle="italic">m</text>
+            </g>
+            <g style={layerStyle(6.4, 4.6)}>
+              {/* Displacement arrow +Δx (emerald, rightward from equilibrium) */}
+              <line x1="48" y1="27" x2="73" y2="27" stroke={primary} strokeWidth="1.7" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
+              {/* Opposing restoring force arrow F_x = -k Δx (rose, leftward) */}
+              <line x1="76" y1="17" x2="52" y2="17" stroke="#fb7185" strokeWidth="1.8" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
+              <text x="61" y="24.5" textAnchor="middle" fill={primary} fontSize="6.8" fontFamily="serif" fontStyle="italic">+Δx</text>
+              <text x="64" y="13.5" textAnchor="middle" fill="#fda4af" fontSize="7" fontFamily="serif" fontStyle="italic">F_x</text>
+              <text x="48" y="77" textAnchor="middle" fill={secondary} fontSize="6.8" fontFamily="serif" fontStyle="italic">x_eq (ΣF=0)</text>
+              <text x="109" y="69" textAnchor="middle" fill={highlight} fontSize="6.6" fontFamily="serif">F=−kΔx</text>
+            </g>
+          </>
+        )}
+
         {/* 8.1 Electric Charge & Coulomb Force */}
         {subtopicId === 'sub-8-1' && (
           <>

@@ -923,6 +923,21 @@ export const UnitSubtopicEquation: React.FC<{
         </div>
       );
 
+    // ── Unit 7: Oscillations ────────────────────────────────────────────
+    case 'sub-7-1':
+      return (
+        <div className="flex flex-col items-center gap-1 font-serif text-[0.92rem] text-slate-100 leading-tight">
+          <div className="whitespace-nowrap inline-flex items-center">
+            <Var>F</Var><Sub>x</Sub> <TightOp>=</TightOp> <TightOp>−</TightOp><Var>k</Var>Δ<Var>x</Var>
+          </div>
+          <div className={`text-[0.77rem] ${secondaryTone} whitespace-nowrap`}>
+            <BigSum /><Var>F</Var> <TightOp>=</TightOp> 0 at <Var>x</Var><Sub>eq</Sub>
+            <span className="font-sans text-emerald-400/70 mx-1">·</span>
+            <Var>F</Var><Sub>x</Sub> ∥ −Δ<Var>x</Var>
+          </div>
+        </div>
+      );
+
     // ── Unit 8: Electric Charges, Fields, and Gauss's Law ───────────────
     case 'sub-8-1':
       return (

@@ -366,6 +366,15 @@ export const ALL_SUBTOPIC_DISPLAY: Record<string, Unit1SubtopicDisplay> = {
     diagramLabel: 'Satellite orbiting a central planet on an elliptical trajectory with radial gravity arrow, tangential velocity arrow, and parabolic escape curve',
   },
 
+  // Unit 7: Oscillations (7.1)
+  'sub-7-1': {
+    code: '7.1',
+    title: 'Defining Simple Harmonic Motion (SHM)',
+    description:
+      'Contrast linear restoring forces with non-SHM periodic motion, track shifted net-force-zero equilibria, inspect opposite displacement-force vectors, and test physical oscillators.',
+    diagramLabel: 'Horizontal helical spring and block displaced from its equilibrium line with opposing displacement and restoring force vectors beside a linear force-displacement graph',
+  },
+
   // Unit 8: Electric Charges, Fields, and Gauss's Law (8.1 – 8.6)
   'sub-8-1': {
     code: '8.1',

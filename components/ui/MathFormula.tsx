@@ -1581,6 +1581,31 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
     </span>
   ),
 
+  // Simulation 7.1: Defining Simple Harmonic Motion (SHM)
+  'sim-shm71': (
+    <span className="inline-flex items-center flex-wrap gap-x-2 font-serif text-[1.05em]">
+      <span>
+        <Var>F</Var><Sub>x</Sub> <Op>=</Op> <Op>−</Op><Var>k</Var>Δ<Var>x</Var>
+      </span>
+      <span className="text-slate-500 font-sans">·</span>
+      <span>
+        <BigSum /><Var>F</Var> <Op>=</Op> 0 at <Var>x</Var><Sub>eq</Sub>
+      </span>
+    </span>
+  ),
+
+  'sim-shm71-header': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.02em]">
+      <span>
+        <Var>F</Var><Sub>x</Sub> <Op>=</Op> <Op>−</Op><Var>k</Var>Δ<Var>x</Var>
+      </span>
+      <span className="text-slate-500 font-sans">·</span>
+      <span>
+        <BigSum /><Var>F</Var><Sub>eq</Sub> <Op>=</Op> 0
+      </span>
+    </span>
+  ),
+
   // Simulation 8.2: Conservation of Electric Charge & Process of Charging
   'sim-charging82': (
     <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
@@ -2443,6 +2468,9 @@ function parseSimpleMathStringToJSX(text: string): React.ReactNode {
   }
   if (text.includes('v_esc = √(2GM/r)') || (text.includes('U_g = −GMm/r') && text.includes('E_tot'))) {
     return AP_MATH_FORMULAS['sim-orbits66'];
+  }
+  if (text.includes('F_x = −k Δx') || (text.includes('ΣF = 0') && text.includes('x_eq'))) {
+    return AP_MATH_FORMULAS['sim-shm71'];
   }
   if (text.includes('L = I ω') && text.includes('K_rot')) {
     return AP_MATH_FORMULAS['unit-6'];
