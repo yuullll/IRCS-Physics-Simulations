@@ -366,7 +366,7 @@ export const ALL_SUBTOPIC_DISPLAY: Record<string, Unit1SubtopicDisplay> = {
     diagramLabel: 'Satellite orbiting a central planet on an elliptical trajectory with radial gravity arrow, tangential velocity arrow, and parabolic escape curve',
   },
 
-  // Unit 7: Oscillations (7.1 – 7.2)
+  // Unit 7: Oscillations (7.1 – 7.3)
   'sub-7-1': {
     code: '7.1',
     title: 'Defining Simple Harmonic Motion (SHM)',
@@ -380,6 +380,13 @@ export const ALL_SUBTOPIC_DISPLAY: Record<string, Unit1SubtopicDisplay> = {
     description:
       'Relate angular frequency to period and frequency via reference circles, tune spring-mass and simple-pendulum periods across planets, verify amplitude and bob-mass invariance, and derive scaling laws.',
     diagramLabel: 'Synchronized ideal spring-mass oscillator and small-angle simple pendulum paired with a one-period sinusoidal cycle bracket',
+  },
+  'sub-7-3': {
+    code: '7.3',
+    title: 'Representing and Analyzing SHM',
+    description:
+      'Inspect extrema and zeros across synchronized position, velocity, and acceleration waves, verify the differential equation slope and phase ellipse, test amplitude invariance, and trigger sinusoidal resonance.',
+    diagramLabel: 'Stacked sinusoidal position, velocity, and acceleration curves aligned at quarter-period landmarks beside a resonance amplitude peak curve',
   },
 
   // Unit 8: Electric Charges, Fields, and Gauss's Law (8.1 – 8.6)

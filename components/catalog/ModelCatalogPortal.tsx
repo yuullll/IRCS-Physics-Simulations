@@ -30,7 +30,7 @@ export interface PhysicsModelSlot {
   equation: string;
   description: string;
   status: 'live' | 'blank';
-  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'rotke61' | 'torquework62' | 'angmom63' | 'angcons64' | 'rolling65' | 'orbits66' | 'shm71' | 'shm72' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113' | 'power114' | 'compound115' | 'loop116' | 'junction117' | 'rc118';
+  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'rotke61' | 'torquework62' | 'angmom63' | 'angcons64' | 'rolling65' | 'orbits66' | 'shm71' | 'shm72' | 'shm73' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113' | 'power114' | 'compound115' | 'loop116' | 'junction117' | 'rc118';
   accentColor: 'cyan' | 'amber' | 'emerald' | 'rose' | 'sky';
   metrics: string[];
 }
@@ -56,7 +56,7 @@ export interface PhysicsUnitModule {
 }
 
 export const LIVE_SIMULATION_SLOTS: Record<
-  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'rotke61' | 'torquework62' | 'angmom63' | 'angcons64' | 'rolling65' | 'orbits66' | 'shm71' | 'shm72' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113' | 'power114' | 'compound115' | 'loop116' | 'junction117' | 'rc118',
+  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'rotke61' | 'torquework62' | 'angmom63' | 'angcons64' | 'rolling65' | 'orbits66' | 'shm71' | 'shm72' | 'shm73' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113' | 'power114' | 'compound115' | 'loop116' | 'junction117' | 'rc118',
   PhysicsModelSlot
 > = {
   vectors: {
@@ -628,6 +628,21 @@ export const LIVE_SIMULATION_SLOTS: Record<
     simulationMode: 'shm72',
     accentColor: 'emerald',
     metrics: ['Reference Circle T = 2π/ω = 1/f', 'Spring T_s = 2π√(m/k) & Scaling', 'Pendulum T_p = 2π√(l/g) & Planets'],
+  },
+  shm73: {
+    id: 'mech-shm-7-3',
+    course: 'mechanics',
+    code: '7.3',
+    title: 'Representing and Analyzing SHM',
+    subtitle: 'x, v, a Extrema & Zeros · ODE d²x/dt² = −ω²x · Amplitude Invariance · Sinusoidal Resonance',
+    unit: 'Unit 7 · Oscillations (7.3 Representing and Analyzing SHM)',
+    equation: 'x = A cos(ωt + φ) · a = −ω²x · v_max = Aω · a_max = Aω²',
+    description:
+      'Interactive 2D/3D workbench for AP Physics C Topic 7.3: inspect synchronized x(t), v(t), and a(t) extrema and zeros across cycle landmarks, verify the second-order SHM differential equation d²x/dt² = −ω²x and phase-space ellipse, compare twin oscillators to confirm period invariance under amplitude changes, and drive sinusoidal resonance near f_0.',
+    status: 'live',
+    simulationMode: 'shm73',
+    accentColor: 'emerald',
+    metrics: ['x(t), v(t), a(t) Extrema & Zeros', 'ODE d²x/dt² = −ω²x & Phase Ellipse', 'Amplitude Invariance & Resonance'],
   },
   coulomb: {
     id: 'model-coulomb-force',
@@ -1279,7 +1294,12 @@ export const MECHANICS_UNITS: PhysicsUnitModule[] = [
         title: '7.2 Frequency and Period of SHM',
         simulation: LIVE_SIMULATION_SLOTS.shm72,
       },
-      { id: 'sub-7-3', code: '7.3', title: 'Under Development' },
+      {
+        id: 'sub-7-3',
+        code: '7.3',
+        title: '7.3 Representing and Analyzing SHM',
+        simulation: LIVE_SIMULATION_SLOTS.shm73,
+      },
       { id: 'sub-7-4', code: '7.4', title: 'Under Development' },
     ],
   },
@@ -1547,6 +1567,7 @@ export const PHYSICS_MODEL_SLOTS: PhysicsModelSlot[] = [
   LIVE_SIMULATION_SLOTS.orbits66,
   LIVE_SIMULATION_SLOTS.shm71,
   LIVE_SIMULATION_SLOTS.shm72,
+  LIVE_SIMULATION_SLOTS.shm73,
   LIVE_SIMULATION_SLOTS.field,
   LIVE_SIMULATION_SLOTS.circuit,
   LIVE_SIMULATION_SLOTS.coulomb,

@@ -1641,6 +1641,47 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
     </span>
   ),
 
+  // Simulation 7.3: Representing and Analyzing SHM
+  'sim-shm73': (
+    <span className="inline-flex items-center flex-wrap gap-x-2 font-serif text-[1.02em]">
+      <span>
+        <Var>x</Var> <Op>=</Op> <Var>A</Var>cos(<Var>ω</Var><Var>t</Var> <Op>+</Op> <Var>φ</Var>)
+      </span>
+      <span className="text-slate-500 font-sans">·</span>
+      <span>
+        <Var>a</Var> <Op>=</Op> <Op>−</Op><Var>ω</Var><Sup>2</Sup><Var>x</Var>
+      </span>
+      <span className="text-slate-500 font-sans">·</span>
+      <span>
+        <Var>v</Var><Sub>max</Sub> <Op>=</Op> <Var>A</Var><Var>ω</Var>
+      </span>
+      <span className="text-slate-500 font-sans">·</span>
+      <span>
+        <Var>a</Var><Sub>max</Sub> <Op>=</Op> <Var>A</Var><Var>ω</Var><Sup>2</Sup>
+      </span>
+    </span>
+  ),
+
+  'sim-shm73-header': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[0.98em]">
+      <span>
+        <Var>x</Var> <Op>=</Op> <Var>A</Var>cos(<Var>ω</Var><Var>t</Var> <Op>+</Op> <Var>φ</Var>)
+      </span>
+      <span className="text-slate-500 font-sans">·</span>
+      <span>
+        <Var>a</Var> <Op>=</Op> <Op>−</Op><Var>ω</Var><Sup>2</Sup><Var>x</Var>
+      </span>
+      <span className="text-slate-500 font-sans">·</span>
+      <span>
+        <Var>v</Var><Sub>max</Sub> <Op>=</Op> <Var>A</Var><Var>ω</Var>
+      </span>
+      <span className="text-slate-500 font-sans">·</span>
+      <span>
+        <Var>a</Var><Sub>max</Sub> <Op>=</Op> <Var>A</Var><Var>ω</Var><Sup>2</Sup>
+      </span>
+    </span>
+  ),
+
   // Simulation 8.2: Conservation of Electric Charge & Process of Charging
   'sim-charging82': (
     <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
@@ -2512,6 +2553,12 @@ function parseSimpleMathStringToJSX(text: string): React.ReactNode {
     (text.includes('T_s = 2π√(m/k)') && text.includes('T_p = 2π√(l/g)'))
   ) {
     return AP_MATH_FORMULAS['sim-shm72'];
+  }
+  if (
+    text.includes('x = A cos(ωt + φ)') ||
+    (text.includes('v_max = Aω') && text.includes('a_max = Aω²'))
+  ) {
+    return AP_MATH_FORMULAS['sim-shm73'];
   }
   if (text.includes('L = I ω') && text.includes('K_rot')) {
     return AP_MATH_FORMULAS['unit-6'];

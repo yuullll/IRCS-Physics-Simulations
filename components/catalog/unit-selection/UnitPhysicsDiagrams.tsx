@@ -1313,6 +1313,71 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
           </>
         )}
 
+        {/* 7.3 Representing and Analyzing SHM */}
+        {subtopicId === 'sub-7-3' && (
+          <>
+            <g style={layerStyle(-2, -1.4)}>
+              {/* Horizontal zero axes for x(t), v(t), a(t) on left */}
+              <line x1="12" y1="24" x2="78" y2="24" stroke={muted} strokeWidth="0.8" />
+              <line x1="12" y1="46" x2="78" y2="46" stroke={muted} strokeWidth="0.8" />
+              <line x1="12" y1="68" x2="78" y2="68" stroke={muted} strokeWidth="0.8" />
+              {/* Vertical T/4 landmark alignment line */}
+              <line x1="30" y1="12" x2="30" y2="78" stroke={primary} strokeWidth="0.9" strokeDasharray="2.5 2.5" opacity="0.7" />
+              {/* Resonance curve inset axes on right */}
+              <line x1="86" y1="68" x2="122" y2="68" stroke={muted} strokeWidth="1" />
+              <line x1="88" y1="22" x2="88" y2="70" stroke={muted} strokeWidth="1" />
+              <line x1="104" y1="24" x2="104" y2="68" stroke="#f59e0b" strokeWidth="0.9" strokeDasharray="2 2" />
+            </g>
+            <g style={layerStyle(3.2, 2.2)}>
+              {/* x(t) = A cos(wt) emerald wave */}
+              <path
+                d="M14 15 C20 15 24 24 30 24 C36 24 40 33 46 33 C52 33 56 24 62 24 C68 24 72 15 76 15"
+                fill="none"
+                stroke={primary}
+                strokeWidth="1.5"
+                strokeLinecap="round"
+              />
+              {/* v(t) = -Aw sin(wt) sky wave */}
+              <path
+                d="M14 46 C20 46 24 55 30 55 C36 55 40 46 46 46 C52 46 56 37 62 37 C68 37 72 46 76 46"
+                fill="none"
+                stroke="#38bdf8"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+              />
+              {/* a(t) = -Aw^2 cos(wt) rose wave */}
+              <path
+                d="M14 77 C20 77 24 68 30 68 C36 68 40 59 46 59 C52 59 56 68 62 68 C68 68 72 77 76 77"
+                fill="none"
+                stroke="#fb7185"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+              />
+              {/* Resonance peak curve on right */}
+              <path
+                d="M89 60 Q97 58 101 44 Q104 24 107 44 Q111 60 120 65"
+                fill="none"
+                stroke="#fbbf24"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+              />
+            </g>
+            <g style={layerStyle(6.4, 4.6)}>
+              {/* Aligned T/4 landmark dots: x=0, v=-v_max, a=0 */}
+              <circle cx="30" cy="24" r="2.2" fill={primary} />
+              <circle cx="30" cy="55" r="2.2" fill="#38bdf8" />
+              <circle cx="30" cy="68" r="2.2" fill="#fb7185" />
+              {/* Resonance peak dot */}
+              <circle cx="104" cy="29" r="2.5" fill="#fbbf24" />
+              <text x="8" y="26" textAnchor="end" fill={primary} fontSize="6.6" fontFamily="serif" fontStyle="italic">x</text>
+              <text x="8" y="48" textAnchor="end" fill="#38bdf8" fontSize="6.6" fontFamily="serif" fontStyle="italic">v</text>
+              <text x="8" y="70" textAnchor="end" fill="#fb7185" fontSize="6.6" fontFamily="serif" fontStyle="italic">a</text>
+              <text x="104" y="79" textAnchor="middle" fill="#fcd34d" fontSize="6.4" fontFamily="serif">f_d = f₀</text>
+              <text x="45" y="85" textAnchor="middle" fill={highlight} fontSize="6.5" fontFamily="serif">a = −ω²x</text>
+            </g>
+          </>
+        )}
+
         {/* 8.1 Electric Charge & Coulomb Force */}
         {subtopicId === 'sub-8-1' && (
           <>
