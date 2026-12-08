@@ -1253,6 +1253,66 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
           </>
         )}
 
+        {/* 7.2 Frequency and Period of SHM */}
+        {subtopicId === 'sub-7-2' && (
+          <>
+            <g style={layerStyle(-2, -1.4)}>
+              {/* Left horizontal spring anchor & track */}
+              <rect x="10" y="20" width="4.5" height="22" rx="1" fill={blockFill} stroke={muted} strokeWidth="1.2" />
+              <line x1="14" y1="42" x2="62" y2="42" stroke={muted} strokeWidth="1.2" strokeLinecap="round" />
+              {/* Right pendulum pivot beam & vertical plumb */}
+              <line x1="74" y1="14" x2="118" y2="14" stroke={muted} strokeWidth="1.6" strokeLinecap="round" />
+              <line x1="96" y1="14" x2="96" y2="54" stroke={primary} strokeWidth="1" strokeDasharray="2.5 2.5" />
+              {/* Lower sinusoidal period wave baseline */}
+              <line x1="14" y1="67" x2="118" y2="67" stroke={muted} strokeWidth="0.9" />
+            </g>
+            <g style={layerStyle(3.2, 2.2)}>
+              {/* Spring-mass oscillator on left */}
+              <path
+                d="M14.5 31 L19 31 L22 25 L26 37 L30 25 L34 37 L38 25 L41 31 L44 31"
+                fill="none"
+                stroke={secondary}
+                strokeWidth="1.4"
+                strokeLinejoin="round"
+                strokeLinecap="round"
+              />
+              <rect x="44" y="23" width="14" height="16" rx="2.5" fill={blockFill} stroke={highlight} strokeWidth="1.5" />
+              <text x="51" y="33.5" textAnchor="middle" fill={highlight} fontSize="6.8" fontFamily="serif" fontStyle="italic">m</text>
+
+              {/* Simple pendulum displaced by small angle on right */}
+              <path
+                d="M84 48 A 34 34 0 0 0 108 48"
+                fill="none"
+                stroke={primary}
+                strokeWidth="1"
+                strokeDasharray="2 2"
+                opacity="0.7"
+              />
+              <line x1="96" y1="14" x2="108" y2="47" stroke={secondary} strokeWidth="1.4" strokeLinecap="round" />
+              <circle cx="108" cy="47" r="5.5" fill={blockFill} stroke={primary} strokeWidth="1.5" />
+
+              {/* One-period sinusoidal wave across bottom */}
+              <path
+                d="M16 67 Q28 53 40 67 T64 67 T88 67 T112 67"
+                fill="none"
+                stroke={primary}
+                strokeWidth="1.6"
+                strokeLinecap="round"
+              />
+            </g>
+            <g style={layerStyle(6.4, 4.6)}>
+              {/* Period T bracket over one full wave cycle */}
+              <line x1="16" y1="77" x2="64" y2="77" stroke={highlight} strokeWidth="1.3" />
+              <line x1="16" y1="74" x2="16" y2="80" stroke={highlight} strokeWidth="1.3" />
+              <line x1="64" y1="74" x2="64" y2="80" stroke={highlight} strokeWidth="1.3" />
+              <text x="40" y="84.5" textAnchor="middle" fill={highlight} fontSize="6.8" fontFamily="serif" fontStyle="italic">T = 2π/ω = 1/f</text>
+              <text x="36" y="16" textAnchor="middle" fill={secondary} fontSize="6.5" fontFamily="serif" fontStyle="italic">k</text>
+              <text x="109" y="30" fill={secondary} fontSize="6.8" fontFamily="serif" fontStyle="italic">l</text>
+              <text x="96" y="84.5" textAnchor="middle" fill={primary} fontSize="6.5" fontFamily="serif">T_s · T_p</text>
+            </g>
+          </>
+        )}
+
         {/* 8.1 Electric Charge & Coulomb Force */}
         {subtopicId === 'sub-8-1' && (
           <>

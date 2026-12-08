@@ -1606,6 +1606,41 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
     </span>
   ),
 
+  // Simulation 7.2: Frequency and Period of SHM
+  'sim-shm72': (
+    <span className="inline-flex items-center flex-wrap gap-x-2 font-serif text-[1.02em]">
+      <span className="inline-flex items-center">
+        <Var>T</Var> <Op>=</Op> <Frac num="2π" den={<Var>ω</Var>} /> <Op>=</Op>{' '}
+        <Frac num="1" den={<Var>f</Var>} />
+      </span>
+      <span className="text-slate-500 font-sans">·</span>
+      <span>
+        <Var>T</Var><Sub>s</Sub> <Op>=</Op> 2π√(<Var>m</Var>/<Var>k</Var>)
+      </span>
+      <span className="text-slate-500 font-sans">·</span>
+      <span>
+        <Var>T</Var><Sub>p</Sub> <Op>=</Op> 2π√(<Var>l</Var>/<Var>g</Var>)
+      </span>
+    </span>
+  ),
+
+  'sim-shm72-header': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[0.98em]">
+      <span className="inline-flex items-center">
+        <Var>T</Var> <Op>=</Op> <Frac num="2π" den={<Var>ω</Var>} /> <Op>=</Op>{' '}
+        <Frac num="1" den={<Var>f</Var>} />
+      </span>
+      <span className="text-slate-500 font-sans">·</span>
+      <span>
+        <Var>T</Var><Sub>s</Sub> <Op>=</Op> 2π√(<Var>m</Var>/<Var>k</Var>)
+      </span>
+      <span className="text-slate-500 font-sans">·</span>
+      <span>
+        <Var>T</Var><Sub>p</Sub> <Op>=</Op> 2π√(<Var>l</Var>/<Var>g</Var>)
+      </span>
+    </span>
+  ),
+
   // Simulation 8.2: Conservation of Electric Charge & Process of Charging
   'sim-charging82': (
     <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
@@ -2471,6 +2506,12 @@ function parseSimpleMathStringToJSX(text: string): React.ReactNode {
   }
   if (text.includes('F_x = −k Δx') || (text.includes('ΣF = 0') && text.includes('x_eq'))) {
     return AP_MATH_FORMULAS['sim-shm71'];
+  }
+  if (
+    text.includes('T = 2π/ω = 1/f') ||
+    (text.includes('T_s = 2π√(m/k)') && text.includes('T_p = 2π√(l/g)'))
+  ) {
+    return AP_MATH_FORMULAS['sim-shm72'];
   }
   if (text.includes('L = I ω') && text.includes('K_rot')) {
     return AP_MATH_FORMULAS['unit-6'];
