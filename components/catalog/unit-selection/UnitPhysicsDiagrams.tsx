@@ -1429,6 +1429,48 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
           </>
         )}
 
+        {/* 7.5 Simple and Physical Pendulums */}
+        {subtopicId === 'sub-7-5' && (
+          <>
+            <g style={layerStyle(-2, -1.4)}>
+              {/* Overhead support bar */}
+              <line x1="16" y1="14" x2="116" y2="14" stroke={muted} strokeWidth="2.2" strokeLinecap="round" />
+              {/* Vertical equilibrium plumb lines */}
+              <line x1="40" y1="14" x2="40" y2="74" stroke={muted} strokeWidth="1" strokeDasharray="3 2.5" />
+              {/* Torsion suspension wire on right */}
+              <line x1="94" y1="14" x2="94" y2="50" stroke={secondary} strokeWidth="1.4" />
+            </g>
+            <g style={layerStyle(3.2, 2.2)}>
+              {/* Pivoted rigid physical rod tilted by θ on left */}
+              <path
+                d="M36 16 L44 16 L60 66 L52 68 Z"
+                fill={blockFill}
+                stroke={primary}
+                strokeWidth="1.5"
+                strokeLinejoin="round"
+              />
+              {/* Angle arc θ */}
+              <path d="M40 32 A18 18 0 0 0 46.5 31" fill="none" stroke={secondary} strokeWidth="1.2" />
+              {/* Horizontal torsion disk on right */}
+              <ellipse cx="94" cy="54" rx="22" ry="7.5" fill={blockFill} stroke={primary} strokeWidth="1.6" />
+              <line x1="94" y1="54" x2="112" y2="57.5" stroke="#fde047" strokeWidth="1.5" strokeLinecap="round" />
+              {/* Curved torsion oscillation arrow */}
+              <path d="M78 65 Q94 72 110 65" fill="none" stroke="#38bdf8" strokeWidth="1.35" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
+            </g>
+            <g style={layerStyle(6.4, 4.6)}>
+              {/* Pivot pin & CM marker + mg gravity vector */}
+              <circle cx="40" cy="17" r="2.7" fill={highlight} />
+              <circle cx="49" cy="44" r="3" fill="#f59e0b" />
+              <line x1="49" y1="47" x2="49" y2="66" stroke="#fbbf24" strokeWidth="1.6" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
+              <text x="53.5" y="45" fill="#fcd34d" fontSize="6.4" fontFamily="serif">CM</text>
+              <text x="53.5" y="65" fill="#fbbf24" fontSize="6.4" fontFamily="serif" fontStyle="italic">mg</text>
+              <text x="45.5" y="29" fill={secondary} fontSize="6.8" fontFamily="serif" fontStyle="italic">θ</text>
+              <text x="94" y="80" textAnchor="middle" fill={highlight} fontSize="6.5" fontFamily="serif">Iα = −kΔθ</text>
+              <text x="38" y="82" textAnchor="middle" fill={primary} fontSize="6.3" fontFamily="serif">T = 2π√(I/mgd)</text>
+            </g>
+          </>
+        )}
+
         {/* 8.1 Electric Charge & Coulomb Force */}
         {subtopicId === 'sub-8-1' && (
           <>

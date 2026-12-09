@@ -1703,6 +1703,35 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
     </span>
   ),
 
+  // Simulation 7.5: Simple and Physical Pendulums
+  'sim-shm75': (
+    <span className="inline-flex items-center flex-wrap gap-x-2 font-serif text-[1.0em]">
+      <span>
+        <Var>T</Var><Sub>phys</Sub> <Op>=</Op> 2π√(<Var>I</Var>/(<Var>m</Var><Var>g</Var><Var>d</Var>))
+      </span>
+      <span className="text-slate-500 font-sans">·</span>
+      <span>
+        <Var>T</Var><Sub>p</Sub> <Op>=</Op> 2π√(<Var>ℓ</Var>/<Var>g</Var>)
+      </span>
+      <span className="text-slate-500 font-sans">·</span>
+      <span>
+        <Var>I</Var><Var>α</Var> <Op>=</Op> <Op>−</Op><Var>k</Var>Δ<Var>θ</Var>
+      </span>
+    </span>
+  ),
+
+  'sim-shm75-header': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[0.98em]">
+      <span>
+        <Var>T</Var><Sub>phys</Sub> <Op>=</Op> 2π√(<Var>I</Var>/(<Var>m</Var><Var>g</Var><Var>d</Var>))
+      </span>
+      <span className="text-slate-500 font-sans">·</span>
+      <span>
+        <Var>I</Var><Var>α</Var> <Op>=</Op> <Op>−</Op><Var>k</Var>Δ<Var>θ</Var>
+      </span>
+    </span>
+  ),
+
   // Simulation 8.2: Conservation of Electric Charge & Process of Charging
   'sim-charging82': (
     <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
@@ -2586,6 +2615,12 @@ function parseSimpleMathStringToJSX(text: string): React.ReactNode {
     text.includes('E_total = ½kA²')
   ) {
     return AP_MATH_FORMULAS['sim-shm74'];
+  }
+  if (
+    text.includes('T_phys = 2π√(I/(mgd))') ||
+    text.includes('Iα = −kΔθ')
+  ) {
+    return AP_MATH_FORMULAS['sim-shm75'];
   }
   if (text.includes('L = I ω') && text.includes('K_rot')) {
     return AP_MATH_FORMULAS['unit-6'];

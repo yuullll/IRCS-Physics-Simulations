@@ -395,6 +395,13 @@ export const ALL_SUBTOPIC_DISPLAY: Record<string, Unit1SubtopicDisplay> = {
       'Track constant mechanical energy across parabolic potential wells, scale spring energy quadratically with amplitude, compare vertical springs and pendulums, and test mass-drop collisions.',
     diagramLabel: 'Parabolic potential energy curve and inverted kinetic energy arch meeting a flat constant total energy ceiling beside stacked energy bars',
   },
+  'sub-7-5': {
+    code: '7.5',
+    title: 'Simple and Physical Pendulums',
+    description:
+      'Swing rigid bodies about movable pivots to find minimum-period axes, compare physical pendulums with point-mass limits, twist horizontal torsion disks, and linearize experimental period data.',
+    diagramLabel: 'Pivoted rigid rod pendulum showing its center of mass and restoring torque beside a suspended horizontal wire torsion disk',
+  },
 
   // Unit 8: Electric Charges, Fields, and Gauss's Law (8.1 – 8.6)
   'sub-8-1': {
