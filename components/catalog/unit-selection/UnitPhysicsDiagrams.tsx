@@ -1378,6 +1378,57 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
           </>
         )}
 
+        {/* 7.4 Energy of Simple Harmonic Oscillators */}
+        {subtopicId === 'sub-7-4' && (
+          <>
+            <g style={layerStyle(-2, -1.4)}>
+              {/* Energy well axes on left */}
+              <line x1="12" y1="68" x2="84" y2="68" stroke={muted} strokeWidth="1.1" />
+              <line x1="48" y1="16" x2="48" y2="70" stroke={muted} strokeWidth="1" strokeDasharray="2.5 2.5" />
+              {/* Constant total energy ceiling E_total = 1/2 k A^2 */}
+              <line x1="18" y1="22" x2="78" y2="22" stroke={primary} strokeWidth="1.5" strokeDasharray="3.5 2.5" />
+              {/* Mini stacked bar baseline on right */}
+              <line x1="90" y1="68" x2="124" y2="68" stroke={muted} strokeWidth="1.1" />
+              <line x1="90" y1="22" x2="124" y2="22" stroke={primary} strokeWidth="1.2" strokeDasharray="3 2" opacity="0.7" />
+            </g>
+            <g style={layerStyle(3.2, 2.2)}>
+              {/* Upward U(x) = 1/2 k x^2 parabola (amber) */}
+              <path
+                d="M18 22 Q48 114 78 22"
+                fill="none"
+                stroke="#f59e0b"
+                strokeWidth="1.75"
+                strokeLinecap="round"
+              />
+              {/* Downward K(x) = E - 1/2 k x^2 arch (sky) */}
+              <path
+                d="M18 68 Q48 -24 78 68"
+                fill="none"
+                stroke="#38bdf8"
+                strokeWidth="1.75"
+                strokeLinecap="round"
+              />
+              {/* Stacked Energy Bars: U, K, and U+K = E */}
+              <rect x="93" y="45" width="7.5" height="23" rx="1.2" fill="#f59e0b" fillOpacity="0.82" />
+              <rect x="103" y="45" width="7.5" height="23" rx="1.2" fill="#38bdf8" fillOpacity="0.82" />
+              <rect x="113" y="45" width="7.5" height="23" rx="1.2" fill="#f59e0b" fillOpacity="0.82" />
+              <rect x="113" y="22" width="7.5" height="23" rx="1.2" fill="#38bdf8" fillOpacity="0.82" />
+            </g>
+            <g style={layerStyle(6.4, 4.6)}>
+              {/* Equal-split crossing dots U = K = E/2 at ±A/sqrt(2) */}
+              <circle cx="27" cy="45" r="2.6" fill={highlight} stroke={darkFill} strokeWidth="1" />
+              <circle cx="69" cy="45" r="2.6" fill={highlight} stroke={darkFill} strokeWidth="1" />
+              <text x="18" y="77" textAnchor="middle" fill={muted} fontSize="6.6" fontFamily="serif">−A</text>
+              <text x="48" y="77" textAnchor="middle" fill={primary} fontSize="6.6" fontFamily="serif">0</text>
+              <text x="78" y="77" textAnchor="middle" fill={muted} fontSize="6.6" fontFamily="serif">+A</text>
+              <text x="48" y="15.5" textAnchor="middle" fill={primary} fontSize="6.8" fontFamily="serif">E = U + K = ½kA²</text>
+              <text x="96.5" y="77" textAnchor="middle" fill="#fcd34d" fontSize="6.3" fontFamily="serif" fontStyle="italic">U</text>
+              <text x="106.5" y="77" textAnchor="middle" fill="#7dd3fc" fontSize="6.3" fontFamily="serif" fontStyle="italic">K</text>
+              <text x="116.5" y="77" textAnchor="middle" fill={primary} fontSize="6.3" fontFamily="serif" fontStyle="italic">E</text>
+            </g>
+          </>
+        )}
+
         {/* 8.1 Electric Charge & Coulomb Force */}
         {subtopicId === 'sub-8-1' && (
           <>

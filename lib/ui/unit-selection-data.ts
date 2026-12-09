@@ -388,6 +388,13 @@ export const ALL_SUBTOPIC_DISPLAY: Record<string, Unit1SubtopicDisplay> = {
       'Inspect extrema and zeros across synchronized position, velocity, and acceleration waves, verify the differential equation slope and phase ellipse, test amplitude invariance, and trigger sinusoidal resonance.',
     diagramLabel: 'Stacked sinusoidal position, velocity, and acceleration curves aligned at quarter-period landmarks beside a resonance amplitude peak curve',
   },
+  'sub-7-4': {
+    code: '7.4',
+    title: 'Energy of Simple Harmonic Oscillators',
+    description:
+      'Track constant mechanical energy across parabolic potential wells, scale spring energy quadratically with amplitude, compare vertical springs and pendulums, and test mass-drop collisions.',
+    diagramLabel: 'Parabolic potential energy curve and inverted kinetic energy arch meeting a flat constant total energy ceiling beside stacked energy bars',
+  },
 
   // Unit 8: Electric Charges, Fields, and Gauss's Law (8.1 – 8.6)
   'sub-8-1': {

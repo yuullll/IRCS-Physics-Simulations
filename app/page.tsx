@@ -215,6 +215,10 @@ const Shm73Workbench = dynamic(
   () => import('@/components/simulation/Shm73Workbench'),
   { ssr: false, loading: WorkbenchLoadingFallback }
 );
+const Shm74Workbench = dynamic(
+  () => import('@/components/simulation/Shm74Workbench').then(m => m.Shm74Workbench),
+  { ssr: false, loading: WorkbenchLoadingFallback }
+);
 const ChargeConservation82Workbench = dynamic(
   () => import('@/components/simulation/ChargeConservation82Workbench').then(m => m.ChargeConservation82Workbench),
   { ssr: false, loading: WorkbenchLoadingFallback }
@@ -341,7 +345,7 @@ type LayerRoute =
   | { layer: 'unit'; unit: PhysicsUnitModule }
     | {
       layer: 'workspace';
-      mode: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'rotke61' | 'torquework62' | 'angmom63' | 'angcons64' | 'rolling65' | 'orbits66' | 'shm71' | 'shm72' | 'shm73' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113' | 'power114' | 'compound115' | 'loop116' | 'junction117' | 'rc118';
+      mode: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'rotke61' | 'torquework62' | 'angmom63' | 'angcons64' | 'rolling65' | 'orbits66' | 'shm71' | 'shm72' | 'shm73' | 'shm74' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113' | 'power114' | 'compound115' | 'loop116' | 'junction117' | 'rc118';
       modelTitle: string;
       unit?: PhysicsUnitModule;
     }
@@ -358,7 +362,7 @@ export default function SimulationCockpit() {
   ]);
   const [navIndex, setNavIndex] = useState<number>(0);
   // Active simulation mode when in workspace layer
-  const [activeMode, setActiveMode] = useState<'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'rotke61' | 'torquework62' | 'angmom63' | 'angcons64' | 'rolling65' | 'orbits66' | 'shm71' | 'shm72' | 'shm73' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113' | 'power114' | 'compound115' | 'loop116' | 'junction117' | 'rc118'>('projectile');
+  const [activeMode, setActiveMode] = useState<'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'rotke61' | 'torquework62' | 'angmom63' | 'angcons64' | 'rolling65' | 'orbits66' | 'shm71' | 'shm72' | 'shm73' | 'shm74' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113' | 'power114' | 'compound115' | 'loop116' | 'junction117' | 'rc118'>('projectile');
   const [projectileViewMode, setProjectileViewMode] = useState<'3d' | '2d'>('3d');
   const [vectorsViewMode, setVectorsViewMode] = useState<'3d' | '2d'>('3d');
   const [kinematics12ViewMode, setKinematics12ViewMode] = useState<'3d' | '2d'>('3d');
@@ -398,6 +402,7 @@ export default function SimulationCockpit() {
   const [shm71ViewMode, setShm71ViewMode] = useState<'3d' | '2d'>('3d');
   const [shm72ViewMode, setShm72ViewMode] = useState<'3d' | '2d'>('3d');
   const [shm73ViewMode, setShm73ViewMode] = useState<'3d' | '2d'>('3d');
+  const [shm74ViewMode, setShm74ViewMode] = useState<'3d' | '2d'>('3d');
   const [charging82ViewMode, setCharging82ViewMode] = useState<'3d' | '2d'>('3d');
   const [distributions84ViewMode, setDistributions84ViewMode] = useState<'3d' | '2d'>('3d');
   const [flux85ViewMode, setFlux85ViewMode] = useState<'3d' | '2d'>('3d');
@@ -505,7 +510,9 @@ export default function SimulationCockpit() {
           currentRoute.mode === 'shm72' ||
           activeMode === 'shm72' ||
           currentRoute.mode === 'shm73' ||
-          activeMode === 'shm73')
+          activeMode === 'shm73' ||
+          currentRoute.mode === 'shm74' ||
+          activeMode === 'shm74')
       ? 'mechanics'
       : currentRoute.layer === 'workspace' &&
         (currentRoute.mode === 'coulomb' ||
@@ -598,7 +605,8 @@ export default function SimulationCockpit() {
         activeMode === 'orbits66' ||
         activeMode === 'shm71' ||
         activeMode === 'shm72' ||
-        activeMode === 'shm73'));
+        activeMode === 'shm73' ||
+        activeMode === 'shm74'));
 
   // Header visibility on catalog scroll (disappears on scroll down, reappears on scroll up)
   const [isHeaderVisible, setIsHeaderVisible] = useState(true);
@@ -1246,6 +1254,14 @@ export default function SimulationCockpit() {
           timestamp: now,
           title,
           mode: 'shm73',
+        };
+      } else if (activeMode === 'shm74') {
+        return {
+          id,
+          version: '1.0',
+          timestamp: now,
+          title,
+          mode: 'shm74',
         };
       } else if (activeMode === 'projectile') {
         return {
@@ -1925,6 +1941,8 @@ export default function SimulationCockpit() {
                     ? '7.2 Frequency and Period of SHM'
                     : activeMode === 'shm73'
                     ? '7.3 Representing and Analyzing SHM'
+                    : activeMode === 'shm74'
+                    ? '7.4 Energy of Simple Harmonic Oscillators'
                     : '1.3 Projectile & Drag Ballistics'}
                 </span>
               </>
@@ -2049,6 +2067,8 @@ export default function SimulationCockpit() {
                     ? shm72ViewMode === '3d'
                     : activeMode === 'shm73'
                     ? shm73ViewMode === '3d'
+                    : activeMode === 'shm74'
+                    ? shm74ViewMode === '3d'
                     : activeMode === 'charging82'
                     ? charging82ViewMode === '3d'
                     : activeMode === 'distributions84'
@@ -2176,6 +2196,8 @@ export default function SimulationCockpit() {
                           setShm72ViewMode('3d');
                         else if (activeMode === 'shm73')
                           setShm73ViewMode('3d');
+                        else if (activeMode === 'shm74')
+                          setShm74ViewMode('3d');
                         else if (activeMode === 'charging82')
                           setCharging82ViewMode('3d');
                         else if (activeMode === 'distributions84')
@@ -2318,6 +2340,8 @@ export default function SimulationCockpit() {
                           setShm72ViewMode('2d');
                         else if (activeMode === 'shm73')
                           setShm73ViewMode('2d');
+                        else if (activeMode === 'shm74')
+                          setShm74ViewMode('2d');
                         else if (activeMode === 'charging82')
                           setCharging82ViewMode('2d');
                         else if (activeMode === 'distributions84')
@@ -2500,7 +2524,7 @@ export default function SimulationCockpit() {
         <div
           className={`fixed ${
             currentRoute.layer === 'workspace' &&
-            (currentRoute.mode === 'friction27' || currentRoute.mode === 'springs28' || currentRoute.mode === 'resistive29' || currentRoute.mode === 'circular210' || currentRoute.mode === 'kinetic31' || currentRoute.mode === 'work32' || currentRoute.mode === 'potential33' || currentRoute.mode === 'conservation34' || currentRoute.mode === 'power35' || currentRoute.mode === 'momentum41' || currentRoute.mode === 'impulse42' || currentRoute.mode === 'conservation43' || currentRoute.mode === 'collisions44' || currentRoute.mode === 'rotkin51' || currentRoute.mode === 'linrot52' || currentRoute.mode === 'torque53' || currentRoute.mode === 'inertia54' || currentRoute.mode === 'roteq55' || currentRoute.mode === 'rotdyn56' || currentRoute.mode === 'rotke61' || currentRoute.mode === 'torquework62' || currentRoute.mode === 'angmom63' || currentRoute.mode === 'angcons64' || currentRoute.mode === 'rolling65' || currentRoute.mode === 'orbits66' || currentRoute.mode === 'shm71' || currentRoute.mode === 'shm72' || currentRoute.mode === 'shm73' || currentRoute.mode === 'potential91' || currentRoute.mode === 'potential92' || currentRoute.mode === 'energy93' || currentRoute.mode === 'conductors101' || currentRoute.mode === 'redistribution102' || currentRoute.mode === 'capacitors103' || currentRoute.mode === 'dielectrics104' || currentRoute.mode === 'current111' || currentRoute.mode === 'circuits112' || currentRoute.mode === 'resistance113' || currentRoute.mode === 'power114' || currentRoute.mode === 'compound115' || currentRoute.mode === 'loop116' || currentRoute.mode === 'junction117' || currentRoute.mode === 'rc118')
+            (currentRoute.mode === 'friction27' || currentRoute.mode === 'springs28' || currentRoute.mode === 'resistive29' || currentRoute.mode === 'circular210' || currentRoute.mode === 'kinetic31' || currentRoute.mode === 'work32' || currentRoute.mode === 'potential33' || currentRoute.mode === 'conservation34' || currentRoute.mode === 'power35' || currentRoute.mode === 'momentum41' || currentRoute.mode === 'impulse42' || currentRoute.mode === 'conservation43' || currentRoute.mode === 'collisions44' || currentRoute.mode === 'rotkin51' || currentRoute.mode === 'linrot52' || currentRoute.mode === 'torque53' || currentRoute.mode === 'inertia54' || currentRoute.mode === 'roteq55' || currentRoute.mode === 'rotdyn56' || currentRoute.mode === 'rotke61' || currentRoute.mode === 'torquework62' || currentRoute.mode === 'angmom63' || currentRoute.mode === 'angcons64' || currentRoute.mode === 'rolling65' || currentRoute.mode === 'orbits66' || currentRoute.mode === 'shm71' || currentRoute.mode === 'shm72' || currentRoute.mode === 'shm73' || currentRoute.mode === 'shm74' || currentRoute.mode === 'potential91' || currentRoute.mode === 'potential92' || currentRoute.mode === 'energy93' || currentRoute.mode === 'conductors101' || currentRoute.mode === 'redistribution102' || currentRoute.mode === 'capacitors103' || currentRoute.mode === 'dielectrics104' || currentRoute.mode === 'current111' || currentRoute.mode === 'circuits112' || currentRoute.mode === 'resistance113' || currentRoute.mode === 'power114' || currentRoute.mode === 'compound115' || currentRoute.mode === 'loop116' || currentRoute.mode === 'junction117' || currentRoute.mode === 'rc118')
               ? 'bottom-20'
               : 'bottom-6'
           } left-1/2 -translate-x-1/2 z-50 backdrop-blur-xl text-xs py-2.5 px-4 rounded-xl shadow-2xl transition-all duration-300 ${
@@ -2968,6 +2992,10 @@ export default function SimulationCockpit() {
             ) : activeMode === 'shm73' ? (
               <Shm73Workbench
                 externalViewMode={shm73ViewMode}
+              />
+            ) : activeMode === 'shm74' ? (
+              <Shm74Workbench
+                externalViewMode={shm74ViewMode}
               />
             ) : (
               <ProjectileSandbox

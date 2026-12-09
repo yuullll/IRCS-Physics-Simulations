@@ -1682,6 +1682,27 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
     </span>
   ),
 
+  // Simulation 7.4: Energy of Simple Harmonic Oscillators
+  'sim-shm74': (
+    <span className="inline-flex items-center flex-wrap gap-x-2 font-serif text-[1.04em]">
+      <span>
+        <Var>E</Var><Sub>total</Sub> <Op>=</Op> <Var>U</Var> <Op>+</Op> <Var>K</Var>
+      </span>
+      <span className="text-slate-500 font-sans">·</span>
+      <span>
+        <Var>E</Var><Sub>total</Sub> <Op>=</Op> <Frac num="1" den="2" /><Var>k</Var><Var>A</Var><Sup>2</Sup>
+      </span>
+    </span>
+  ),
+
+  'sim-shm74-header': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.02em]">
+      <span>
+        <Var>E</Var><Sub>total</Sub> <Op>=</Op> <Var>U</Var> <Op>+</Op> <Var>K</Var> <Op>=</Op> <Frac num="1" den="2" /><Var>k</Var><Var>A</Var><Sup>2</Sup>
+      </span>
+    </span>
+  ),
+
   // Simulation 8.2: Conservation of Electric Charge & Process of Charging
   'sim-charging82': (
     <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
@@ -2559,6 +2580,12 @@ function parseSimpleMathStringToJSX(text: string): React.ReactNode {
     (text.includes('v_max = Aω') && text.includes('a_max = Aω²'))
   ) {
     return AP_MATH_FORMULAS['sim-shm73'];
+  }
+  if (
+    text.includes('E_total = U + K') ||
+    text.includes('E_total = ½kA²')
+  ) {
+    return AP_MATH_FORMULAS['sim-shm74'];
   }
   if (text.includes('L = I ω') && text.includes('K_rot')) {
     return AP_MATH_FORMULAS['unit-6'];
