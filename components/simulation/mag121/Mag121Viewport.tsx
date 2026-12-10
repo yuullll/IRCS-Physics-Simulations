@@ -1059,11 +1059,6 @@ export function Mag121Viewport({
   const rebuildSceneRef = useRef<(() => void) | null>(null);
   const updateCameraRef = useRef<((mode: '3d' | '2d') => void) | null>(null);
 
-  paramsRef.current = params;
-  resultRef.current = result;
-  viewModeRef.current = viewMode;
-  isPlayingRef.current = isPlaying;
-
   useEffect(() => {
     const container = mountRef.current;
     if (!container) return;
@@ -1247,10 +1242,12 @@ export function Mag121Viewport({
     setCameraForMode(viewModeRef.current);
 
     let rafId = 0;
+    let timerId = 0;
+    let disposed = false;
     let lastTime = performance.now();
 
     const animate = (now: number) => {
-      rafId = window.requestAnimationFrame(animate);
+      if (disposed) return;
       const dt = Math.min(0.05, (now - lastTime) / 1000);
       lastTime = now;
 
@@ -1271,6 +1268,14 @@ export function Mag121Viewport({
 
       controls.update();
       renderer.render(scene, camera);
+
+      if (isSoftwareGl) {
+        timerId = window.setTimeout(() => {
+          if (!disposed) rafId = window.requestAnimationFrame(animate);
+        }, 75);
+      } else {
+        rafId = window.requestAnimationFrame(animate);
+      }
     };
     rafId = window.requestAnimationFrame(animate);
 
@@ -1285,7 +1290,9 @@ export function Mag121Viewport({
     window.addEventListener('resize', handleResize);
 
     return () => {
+      disposed = true;
       window.cancelAnimationFrame(rafId);
+      window.clearTimeout(timerId);
       window.removeEventListener('resize', handleResize);
       controls.dispose();
       disposeGroup(dynamicGroup);
@@ -1303,10 +1310,18 @@ export function Mag121Viewport({
   }, []);
 
   useEffect(() => {
+    paramsRef.current = params;
+    resultRef.current = result;
+    viewModeRef.current = viewMode;
     rebuildSceneRef.current?.();
   }, [params, result, viewMode]);
 
   useEffect(() => {
+    isPlayingRef.current = isPlaying;
+  }, [isPlaying]);
+
+  useEffect(() => {
+    viewModeRef.current = viewMode;
     updateCameraRef.current?.(viewMode);
   }, [viewMode, resetNonce]);
 

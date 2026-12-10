@@ -26,6 +26,7 @@ export default function nextConfig(phase: string): NextConfig {
       ],
     },
     output: 'standalone',
+    productionBrowserSourceMaps: false,
     outputFileTracingExcludes: {
       '*': [
         '**/node_modules/typescript/**',
@@ -43,8 +44,9 @@ export default function nextConfig(phase: string): NextConfig {
       ],
     },
     experimental: {
-      webpackBuildWorker: true,
-      parallelServerBuildTraces: true,
+      webpackMemoryOptimizations: true,
+      cpus: 1,
+      workerThreads: false,
     },
     transpilePackages: ['motion'],
     ...(phase === PHASE_DEVELOPMENT_SERVER
