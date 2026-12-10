@@ -2415,6 +2415,72 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
             </g>
           </>
         )}
+
+        {/* 12.1 Magnetic Fields — Bar Magnet Closed Loops, Compass & Gauss Surface */}
+        {subtopicId === 'sub-12-1' && (
+          <>
+            <g style={layerStyle(-2.2, -1.5)}>
+              {/* Upper & lower closed dipolar magnetic field loops */}
+              <path
+                d="M 88 44 C 110 14, 22 14, 44 44"
+                fill="none"
+                stroke={secondary}
+                strokeWidth="1.4"
+                strokeOpacity="0.82"
+              />
+              <path
+                d="M 88 44 C 110 74, 22 74, 44 44"
+                fill="none"
+                stroke={secondary}
+                strokeWidth="1.4"
+                strokeOpacity="0.82"
+              />
+              <path
+                d="M 84 44 C 100 24, 32 24, 48 44"
+                fill="none"
+                stroke={primary}
+                strokeWidth="1.2"
+                strokeOpacity="0.65"
+              />
+              <path
+                d="M 84 44 C 100 64, 32 64, 48 44"
+                fill="none"
+                stroke={primary}
+                strokeWidth="1.2"
+                strokeOpacity="0.65"
+              />
+              {/* Dashed closed Gaussian box around North pole */}
+              <rect
+                x="66"
+                y="26"
+                width="32"
+                height="36"
+                rx="4"
+                fill="none"
+                stroke="#34d399"
+                strokeWidth="1.25"
+                strokeDasharray="3.2 2.4"
+              />
+            </g>
+            <g style={layerStyle(3.2, 2.2)}>
+              {/* Bar magnet South (left, blue) & North (right, red) */}
+              <rect x="44" y="37" width="22" height="14" rx="2" fill="#1d4ed8" stroke="#60a5fa" strokeWidth="1.2" />
+              <rect x="66" y="37" width="22" height="14" rx="2" fill="#dc2626" stroke="#f87171" strokeWidth="1.2" />
+              {/* Internal S -> N field arrow closing the loop */}
+              <line x1="50" y1="44" x2="80" y2="44" stroke="#fbbf24" strokeWidth="1.6" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
+              <text x="53" y="47" textAnchor="middle" fill="#e0f2fe" fontSize="7.2" fontWeight="700" fontFamily="monospace">S</text>
+              <text x="79" y="47" textAnchor="middle" fill="#fee2e2" fontSize="7.2" fontWeight="700" fontFamily="monospace">N</text>
+            </g>
+            <g style={layerStyle(6.4, 4.6)}>
+              {/* Aligned external magnetic compass on upper arc */}
+              <circle cx="66" cy="18" r="7.5" fill={darkFill} stroke="#fbbf24" strokeWidth="1.25" />
+              <polygon points="59.5,18 66,15.5 66,20.5" fill="#ef4444" />
+              <polygon points="72.5,18 66,15.5 66,20.5" fill="#cbd5e1" />
+              <circle cx="66" cy="18" r="1.4" fill="#fbbf24" />
+              <text x="106" y="34" fill="#34d399" fontSize="6.6" fontFamily="monospace" fontWeight="700">Φ=0</text>
+            </g>
+          </>
+        )}
       </svg>
     </div>
   );

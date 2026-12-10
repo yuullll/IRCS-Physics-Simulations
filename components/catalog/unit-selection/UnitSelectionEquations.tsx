@@ -1617,6 +1617,21 @@ export const UnitSubtopicEquation: React.FC<{
         </div>
       );
 
+    // ── Unit 12: Magnetic Fields and Electromagnetism ───────────────────
+    case 'sub-12-1':
+      return (
+        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.9rem] text-slate-100 leading-snug">
+          <div className="whitespace-nowrap inline-flex items-center">
+            <BigContourInt /> <Vec>B</Vec> <Dot /> <Var>d</Var>
+            <Vec>A</Vec> <TightOp>=</TightOp> 0
+          </div>
+          <div className={`text-[0.78rem] ${secondaryTone} whitespace-nowrap`}>
+            <Var>μ</Var>
+            <Sub>0</Sub> <TightOp>=</TightOp> 4π × 10<sup className="text-[0.72em] leading-none">−7</sup> T·m/A
+          </div>
+        </div>
+      );
+
     default:
       return (
         <div className="text-xs font-serif text-slate-100">

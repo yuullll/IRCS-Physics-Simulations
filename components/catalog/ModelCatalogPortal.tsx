@@ -30,7 +30,7 @@ export interface PhysicsModelSlot {
   equation: string;
   description: string;
   status: 'live' | 'blank';
-  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'rotke61' | 'torquework62' | 'angmom63' | 'angcons64' | 'rolling65' | 'orbits66' | 'shm71' | 'shm72' | 'shm73' | 'shm74' | 'shm75' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113' | 'power114' | 'compound115' | 'loop116' | 'junction117' | 'rc118';
+  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'rotke61' | 'torquework62' | 'angmom63' | 'angcons64' | 'rolling65' | 'orbits66' | 'shm71' | 'shm72' | 'shm73' | 'shm74' | 'shm75' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113' | 'power114' | 'compound115' | 'loop116' | 'junction117' | 'rc118' | 'mag121';
   accentColor: 'cyan' | 'amber' | 'emerald' | 'rose' | 'sky';
   metrics: string[];
 }
@@ -56,7 +56,7 @@ export interface PhysicsUnitModule {
 }
 
 export const LIVE_SIMULATION_SLOTS: Record<
-  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'rotke61' | 'torquework62' | 'angmom63' | 'angcons64' | 'rolling65' | 'orbits66' | 'shm71' | 'shm72' | 'shm73' | 'shm74' | 'shm75' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113' | 'power114' | 'compound115' | 'loop116' | 'junction117' | 'rc118',
+  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'rotke61' | 'torquework62' | 'angmom63' | 'angcons64' | 'rolling65' | 'orbits66' | 'shm71' | 'shm72' | 'shm73' | 'shm74' | 'shm75' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113' | 'power114' | 'compound115' | 'loop116' | 'junction117' | 'rc118' | 'mag121',
   PhysicsModelSlot
 > = {
   vectors: {
@@ -989,6 +989,21 @@ export const LIVE_SIMULATION_SLOTS: Record<
     accentColor: 'sky',
     metrics: ['Charging & Discharging τ = RC', 'Series/Parallel C_eq & Q Equality', 'Compound t=0⁺ Wire & t→∞ Open'],
   },
+  mag121: {
+    id: 'em-mag-12-1',
+    course: 'em',
+    code: '12.1',
+    title: 'Magnetic Fields',
+    subtitle: 'Magnetic Dipoles, Gauss’s Law (∮ B·dA = 0), Ferro/Para/Diamagnetism & Permeability μ',
+    unit: 'Unit 12 · Magnetic Fields and Electromagnetism (12.1 Magnetic Fields)',
+    equation: '∮ B · dA = 0 · μ₀ = 4π × 10⁻⁷ T·m/A',
+    description:
+      'Interactive 2D/3D laboratory for AP Physics C Topic 12.1: map closed-loop dipole fields and verify Gauss’s law for magnetism, break bar magnets into complete N–S dipoles, explore Earth’s geomagnetic dipole, test ferromagnetic, paramagnetic, and diamagnetic domains, and investigate non-constant magnetic permeability μ.',
+    status: 'live',
+    simulationMode: 'mag121',
+    accentColor: 'sky',
+    metrics: ['Gauss’s Law ∮ B·dA = 0', 'Ferro / Para / Dia Domains', 'Permeability μ(T, θ, B₀)'],
+  },
   circuit: {
     id: 'model-circuit',
     course: 'em',
@@ -1543,7 +1558,12 @@ export const EM_UNITS: PhysicsUnitModule[] = [
     equation: '∮ B · dl = μ₀ I_enc · F_B = q v × B',
     accentColor: 'rose',
     subtopics: [
-      { id: 'sub-12-1', code: '12.1', title: 'Under Development' },
+      {
+        id: 'sub-12-1',
+        code: '12.1',
+        title: '12.1 Magnetic Fields',
+        simulation: LIVE_SIMULATION_SLOTS.mag121,
+      },
       { id: 'sub-12-2', code: '12.2', title: 'Under Development' },
       { id: 'sub-12-3', code: '12.3', title: 'Under Development' },
       { id: 'sub-12-4', code: '12.4', title: 'Under Development' },
@@ -1633,6 +1653,7 @@ export const PHYSICS_MODEL_SLOTS: PhysicsModelSlot[] = [
   LIVE_SIMULATION_SLOTS.loop116,
   LIVE_SIMULATION_SLOTS.junction117,
   LIVE_SIMULATION_SLOTS.rc118,
+  LIVE_SIMULATION_SLOTS.mag121,
 ];
 
 /**

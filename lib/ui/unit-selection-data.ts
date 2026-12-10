@@ -566,6 +566,15 @@ export const ALL_SUBTOPIC_DISPLAY: Record<string, Unit1SubtopicDisplay> = {
       'Build series, parallel, RC filter, and bridge circuits on a 3D breadboard with live meters and oscilloscopes.',
     diagramLabel: 'Closed circuit schematic with voltage source, resistor network, and circulating current arrow',
   },
+
+  // Unit 12: Magnetic Fields and Electromagnetism
+  'sub-12-1': {
+    code: '12.1',
+    title: 'Magnetic Fields',
+    description:
+      'Map closed dipole field loops, verify zero net magnetic flux through closed surfaces, break bar magnets into smaller dipoles, compare magnetic materials, and test non-constant permeability.',
+    diagramLabel: 'Bar magnet with closed external and internal magnetic field loops, aligned compass needle, and dashed Gaussian box showing zero net flux',
+  },
 };
 
 export function getUnitHeroSummary(unitId: string, fallbackIntro: string): string {

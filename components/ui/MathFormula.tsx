@@ -2325,6 +2325,31 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
     </span>
   ),
 
+  // Simulation 12.1: Magnetic Fields
+  'sim-mag121': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
+      <span>
+        <BigContourInt /> <Vec>B</Vec> <Dot /> <Var>d</Var><Vec>A</Vec> <Op>=</Op> 0
+      </span>
+      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span>
+        <Var>μ</Var><Sub>0</Sub> <Op>=</Op> 4π × 10<sup className="text-[0.72em] leading-none">−7</sup> T·m/A
+      </span>
+    </span>
+  ),
+
+  'sim-mag121-header': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.0em]">
+      <span>
+        <BigContourInt /> <Vec>B</Vec> <Dot /> <Var>d</Var><Vec>A</Vec> <Op>=</Op> 0
+      </span>
+      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span>
+        <Var>μ</Var><Sub>0</Sub> <Op>=</Op> 4π × 10<sup className="text-[0.72em] leading-none">−7</sup> T·m/A
+      </span>
+    </span>
+  ),
+
   // Simulation 11.S: 3D Circuit Workbench
   'sim-circuit': (
     <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
@@ -2753,6 +2778,10 @@ function parseSimpleMathStringToJSX(text: string): React.ReactNode {
   // Unit 11: ∑ I_in = ∑ I_out · ∑ ΔV = 0
   if (text.includes('I_in') || text.includes('∑ ΔV = 0')) {
     return AP_MATH_FORMULAS['unit-11'];
+  }
+  // Topic 12.1: ∮ B · dA = 0 · μ₀ = 4π × 10⁻⁷ T·m/A
+  if (text.includes('B · dA = 0') || text.includes('B·dA = 0')) {
+    return AP_MATH_FORMULAS['sim-mag121'];
   }
   // Unit 12: ∮ B · dl = μ₀ I_enc · F_B = q v × B
   if (text.includes('μ₀ I_enc') || text.includes('F_B = q v × B')) {
