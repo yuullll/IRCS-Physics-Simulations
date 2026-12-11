@@ -2379,6 +2379,41 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
     </span>
   ),
 
+  // Simulation 12.3: Magnetic Fields of Current-Carrying Wires and the Biot-Savart Law
+  'sim-mag123': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.0em]">
+      <span>
+        <Var>d</Var><Vec>B</Vec> <Op>=</Op>{' '}
+        <Frac num={<><Var>μ</Var><Sub>0</Sub></>} den={<>4π</>} />
+        <Frac
+          num={<><Var>I</Var>(<Var>d</Var><Vec>ℓ</Vec> <Cross /> <Var>r̂</Var>)</>}
+          den={<><Var>r</Var><Sup>2</Sup></>}
+        />
+      </span>
+      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span>
+        <Var>B</Var><Sub>loop</Sub> <Op>=</Op> <Frac num={<><Var>μ</Var><Sub>0</Sub><Var>I</Var></>} den={<>2<Var>R</Var></>} />
+      </span>
+      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span>
+        <Vec>F</Vec><Sub>B</Sub> <Op>=</Op> <BigInt /><Var>I</Var>(<Var>d</Var><Vec>ℓ</Vec> <Cross /> <Vec>B</Vec>)
+      </span>
+    </span>
+  ),
+
+  'sim-mag123-header': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[0.98em]">
+      <span>
+        <Var>d</Var><Vec>B</Vec> <Op>=</Op>{' '}
+        <Frac num={<><Var>μ</Var><Sub>0</Sub><Var>I</Var>(<Var>d</Var><Vec>ℓ</Vec> <Cross /> <Var>r̂</Var>)</>} den={<>4π<Var>r</Var><Sup>2</Sup></>} />
+      </span>
+      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span>
+        <Vec>F</Vec><Sub>B</Sub> <Op>=</Op> <BigInt /><Var>I</Var>(<Var>d</Var><Vec>ℓ</Vec> <Cross /> <Vec>B</Vec>)
+      </span>
+    </span>
+  ),
+
   // Simulation 11.S: 3D Circuit Workbench
   'sim-circuit': (
     <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
@@ -2815,6 +2850,10 @@ function parseSimpleMathStringToJSX(text: string): React.ReactNode {
   // Topic 12.2: F_B = q(v × B) · v_sel = E/B · ΔV_H = IB/(nqt)
   if (text.includes('F_B = q(v × B)') || text.includes('ΔV_H')) {
     return AP_MATH_FORMULAS['sim-mag122'];
+  }
+  // Topic 12.3: dB = (μ₀/4π) I(dℓ × r̂)/r² · B_loop = μ₀I/(2R) · F_B = ∫ I(dℓ × B)
+  if (text.includes('dℓ × r̂') || text.includes('B_loop') || text.includes('I(dℓ × B)')) {
+    return AP_MATH_FORMULAS['sim-mag123'];
   }
   // Unit 12: ∮ B · dl = μ₀ I_enc · F_B = q v × B
   if (text.includes('μ₀ I_enc') || text.includes('F_B = q v × B')) {

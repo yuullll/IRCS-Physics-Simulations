@@ -2529,6 +2529,43 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
             </g>
           </>
         )}
+
+        {/* 12.3 Magnetic Fields of Current-Carrying Wires & Biot-Savart Law */}
+        {subtopicId === 'sub-12-3' && (
+          <>
+            <g style={layerStyle(-2, -1.4)}>
+              {/* Concentric tilted tangential B-field rings around straight wire on left */}
+              <ellipse cx="36" cy="44" rx="22" ry="8.5" fill="none" stroke={secondary} strokeWidth="1.1" strokeDasharray="3 2" opacity="0.78" />
+              <ellipse cx="36" cy="44" rx="13" ry="5" fill="none" stroke={primary} strokeWidth="1.25" opacity="0.88" />
+              {/* Circular current loop axis dashed line on right */}
+              <line x1="72" y1="44" x2="122" y2="44" stroke={muted} strokeWidth="1" strokeDasharray="2.5 2.5" />
+            </g>
+            <g style={layerStyle(3.2, 2.2)}>
+              {/* Straight copper current-carrying wire with highlighted dℓ element */}
+              <line x1="36" y1="14" x2="36" y2="74" stroke="#f59e0b" strokeWidth="2.8" strokeLinecap="round" />
+              <line x1="36" y1="36" x2="36" y2="49" stroke="#fde047" strokeWidth="3.2" strokeLinecap="round" />
+              {/* Upward current arrow I beside wire */}
+              <line x1="27" y1="30" x2="27" y2="16" stroke="#34d399" strokeWidth="1.5" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
+              {/* Circular current loop (tilted perspective ellipse) on right */}
+              <ellipse cx="94" cy="44" rx="12" ry="22" fill="none" stroke="#f59e0b" strokeWidth="2.2" />
+              {/* Axial magnetic field vector B along loop central axis */}
+              <line x1="88" y1="44" x2="118" y2="44" stroke={primary} strokeWidth="1.9" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
+            </g>
+            <g style={layerStyle(6.4, 4.6)}>
+              {/* Tangential dB arrow on front of concentric ring */}
+              <line x1="26" y1="51.5" x2="46" y2="51.5" stroke={primary} strokeWidth="1.6" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
+              {/* Radial displacement vector r from dℓ to field point */}
+              <line x1="36" y1="43" x2="55" y2="44" stroke="#a78bfa" strokeWidth="1.2" strokeDasharray="2 1.5" />
+              <circle cx="57" cy="44" r="2.3" fill={highlight} />
+              <text x="20" y="24" textAnchor="middle" fill="#6ee7b7" fontSize="6.8" fontFamily="serif" fontStyle="italic">I</text>
+              <text x="45" y="38" fill="#fde047" fontSize="6.4" fontFamily="serif" fontStyle="italic">dℓ</text>
+              <text x="36" y="64" textAnchor="middle" fill={highlight} fontSize="6.6" fontFamily="serif" fontStyle="italic">dB</text>
+              <text x="94" y="17" textAnchor="middle" fill="#fcd34d" fontSize="6.4" fontFamily="serif">R</text>
+              <text x="112" y="38" textAnchor="middle" fill="#7dd3fc" fontSize="6.8" fontFamily="serif" fontStyle="italic">B_loop</text>
+              <text x="95" y="77" textAnchor="middle" fill={highlight} fontSize="6.3" fontFamily="serif">μ₀I / (2R)</text>
+            </g>
+          </>
+        )}
       </svg>
     </div>
   );

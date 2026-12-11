@@ -582,6 +582,13 @@ export const ALL_SUBTOPIC_DISPLAY: Record<string, Unit1SubtopicDisplay> = {
       'Map the right-hand-rule magnetic field of a moving charge, bend particles in cyclotron and helical orbits, balance crossed electric and magnetic fields, and measure signed Hall voltages in conductors.',
     diagramLabel: 'Moving charged particle bending in a uniform magnetic field with perpendicular velocity and force arrows beside a Hall conductor ribbon',
   },
+  'sub-12-3': {
+    code: '12.3',
+    title: 'Biot-Savart Law & Current-Carrying Wires',
+    description:
+      'Integrate Biot-Savart fields along straight wire bisectors, circular arcs, and loop axes, verify tangential field rings, and compute magnetic forces on curved and parallel wires.',
+    diagramLabel: 'Straight current-carrying wire encircled by concentric tangential magnetic field rings beside a circular current loop with an axial central magnetic field arrow',
+  },
 };
 
 export function getUnitHeroSummary(unitId: string, fallbackIntro: string): string {
