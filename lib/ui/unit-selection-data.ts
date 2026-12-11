@@ -596,6 +596,15 @@ export const ALL_SUBTOPIC_DISPLAY: Record<string, Unit1SubtopicDisplay> = {
       'Apply Ampère’s law to straight wires, solid and coaxial cylinders, long solenoids, and conductive slabs, superpose multi-conductor fields, and visualize how changing electric fields generate magnetic fields.',
     diagramLabel: 'Closed circular Amperian loop encircling a current-carrying cylinder beside a long helical solenoid with a rectangular four-leg Amperian loop',
   },
+
+  // Unit 13: Electromagnetic Induction
+  'sub-13-1': {
+    code: '13.1',
+    title: 'Magnetic Flux',
+    description:
+      'Tilt arbitrary shapes through uniform magnetic fields, integrate nonuniform spatial fields across differential area strips, audit outward normals on closed surfaces, and compare paired flux scenarios.',
+    diagramLabel: 'Tilted rectangular loop pierced by uniform magnetic field arrows with perpendicular normal area vector, angle arc, and projected cross-sectional shadow',
+  },
 };
 
 export function getUnitHeroSummary(unitId: string, fallbackIntro: string): string {

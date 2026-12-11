@@ -2607,6 +2607,54 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
             </g>
           </>
         )}
+
+        {/* 13.1 Magnetic Flux — Tilted Surface, Uniform B Lines, Normal A & Projected Shadow */}
+        {subtopicId === 'sub-13-1' && (
+          <>
+            <g style={layerStyle(-2, -1.4)}>
+              {/* Uniform horizontal magnetic field lines piercing tilted loop */}
+              {[24, 38, 52, 66].map((fy) => (
+                <line
+                  key={`bline-${fy}`}
+                  x1="12"
+                  y1={fy}
+                  x2="114"
+                  y2={fy}
+                  stroke={secondary}
+                  strokeWidth="1.15"
+                  strokeOpacity="0.65"
+                  markerEnd={`url(#${arrowPrimary})`}
+                />
+              ))}
+              {/* Projected vertical effective area A_⊥ dashed bar on right */}
+              <line x1="100" y1="26" x2="100" y2="62" stroke="#22d3ee" strokeWidth="2.1" strokeDasharray="3 2" />
+            </g>
+            <g style={layerStyle(3.2, 2.2)}>
+              {/* Tilted planar area surface (emerald translucent parallelogram) */}
+              <polygon
+                points="46,18 68,26 60,70 38,62"
+                fill="rgba(16, 185, 129, 0.28)"
+                stroke="#34d399"
+                strokeWidth="1.65"
+                strokeLinejoin="round"
+              />
+              {/* Angle arc θ between B (+x) and normal A */}
+              <path d="M 67 44 A 14 14 0 0 0 64 35" fill="none" stroke="#fde047" strokeWidth="1.2" />
+            </g>
+            <g style={layerStyle(6.4, 4.6)}>
+              {/* Perpendicular area normal vector A⃗ */}
+              <line x1="53" y1="44" x2="82" y2="27" stroke="#fbbf24" strokeWidth="1.85" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
+              {/* Reference horizontal B arrow from center */}
+              <line x1="53" y1="44" x2="84" y2="44" stroke={primary} strokeWidth="1.6" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
+              <circle cx="53" cy="44" r="2.2" fill="#fef08a" />
+              <text x="84" y="24" fill="#fcd34d" fontSize="7" fontFamily="serif" fontStyle="italic">A</text>
+              <text x="72" y="38" fill="#fde047" fontSize="6.6" fontFamily="serif" fontStyle="italic">θ</text>
+              <text x="20" y="19" fill="#7dd3fc" fontSize="6.8" fontFamily="serif" fontStyle="italic">B</text>
+              <text x="104" y="74" textAnchor="middle" fill="#67e8f9" fontSize="6.4" fontFamily="serif">A_⊥</text>
+              <text x="56" y="81" textAnchor="middle" fill={highlight} fontSize="6.4" fontFamily="serif">Φ_B = ∫ B·dA</text>
+            </g>
+          </>
+        )}
       </svg>
     </div>
   );

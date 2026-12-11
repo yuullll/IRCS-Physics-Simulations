@@ -30,7 +30,7 @@ export interface PhysicsModelSlot {
   equation: string;
   description: string;
   status: 'live' | 'blank';
-  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'rotke61' | 'torquework62' | 'angmom63' | 'angcons64' | 'rolling65' | 'orbits66' | 'shm71' | 'shm72' | 'shm73' | 'shm74' | 'shm75' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113' | 'power114' | 'compound115' | 'loop116' | 'junction117' | 'rc118' | 'mag121' | 'mag122' | 'mag123' | 'mag124';
+  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'rotke61' | 'torquework62' | 'angmom63' | 'angcons64' | 'rolling65' | 'orbits66' | 'shm71' | 'shm72' | 'shm73' | 'shm74' | 'shm75' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113' | 'power114' | 'compound115' | 'loop116' | 'junction117' | 'rc118' | 'mag121' | 'mag122' | 'mag123' | 'mag124' | 'flux131';
   accentColor: 'cyan' | 'amber' | 'emerald' | 'rose' | 'sky';
   metrics: string[];
 }
@@ -56,7 +56,7 @@ export interface PhysicsUnitModule {
 }
 
 export const LIVE_SIMULATION_SLOTS: Record<
-  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'rotke61' | 'torquework62' | 'angmom63' | 'angcons64' | 'rolling65' | 'orbits66' | 'shm71' | 'shm72' | 'shm73' | 'shm74' | 'shm75' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113' | 'power114' | 'compound115' | 'loop116' | 'junction117' | 'rc118' | 'mag121' | 'mag122' | 'mag123' | 'mag124',
+  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'rotke61' | 'torquework62' | 'angmom63' | 'angcons64' | 'rolling65' | 'orbits66' | 'shm71' | 'shm72' | 'shm73' | 'shm74' | 'shm75' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113' | 'power114' | 'compound115' | 'loop116' | 'junction117' | 'rc118' | 'mag121' | 'mag122' | 'mag123' | 'mag124' | 'flux131',
   PhysicsModelSlot
 > = {
   vectors: {
@@ -1049,6 +1049,21 @@ export const LIVE_SIMULATION_SLOTS: Record<
     accentColor: 'sky',
     metrics: ['Wire, J(r) Cylinder & Coax', 'Solenoid μ₀nI & Slab Loops', 'Superposition & Maxwell dΦ_E/dt'],
   },
+  flux131: {
+    id: 'em-flux-13-1',
+    course: 'em',
+    code: '13.1',
+    title: 'Magnetic Flux',
+    subtitle: 'Φ_B = B⃗·A⃗ = BA cos θ · Outward Normals & Sign · Nonuniform ∫ B⃗·dA⃗ · Dual Scenario Lab',
+    unit: 'Unit 13 · Electromagnetic Induction (13.1 Magnetic Flux)',
+    equation: 'Φ_B = B · A = BA cos θ · Φ_B = ∫ B · dA',
+    description:
+      'Interactive 2D/3D laboratory for AP Physics C Topic 13.1: tilt arbitrary planar shapes in uniform magnetic fields to inspect normal angles, projected cross-sections, and signed flux, evaluate nonuniform surface integrals Φ_B = ∫ B⃗·dA⃗ near wires and field gradients, verify outward normals on closed 3D wedges, cubes, and domes, and compare paired scenarios side by side.',
+    status: 'live',
+    simulationMode: 'flux131',
+    accentColor: 'sky',
+    metrics: ['Tilted Shapes & Shadow A_⊥', '∫ B⃗·dA⃗ Wire & Gradient Lab', 'Closed Surfaces & Dual Compare'],
+  },
   circuit: {
     id: 'model-circuit',
     course: 'em',
@@ -1640,7 +1655,12 @@ export const EM_UNITS: PhysicsUnitModule[] = [
     equation: 'ℰ = -dΦ_B / dt = ∮ E · dl',
     accentColor: 'sky',
     subtopics: [
-      { id: 'sub-13-1', code: '13.1', title: 'Under Development' },
+      {
+        id: 'sub-13-1',
+        code: '13.1',
+        title: '13.1 Magnetic Flux',
+        simulation: LIVE_SIMULATION_SLOTS.flux131,
+      },
       { id: 'sub-13-2', code: '13.2', title: 'Under Development' },
       { id: 'sub-13-3', code: '13.3', title: 'Under Development' },
       { id: 'sub-13-4', code: '13.4', title: 'Under Development' },
@@ -1717,6 +1737,7 @@ export const PHYSICS_MODEL_SLOTS: PhysicsModelSlot[] = [
   LIVE_SIMULATION_SLOTS.mag122,
   LIVE_SIMULATION_SLOTS.mag123,
   LIVE_SIMULATION_SLOTS.mag124,
+  LIVE_SIMULATION_SLOTS.flux131,
 ];
 
 /**

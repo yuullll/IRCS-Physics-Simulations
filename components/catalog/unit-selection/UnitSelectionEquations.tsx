@@ -1679,6 +1679,19 @@ export const UnitSubtopicEquation: React.FC<{
         </div>
       );
 
+    // ── Unit 13: Electromagnetic Induction ───────────────────────────────
+    case 'sub-13-1':
+      return (
+        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-slate-100 leading-tight">
+          <div className="whitespace-nowrap inline-flex items-center">
+            <Var>Φ</Var><Sub>B</Sub> <TightOp>=</TightOp> <BigInt /> <Vec>B</Vec> <Dot /> d<Vec>A</Vec>
+          </div>
+          <div className={`text-[0.76rem] ${secondaryTone} whitespace-nowrap inline-flex items-center`}>
+            <Var>Φ</Var><Sub>B</Sub> <TightOp>=</TightOp> <Vec>B</Vec> <Dot /> <Vec>A</Vec> <TightOp>=</TightOp> <Var>B</Var><Var>A</Var> cos<Var>θ</Var>
+          </div>
+        </div>
+      );
+
     default:
       return (
         <div className="text-xs font-serif text-slate-100">
