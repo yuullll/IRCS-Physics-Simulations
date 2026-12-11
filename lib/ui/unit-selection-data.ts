@@ -589,6 +589,13 @@ export const ALL_SUBTOPIC_DISPLAY: Record<string, Unit1SubtopicDisplay> = {
       'Integrate Biot-Savart fields along straight wire bisectors, circular arcs, and loop axes, verify tangential field rings, and compute magnetic forces on curved and parallel wires.',
     diagramLabel: 'Straight current-carrying wire encircled by concentric tangential magnetic field rings beside a circular current loop with an axial central magnetic field arrow',
   },
+  'sub-12-4': {
+    code: '12.4',
+    title: 'Ampère’s Law',
+    description:
+      'Apply Ampère’s law to straight wires, solid and coaxial cylinders, long solenoids, and conductive slabs, superpose multi-conductor fields, and visualize how changing electric fields generate magnetic fields.',
+    diagramLabel: 'Closed circular Amperian loop encircling a current-carrying cylinder beside a long helical solenoid with a rectangular four-leg Amperian loop',
+  },
 };
 
 export function getUnitHeroSummary(unitId: string, fallbackIntro: string): string {

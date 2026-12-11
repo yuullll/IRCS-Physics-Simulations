@@ -2414,6 +2414,35 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
     </span>
   ),
 
+  // Simulation 12.4: Ampère's Law
+  'sim-mag124': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.0em]">
+      <span>
+        <BigContourInt /> <Vec>B</Vec> <Dot /> <Var>d</Var><Vec>ℓ</Vec> <Op>=</Op> <Var>μ</Var><Sub>0</Sub><Var>I</Var><Sub>enc</Sub>
+      </span>
+      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span>
+        <Var>B</Var><Sub>wire</Sub> <Op>=</Op> <Frac num={<><Var>μ</Var><Sub>0</Sub><Var>I</Var></>} den={<>2π<Var>r</Var></>} />
+      </span>
+      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span>
+        <Var>B</Var><Sub>sol</Sub> <Op>=</Op> <Var>μ</Var><Sub>0</Sub><Var>n</Var><Var>I</Var>
+      </span>
+    </span>
+  ),
+
+  'sim-mag124-header': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[0.98em]">
+      <span>
+        <BigContourInt /> <Vec>B</Vec> <Dot /> <Var>d</Var><Vec>ℓ</Vec> <Op>=</Op> <Var>μ</Var><Sub>0</Sub><Var>I</Var><Sub>enc</Sub>
+      </span>
+      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span>
+        <Var>B</Var><Sub>sol</Sub> <Op>=</Op> <Var>μ</Var><Sub>0</Sub><Var>n</Var><Var>I</Var>
+      </span>
+    </span>
+  ),
+
   // Simulation 11.S: 3D Circuit Workbench
   'sim-circuit': (
     <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
@@ -2854,6 +2883,10 @@ function parseSimpleMathStringToJSX(text: string): React.ReactNode {
   // Topic 12.3: dB = (μ₀/4π) I(dℓ × r̂)/r² · B_loop = μ₀I/(2R) · F_B = ∫ I(dℓ × B)
   if (text.includes('dℓ × r̂') || text.includes('B_loop') || text.includes('I(dℓ × B)')) {
     return AP_MATH_FORMULAS['sim-mag123'];
+  }
+  // Topic 12.4: ∮ B · dℓ = μ₀ I_enc · B_wire = μ₀I/(2πr) · B_sol = μ₀ n I
+  if (text.includes('B_sol') || text.includes('B_wire')) {
+    return AP_MATH_FORMULAS['sim-mag124'];
   }
   // Unit 12: ∮ B · dl = μ₀ I_enc · F_B = q v × B
   if (text.includes('μ₀ I_enc') || text.includes('F_B = q v × B')) {

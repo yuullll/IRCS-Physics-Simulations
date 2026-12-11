@@ -2566,6 +2566,47 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
             </g>
           </>
         )}
+
+        {/* 12.4 Ampère's Law — Cylindrical Amperian Loop + Long Solenoid Rectangular Loop */}
+        {subtopicId === 'sub-12-4' && (
+          <>
+            <g style={layerStyle(-2, -1.4)}>
+              {/* Solid current-carrying cylinder cross-section on left */}
+              <circle cx="34" cy="44" r="11" fill={blockFill} stroke="#f59e0b" strokeWidth="1.4" />
+              {/* Concentric dashed circular Amperian loop */}
+              <circle cx="34" cy="44" r="20" fill="none" stroke="#22d3ee" strokeWidth="1.4" strokeDasharray="3.2 2.2" />
+              {/* Long solenoid outer dashed envelope on right */}
+              <rect x="70" y="31" width="48" height="26" rx="4" fill="rgba(14, 165, 233, 0.08)" stroke={muted} strokeWidth="0.9" />
+            </g>
+            <g style={layerStyle(3.2, 2.2)}>
+              {/* Out-of-page current dots inside left cylinder */}
+              <circle cx="34" cy="44" r="2.2" fill="#34d399" />
+              <circle cx="29" cy="40" r="1.4" fill="#34d399" />
+              <circle cx="39" cy="40" r="1.4" fill="#34d399" />
+              <circle cx="29" cy="48" r="1.4" fill="#34d399" />
+              <circle cx="39" cy="48" r="1.4" fill="#34d399" />
+              {/* Helical solenoid coil windings on right */}
+              {[76, 84, 92, 100, 108].map((sx) => (
+                <ellipse key={`sol-${sx}`} cx={sx} cy="44" rx="3.4" ry="13" fill="none" stroke="#f59e0b" strokeWidth="1.5" />
+              ))}
+              {/* Uniform interior solenoid B_sol field arrow */}
+              <line x1="72" y1="44" x2="115" y2="44" stroke={primary} strokeWidth="1.75" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
+            </g>
+            <g style={layerStyle(6.4, 4.6)}>
+              {/* Tangential B & dℓ vector on top of left Amperian loop */}
+              <line x1="42" y1="24" x2="25" y2="24" stroke={primary} strokeWidth="1.5" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
+              {/* Rectangular 4-leg Amperian loop cutting top coil wall of solenoid */}
+              <rect x="81" y="18" width="24" height="26" fill="none" stroke="#22d3ee" strokeWidth="1.5" strokeDasharray="3 1.8" />
+              <circle cx="84" cy="31" r="1.8" fill="#34d399" />
+              <circle cx="92" cy="31" r="1.8" fill="#34d399" />
+              <circle cx="100" cy="31" r="1.8" fill="#34d399" />
+              <text x="34" y="18" textAnchor="middle" fill="#7dd3fc" fontSize="6.6" fontFamily="serif" fontStyle="italic">B · dℓ</text>
+              <text x="34" y="75" textAnchor="middle" fill={highlight} fontSize="6.3" fontFamily="serif">∮ B·dℓ = μ₀I_enc</text>
+              <text x="93" y="14" textAnchor="middle" fill="#6ee7b7" fontSize="6.2" fontFamily="serif">B_out ≈ 0</text>
+              <text x="94" y="75" textAnchor="middle" fill="#7dd3fc" fontSize="6.5" fontFamily="serif">B_sol = μ₀nI</text>
+            </g>
+          </>
+        )}
       </svg>
     </div>
   );
