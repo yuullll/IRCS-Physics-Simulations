@@ -48,7 +48,7 @@ test('UNIT_HERO_SUMMARIES provides concise 2-line summaries for all 13 AP Physic
   assert.equal(getUnitHeroSummary('unknown-unit', 'Fallback summary.'), 'Fallback summary.');
 });
 
-test('ALL_SUBTOPIC_DISPLAY covers all 69 live simulations with concise single-sentence descriptions', () => {
+test('ALL_SUBTOPIC_DISPLAY covers all 73 live simulations with concise single-sentence descriptions', () => {
   const expectedLiveIds = [
     'sub-1-1',
     'sub-1-2',
@@ -119,6 +119,10 @@ test('ALL_SUBTOPIC_DISPLAY covers all 69 live simulations with concise single-se
     'sub-12-4',
     'sub-13-1',
     'sub-13-2',
+    'sub-13-3',
+    'sub-13-4',
+    'sub-13-5',
+    'sub-13-6',
   ];
 
   for (const id of expectedLiveIds) {

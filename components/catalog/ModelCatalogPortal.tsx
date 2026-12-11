@@ -30,7 +30,7 @@ export interface PhysicsModelSlot {
   equation: string;
   description: string;
   status: 'live' | 'blank';
-  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'rotke61' | 'torquework62' | 'angmom63' | 'angcons64' | 'rolling65' | 'orbits66' | 'shm71' | 'shm72' | 'shm73' | 'shm74' | 'shm75' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113' | 'power114' | 'compound115' | 'loop116' | 'junction117' | 'rc118' | 'mag121' | 'mag122' | 'mag123' | 'mag124' | 'flux131' | 'induct132';
+  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'rotke61' | 'torquework62' | 'angmom63' | 'angcons64' | 'rolling65' | 'orbits66' | 'shm71' | 'shm72' | 'shm73' | 'shm74' | 'shm75' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113' | 'power114' | 'compound115' | 'loop116' | 'junction117' | 'rc118' | 'mag121' | 'mag122' | 'mag123' | 'mag124' | 'flux131' | 'induct132' | 'force133' | 'induct134' | 'lr135' | 'lc136';
   accentColor: 'cyan' | 'amber' | 'emerald' | 'rose' | 'sky';
   metrics: string[];
 }
@@ -56,7 +56,7 @@ export interface PhysicsUnitModule {
 }
 
 export const LIVE_SIMULATION_SLOTS: Record<
-  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'rotke61' | 'torquework62' | 'angmom63' | 'angcons64' | 'rolling65' | 'orbits66' | 'shm71' | 'shm72' | 'shm73' | 'shm74' | 'shm75' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113' | 'power114' | 'compound115' | 'loop116' | 'junction117' | 'rc118' | 'mag121' | 'mag122' | 'mag123' | 'mag124' | 'flux131' | 'induct132',
+  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'rotke61' | 'torquework62' | 'angmom63' | 'angcons64' | 'rolling65' | 'orbits66' | 'shm71' | 'shm72' | 'shm73' | 'shm74' | 'shm75' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113' | 'power114' | 'compound115' | 'loop116' | 'junction117' | 'rc118' | 'mag121' | 'mag122' | 'mag123' | 'mag124' | 'flux131' | 'induct132' | 'force133' | 'induct134' | 'lr135' | 'lc136',
   PhysicsModelSlot
 > = {
   vectors: {
@@ -1079,6 +1079,66 @@ export const LIVE_SIMULATION_SLOTS: Record<
     accentColor: 'sky',
     metrics: ['Faraday & Lenz B(t) Lab', 'Motional Rails & AC Gen', 'Induced E⃗(r) & EM Wave'],
   },
+  force133: {
+    id: 'em-force-13-3',
+    course: 'em',
+    code: '13.3',
+    title: 'Induced Currents and Magnetic Forces',
+    subtitle: 'Segment-Only F⃗_B = ∫ I(dℓ⃗ × B⃗) · Coasting Braking ODE · Falling Terminal v_T · Rotational Torque',
+    unit: 'Unit 13 · Electromagnetic Induction (13.3 Induced Currents and Magnetic Forces)',
+    equation: 'F_B = ∫ I(dℓ × B) · F_drag = B²w²v/R · v_T = mgR/(B²w²)',
+    description:
+      'Interactive 2D/3D laboratory for AP Physics C Topic 13.3: track segment-by-segment magnetic forces as loops enter, cross, and exit magnetic zones, solve Newton’s second law ODEs for coasting magnetic braking and gravity-driven falling loops reaching terminal velocity, and observe rotational magnetic braking couples.',
+    status: 'live',
+    simulationMode: 'force133',
+    accentColor: 'sky',
+    metrics: ['In-Field Segment Forces', 'Coasting & Falling v_T ODEs', 'Rotational Braking Torque'],
+  },
+  induct134: {
+    id: 'em-induct-13-4',
+    course: 'em',
+    code: '13.4',
+    title: 'Inductance',
+    subtitle: 'L_sol = μ_core N²A/ℓ · Self-Induced ℰ_i = −L dI/dt · Magnetic Energy U_L = ½LI² → R Heat & C Charge',
+    unit: 'Unit 13 · Electromagnetic Induction (13.4 Inductance)',
+    equation: 'L_sol = μ_core N²A/ℓ · U_L = ½LI² · ℰ_i = −L dI/dt',
+    description:
+      'Interactive 2D/3D laboratory for AP Physics C Topic 13.4: engineer solenoids with varying turns N, length ℓ, radius r, and magnetic cores to explore L_sol = μ_core N²A/ℓ, drive current waveforms to inspect self-induced back-emf ℰ_i = −L dI/dt polarity flips, and verify magnetic energy conservation U_L = ½LI² transferring into a resistor or charging a capacitor.',
+    status: 'live',
+    simulationMode: 'induct134',
+    accentColor: 'sky',
+    metrics: ['Solenoid L_sol & Cores', 'Self-EMF ℰ_i = −L dI/dt', 'Energy U_L → R Heat & C'],
+  },
+  lr135: {
+    id: 'em-lr-13-5',
+    course: 'em',
+    code: '13.5',
+    title: 'Circuits with Resistors and Inductors (LR Circuits)',
+    subtitle: 'Kirchhoff ℰ = IR + L dI/dt · Time Constant τ = L/R_eq · 63% Rise / 37% Decay & Compound Networks',
+    unit: 'Unit 13 · Electromagnetic Induction (13.5 LR Circuits)',
+    equation: 'ℰ = IR + L dI/dt · τ = L/R_eq · I(τ) = 63% / 37%',
+    description:
+      'Interactive 2D/3D laboratory for AP Physics C Topic 13.5: solve series and compound LR circuit transients with Kirchhoff’s loop rule, verify τ = L/R_eq via the initial tangent line and 63% / 37% milestones, track magnetic-to-thermal energy dissipation in resistors, and compare dual LR circuits side by side.',
+    status: 'live',
+    simulationMode: 'lr135',
+    accentColor: 'sky',
+    metrics: ['Kirchhoff ℰ = IR + L dI/dt', 'τ = L/R_eq (63% / 37%)', 'Compound Switch & Dual LR'],
+  },
+  lc136: {
+    id: 'em-lc-13-6',
+    course: 'em',
+    code: '13.6',
+    title: 'Circuits with Capacitors and Inductors (LC Circuits)',
+    subtitle: 'SHM ODE d²q/dt² = −(1/LC)q · ω = 1/√(LC) · Energy Conservation I_max & Capacitor Networks',
+    unit: 'Unit 13 · Electromagnetic Induction (13.6 LC Circuits)',
+    equation: 'd²q/dt² = −(1/LC) q · ω = 1/√(LC) · Q₀²/(2C) = ½LI_max²',
+    description:
+      'Interactive 2D/3D laboratory for AP Physics C Topic 13.6: visualize electric-magnetic energy exchange with a synchronized mechanical SHM twin, build series/parallel/mixed capacitor networks with a single inductor, compare dual LC circuits, and determine an unknown inductance via linearized T² vs. C experimental design.',
+    status: 'live',
+    simulationMode: 'lc136',
+    accentColor: 'sky',
+    metrics: ['SHM d²q/dt² = −(1/LC)q', 'Cap Banks + Single L', 'T² vs C Inductance Lab'],
+  },
   circuit: {
     id: 'model-circuit',
     course: 'em',
@@ -1682,8 +1742,30 @@ export const EM_UNITS: PhysicsUnitModule[] = [
         title: '13.2 Electromagnetic Induction',
         simulation: LIVE_SIMULATION_SLOTS.induct132,
       },
-      { id: 'sub-13-3', code: '13.3', title: 'Under Development' },
-      { id: 'sub-13-4', code: '13.4', title: 'Under Development' },
+      {
+        id: 'sub-13-3',
+        code: '13.3',
+        title: '13.3 Induced Currents and Magnetic Forces',
+        simulation: LIVE_SIMULATION_SLOTS.force133,
+      },
+      {
+        id: 'sub-13-4',
+        code: '13.4',
+        title: '13.4 Inductance',
+        simulation: LIVE_SIMULATION_SLOTS.induct134,
+      },
+      {
+        id: 'sub-13-5',
+        code: '13.5',
+        title: '13.5 Circuits with Resistors and Inductors (LR Circuits)',
+        simulation: LIVE_SIMULATION_SLOTS.lr135,
+      },
+      {
+        id: 'sub-13-6',
+        code: '13.6',
+        title: '13.6 Circuits with Capacitors and Inductors (LC Circuits)',
+        simulation: LIVE_SIMULATION_SLOTS.lc136,
+      },
     ],
   },
 ];
@@ -1759,6 +1841,10 @@ export const PHYSICS_MODEL_SLOTS: PhysicsModelSlot[] = [
   LIVE_SIMULATION_SLOTS.mag124,
   LIVE_SIMULATION_SLOTS.flux131,
   LIVE_SIMULATION_SLOTS.induct132,
+  LIVE_SIMULATION_SLOTS.force133,
+  LIVE_SIMULATION_SLOTS.induct134,
+  LIVE_SIMULATION_SLOTS.lr135,
+  LIVE_SIMULATION_SLOTS.lc136,
 ];
 
 /**

@@ -2693,6 +2693,154 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
             </g>
           </>
         )}
+
+        {/* 13.3 Induced Currents and Magnetic Forces — Loop Entering B-Zone + Terminal v(t) Curve */}
+        {subtopicId === 'sub-13-3' && (
+          <>
+            <g style={layerStyle(-2, -1.4)}>
+              {/* Dashed uniform into-page magnetic field zone */}
+              <rect x="42" y="16" width="42" height="54" rx="3" fill="rgba(14, 165, 233, 0.14)" stroke={secondary} strokeWidth="1.15" strokeDasharray="3 2" />
+              {[52, 66, 76].map((bx) =>
+                [26, 43, 60].map((by) => (
+                  <g key={`f133-${bx}-${by}`} opacity="0.55">
+                    <circle cx={bx} cy={by} r="2.8" fill="none" stroke={secondary} strokeWidth="0.8" />
+                    <path d={`M${bx - 1.5} ${by - 1.5} L${bx + 1.5} ${by + 1.5} M${bx + 1.5} ${by - 1.5} L${bx - 1.5} ${by + 1.5}`} stroke={secondary} strokeWidth="0.8" />
+                  </g>
+                )),
+              )}
+              {/* Terminal velocity inset axes on right */}
+              <line x1="92" y1="64" x2="122" y2="64" stroke={muted} strokeWidth="0.9" />
+              <line x1="94" y1="22" x2="94" y2="66" stroke={muted} strokeWidth="0.9" />
+              <line x1="94" y1="28" x2="121" y2="28" stroke="#34d399" strokeWidth="0.9" strokeDasharray="2.5 2" />
+            </g>
+            <g style={layerStyle(3.2, 2.2)}>
+              {/* Rectangular copper conducting loop half-entering B zone */}
+              <rect x="18" y="28" width="40" height="30" fill="none" stroke="#f59e0b" strokeWidth="2.1" rx="1.5" />
+              {/* Exponential v(t) -> v_T curve on right */}
+              <path d="M94 64 Q102 34 121 29" fill="none" stroke={primary} strokeWidth="1.65" strokeLinecap="round" />
+            </g>
+            <g style={layerStyle(6.4, 4.6)}>
+              {/* Leftward magnetic braking force F_B ONLY on leading edge inside B */}
+              <line x1="58" y1="43" x2="40" y2="43" stroke="#fb7185" strokeWidth="1.8" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
+              {/* Canceling inward vertical forces on overlapping top/bottom edges */}
+              <line x1="50" y1="28" x2="50" y2="35" stroke="#fbbf24" strokeWidth="1.3" strokeLinecap="round" />
+              <line x1="50" y1="58" x2="50" y2="51" stroke="#fbbf24" strokeWidth="1.3" strokeLinecap="round" />
+              {/* Rightward velocity arrow v on trailing half */}
+              <line x1="12" y1="43" x2="27" y2="43" stroke="#34d399" strokeWidth="1.5" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
+              <text x="16" y="38" fill="#6ee7b7" fontSize="6.6" fontFamily="serif" fontStyle="italic">v</text>
+              <text x="48" y="24" textAnchor="middle" fill="#fda4af" fontSize="6.6" fontFamily="serif" fontStyle="italic">F_B</text>
+              <text x="109" y="24" textAnchor="middle" fill="#6ee7b7" fontSize="6.4" fontFamily="serif" fontStyle="italic">v_T</text>
+              <text x="58" y="80" textAnchor="middle" fill={highlight} fontSize="6.3" fontFamily="serif">F_B = B²w²v / R</text>
+            </g>
+          </>
+        )}
+
+        {/* 13.4 Inductance — Solenoid with Magnetic Core, Self-EMF & Energy Towers */}
+        {subtopicId === 'sub-13-4' && (
+          <>
+            <g style={layerStyle(-2, -1.4)}>
+              {/* Translucent ferromagnetic core cylinder inside solenoid */}
+              <rect x="16" y="34" width="60" height="20" rx="4" fill="rgba(167, 139, 250, 0.2)" stroke="#a78bfa" strokeWidth="1.1" strokeDasharray="3 2" />
+              {/* Energy tower baseline & conserved total ceiling on right */}
+              <line x1="86" y1="64" x2="122" y2="64" stroke={muted} strokeWidth="1" />
+              <line x1="86" y1="24" x2="122" y2="24" stroke="#34d399" strokeWidth="1" strokeDasharray="2.5 2" />
+            </g>
+            <g style={layerStyle(3.2, 2.2)}>
+              {/* Coiled copper solenoid windings */}
+              {[22, 31, 40, 49, 58, 67].map((cx) => (
+                <ellipse key={`l134-${cx}`} cx={cx} cy="44" rx="4.2" ry="14" fill="none" stroke="#f59e0b" strokeWidth="1.8" />
+              ))}
+              {/* Interior axial magnetic field arrow B */}
+              <line x1="16" y1="44" x2="78" y2="44" stroke={primary} strokeWidth="1.65" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
+              {/* Conserved Energy Bars: U_L (sky) & U_C / E_th (amber) */}
+              <rect x="91" y="36" width="10" height="28" rx="1.5" fill="rgba(56, 189, 248, 0.72)" stroke="#38bdf8" strokeWidth="0.9" />
+              <rect x="106" y="48" width="10" height="16" rx="1.5" fill="rgba(251, 191, 36, 0.72)" stroke="#fbbf24" strokeWidth="0.9" />
+            </g>
+            <g style={layerStyle(6.4, 4.6)}>
+              {/* Opposing self-induced emf arrow above solenoid */}
+              <line x1="60" y1="21" x2="32" y2="21" stroke="#fbbf24" strokeWidth="1.6" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
+              <text x="46" y="16" textAnchor="middle" fill="#fcd34d" fontSize="6.4" fontFamily="serif">ℰ_i = −L dI/dt</text>
+              <text x="46" y="75" textAnchor="middle" fill={highlight} fontSize="6.3" fontFamily="serif">L = μ N²A / ℓ</text>
+              <text x="96" y="74" textAnchor="middle" fill="#7dd3fc" fontSize="6.2" fontFamily="serif">U_L</text>
+              <text x="111" y="74" textAnchor="middle" fill="#fcd34d" fontSize="6.2" fontFamily="serif">U_C</text>
+            </g>
+          </>
+        )}
+
+        {/* 13.5 Circuits with Resistors and Inductors (LR Circuits) — Loop + Exponential I(t) & τ Tangent */}
+        {subtopicId === 'sub-13-5' && (
+          <>
+            <g style={layerStyle(-2, -1.4)}>
+              {/* Series LR wire frame on left */}
+              <rect x="14" y="24" width="52" height="40" rx="3" fill="none" stroke={muted} strokeWidth="1.35" />
+              {/* Right graph axes & steady-state asymptote ℰ/R */}
+              <line x1="78" y1="64" x2="124" y2="64" stroke={muted} strokeWidth="1.1" />
+              <line x1="78" y1="20" x2="78" y2="64" stroke={muted} strokeWidth="1.1" />
+              <line x1="78" y1="26" x2="123" y2="26" stroke="#34d399" strokeWidth="1" strokeDasharray="2.5 2" />
+              {/* Vertical marker at t = τ */}
+              <line x1="92" y1="26" x2="92" y2="64" stroke="#fbbf24" strokeWidth="0.9" strokeDasharray="2 2" />
+            </g>
+            <g style={layerStyle(3.2, 2.2)}>
+              {/* Battery plates on left leg */}
+              <rect x="10" y="38" width="8" height="12" fill="#071122" />
+              <line x1="9" y1="41" x2="19" y2="41" stroke="#34d399" strokeWidth="2.1" />
+              <line x1="11.5" y1="47" x2="16.5" y2="47" stroke="#94a3b8" strokeWidth="1.5" />
+              {/* Resistor zigzag on top leg */}
+              <rect x="27" y="20" width="26" height="8" fill="#071122" />
+              <polyline points="27,24 30,20 34,28 38,20 42,28 46,20 50,28 53,24" fill="none" stroke="#f59e0b" strokeWidth="1.65" strokeLinejoin="round" />
+              {/* Coiled inductor loops on bottom leg */}
+              <rect x="25" y="59" width="30" height="10" fill="#071122" />
+              <path d="M 26 64 C 26 57 33 57 33 64 C 33 57 40 57 40 64 C 40 57 47 57 47 64 C 47 57 54 57 54 64" fill="none" stroke={primary} strokeWidth="1.75" />
+              {/* Initial tangent line intersecting asymptote at t = τ */}
+              <line x1="78" y1="64" x2="92" y2="26" stroke="#fbbf24" strokeWidth="1.15" strokeDasharray="2.5 1.8" />
+              {/* Exponential current curve I(t) = (ℰ/R)(1 - e^-t/τ) */}
+              <path d="M 78 64 Q 84 44 92 40 T 123 27.5" fill="none" stroke="#38bdf8" strokeWidth="2" strokeLinecap="round" />
+              <circle cx="92" cy="40" r="2.3" fill="#fbbf24" />
+            </g>
+            <g style={layerStyle(6.4, 4.6)}>
+              <text x="40" y="16" textAnchor="middle" fill="#fcd34d" fontSize="6.4" fontFamily="serif">R</text>
+              <text x="40" y="75" textAnchor="middle" fill={highlight} fontSize="6.4" fontFamily="serif">L</text>
+              <text x="108" y="22" textAnchor="middle" fill="#6ee7b7" fontSize="6.2" fontFamily="serif">ℰ/R</text>
+              <text x="92" y="74" textAnchor="middle" fill="#fcd34d" fontSize="6.3" fontFamily="serif">τ</text>
+              <text x="111" y="42" textAnchor="middle" fill="#7dd3fc" fontSize="6" fontFamily="serif">63%</text>
+            </g>
+          </>
+        )}
+
+        {/* 13.6 Circuits with Capacitors and Inductors (LC Circuits) — LC Loop + Harmonic Quadrature Waves */}
+        {subtopicId === 'sub-13-6' && (
+          <>
+            <g style={layerStyle(-2, -1.4)}>
+              {/* LC rectangular wire loop on left */}
+              <rect x="16" y="24" width="46" height="40" rx="3" fill="none" stroke={muted} strokeWidth="1.35" />
+              {/* Quadrature SHM graph baseline on right */}
+              <line x1="74" y1="44" x2="124" y2="44" stroke={muted} strokeWidth="1" />
+              <line x1="74" y1="22" x2="74" y2="66" stroke={muted} strokeWidth="1" />
+              <line x1="86.5" y1="24" x2="86.5" y2="64" stroke="#fbbf24" strokeWidth="0.8" strokeDasharray="2 2" />
+            </g>
+            <g style={layerStyle(3.2, 2.2)}>
+              {/* Parallel-plate capacitor on left leg */}
+              <rect x="10" y="38" width="12" height="12" fill="#071122" />
+              <line x1="10" y1="40" x2="22" y2="40" stroke="#34d399" strokeWidth="2.1" />
+              <line x1="10" y1="48" x2="22" y2="48" stroke="#38bdf8" strokeWidth="2.1" />
+              {/* Coiled inductor loops on right leg */}
+              <rect x="57" y="29" width="10" height="30" fill="#071122" />
+              <path d="M 62 30 C 69 30 69 37 62 37 C 69 37 69 44 62 44 C 69 44 69 51 62 51 C 69 51 69 58 62 58" fill="none" stroke="#f59e0b" strokeWidth="1.75" />
+              {/* Cosine q(t) curve (emerald) */}
+              <path d="M 74 26 C 80 26 83 36 86.5 44 C 90 52 93 62 99 62 C 105 62 108 52 111.5 44 C 115 36 118 26 124 26" fill="none" stroke="#34d399" strokeWidth="1.8" strokeLinecap="round" />
+              {/* Sine I(t) curve (sky, 90 deg out of phase) */}
+              <path d="M 74 44 C 78 34 81 26 86.5 26 C 92 26 95 36 99 44 C 103 52 106 62 111.5 62 C 117 62 120 52 124 44" fill="none" stroke={primary} strokeWidth="1.65" strokeDasharray="3 1.8" strokeLinecap="round" />
+              <circle cx="86.5" cy="26" r="2.2" fill="#fbbf24" />
+            </g>
+            <g style={layerStyle(6.4, 4.6)}>
+              <text x="16" y="18" textAnchor="middle" fill="#6ee7b7" fontSize="6.4" fontFamily="serif">C</text>
+              <text x="62" y="18" textAnchor="middle" fill="#fcd34d" fontSize="6.4" fontFamily="serif">L</text>
+              <text x="39" y="75" textAnchor="middle" fill={highlight} fontSize="6.2" fontFamily="serif">ω = 1/√LC</text>
+              <text x="86.5" y="75" textAnchor="middle" fill="#fcd34d" fontSize="6" fontFamily="serif">T/4</text>
+              <text x="113" y="21" textAnchor="middle" fill="#7dd3fc" fontSize="5.8" fontFamily="serif">q ↔ I</text>
+            </g>
+          </>
+        )}
       </svg>
     </div>
   );

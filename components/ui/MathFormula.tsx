@@ -2499,6 +2499,137 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
     </span>
   ),
 
+  // Simulation 13.3: Induced Currents and Magnetic Forces
+  'sim-force133': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[0.98em]">
+      <span>
+        <Vec>F</Vec><Sub>B</Sub> <Op>=</Op> <BigInt /><Var>I</Var>(<Var>d</Var><Vec>ℓ</Vec> <Cross /> <Vec>B</Vec>)
+      </span>
+      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span>
+        <Var>F</Var><Sub>B</Sub> <Op>=</Op> <Frac num={<><Var>B</Var><Sup>2</Sup><Var>w</Var><Sup>2</Sup><Var>v</Var></>} den={<Var>R</Var>} />
+      </span>
+      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span>
+        <Var>v</Var><Sub>T</Sub> <Op>=</Op> <Frac num={<><Var>m</Var><Var>g</Var><Var>R</Var></>} den={<><Var>B</Var><Sup>2</Sup><Var>w</Var><Sup>2</Sup></>} />
+      </span>
+    </span>
+  ),
+
+  'sim-force133-header': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[0.98em]">
+      <span>
+        <Vec>F</Vec><Sub>B</Sub> <Op>=</Op> <BigInt /><Var>I</Var>(<Var>d</Var><Vec>ℓ</Vec> <Cross /> <Vec>B</Vec>)
+      </span>
+      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span>
+        <Var>F</Var><Sub>B</Sub> <Op>=</Op> <Frac num={<><Var>B</Var><Sup>2</Sup><Var>w</Var><Sup>2</Sup><Var>v</Var></>} den={<Var>R</Var>} />
+      </span>
+    </span>
+  ),
+
+  // Simulation 13.4: Inductance
+  'sim-induct134': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[0.98em]">
+      <span>
+        <Var>L</Var><Sub>sol</Sub> <Op>=</Op> <Frac num={<><Var>μ</Var><Sub>core</Sub><Var>N</Var><Sup>2</Sup><Var>A</Var></>} den={<Var>ℓ</Var>} />
+      </span>
+      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span>
+        <Var>U</Var><Sub>L</Sub> <Op>=</Op> <Frac num="1" den="2" /><Var>L</Var><Var>I</Var><Sup>2</Sup>
+      </span>
+      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span>
+        <Var>ℰ</Var><Sub>i</Sub> <Op>=</Op> <Op>−</Op><Var>L</Var> <Frac num={<><Var>d</Var><Var>I</Var></>} den={<><Var>d</Var><Var>t</Var></>} />
+      </span>
+    </span>
+  ),
+
+  'sim-induct134-header': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[0.98em]">
+      <span>
+        <Var>L</Var><Sub>sol</Sub> <Op>=</Op> <Frac num={<><Var>μ</Var><Sub>core</Sub><Var>N</Var><Sup>2</Sup><Var>A</Var></>} den={<Var>ℓ</Var>} />
+      </span>
+      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span>
+        <Var>U</Var><Sub>L</Sub> <Op>=</Op> <Frac num="1" den="2" /><Var>L</Var><Var>I</Var><Sup>2</Sup>
+      </span>
+      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span>
+        <Var>ℰ</Var><Sub>i</Sub> <Op>=</Op> <Op>−</Op><Var>L</Var><Var>dI</Var>/<Var>dt</Var>
+      </span>
+    </span>
+  ),
+
+  // Simulation 13.5: Circuits with Resistors and Inductors (LR Circuits)
+  'sim-lr135': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[0.98em]">
+      <span>
+        <Var>ℰ</Var> <Op>=</Op> <Var>I</Var><Var>R</Var> <Op>+</Op> <Var>L</Var> <Frac num={<><Var>d</Var><Var>I</Var></>} den={<><Var>d</Var><Var>t</Var></>} />
+      </span>
+      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span>
+        <Var>τ</Var> <Op>=</Op> <Frac num={<Var>L</Var>} den={<><Var>R</Var><Sub>eq</Sub></>} />
+      </span>
+      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span>
+        <Var>I</Var>(<Var>τ</Var>) <Op>=</Op> 63% / 37%
+      </span>
+    </span>
+  ),
+
+  'sim-lr135-header': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[0.98em]">
+      <span>
+        <Var>ℰ</Var> <Op>=</Op> <Var>I</Var><Var>R</Var> <Op>+</Op> <Var>L</Var><Var>dI</Var>/<Var>dt</Var>
+      </span>
+      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span>
+        <Var>τ</Var> <Op>=</Op> <Frac num={<Var>L</Var>} den={<><Var>R</Var><Sub>eq</Sub></>} />
+      </span>
+      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span>
+        <Var>U</Var><Sub>L</Sub> <Op>=</Op> <Frac num="1" den="2" /><Var>L</Var><Var>I</Var><Sup>2</Sup>
+      </span>
+    </span>
+  ),
+
+  // Simulation 13.6: Circuits with Capacitors and Inductors (LC Circuits)
+  'sim-lc136': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[0.98em]">
+      <span>
+        <Frac num={<><Var>d</Var><Sup>2</Sup><Var>q</Var></>} den={<><Var>d</Var><Var>t</Var><Sup>2</Sup></>} />{' '}
+        <Op>=</Op> <Op>−</Op><Frac num="1" den={<><Var>L</Var><Var>C</Var></>} /><Var>q</Var>
+      </span>
+      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span>
+        <Var>ω</Var> <Op>=</Op> <Frac num="1" den={<>√(<Var>LC</Var>)</>} />
+      </span>
+      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span>
+        <Frac num={<><Var>Q</Var><Sub>0</Sub><Sup>2</Sup></>} den={<>2<Var>C</Var></>} /> <Op>=</Op>{' '}
+        <Frac num="1" den="2" /><Var>L</Var><Var>I</Var><Sub>max</Sub><Sup>2</Sup>
+      </span>
+    </span>
+  ),
+
+  'sim-lc136-header': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[0.98em]">
+      <span>
+        <Frac num={<><Var>d</Var><Sup>2</Sup><Var>q</Var></>} den={<><Var>d</Var><Var>t</Var><Sup>2</Sup></>} />{' '}
+        <Op>=</Op> <Op>−</Op><Frac num="1" den={<><Var>L</Var><Var>C</Var></>} /><Var>q</Var>
+      </span>
+      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span>
+        <Var>ω</Var> <Op>=</Op> <Frac num="1" den={<>√(<Var>LC</Var>)</>} />
+      </span>
+      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span>
+        <Var>U</Var><Sub>C</Sub> <Op>+</Op> <Var>U</Var><Sub>L</Sub> <Op>=</Op> <Frac num="1" den="2" /><Var>L</Var><Var>I</Var><Sub>max</Sub><Sup>2</Sup>
+      </span>
+    </span>
+  ),
+
   // Simulation 11.S: 3D Circuit Workbench
   'sim-circuit': (
     <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
@@ -2936,6 +3067,10 @@ function parseSimpleMathStringToJSX(text: string): React.ReactNode {
   if (text.includes('F_B = q(v × B)') || text.includes('ΔV_H')) {
     return AP_MATH_FORMULAS['sim-mag122'];
   }
+  // Topic 13.3: F_B = ∫ I(dℓ × B) · F_drag = B²w²v/R · v_T = mgR/(B²w²)
+  if (text.includes('F_drag') || text.includes('B²w²v/R') || text.includes('v_T = mgR')) {
+    return AP_MATH_FORMULAS['sim-force133'];
+  }
   // Topic 12.3: dB = (μ₀/4π) I(dℓ × r̂)/r² · B_loop = μ₀I/(2R) · F_B = ∫ I(dℓ × B)
   if (text.includes('dℓ × r̂') || text.includes('B_loop') || text.includes('I(dℓ × B)')) {
     return AP_MATH_FORMULAS['sim-mag123'];
@@ -2955,6 +3090,18 @@ function parseSimpleMathStringToJSX(text: string): React.ReactNode {
   // Topic 13.2: ℰ = -dΦ_B/dt = ∮ E · dℓ · |ℰ_sol| = N |dΦ_B/dt| · c = 1/√(ε₀μ₀)
   if (text.includes('ℰ_sol') || text.includes('1/√(ε₀μ₀)')) {
     return AP_MATH_FORMULAS['sim-induct132'];
+  }
+  // Topic 13.4: L_sol = μ_core N²A/ℓ · U_L = ½LI² · ℰ_i = −L dI/dt
+  if (text.includes('L_sol') || text.includes('−L dI/dt') || text.includes('-L dI/dt')) {
+    return AP_MATH_FORMULAS['sim-induct134'];
+  }
+  // Topic 13.5: ℰ = IR + L dI/dt · τ = L/R_eq · I(τ) = 63% / 37%
+  if (text.includes('IR + L') || text.includes('L/R_eq') || text.includes('63% / 37%')) {
+    return AP_MATH_FORMULAS['sim-lr135'];
+  }
+  // Topic 13.6: d²q/dt² = −(1/LC) q · ω = 1/√(LC) · Q₀²/(2C) = ½LI_max²
+  if (text.includes('d²q/dt²') || text.includes('1/√(LC)') || text.includes('Q₀²/(2C)')) {
+    return AP_MATH_FORMULAS['sim-lc136'];
   }
   // Unit 13: ℰ = -dΦ_B / dt = ∮ E · dl
   if (text.includes('dΦ_B / dt') || text.includes('ℰ')) {

@@ -1707,6 +1707,68 @@ export const UnitSubtopicEquation: React.FC<{
         </div>
       );
 
+    case 'sub-13-3':
+      return (
+        <div className="flex flex-col items-center gap-1 font-serif text-[0.88rem] text-slate-100 leading-tight">
+          <div className="whitespace-nowrap inline-flex items-center">
+            <Vec>F</Vec><Sub>B</Sub> <TightOp>=</TightOp> <BigInt /><Var>I</Var>(d<Vec>ℓ</Vec> <Cross /> <Vec>B</Vec>)
+          </div>
+          <div className={`text-[0.73rem] ${secondaryTone} whitespace-nowrap inline-flex items-center`}>
+            <Var>F</Var><Sub>B</Sub> <TightOp>=</TightOp> <Var>B</Var><Sup>2</Sup><Var>w</Var><Sup>2</Sup><Var>v</Var>/<Var>R</Var>
+            <span className="font-sans text-sky-400/70 mx-1">·</span>
+            <Var>v</Var><Sub>T</Sub> <TightOp>=</TightOp> <Var>mgR</Var>/(<Var>B</Var><Sup>2</Sup><Var>w</Var><Sup>2</Sup>)
+          </div>
+        </div>
+      );
+
+    case 'sub-13-4':
+      return (
+        <div className="flex flex-col items-center gap-1 font-serif text-[0.86rem] text-slate-100 leading-tight">
+          <div className="whitespace-nowrap inline-flex items-center">
+            <Var>L</Var><Sub>sol</Sub> <TightOp>=</TightOp>{' '}
+            <Frac num={<><Var>μ</Var><Sub>core</Sub><Var>N</Var><Sup>2</Sup><Var>A</Var></>} den={<Var>ℓ</Var>} />
+            <span className="font-sans text-sky-400/70 mx-1">·</span>
+            <Var>U</Var><Sub>L</Sub> <TightOp>=</TightOp> <Frac num="1" den="2" /><Var>L</Var><Var>I</Var><Sup>2</Sup>
+          </div>
+          <div className={`text-[0.76rem] ${secondaryTone} whitespace-nowrap inline-flex items-center`}>
+            <Var>ℰ</Var><Sub>i</Sub> <TightOp>=</TightOp> <TightOp>−</TightOp><Var>L</Var>{' '}
+            <Frac num={<>d<Var>I</Var></>} den={<>d<Var>t</Var></>} />
+          </div>
+        </div>
+      );
+
+    case 'sub-13-5':
+      return (
+        <div className="flex flex-col items-center gap-1 font-serif text-[0.86rem] text-slate-100 leading-tight">
+          <div className="whitespace-nowrap inline-flex items-center">
+            <Var>ℰ</Var> <TightOp>=</TightOp> <Var>I</Var><Var>R</Var> <TightOp>+</TightOp> <Var>L</Var>{' '}
+            <Frac num={<>d<Var>I</Var></>} den={<>d<Var>t</Var></>} />
+          </div>
+          <div className={`text-[0.76rem] ${secondaryTone} whitespace-nowrap inline-flex items-center`}>
+            <Var>τ</Var> <TightOp>=</TightOp> <Frac num={<Var>L</Var>} den={<><Var>R</Var><Sub>eq</Sub></>} />
+            <span className="font-sans text-sky-400/70 mx-1">·</span>
+            <Var>I</Var>(<Var>τ</Var>) <TightOp>=</TightOp> 63% / 37%
+          </div>
+        </div>
+      );
+
+    case 'sub-13-6':
+      return (
+        <div className="flex flex-col items-center gap-1 font-serif text-[0.86rem] text-slate-100 leading-tight">
+          <div className="whitespace-nowrap inline-flex items-center">
+            <Frac num={<>d<Sup>2</Sup><Var>q</Var></>} den={<>d<Var>t</Var><Sup>2</Sup></>} />{' '}
+            <TightOp>=</TightOp> <TightOp>−</TightOp>
+            <Frac num="1" den={<><Var>L</Var><Var>C</Var></>} /><Var>q</Var>
+          </div>
+          <div className={`text-[0.75rem] ${secondaryTone} whitespace-nowrap inline-flex items-center`}>
+            <Var>ω</Var> <TightOp>=</TightOp> <Frac num="1" den={<>√(<Var>LC</Var>)</>} />
+            <span className="font-sans text-sky-400/70 mx-1">·</span>
+            <Frac num={<><Var>Q</Var><Sub>0</Sub><Sup>2</Sup></>} den={<>2<Var>C</Var></>} /> <TightOp>=</TightOp>{' '}
+            <Frac num="1" den="2" /><Var>L</Var><Var>I</Var><Sub>max</Sub><Sup>2</Sup>
+          </div>
+        </div>
+      );
+
     default:
       return (
         <div className="text-xs font-serif text-slate-100">

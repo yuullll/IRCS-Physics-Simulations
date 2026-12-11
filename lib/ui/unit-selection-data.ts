@@ -612,6 +612,34 @@ export const ALL_SUBTOPIC_DISPLAY: Record<string, Unit1SubtopicDisplay> = {
       'Induce emfs with changing magnetic fields, sliding rails, and rotating coils, apply Lenz’s law with the right-hand rule, probe non-conservative circular electric fields, and explore transverse electromagnetic waves.',
     diagramLabel: 'Multi-turn copper coil pierced by a changing magnetic field with opposing Lenz field arrow beside a sliding conducting rod on parallel rails',
   },
+  'sub-13-3': {
+    code: '13.3',
+    title: 'Induced Currents and Magnetic Forces',
+    description:
+      'Inspect segment-only magnetic braking forces during field entry and exit, solve coasting and falling-loop differential equations to terminal velocity, and analyze rotational magnetic braking torques.',
+    diagramLabel: 'Rectangular conducting loop entering a magnetic field zone with leftward braking force on the leading edge and canceling vertical forces on in-field segments',
+  },
+  'sub-13-4': {
+    code: '13.4',
+    title: 'Inductance',
+    description:
+      'Design solenoids with variable turns, dimensions, and magnetic cores, trace self-induced back-emf polarity across changing currents, and conserve magnetic field energy transferred into resistors or capacitors.',
+    diagramLabel: 'Copper solenoid inductor with magnetic core and axial field lines beside energy towers showing magnetic energy transferring to a resistor or capacitor',
+  },
+  'sub-13-5': {
+    code: '13.5',
+    title: 'Resistors & Inductors (LR Circuits)',
+    description:
+      'Analyze series and compound LR circuits via Kirchhoff’s loop rule, time constant τ = L/R_eq with 63% rise and 37% decay milestones, initial tangent intersections, and inductor energy dissipation.',
+    diagramLabel: 'Series LR circuit loop with battery, resistor, and coiled inductor beside an exponential current rise curve showing its initial tangent hitting the steady-state asymptote at one time constant',
+  },
+  'sub-13-6': {
+    code: '13.6',
+    title: 'Capacitors & Inductors (LC Circuits)',
+    description:
+      'Explore LC harmonic oscillation via d²q/dt² = −(1/LC)q, ω = 1/√(LC), electric-magnetic energy conservation, series and parallel capacitor banks, and T² versus C inductance experiments.',
+    diagramLabel: 'LC oscillating loop with parallel-plate capacitor electric field and copper solenoid magnetic field beside quadrature charge and current waves',
+  },
 };
 
 export function getUnitHeroSummary(unitId: string, fallbackIntro: string): string {
