@@ -575,6 +575,13 @@ export const ALL_SUBTOPIC_DISPLAY: Record<string, Unit1SubtopicDisplay> = {
       'Map closed dipole field loops, verify zero net magnetic flux through closed surfaces, break bar magnets into smaller dipoles, compare magnetic materials, and test non-constant permeability.',
     diagramLabel: 'Bar magnet with closed external and internal magnetic field loops, aligned compass needle, and dashed Gaussian box showing zero net flux',
   },
+  'sub-12-2': {
+    code: '12.2',
+    title: 'Magnetism and Moving Charges',
+    description:
+      'Map the right-hand-rule magnetic field of a moving charge, bend particles in cyclotron and helical orbits, balance crossed electric and magnetic fields, and measure signed Hall voltages in conductors.',
+    diagramLabel: 'Moving charged particle bending in a uniform magnetic field with perpendicular velocity and force arrows beside a Hall conductor ribbon',
+  },
 };
 
 export function getUnitHeroSummary(unitId: string, fallbackIntro: string): string {

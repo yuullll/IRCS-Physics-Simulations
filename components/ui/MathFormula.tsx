@@ -2350,6 +2350,35 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
     </span>
   ),
 
+  // Simulation 12.2: Magnetism and Moving Charges
+  'sim-mag122': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.02em]">
+      <span>
+        <Vec>F</Vec><Sub>B</Sub> <Op>=</Op> <Var>q</Var>(<Vec>v</Vec> <Op>×</Op> <Vec>B</Vec>)
+      </span>
+      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span>
+        <Var>v</Var><Sub>sel</Sub> <Op>=</Op> <Var>E</Var>/<Var>B</Var>
+      </span>
+      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span>
+        Δ<Var>V</Var><Sub>H</Sub> <Op>=</Op> <Var>I</Var><Var>B</Var>/(<Var>n</Var><Var>q</Var><Var>t</Var>)
+      </span>
+    </span>
+  ),
+
+  'sim-mag122-header': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.0em]">
+      <span>
+        <Vec>F</Vec><Sub>B</Sub> <Op>=</Op> <Var>q</Var>(<Vec>v</Vec> <Op>×</Op> <Vec>B</Vec>)
+      </span>
+      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span>
+        Δ<Var>V</Var><Sub>H</Sub> <Op>=</Op> <Var>v</Var><Sub>d</Sub><Var>B</Var><Sub>⊥</Sub><Var>w</Var>
+      </span>
+    </span>
+  ),
+
   // Simulation 11.S: 3D Circuit Workbench
   'sim-circuit': (
     <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
@@ -2782,6 +2811,10 @@ function parseSimpleMathStringToJSX(text: string): React.ReactNode {
   // Topic 12.1: ∮ B · dA = 0 · μ₀ = 4π × 10⁻⁷ T·m/A
   if (text.includes('B · dA = 0') || text.includes('B·dA = 0')) {
     return AP_MATH_FORMULAS['sim-mag121'];
+  }
+  // Topic 12.2: F_B = q(v × B) · v_sel = E/B · ΔV_H = IB/(nqt)
+  if (text.includes('F_B = q(v × B)') || text.includes('ΔV_H')) {
+    return AP_MATH_FORMULAS['sim-mag122'];
   }
   // Unit 12: ∮ B · dl = μ₀ I_enc · F_B = q v × B
   if (text.includes('μ₀ I_enc') || text.includes('F_B = q v × B')) {

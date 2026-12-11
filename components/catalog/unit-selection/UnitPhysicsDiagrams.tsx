@@ -2481,6 +2481,54 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
             </g>
           </>
         )}
+
+        {/* 12.2 Magnetism and Moving Charges — Cyclotron Arc + Crossed B & Hall Slab */}
+        {subtopicId === 'sub-12-2' && (
+          <>
+            <g style={layerStyle(-2, -1.4)}>
+              {/* Uniform into-page B-field ⊗ markers on left */}
+              {[24, 46, 68].map((bx) =>
+                [22, 44, 66].map((by) => (
+                  <g key={`b-${bx}-${by}`} opacity="0.55">
+                    <circle cx={bx} cy={by} r="3.6" fill="none" stroke={secondary} strokeWidth="0.9" />
+                    <path d={`M${bx - 2} ${by - 2} L${bx + 2} ${by + 2} M${bx + 2} ${by - 2} L${bx - 2} ${by + 2}`} stroke={secondary} strokeWidth="0.9" />
+                  </g>
+                )),
+              )}
+              {/* Hall conductor ribbon silhouette on right */}
+              <rect x="84" y="28" width="36" height="28" rx="3" fill={blockFill} stroke={secondary} strokeWidth="1.2" />
+            </g>
+            <g style={layerStyle(3.2, 2.2)}>
+              {/* Circular cyclotron trajectory arc */}
+              <path
+                d="M18 64 A25 25 0 1 0 68 38"
+                fill="none"
+                stroke={primary}
+                strokeWidth="1.75"
+                strokeLinecap="round"
+              />
+              {/* Hall top (−) and bottom (+) edge charges */}
+              {[92, 102, 112].map((hx) => (
+                <g key={`h-${hx}`}>
+                  <circle cx={hx} cy="31" r="2.2" fill="#22d3ee" />
+                  <circle cx={hx} cy="53" r="2.2" fill="#fb7185" />
+                </g>
+              ))}
+              {/* Hall conventional current I arrow */}
+              <line x1="88" y1="42" x2="114" y2="42" stroke="#34d399" strokeWidth="1.5" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
+            </g>
+            <g style={layerStyle(6.4, 4.6)}>
+              {/* Orbiting +q particle with perpendicular v and F_B arrows */}
+              <circle cx="43" cy="64" r="4.2" fill="#fb7185" stroke={darkFill} strokeWidth="1.1" />
+              <line x1="47" y1="64" x2="64" y2="64" stroke="#38bdf8" strokeWidth="1.7" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
+              <line x1="43" y1="60" x2="43" y2="42" stroke="#fb7185" strokeWidth="1.7" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
+              <text x="64" y="73" textAnchor="middle" fill="#7dd3fc" fontSize="7" fontFamily="serif" fontStyle="italic">v</text>
+              <text x="51" y="47" fill="#fda4af" fontSize="6.8" fontFamily="serif" fontStyle="italic">F_B</text>
+              <text x="102" y="23" textAnchor="middle" fill="#7dd3fc" fontSize="6.6" fontFamily="serif">ΔV_H</text>
+              <text x="102" y="67" textAnchor="middle" fill={highlight} fontSize="6.4" fontFamily="serif">q(v × B)</text>
+            </g>
+          </>
+        )}
       </svg>
     </div>
   );

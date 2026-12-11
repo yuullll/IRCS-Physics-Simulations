@@ -30,7 +30,7 @@ export interface PhysicsModelSlot {
   equation: string;
   description: string;
   status: 'live' | 'blank';
-  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'rotke61' | 'torquework62' | 'angmom63' | 'angcons64' | 'rolling65' | 'orbits66' | 'shm71' | 'shm72' | 'shm73' | 'shm74' | 'shm75' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113' | 'power114' | 'compound115' | 'loop116' | 'junction117' | 'rc118' | 'mag121';
+  simulationMode?: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'rotke61' | 'torquework62' | 'angmom63' | 'angcons64' | 'rolling65' | 'orbits66' | 'shm71' | 'shm72' | 'shm73' | 'shm74' | 'shm75' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113' | 'power114' | 'compound115' | 'loop116' | 'junction117' | 'rc118' | 'mag121' | 'mag122';
   accentColor: 'cyan' | 'amber' | 'emerald' | 'rose' | 'sky';
   metrics: string[];
 }
@@ -56,7 +56,7 @@ export interface PhysicsUnitModule {
 }
 
 export const LIVE_SIMULATION_SLOTS: Record<
-  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'rotke61' | 'torquework62' | 'angmom63' | 'angcons64' | 'rolling65' | 'orbits66' | 'shm71' | 'shm72' | 'shm73' | 'shm74' | 'shm75' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113' | 'power114' | 'compound115' | 'loop116' | 'junction117' | 'rc118' | 'mag121',
+  'vectors' | 'kinematics12' | 'projectile' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'rotke61' | 'torquework62' | 'angmom63' | 'angcons64' | 'rolling65' | 'orbits66' | 'shm71' | 'shm72' | 'shm73' | 'shm74' | 'shm75' | 'field' | 'circuit' | 'coulomb' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113' | 'power114' | 'compound115' | 'loop116' | 'junction117' | 'rc118' | 'mag121' | 'mag122',
   PhysicsModelSlot
 > = {
   vectors: {
@@ -1004,6 +1004,21 @@ export const LIVE_SIMULATION_SLOTS: Record<
     accentColor: 'sky',
     metrics: ['Gauss’s Law ∮ B·dA = 0', 'Ferro / Para / Dia Domains', 'Permeability μ(T, θ, B₀)'],
   },
+  mag122: {
+    id: 'em-mag-12-2',
+    course: 'em',
+    code: '12.2',
+    title: 'Magnetism and Moving Charges',
+    subtitle: 'Moving-Charge B⃗ Field · Lorentz Force F⃗_B = q(v⃗ × B⃗) · Crossed E & B Selector · Hall Effect ΔV_H',
+    unit: 'Unit 12 · Magnetic Fields and Electromagnetism (12.2 Magnetism and Moving Charges)',
+    equation: 'F_B = q(v × B) · v_sel = E/B · ΔV_H = IB/(nqt)',
+    description:
+      'Interactive 2D/3D laboratory for AP Physics C Topic 12.2: map the right-hand-rule magnetic field of a single moving charge (max at v ⊥ r), compare cyclotron and helical trajectories under zero-work magnetic forces, balance crossed electric and magnetic fields in a velocity selector and mass spectrometer, and measure signed Hall voltages for electrons versus holes.',
+    status: 'live',
+    simulationMode: 'mag122',
+    accentColor: 'sky',
+    metrics: ['Moving-Charge RHR B⃗ (v ⊥ r)', 'F⃗_B = q(v⃗ × B⃗) & E/B Selector', '3D Hall Effect (e⁻ vs. Holes)'],
+  },
   circuit: {
     id: 'model-circuit',
     course: 'em',
@@ -1564,7 +1579,12 @@ export const EM_UNITS: PhysicsUnitModule[] = [
         title: '12.1 Magnetic Fields',
         simulation: LIVE_SIMULATION_SLOTS.mag121,
       },
-      { id: 'sub-12-2', code: '12.2', title: 'Under Development' },
+      {
+        id: 'sub-12-2',
+        code: '12.2',
+        title: '12.2 Magnetism and Moving Charges',
+        simulation: LIVE_SIMULATION_SLOTS.mag122,
+      },
       { id: 'sub-12-3', code: '12.3', title: 'Under Development' },
       { id: 'sub-12-4', code: '12.4', title: 'Under Development' },
     ],
@@ -1654,6 +1674,7 @@ export const PHYSICS_MODEL_SLOTS: PhysicsModelSlot[] = [
   LIVE_SIMULATION_SLOTS.junction117,
   LIVE_SIMULATION_SLOTS.rc118,
   LIVE_SIMULATION_SLOTS.mag121,
+  LIVE_SIMULATION_SLOTS.mag122,
 ];
 
 /**
