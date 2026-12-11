@@ -1692,6 +1692,21 @@ export const UnitSubtopicEquation: React.FC<{
         </div>
       );
 
+    case 'sub-13-2':
+      return (
+        <div className="flex flex-col items-center gap-1 font-serif text-[0.86rem] text-slate-100 leading-tight">
+          <div className="whitespace-nowrap inline-flex items-center">
+            <Var>ℰ</Var> <TightOp>=</TightOp> <BigContourInt /> <Vec>E</Vec> <Dot /> d<Vec>ℓ</Vec> <TightOp>=</TightOp> <TightOp>−</TightOp>
+            <Frac num={<>d<Var>Φ</Var><Sub>B</Sub></>} den={<>d<Var>t</Var></>} />
+          </div>
+          <div className={`text-[0.73rem] ${secondaryTone} whitespace-nowrap inline-flex items-center`}>
+            |<Var>ℰ</Var><Sub>sol</Sub>| <TightOp>=</TightOp> <Var>N</Var>|d<Var>Φ</Var><Sub>B</Sub>/d<Var>t</Var>|
+            <span className="font-sans text-sky-400/70 mx-1">·</span>
+            <Var>c</Var> <TightOp>=</TightOp> 1/√(<Var>ε</Var><Sub>0</Sub><Var>μ</Var><Sub>0</Sub>)
+          </div>
+        </div>
+      );
+
     default:
       return (
         <div className="text-xs font-serif text-slate-100">

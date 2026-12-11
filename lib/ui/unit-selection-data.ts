@@ -605,6 +605,13 @@ export const ALL_SUBTOPIC_DISPLAY: Record<string, Unit1SubtopicDisplay> = {
       'Tilt arbitrary shapes through uniform magnetic fields, integrate nonuniform spatial fields across differential area strips, audit outward normals on closed surfaces, and compare paired flux scenarios.',
     diagramLabel: 'Tilted rectangular loop pierced by uniform magnetic field arrows with perpendicular normal area vector, angle arc, and projected cross-sectional shadow',
   },
+  'sub-13-2': {
+    code: '13.2',
+    title: 'Electromagnetic Induction',
+    description:
+      'Induce emfs with changing magnetic fields, sliding rails, and rotating coils, apply Lenz’s law with the right-hand rule, probe non-conservative circular electric fields, and explore transverse electromagnetic waves.',
+    diagramLabel: 'Multi-turn copper coil pierced by a changing magnetic field with opposing Lenz field arrow beside a sliding conducting rod on parallel rails',
+  },
 };
 
 export function getUnitHeroSummary(unitId: string, fallbackIntro: string): string {

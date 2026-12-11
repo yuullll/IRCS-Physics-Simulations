@@ -2655,6 +2655,44 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
             </g>
           </>
         )}
+
+        {/* 13.2 Electromagnetic Induction — Changing-B Coil with Lenz Arrow + Motional Rail Rod */}
+        {subtopicId === 'sub-13-2' && (
+          <>
+            <g style={layerStyle(-2, -1.4)}>
+              {/* External changing B lines through left coil */}
+              <line x1="12" y1="36" x2="54" y2="36" stroke={secondary} strokeWidth="1.2" strokeOpacity="0.7" markerEnd={`url(#${arrowPrimary})`} />
+              <line x1="12" y1="50" x2="54" y2="50" stroke={secondary} strokeWidth="1.2" strokeOpacity="0.7" markerEnd={`url(#${arrowPrimary})`} />
+              {/* Parallel conducting rails on right */}
+              <line x1="70" y1="28" x2="118" y2="28" stroke={muted} strokeWidth="1.6" strokeLinecap="round" />
+              <line x1="70" y1="60" x2="118" y2="60" stroke={muted} strokeWidth="1.6" strokeLinecap="round" />
+              <line x1="70" y1="28" x2="70" y2="60" stroke={muted} strokeWidth="1.5" />
+            </g>
+            <g style={layerStyle(3.2, 2.2)}>
+              {/* Copper multi-turn coil on left */}
+              <ellipse cx="33" cy="43" rx="8.5" ry="18" fill="none" stroke="#f59e0b" strokeWidth="2.1" />
+              <ellipse cx="37" cy="43" rx="8.5" ry="18" fill="none" stroke="#fbbf24" strokeWidth="1.5" strokeOpacity="0.8" />
+              {/* Load resistor zigzag on left end of rails */}
+              <path d="M70 36 L66 39 L74 43 L66 47 L70 50" fill="none" stroke="#fb923c" strokeWidth="1.5" strokeLinejoin="round" />
+              {/* Sliding brass rod on right rails */}
+              <line x1="99" y1="24" x2="99" y2="64" stroke="#fbbf24" strokeWidth="2.6" strokeLinecap="round" />
+              {/* Into-page B markers inside rail loop */}
+              <circle cx="84" cy="44" r="3.2" fill="none" stroke={secondary} strokeWidth="0.9" opacity="0.7" />
+              <path d="M82.2 42.2 L85.8 45.8 M85.8 42.2 L82.2 45.8" stroke={secondary} strokeWidth="0.9" opacity="0.7" />
+            </g>
+            <g style={layerStyle(6.4, 4.6)}>
+              {/* Opposing Lenz induced B_ind arrow pointing left through coil */}
+              <line x1="46" y1="43" x2="21" y2="43" stroke="#fbbf24" strokeWidth="1.75" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
+              {/* Velocity arrow v (emerald) & braking force arrow F_B (rose) on sliding rod */}
+              <line x1="101" y1="36" x2="117" y2="36" stroke="#34d399" strokeWidth="1.6" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
+              <line x1="97" y1="52" x2="83" y2="52" stroke="#fb7185" strokeWidth="1.5" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
+              <text x="34" y="19" textAnchor="middle" fill="#fcd34d" fontSize="6.4" fontFamily="serif">B_ind (Lenz)</text>
+              <text x="34" y="75" textAnchor="middle" fill={highlight} fontSize="6.4" fontFamily="serif">ℰ = −N dΦ/dt</text>
+              <text x="112" y="32" textAnchor="middle" fill="#6ee7b7" fontSize="6.6" fontFamily="serif" fontStyle="italic">v</text>
+              <text x="87" y="75" textAnchor="middle" fill="#7dd3fc" fontSize="6.4" fontFamily="serif">ℰ = Bℓv</text>
+            </g>
+          </>
+        )}
       </svg>
     </div>
   );

@@ -2468,6 +2468,37 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
     </span>
   ),
 
+  // Simulation 13.2: Electromagnetic Induction
+  'sim-induct132': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[0.98em]">
+      <span>
+        <Var>ℰ</Var> <Op>=</Op> <BigContourInt /> <Vec>E</Vec> <Dot /> <Var>d</Var><Vec>ℓ</Vec> <Op>=</Op> <Op>−</Op>
+        <Frac num={<><Var>d</Var><Var>Φ</Var><Sub>B</Sub></>} den={<><Var>d</Var><Var>t</Var></>} />
+      </span>
+      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span>
+        |<Var>ℰ</Var><Sub>sol</Sub>| <Op>=</Op> <Var>N</Var>|<Var>d</Var><Var>Φ</Var><Sub>B</Sub>/<Var>d</Var><Var>t</Var>|
+      </span>
+      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span>
+        <Var>c</Var> <Op>=</Op> 1/√(<Var>ε</Var><Sub>0</Sub><Var>μ</Var><Sub>0</Sub>)
+      </span>
+    </span>
+  ),
+
+  'sim-induct132-header': (
+    <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[0.98em]">
+      <span>
+        <Var>ℰ</Var> <Op>=</Op> <BigContourInt /> <Vec>E</Vec> <Dot /> <Var>d</Var><Vec>ℓ</Vec> <Op>=</Op> <Op>−</Op>
+        <Frac num={<><Var>d</Var><Var>Φ</Var><Sub>B</Sub></>} den={<><Var>d</Var><Var>t</Var></>} />
+      </span>
+      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span>
+        |<Var>ℰ</Var><Sub>sol</Sub>| <Op>=</Op> <Var>N</Var>|<Var>d</Var><Var>Φ</Var><Sub>B</Sub>/<Var>d</Var><Var>t</Var>|
+      </span>
+    </span>
+  ),
+
   // Simulation 11.S: 3D Circuit Workbench
   'sim-circuit': (
     <span className="inline-flex items-center flex-wrap gap-x-1.5 font-serif text-[1.05em]">
@@ -2920,6 +2951,10 @@ function parseSimpleMathStringToJSX(text: string): React.ReactNode {
   // Topic 13.1: Φ_B = B · A = BA cos θ · Φ_B = ∫ B · dA
   if (text.includes('Φ_B = B · A') || text.includes('∫ B · dA')) {
     return AP_MATH_FORMULAS['sim-flux131'];
+  }
+  // Topic 13.2: ℰ = -dΦ_B/dt = ∮ E · dℓ · |ℰ_sol| = N |dΦ_B/dt| · c = 1/√(ε₀μ₀)
+  if (text.includes('ℰ_sol') || text.includes('1/√(ε₀μ₀)')) {
+    return AP_MATH_FORMULAS['sim-induct132'];
   }
   // Unit 13: ℰ = -dΦ_B / dt = ∮ E · dl
   if (text.includes('dΦ_B / dt') || text.includes('ℰ')) {
