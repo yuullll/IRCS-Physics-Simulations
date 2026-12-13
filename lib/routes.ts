@@ -30,6 +30,49 @@ export const COURSE_SHORT_NAMES: Record<PhysicsCourseId, string> = {
   em: 'AP Physics C: E&M',
 };
 
+export interface CourseFaviconSet {
+  svg: string;
+  png32: string;
+  appleTouch: string;
+  shortcut: string;
+}
+
+/**
+ * Root-relative per-course favicon assets under public/icons/.
+ * Root-relative paths ensure nested routes like /EM/Unit9/Topic2ElectricPotential/
+ * resolve icons properly under Next.js static export + trailingSlash: true.
+ */
+export const COURSE_FAVICONS: Record<PhysicsCourseId, CourseFaviconSet> = {
+  mechanics: {
+    svg: '/icons/favicon-mech.svg',
+    png32: '/icons/favicon-mech-32.png',
+    appleTouch: '/icons/apple-touch-icon-mech.png',
+    shortcut: '/icons/favicon-mech-32.png',
+  },
+  em: {
+    svg: '/icons/favicon-em.svg',
+    png32: '/icons/favicon-em-32.png',
+    appleTouch: '/icons/apple-touch-icon-em.png',
+    shortcut: '/icons/favicon-em-32.png',
+  },
+};
+
+export function getFaviconSetForCourse(course: PhysicsCourseId): CourseFaviconSet {
+  return COURSE_FAVICONS[course];
+}
+
+export function getMetadataIconsForCourse(course: PhysicsCourseId) {
+  const set = COURSE_FAVICONS[course];
+  return {
+    icon: [
+      { url: set.svg, type: 'image/svg+xml' },
+      { url: set.png32, sizes: '32x32', type: 'image/png' },
+    ],
+    shortcut: [{ url: set.shortcut, type: 'image/png' }],
+    apple: [{ url: set.appleTouch, sizes: '180x180', type: 'image/png' }],
+  };
+}
+
 /**
  * Compact, JSON-serializable route descriptor shared across Server Components,
  * generateStaticParams, generateMetadata, and client navigation.
@@ -361,21 +404,43 @@ export function getPathForRoute(route: PhysicsRouteDescriptor): string {
   }
 }
 
+export function getCourseForRoute(route: PhysicsRouteDescriptor): PhysicsCourseId {
+  switch (route.kind) {
+    case 'home':
+      return 'mechanics';
+    case 'course':
+      return route.course;
+    case 'unit':
+      return UNIT_ROUTE_BY_ID.get(route.unitId)?.course ?? 'mechanics';
+    case 'simulation':
+      return SIMULATION_ROUTE_BY_MODE.get(route.mode)?.course ?? 'mechanics';
+  }
+}
+
 export function getMetadataForRoute(route: PhysicsRouteDescriptor): {
   title: string;
   description: string;
+  course: PhysicsCourseId;
+  icons: ReturnType<typeof getMetadataIconsForCourse>;
 } {
+  const course = getCourseForRoute(route);
+  const icons = getMetadataIconsForCourse(course);
+
   switch (route.kind) {
     case 'home':
       return {
         title: PLATFORM_SITE_TITLE,
         description: PLATFORM_SITE_DESCRIPTION,
+        course,
+        icons,
       };
     case 'course': {
       const entry = COURSE_ROUTES.find(c => c.course === route.course);
       return {
         title: entry?.title ?? PLATFORM_SITE_TITLE,
         description: entry?.description ?? PLATFORM_SITE_DESCRIPTION,
+        course,
+        icons,
       };
     }
     case 'unit': {
@@ -383,6 +448,8 @@ export function getMetadataForRoute(route: PhysicsRouteDescriptor): {
       return {
         title: entry?.title ?? PLATFORM_SITE_TITLE,
         description: entry?.description ?? PLATFORM_SITE_DESCRIPTION,
+        course,
+        icons,
       };
     }
     case 'simulation': {
@@ -390,6 +457,8 @@ export function getMetadataForRoute(route: PhysicsRouteDescriptor): {
       return {
         title: entry?.title ?? PLATFORM_SITE_TITLE,
         description: entry?.description ?? PLATFORM_SITE_DESCRIPTION,
+        course,
+        icons,
       };
     }
   }

@@ -377,6 +377,7 @@ import {
   type PhysicsRouteDescriptor,
   getCourseForSimulationMode,
   getCoursePath,
+  getFaviconSetForCourse,
   getMetadataForRoute,
   getPathForRoute,
   getSimulationPathByMode,
@@ -518,6 +519,45 @@ function syncNavHistoryPath(path: string) {
   }
 
   emitNavSnapshot();
+}
+
+function syncDocumentFavicons(course: PhysicsCourseId) {
+  if (typeof document === 'undefined' || !document.head) return;
+  const icons = getFaviconSetForCourse(course);
+
+  // Update any SSR/Next.js-managed icon link hrefs in-place (never removing React-owned nodes).
+  const existingLinks = document.head.querySelectorAll<HTMLLinkElement>(
+    'link[rel="icon"], link[rel="shortcut icon"], link[rel="apple-touch-icon"]'
+  );
+  existingLinks.forEach(link => {
+    if (link.hasAttribute('data-dynamic-course-favicon')) return;
+    const rel = link.rel.toLowerCase();
+    const type = (link.type || '').toLowerCase();
+    const targetHref =
+      rel === 'apple-touch-icon'
+        ? icons.appleTouch
+        : type === 'image/svg+xml' || link.getAttribute('href')?.endsWith('.svg')
+        ? icons.svg
+        : icons.png32;
+
+    if (link.getAttribute('href') !== targetHref) {
+      link.setAttribute('href', targetHref);
+    }
+  });
+
+  // Replace our own self-managed dynamic icon link so browsers repaint the tab favicon immediately
+  // during client-side course switches without waiting for a full page reload.
+  const prevDynamic = document.head.querySelectorAll<HTMLLinkElement>(
+    'link[data-dynamic-course-favicon="true"]'
+  );
+  prevDynamic.forEach(node => node.remove());
+
+  const svgLink = document.createElement('link');
+  svgLink.rel = 'icon';
+  svgLink.type = 'image/svg+xml';
+  svgLink.href = icons.svg;
+  svgLink.setAttribute('data-dynamic-course-favicon', 'true');
+  document.head.appendChild(svgLink);
 }
 
 export interface SimulationCockpitProps {
@@ -671,12 +711,16 @@ export default function SimulationCockpit({
   const [isTheoryOpen, setIsTheoryOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
-  // Sync browser document title and in-app Back/Forward cursor with Next.js App Router URL
+  // Sync browser document title, per-course favicon, and in-app Back/Forward cursor
   useEffect(() => {
     syncNavHistoryPath(canonicalPath);
     const meta = getMetadataForRoute(currentDescriptor);
     document.title = meta.title;
   }, [canonicalPath, currentDescriptor]);
+
+  useEffect(() => {
+    syncDocumentFavicons(activeCourse);
+  }, [activeCourse]);
 
   const navSnapshot = useSyncExternalStore(
     subscribeNavHistory,

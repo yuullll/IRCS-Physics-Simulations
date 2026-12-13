@@ -7,10 +7,12 @@ import {
 } from './catalog/physics-catalog';
 import {
   ALL_STATIC_ROUTE_ENTRIES,
+  COURSE_FAVICONS,
   COURSE_ROUTES,
   SIMULATION_ROUTES,
   UNIT_ROUTES,
   getAllStaticRouteParams,
+  getCourseForRoute,
   getCoursePath,
   getMetadataForRoute,
   getPathForRoute,
@@ -131,4 +133,26 @@ test('home and invalid paths resolve appropriately', () => {
   assert.equal(resolveRouteFromPathname('/EM/Unit1'), null); // Unit 1 belongs to Mech, not EM
   assert.equal(resolveRouteFromPathname('/Mech/Unit9'), null); // Unit 9 belongs to EM, not Mech
   assert.equal(resolveRouteFromSegments(['EM', 'Unit9', 'BogusTopic']), null);
+});
+
+test('per-course root-relative favicons map every Mechanics and E&M route accurately', () => {
+  const homeMeta = getMetadataForRoute({ kind: 'home' });
+  assert.equal(homeMeta.course, 'mechanics');
+  assert.equal(homeMeta.icons.icon[0].url, COURSE_FAVICONS.mechanics.svg);
+  assert.equal(homeMeta.icons.icon[1].url, COURSE_FAVICONS.mechanics.png32);
+  assert.equal(homeMeta.icons.apple[0].url, COURSE_FAVICONS.mechanics.appleTouch);
+
+  for (const entry of ALL_STATIC_ROUTE_ENTRIES) {
+    const desc = resolveRouteFromPathname(entry.path)!;
+    const course = getCourseForRoute(desc);
+    const meta = getMetadataForRoute(desc);
+    const expected = COURSE_FAVICONS[entry.course];
+
+    assert.equal(course, entry.course);
+    assert.equal(meta.course, entry.course);
+    assert.equal(meta.icons.icon[0].url, expected.svg);
+    assert.equal(meta.icons.icon[1].url, expected.png32);
+    assert.equal(meta.icons.apple[0].url, expected.appleTouch);
+    assert.ok(meta.icons.icon[0].url.startsWith('/'), 'Icon URL must be root-relative');
+  }
 });

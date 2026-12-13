@@ -7,6 +7,7 @@ const homeMeta = getMetadataForRoute({ kind: 'home' });
 export const metadata: Metadata = {
   title: homeMeta.title,
   description: homeMeta.description,
+  icons: homeMeta.icons,
   openGraph: {
     title: homeMeta.title,
     description: homeMeta.description,

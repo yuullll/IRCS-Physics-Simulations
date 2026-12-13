@@ -30,6 +30,7 @@ export async function generateMetadata({ params }: PhysicsRoutePageProps): Promi
   return {
     title: meta.title,
     description: meta.description,
+    icons: meta.icons,
     openGraph: {
       title: meta.title,
       description: meta.description,
