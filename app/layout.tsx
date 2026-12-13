@@ -1,18 +1,20 @@
 import type {Metadata} from 'next';
-import { JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
+import localFont from 'next/font/local';
 import { getMetadataIconsForCourse } from '@/lib/routes';
 import './globals.css'; // Global styles
 
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
+const plusJakartaSans = localFont({
+  src: './fonts/PlusJakartaSans-Variable-Latin.woff2',
+  weight: '400 800',
+  style: 'normal',
   variable: '--font-jakarta',
   display: 'swap',
 });
 
-const jetBrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
+const jetBrainsMono = localFont({
+  src: './fonts/JetBrainsMono-Variable-Latin.woff2',
+  weight: '400 600',
+  style: 'normal',
   variable: '--font-jetbrains',
   display: 'swap',
 });
