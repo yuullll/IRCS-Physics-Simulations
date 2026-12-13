@@ -1,12 +1,13 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import {
   LabAssignment,
   LabSubmission,
   LabDataRow,
   SceneSnapshot,
   UserProfile,
+  formatRoleLabel,
 } from '@/lib/types/lab';
 import { COULOMB_K } from '@/lib/physics/coulomb';
 import {
@@ -16,12 +17,12 @@ import {
   Trash2,
   Send,
   Save,
-  CheckCircle2,
-  AlertCircle,
   Camera,
   GraduationCap,
   Sparkles,
   MessageSquare,
+  Lock,
+  LogIn,
 } from 'lucide-react';
 
 interface GuidedLabModalProps {
@@ -37,6 +38,8 @@ interface GuidedLabModalProps {
   liveCoulombForce?: number;
   course?: 'mechanics' | 'em';
   onAddComment?: (text: string) => void;
+  isGuest?: boolean;
+  onRequireSignIn?: () => void;
 }
 
 export const GuidedLabModal: React.FC<GuidedLabModalProps> = ({
@@ -52,6 +55,8 @@ export const GuidedLabModal: React.FC<GuidedLabModalProps> = ({
   liveCoulombForce,
   course = 'mechanics',
   onAddComment,
+  isGuest = false,
+  onRequireSignIn,
 }) => {
   const [newCommentText, setNewCommentText] = useState('');
   const [hypothesis, setHypothesis] = useState(
@@ -276,6 +281,35 @@ export const GuidedLabModal: React.FC<GuidedLabModalProps> = ({
 
         {/* Content Body */}
         <div className="p-6 overflow-y-auto space-y-6 text-xs text-slate-300">
+          {isGuest && (
+            <div className="p-4 rounded-2xl bg-amber-950/35 border border-amber-500/35 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-start gap-2.5 max-w-lg">
+                <Lock className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                <div>
+                  <div className="font-bold text-white text-xs">
+                    Guest Mode — Sign In Required to Submit Lab Reports
+                  </div>
+                  <p className="text-[11px] text-slate-300 mt-0.5 leading-relaxed">
+                    Guests can inspect the assignment prompt and trial table, but saving drafts,
+                    submitting lab reports, and posting comments require a signed-in account.
+                  </p>
+                </div>
+              </div>
+              {onRequireSignIn && (
+                <button
+                  onClick={() => {
+                    onClose();
+                    onRequireSignIn();
+                  }}
+                  className="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs flex items-center gap-1.5 transition"
+                >
+                  <LogIn className="w-3.5 h-3.5" />
+                  <span>Sign In / Sign Up</span>
+                </button>
+              )}
+            </div>
+          )}
+
           {/* Lab Assignment Description Assigned by Instructor */}
           {assignment.description && (
             <div
@@ -504,7 +538,7 @@ export const GuidedLabModal: React.FC<GuidedLabModalProps> = ({
                   >
                     <div className="flex items-center justify-between text-[10px] font-mono text-slate-400">
                       <span className="font-bold text-white flex items-center gap-1">
-                        {c.authorRole === 'instructor' ? '👨‍🏫 Instructor:' : '🧑‍🎓 Student:'} {c.authorName}
+                        {formatRoleLabel(c.authorRole)}: {c.authorName}
                       </span>
                       <span>{new Date(c.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
                     </div>
@@ -515,36 +549,38 @@ export const GuidedLabModal: React.FC<GuidedLabModalProps> = ({
             )}
 
             {/* Add Comment Input */}
-            <div className="flex gap-2">
-              <input
-                type="text"
-                value={newCommentText}
-                onChange={e => setNewCommentText(e.target.value)}
-                onKeyDown={e => {
-                  if (e.key === 'Enter') {
-                    e.preventDefault();
-                    handlePostStudentComment();
-                  }
-                }}
-                className={`flex-1 px-3 py-2 bg-black/50 border rounded-xl text-white text-xs placeholder-slate-500 focus:outline-none ${
-                  isMechanics ? 'border-emerald-500/30 focus:border-emerald-400' : 'border-sky-500/30 focus:border-sky-400'
-                }`}
-                placeholder="Add a comment or inquiry about your lab report..."
-              />
-              <button
-                type="button"
-                onClick={handlePostStudentComment}
-                disabled={!newCommentText.trim()}
-                className={`px-3.5 py-2 rounded-xl text-xs font-bold transition disabled:opacity-50 flex items-center gap-1.5 ${
-                  isMechanics
-                    ? 'bg-emerald-400 hover:bg-emerald-300 text-slate-950'
-                    : 'bg-sky-400 hover:bg-sky-300 text-slate-950'
-                }`}
-              >
-                <Send className="w-3.5 h-3.5" />
-                <span>Post</span>
-              </button>
-            </div>
+            {!isGuest && (
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  value={newCommentText}
+                  onChange={e => setNewCommentText(e.target.value)}
+                  onKeyDown={e => {
+                    if (e.key === 'Enter') {
+                      e.preventDefault();
+                      handlePostStudentComment();
+                    }
+                  }}
+                  className={`flex-1 px-3 py-2 bg-black/50 border rounded-xl text-white text-xs placeholder-slate-500 focus:outline-none ${
+                    isMechanics ? 'border-emerald-500/30 focus:border-emerald-400' : 'border-sky-500/30 focus:border-sky-400'
+                  }`}
+                  placeholder="Add a comment or inquiry about your lab report..."
+                />
+                <button
+                  type="button"
+                  onClick={handlePostStudentComment}
+                  disabled={!newCommentText.trim()}
+                  className={`px-3.5 py-2 rounded-xl text-xs font-bold transition disabled:opacity-50 flex items-center gap-1.5 ${
+                    isMechanics
+                      ? 'bg-emerald-400 hover:bg-emerald-300 text-slate-950'
+                      : 'bg-sky-400 hover:bg-sky-300 text-slate-950'
+                  }`}
+                >
+                  <Send className="w-3.5 h-3.5" />
+                  <span>Post</span>
+                </button>
+              </div>
+            )}
           </div>
 
           {/* Snapshot Notice */}
@@ -566,39 +602,66 @@ export const GuidedLabModal: React.FC<GuidedLabModalProps> = ({
         {/* Footer Actions */}
         <div className="px-6 py-3.5 border-t border-white/10 bg-black/60 flex items-center justify-between">
           <div className="text-[11px] text-slate-400">
-            Student: <span className="text-white font-medium">{currentUser.name}</span> ({currentUser.className})
+            {isGuest ? (
+              <span>Viewing in read-only Guest Mode</span>
+            ) : (
+              <>
+                Account: <span className="text-white font-medium">{currentUser.name}</span> ({currentUser.className})
+              </>
+            )}
           </div>
 
           <div className="flex items-center space-x-2">
-            {!isSubmitted && (
-              <button
-                onClick={handleSaveDraft}
-                className="px-3.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 font-semibold transition flex items-center space-x-1.5"
-              >
-                <Save className="w-3.5 h-3.5" />
-                <span>Save Draft</span>
-              </button>
-            )}
-
-            {!isSubmitted ? (
-              <button
-                onClick={handleSubmit}
-                className={`px-4 py-1.5 rounded-xl font-bold transition flex items-center space-x-1.5 shadow-md ${
-                  isMechanics
-                    ? 'bg-emerald-400 hover:bg-emerald-300 text-slate-950 shadow-emerald-600/30'
-                    : 'bg-sky-400 hover:bg-sky-300 text-slate-950 shadow-sky-600/30'
-                }`}
-              >
-                <Send className="w-3.5 h-3.5" />
-                <span>Submit Final Lab</span>
-              </button>
+            {isGuest ? (
+              onRequireSignIn && (
+                <button
+                  onClick={() => {
+                    onClose();
+                    onRequireSignIn();
+                  }}
+                  className={`px-4 py-1.5 rounded-xl font-bold transition flex items-center space-x-1.5 shadow-md ${
+                    isMechanics
+                      ? 'bg-emerald-400 hover:bg-emerald-300 text-slate-950'
+                      : 'bg-sky-400 hover:bg-sky-300 text-slate-950'
+                  }`}
+                >
+                  <LogIn className="w-3.5 h-3.5" />
+                  <span>Sign In to Save &amp; Submit</span>
+                </button>
+              )
             ) : (
-              <button
-                onClick={onClose}
-                className="px-4 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 transition"
-              >
-                Close Lab Card
-              </button>
+              <>
+                {!isSubmitted && (
+                  <button
+                    onClick={handleSaveDraft}
+                    className="px-3.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 font-semibold transition flex items-center space-x-1.5"
+                  >
+                    <Save className="w-3.5 h-3.5" />
+                    <span>Save Draft</span>
+                  </button>
+                )}
+
+                {!isSubmitted ? (
+                  <button
+                    onClick={handleSubmit}
+                    className={`px-4 py-1.5 rounded-xl font-bold transition flex items-center space-x-1.5 shadow-md ${
+                      isMechanics
+                        ? 'bg-emerald-400 hover:bg-emerald-300 text-slate-950 shadow-emerald-600/30'
+                        : 'bg-sky-400 hover:bg-sky-300 text-slate-950 shadow-sky-600/30'
+                    }`}
+                  >
+                    <Send className="w-3.5 h-3.5" />
+                    <span>Submit Final Lab</span>
+                  </button>
+                ) : (
+                  <button
+                    onClick={onClose}
+                    className="px-4 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 transition"
+                  >
+                    Close Lab Card
+                  </button>
+                )}
+              </>
             )}
           </div>
         </div>

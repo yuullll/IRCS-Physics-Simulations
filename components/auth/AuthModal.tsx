@@ -1,119 +1,172 @@
 'use client';
 
 import React, { useState } from 'react';
-import { UserProfile, UserRole } from '@/lib/types/lab';
-import { formatAccountDisplayName } from '@/lib/services/labStorage';
+import { ClassSection, UserProfile } from '@/lib/types/lab';
 import {
   X,
   Lock,
   Mail,
   User,
-  GraduationCap,
   ShieldCheck,
-  Check,
-  Sparkles,
   ArrowRight,
   LogIn,
   UserPlus,
+  Clock,
+  AlertCircle,
   BookOpen,
 } from 'lucide-react';
 
 interface AuthModalProps {
   isOpen: boolean;
   onClose: () => void;
-  currentUser: UserProfile;
-  allUsers: UserProfile[];
-  onLogin: (email: string, password?: string) => boolean;
+  classes: ClassSection[];
+  onLogin: (
+    identifier: string,
+    password: string
+  ) => Promise<{ ok: true; user: UserProfile } | { ok: false; error: string; code?: string }>;
   onRegister: (data: {
-    name: string;
+    username: string;
     email: string;
-    password?: string;
-    role: UserRole;
+    password: string;
+    role: 'student' | 'instructor' | 'admin';
+    classId?: string;
     className?: string;
+    course?: 'mechanics' | 'em';
     avatar?: string;
-  }) => void;
-  onSwitchUser: (userId: string) => void;
+  }) => Promise<
+    | { status: 'authenticated'; user: UserProfile }
+    | { status: 'pending_admin_approval'; message: string }
+    | { status: 'error'; error: string }
+  >;
+  course?: 'mechanics' | 'em';
 }
 
-const AVATAR_OPTIONS = ['🧑‍🎓', '👩‍🎓', '👨‍🎓', '👨‍🏫', '👩‍🏫', '🔬', '⚡', '⚛️', '🔭'];
+const AVATAR_OPTIONS = ['🧑‍🎓', '👩‍🎓', '👨‍🎓', '👨‍🏫', '👩‍🏫', '🛡️', '🔬', '⚡', '⚛️', '🔭'];
 
 export const AuthModal: React.FC<AuthModalProps> = ({
   isOpen,
   onClose,
-  currentUser,
-  allUsers,
+  classes,
   onLogin,
   onRegister,
-  onSwitchUser,
+  course = 'mechanics',
 }) => {
-  const [activeTab, setActiveTab] = useState<'login' | 'signup' | 'switch'>('login');
+  const [activeTab, setActiveTab] = useState<'login' | 'signup'>('login');
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   // Login form
-  const [loginEmail, setLoginEmail] = useState('');
+  const [loginIdentifier, setLoginIdentifier] = useState('');
   const [loginPassword, setLoginPassword] = useState('');
   const [loginError, setLoginError] = useState<string | null>(null);
+  const [loginPendingNotice, setLoginPendingNotice] = useState<string | null>(null);
 
   // Sign up form
-  const [signupName, setSignupName] = useState('');
+  const [signupUsername, setSignupUsername] = useState('');
   const [signupEmail, setSignupEmail] = useState('');
   const [signupPassword, setSignupPassword] = useState('');
-  const [signupRole, setSignupRole] = useState<UserRole>('student');
-  const [signupClass, setSignupClass] = useState('AP Physics C: E&M (Period 3)');
+  const [signupRole, setSignupRole] = useState<'student' | 'instructor' | 'admin'>('student');
+  const [signupClassId, setSignupClassId] = useState<string>(
+    classes[0]?.id || (course === 'mechanics' ? 'cls_ap_mech' : 'cls_ap_em')
+  );
+  const [customClassName, setCustomClassName] = useState('');
   const [signupAvatar, setSignupAvatar] = useState('🧑‍🎓');
   const [signupError, setSignupError] = useState<string | null>(null);
+  const [pendingAdminSuccess, setPendingAdminSuccess] = useState<string | null>(null);
 
   if (!isOpen) return null;
 
-  const handleLoginSubmit = (e: React.FormEvent) => {
+  const handleLoginSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoginError(null);
-    if (!loginEmail.trim()) {
-      setLoginError('Please enter your email address.');
+    setLoginPendingNotice(null);
+
+    if (!loginIdentifier.trim() || !loginPassword) {
+      setLoginError('Please enter both your email/username and password.');
       return;
     }
-    const success = onLogin(loginEmail, loginPassword);
-    if (success) {
-      onClose();
-    } else {
-      setLoginError('Account not found with this email, or password incorrect.');
+
+    setIsSubmitting(true);
+    try {
+      const result = await onLogin(loginIdentifier.trim(), loginPassword);
+      if (result.ok) {
+        setLoginPassword('');
+        onClose();
+      } else if (result.code === 'ADMIN_APPROVAL_PENDING') {
+        setLoginPendingNotice(result.error);
+      } else {
+        setLoginError(result.error);
+      }
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
-  const handleSignupSubmit = (e: React.FormEvent) => {
+  const handleSignupSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSignupError(null);
-    if (!signupName.trim()) {
-      setSignupError('Please provide your name.');
+    setPendingAdminSuccess(null);
+
+    if (signupUsername.trim().length < 2) {
+      setSignupError('Username must be at least 2 characters.');
       return;
     }
     if (!signupEmail.trim() || !signupEmail.includes('@')) {
-      setSignupError('Please provide a valid email address.');
+      setSignupError('Please enter a valid email address.');
+      return;
+    }
+    if (signupPassword.length < 8) {
+      setSignupError('Password must be at least 8 characters.');
       return;
     }
 
-    onRegister({
-      name: signupName,
-      email: signupEmail,
-      password: signupPassword,
-      role: signupRole,
-      className: signupClass,
-      avatar: signupAvatar,
-    });
-    onClose();
+    setIsSubmitting(true);
+    try {
+      const useNewClass =
+        signupRole === 'instructor' && signupClassId === '__NEW__' && customClassName.trim();
+      const result = await onRegister({
+        username: signupUsername.trim(),
+        email: signupEmail.trim(),
+        password: signupPassword,
+        role: signupRole,
+        classId:
+          signupRole === 'admin' || signupClassId === '__NONE__' || useNewClass
+            ? undefined
+            : signupClassId || undefined,
+        className: useNewClass ? customClassName.trim() : undefined,
+        course,
+        avatar: signupAvatar,
+      });
+
+      if (result.status === 'authenticated') {
+        setSignupPassword('');
+        onClose();
+      } else if (result.status === 'pending_admin_approval') {
+        setSignupPassword('');
+        setPendingAdminSuccess(result.message);
+      } else {
+        setSignupError(result.error);
+      }
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-fadeIn">
-      <div className="relative w-full max-w-md bg-slate-900 border border-slate-700/80 rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md animate-fadeIn">
+      <div className="relative w-full max-w-md bg-slate-900 border border-slate-700/80 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-slate-950/60">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-slate-950/60 shrink-0">
           <div className="flex items-center space-x-2.5">
             <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center text-white font-bold text-sm shadow-md shadow-cyan-500/20">
               Φ
             </div>
             <div>
-              <h2 className="text-sm font-bold text-white tracking-tight">AP Physics Studio Portal</h2>
-              <p className="text-[11px] text-slate-400">Student & Instructor Authentication</p>
+              <h2 className="text-sm font-bold text-white tracking-tight">
+                AP Physics C Cloud Account
+              </h2>
+              <p className="text-[11px] text-slate-400">
+                Server-Synced Authentication &amp; Role Access
+              </p>
             </div>
           </div>
           <button
@@ -124,14 +177,16 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           </button>
         </div>
 
-        {/* Navigation Tabs */}
-        <div className="grid grid-cols-3 bg-slate-950/80 p-1 mx-6 mt-4 rounded-xl border border-slate-800 text-xs">
+        {/* Strictly 2 Tabs: Log In & Sign Up (No Role Switcher / No Demo Logins) */}
+        <div className="grid grid-cols-2 bg-slate-950/80 p-1 mx-6 mt-4 rounded-xl border border-slate-800 text-xs shrink-0">
           <button
+            type="button"
             onClick={() => {
               setActiveTab('login');
               setLoginError(null);
+              setLoginPendingNotice(null);
             }}
-            className={`py-1.5 rounded-lg font-semibold flex items-center justify-center space-x-1.5 transition ${
+            className={`py-2 rounded-lg font-semibold flex items-center justify-center space-x-1.5 transition ${
               activeTab === 'login'
                 ? 'bg-cyan-500 text-slate-950 shadow-md shadow-cyan-500/30'
                 : 'text-slate-400 hover:text-white'
@@ -141,11 +196,13 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             <span>Log In</span>
           </button>
           <button
+            type="button"
             onClick={() => {
               setActiveTab('signup');
               setSignupError(null);
+              setPendingAdminSuccess(null);
             }}
-            className={`py-1.5 rounded-lg font-semibold flex items-center justify-center space-x-1.5 transition ${
+            className={`py-2 rounded-lg font-semibold flex items-center justify-center space-x-1.5 transition ${
               activeTab === 'signup'
                 ? 'bg-cyan-500 text-slate-950 shadow-md shadow-cyan-500/30'
                 : 'text-slate-400 hover:text-white'
@@ -154,283 +211,305 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             <UserPlus className="w-3.5 h-3.5" />
             <span>Sign Up</span>
           </button>
-          <button
-            onClick={() => setActiveTab('switch')}
-            className={`py-1.5 rounded-lg font-semibold flex items-center justify-center space-x-1.5 transition ${
-              activeTab === 'switch'
-                ? 'bg-cyan-500 text-slate-950 shadow-md shadow-cyan-500/30'
-                : 'text-slate-400 hover:text-white'
-            }`}
-          >
-            <GraduationCap className="w-3.5 h-3.5" />
-            <span>Switch Role</span>
-          </button>
         </div>
 
-        {/* Tab 1: Log In Form */}
+        {/* Tab 1: Log In */}
         {activeTab === 'login' && (
-          <form onSubmit={handleLoginSubmit} className="p-6 space-y-4 text-xs">
+          <form onSubmit={handleLoginSubmit} className="p-6 space-y-4 text-xs overflow-y-auto">
+            {loginPendingNotice && (
+              <div className="p-3 rounded-xl bg-amber-950/50 border border-amber-500/40 text-amber-200 text-[11px] leading-relaxed flex items-start gap-2.5">
+                <Clock className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                <div>
+                  <div className="font-bold text-amber-300 mb-0.5">
+                    Pending Super-Admin Approval
+                  </div>
+                  <span>{loginPendingNotice}</span>
+                </div>
+              </div>
+            )}
+
             {loginError && (
-              <div className="p-2.5 rounded-lg bg-rose-950/50 border border-rose-800/80 text-rose-300 text-[11px]">
-                {loginError}
+              <div className="p-2.5 rounded-xl bg-rose-950/50 border border-rose-800/80 text-rose-300 text-[11px] flex items-center gap-2">
+                <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
+                <span>{loginError}</span>
               </div>
             )}
 
             <div className="space-y-1.5">
               <label className="text-slate-300 font-medium flex items-center gap-1.5">
                 <Mail className="w-3.5 h-3.5 text-cyan-400" />
-                <span>Email Address</span>
-              </label>
-              <input
-                type="email"
-                required
-                value={loginEmail}
-                onChange={e => setLoginEmail(e.target.value)}
-                placeholder="name@physics.edu or student.edu"
-                className="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-3 py-2 text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-cyan-500"
-              />
-            </div>
-
-            <div className="space-y-1.5">
-              <label className="text-slate-300 font-medium flex items-center gap-1.5">
-                <Lock className="w-3.5 h-3.5 text-cyan-400" />
-                <span>Password</span>
-              </label>
-              <input
-                type="password"
-                value={loginPassword}
-                onChange={e => setLoginPassword(e.target.value)}
-                placeholder="Enter password (optional for demo accounts)"
-                className="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-3 py-2 text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-cyan-500"
-              />
-            </div>
-
-            <button
-              type="submit"
-              className="w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-bold transition flex items-center justify-center space-x-1.5 shadow-lg shadow-cyan-500/25 active:scale-98"
-            >
-              <span>Sign In to Studio</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
-
-            {/* Quick Demo Credentials */}
-            <div className="pt-3 border-t border-slate-800">
-              <div className="text-[10px] uppercase font-bold text-slate-400 tracking-wider mb-2">
-                Quick Demo One-Click Sign-In:
-              </div>
-              <div className="grid grid-cols-2 gap-2 text-[11px]">
-                <button
-                  type="button"
-                  onClick={() => {
-                    onSwitchUser('user_student_1');
-                    onClose();
-                  }}
-                  className="p-2 rounded-lg bg-slate-950 hover:bg-slate-800/80 border border-slate-800 text-left transition"
-                >
-                  <div className="flex items-center space-x-1.5">
-                    <span>🧑‍🎓</span>
-                    <span className="font-semibold text-white">Alex Chen (Demo)</span>
-                  </div>
-                  <div className="text-[10px] text-cyan-400 font-mono mt-0.5">Student Account</div>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    onSwitchUser('user_teacher_1');
-                    onClose();
-                  }}
-                  className="p-2 rounded-lg bg-slate-950 hover:bg-slate-800/80 border border-slate-800 text-left transition"
-                >
-                  <div className="flex items-center space-x-1.5">
-                    <span>👨‍🏫</span>
-                    <span className="font-semibold text-white">Dr. Vance (Demo)</span>
-                  </div>
-                  <div className="text-[10px] text-amber-400 font-mono mt-0.5">Instructor Account</div>
-                </button>
-              </div>
-            </div>
-          </form>
-        )}
-
-        {/* Tab 2: Sign Up Form */}
-        {activeTab === 'signup' && (
-          <form onSubmit={handleSignupSubmit} className="p-6 space-y-3.5 text-xs">
-            {signupError && (
-              <div className="p-2.5 rounded-lg bg-rose-950/50 border border-rose-800/80 text-rose-300 text-[11px]">
-                {signupError}
-              </div>
-            )}
-
-            {/* Role Selector: Student vs Teacher */}
-            <div className="space-y-1">
-              <label className="text-slate-300 font-medium">Select Account Type:</label>
-              <div className="grid grid-cols-2 gap-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSignupRole('student');
-                    setSignupAvatar('🧑‍🎓');
-                  }}
-                  className={`p-2 rounded-xl border flex items-center space-x-2 transition ${
-                    signupRole === 'student'
-                      ? 'bg-cyan-950/40 border-cyan-500 text-cyan-300 shadow-sm shadow-cyan-500/20'
-                      : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-white'
-                  }`}
-                >
-                  <span className="text-lg">🧑‍🎓</span>
-                  <div className="text-left">
-                    <div className="font-bold text-white text-[11px]">Student</div>
-                    <div className="text-[9px] text-slate-400">Labs &amp; Simulation Sandbox</div>
-                  </div>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSignupRole('instructor');
-                    setSignupAvatar('👨‍🏫');
-                  }}
-                  className={`p-2 rounded-xl border flex items-center space-x-2 transition ${
-                    signupRole === 'instructor'
-                      ? 'bg-amber-950/40 border-amber-500 text-amber-300 shadow-sm shadow-amber-500/20'
-                      : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-white'
-                  }`}
-                >
-                  <span className="text-lg">👨‍🏫</span>
-                  <div className="text-left">
-                    <div className="font-bold text-white text-[11px]">Teacher / Instructor</div>
-                    <div className="text-[9px] text-slate-400">Gradebook &amp; Class Review</div>
-                  </div>
-                </button>
-              </div>
-            </div>
-
-            <div className="space-y-1">
-              <label className="text-slate-300 font-medium flex items-center gap-1.5">
-                <User className="w-3.5 h-3.5 text-cyan-400" />
-                <span>Full Name</span>
+                <span>Email Address or Username</span>
               </label>
               <input
                 type="text"
                 required
-                value={signupName}
-                onChange={e => setSignupName(e.target.value)}
-                placeholder="e.g. Jordan Smith"
-                className="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-3 py-1.5 text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-cyan-500"
+                autoComplete="username"
+                value={loginIdentifier}
+                onChange={e => setLoginIdentifier(e.target.value)}
+                placeholder="Enter your registered email or username"
+                className="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-3 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-cyan-500"
               />
             </div>
 
-            <div className="space-y-1">
-              <label className="text-slate-300 font-medium flex items-center gap-1.5">
-                <Mail className="w-3.5 h-3.5 text-cyan-400" />
-                <span>Email Address</span>
-              </label>
-              <input
-                type="email"
-                required
-                value={signupEmail}
-                onChange={e => setSignupEmail(e.target.value)}
-                placeholder="jsmith@school.edu"
-                className="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-3 py-1.5 text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-cyan-500"
-              />
-            </div>
-
-            <div className="space-y-1">
+            <div className="space-y-1.5">
               <label className="text-slate-300 font-medium flex items-center gap-1.5">
                 <Lock className="w-3.5 h-3.5 text-cyan-400" />
                 <span>Password</span>
               </label>
               <input
                 type="password"
-                value={signupPassword}
-                onChange={e => setSignupPassword(e.target.value)}
-                placeholder="Create a password"
-                className="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-3 py-1.5 text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-cyan-500"
+                required
+                autoComplete="current-password"
+                value={loginPassword}
+                onChange={e => setLoginPassword(e.target.value)}
+                placeholder="Enter your password"
+                className="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-3 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-cyan-500"
               />
-            </div>
-
-            {/* Avatar picker */}
-            <div className="space-y-1">
-              <label className="text-slate-300 font-medium">Choose Avatar:</label>
-              <div className="flex gap-1.5 flex-wrap">
-                {AVATAR_OPTIONS.map(av => (
-                  <button
-                    key={av}
-                    type="button"
-                    onClick={() => setSignupAvatar(av)}
-                    className={`w-8 h-8 rounded-lg text-sm flex items-center justify-center border transition ${
-                      signupAvatar === av
-                        ? 'border-cyan-400 bg-cyan-950/60 scale-110 shadow-sm'
-                        : 'border-slate-800 bg-slate-950 hover:bg-slate-800'
-                    }`}
-                  >
-                    {av}
-                  </button>
-                ))}
-              </div>
             </div>
 
             <button
               type="submit"
-              className="w-full mt-2 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-bold transition flex items-center justify-center space-x-1.5 shadow-lg shadow-cyan-500/25 active:scale-98"
+              disabled={isSubmitting}
+              className="w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 disabled:opacity-50 text-slate-950 font-bold transition flex items-center justify-center space-x-1.5 shadow-lg shadow-cyan-500/25"
             >
-              <span>Create Account &amp; Enter Studio</span>
+              <span>{isSubmitting ? 'Signing In…' : 'Sign In'}</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
+
+            <p className="text-[11px] text-slate-500 text-center pt-1 leading-relaxed">
+              Each account maintains a single active encrypted cloud session across devices.
+            </p>
           </form>
         )}
 
-        {/* Tab 3: Switch Existing Profile */}
-        {activeTab === 'switch' && (
-          <div className="p-6 space-y-3 text-xs max-h-96 overflow-y-auto">
-            <div className="text-[11px] text-slate-400 mb-1">
-              Currently signed in as: <strong className="text-white">{formatAccountDisplayName(currentUser)}</strong> (
-              <span className={currentUser.role === 'instructor' ? 'text-amber-400 font-bold' : 'text-cyan-400 font-bold'}>
-                {currentUser.role.toUpperCase()}
-              </span>
-              )
-            </div>
-
-            <div className="space-y-2">
-              {allUsers.map(u => (
+        {/* Tab 2: Sign Up */}
+        {activeTab === 'signup' && (
+          <div className="p-6 overflow-y-auto text-xs">
+            {pendingAdminSuccess ? (
+              <div className="space-y-4 py-2">
+                <div className="p-4 rounded-2xl bg-amber-950/40 border border-amber-500/40 space-y-2.5">
+                  <div className="flex items-center gap-2 text-amber-300 font-bold text-sm">
+                    <ShieldCheck className="w-5 h-5 text-amber-400" />
+                    <span>Administrator Request Submitted</span>
+                  </div>
+                  <p className="text-slate-200 text-xs leading-relaxed">
+                    {pendingAdminSuccess}
+                  </p>
+                  <p className="text-[11px] text-slate-400 leading-relaxed">
+                    Once Yul Jiang approves your request in the Super-Admin Control Panel, you can
+                    sign in using the username/email and password you just registered.
+                  </p>
+                </div>
                 <button
-                  key={u.id}
-                  onClick={() => {
-                    onSwitchUser(u.id);
-                    onClose();
-                  }}
-                  className={`w-full p-2.5 rounded-xl border text-left flex items-center justify-between transition ${
-                    u.id === currentUser.id
-                      ? 'bg-slate-800/80 border-cyan-500/80 text-white'
-                      : 'bg-slate-950 hover:bg-slate-800/60 border-slate-800 text-slate-300'
+                  type="button"
+                  onClick={onClose}
+                  className="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold transition"
+                >
+                  Return to Simulation as Guest
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={handleSignupSubmit} className="space-y-3.5">
+                {signupError && (
+                  <div className="p-2.5 rounded-xl bg-rose-950/50 border border-rose-800/80 text-rose-300 text-[11px] flex items-center gap-2">
+                    <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
+                    <span>{signupError}</span>
+                  </div>
+                )}
+
+                {/* Role Selector: Student, Teacher, or Administrator (Requires Approval) */}
+                <div className="space-y-1.5">
+                  <label className="text-slate-300 font-medium">Select Account Role:</label>
+                  <div className="grid grid-cols-3 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSignupRole('student');
+                        setSignupAvatar('🧑‍🎓');
+                      }}
+                      className={`p-2 rounded-xl border text-left transition ${
+                        signupRole === 'student'
+                          ? 'bg-cyan-950/40 border-cyan-500 text-cyan-300'
+                          : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-white'
+                      }`}
+                    >
+                      <div className="text-base">🧑‍🎓</div>
+                      <div className="font-bold text-white text-[11px] mt-0.5">Student</div>
+                      <div className="text-[9px] text-slate-400">Labs &amp; Scenes</div>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSignupRole('instructor');
+                        setSignupAvatar('👨‍🏫');
+                      }}
+                      className={`p-2 rounded-xl border text-left transition ${
+                        signupRole === 'instructor'
+                          ? 'bg-amber-950/40 border-amber-500 text-amber-300'
+                          : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-white'
+                      }`}
+                    >
+                      <div className="text-base">👨‍🏫</div>
+                      <div className="font-bold text-white text-[11px] mt-0.5">Teacher</div>
+                      <div className="text-[9px] text-slate-400">Class &amp; Grading</div>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSignupRole('admin');
+                        setSignupAvatar('🛡️');
+                      }}
+                      className={`p-2 rounded-xl border text-left transition ${
+                        signupRole === 'admin'
+                          ? 'bg-purple-950/40 border-purple-400 text-purple-300'
+                          : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-white'
+                      }`}
+                    >
+                      <div className="text-base">🛡️</div>
+                      <div className="font-bold text-white text-[11px] mt-0.5">Admin</div>
+                      <div className="text-[9px] text-amber-300/90">Needs Approval</div>
+                    </button>
+                  </div>
+                </div>
+
+                {signupRole === 'admin' && (
+                  <div className="p-2.5 rounded-xl bg-amber-950/35 border border-amber-500/35 text-amber-200/95 text-[11px] leading-relaxed flex items-start gap-2">
+                    <Clock className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
+                    <span>
+                      Administrator accounts are NOT granted automatically. Your registration will
+                      enter a pending queue awaiting approval by Super Administrator{' '}
+                      <strong>Yul Jiang</strong>.
+                    </span>
+                  </div>
+                )}
+
+                <div className="space-y-1">
+                  <label className="text-slate-300 font-medium flex items-center gap-1.5">
+                    <User className="w-3.5 h-3.5 text-cyan-400" />
+                    <span>Unique Username / Full Name</span>
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    minLength={2}
+                    maxLength={48}
+                    value={signupUsername}
+                    onChange={e => setSignupUsername(e.target.value)}
+                    placeholder="e.g. Jordan Smith"
+                    className="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-3 py-2 text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-cyan-500"
+                  />
+                </div>
+
+                <div className="space-y-1">
+                  <label className="text-slate-300 font-medium flex items-center gap-1.5">
+                    <Mail className="w-3.5 h-3.5 text-cyan-400" />
+                    <span>Email Address</span>
+                  </label>
+                  <input
+                    type="email"
+                    required
+                    value={signupEmail}
+                    onChange={e => setSignupEmail(e.target.value)}
+                    placeholder="name@school.edu"
+                    className="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-3 py-2 text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-cyan-500"
+                  />
+                </div>
+
+                <div className="space-y-1">
+                  <label className="text-slate-300 font-medium flex items-center gap-1.5">
+                    <Lock className="w-3.5 h-3.5 text-cyan-400" />
+                    <span>Password (8+ characters)</span>
+                  </label>
+                  <input
+                    type="password"
+                    required
+                    minLength={8}
+                    autoComplete="new-password"
+                    value={signupPassword}
+                    onChange={e => setSignupPassword(e.target.value)}
+                    placeholder="Create a strong password"
+                    className="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-3 py-2 text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-cyan-500"
+                  />
+                </div>
+
+                {signupRole !== 'admin' && (
+                  <div className="space-y-1.5">
+                    <label className="text-slate-300 font-medium flex items-center gap-1.5">
+                      <BookOpen className="w-3.5 h-3.5 text-cyan-400" />
+                      <span>Class Section</span>
+                    </label>
+                    <select
+                      value={signupClassId}
+                      onChange={e => setSignupClassId(e.target.value)}
+                      className="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-3 py-2 text-white focus:outline-none focus:ring-1 focus:ring-cyan-500"
+                    >
+                      {classes.map(c => (
+                        <option key={c.id} value={c.id}>
+                          {c.name}
+                        </option>
+                      ))}
+                      {signupRole === 'instructor' && (
+                        <option value="__NEW__">+ Create a New Class Section…</option>
+                      )}
+                      <option value="__NONE__">Unassigned / Join Later</option>
+                    </select>
+
+                    {signupRole === 'instructor' && signupClassId === '__NEW__' && (
+                      <input
+                        type="text"
+                        required
+                        value={customClassName}
+                        onChange={e => setCustomClassName(e.target.value)}
+                        placeholder="e.g. AP Physics C: Mechanics (Period 2)"
+                        className="w-full mt-1.5 bg-slate-950 border border-amber-500/40 rounded-xl px-3 py-2 text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-amber-400"
+                      />
+                    )}
+                  </div>
+                )}
+
+                {/* Avatar picker */}
+                <div className="space-y-1">
+                  <label className="text-slate-300 font-medium">Choose Avatar:</label>
+                  <div className="flex gap-1.5 flex-wrap">
+                    {AVATAR_OPTIONS.map(av => (
+                      <button
+                        key={av}
+                        type="button"
+                        onClick={() => setSignupAvatar(av)}
+                        className={`w-8 h-8 rounded-lg text-sm flex items-center justify-center border transition ${
+                          signupAvatar === av
+                            ? 'border-cyan-400 bg-cyan-950/60 scale-110 shadow-sm'
+                            : 'border-slate-800 bg-slate-950 hover:bg-slate-800'
+                        }`}
+                      >
+                        {av}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className={`w-full mt-2 py-2.5 rounded-xl font-bold transition flex items-center justify-center space-x-1.5 shadow-lg disabled:opacity-50 ${
+                    signupRole === 'admin'
+                      ? 'bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 shadow-amber-500/20'
+                      : 'bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 shadow-cyan-500/25'
                   }`}
                 >
-                  <div className="flex items-center space-x-3">
-                    <span className="text-xl">{u.avatar}</span>
-                    <div>
-                      <div className="font-semibold text-white flex items-center gap-1.5">
-                        <span>{formatAccountDisplayName(u)}</span>
-                        <span
-                          className={`text-[9px] font-mono px-1.5 py-0.2 rounded ${
-                            u.role === 'instructor'
-                              ? 'bg-amber-950 text-amber-400 border border-amber-800/60'
-                              : 'bg-cyan-950 text-cyan-400 border border-cyan-800/60'
-                          }`}
-                        >
-                          {u.role === 'instructor' ? 'INSTRUCTOR' : 'STUDENT'}
-                        </span>
-                      </div>
-                      <div className="text-[10px] text-slate-400">{u.email}</div>
-                    </div>
-                  </div>
-                  {u.id === currentUser.id && (
-                    <div className="flex items-center gap-1 text-[10px] text-cyan-400 font-mono">
-                      <Check className="w-3.5 h-3.5" />
-                      <span>Active</span>
-                    </div>
-                  )}
+                  <span>
+                    {isSubmitting
+                      ? 'Submitting…'
+                      : signupRole === 'admin'
+                      ? 'Submit Admin Approval Request'
+                      : 'Create Cloud Account'}
+                  </span>
+                  <ArrowRight className="w-3.5 h-3.5" />
                 </button>
-              ))}
-            </div>
+              </form>
+            )}
           </div>
         )}
       </div>

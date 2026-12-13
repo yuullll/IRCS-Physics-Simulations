@@ -12,11 +12,6 @@ import {
   LAB_PROCEDURES_29,
   CLAIM_CARDS_29,
 } from './resistive-2-9';
-import {
-  PRESET_USER_IDS,
-  isPresetUser,
-  formatAccountDisplayName,
-} from '../services/labStorage';
 
 describe('Topic 2.9 Resistive Forces — Pure Physics Engine', () => {
   it('enforces F_r = -k*v opposing velocity and terminal velocity v_T = mg/k from rest', () => {
@@ -175,35 +170,5 @@ describe('Topic 2.9 Resistive Forces — Pure Physics Engine', () => {
     assert.equal(COMPARISON_CHALLENGES_29.length, 3);
     assert.equal(LAB_PROCEDURES_29.length, 2);
     assert.equal(CLAIM_CARDS_29.length, 6);
-  });
-});
-
-describe('Preset Account Display Name Formatting (Demo Suffix Rule)', () => {
-  it('appends (Demo) ONLY to preset teacher and student accounts, never user-added accounts', () => {
-    assert.equal(PRESET_USER_IDS.size, 4);
-    assert.equal(isPresetUser('user_teacher_1'), true);
-    assert.equal(isPresetUser('user_student_1'), true);
-    assert.equal(isPresetUser('user_student_2'), true);
-    assert.equal(isPresetUser('user_student_3'), true);
-    assert.equal(isPresetUser('user_1795000000_abc'), false);
-
-    assert.equal(
-      formatAccountDisplayName({ id: 'user_teacher_1', name: 'Dr. Robert Vance' }),
-      'Dr. Robert Vance (Demo)',
-    );
-    assert.equal(
-      formatAccountDisplayName({ id: 'user_student_1', name: 'Alex Chen' }),
-      'Alex Chen (Demo)',
-    );
-    // Idempotent if already suffixed
-    assert.equal(
-      formatAccountDisplayName({ id: 'user_student_1', name: 'Alex Chen (Demo)' }),
-      'Alex Chen (Demo)',
-    );
-    // Non-preset user added by the user MUST NOT get (Demo)
-    assert.equal(
-      formatAccountDisplayName({ id: 'user_custom_99', name: 'Jordan Taylor' }),
-      'Jordan Taylor',
-    );
   });
 });

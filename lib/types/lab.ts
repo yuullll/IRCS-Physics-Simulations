@@ -2,18 +2,43 @@ import type { SourceCharge } from '@/lib/physics/coulomb';
 import type { CircuitComponentData, CircuitWireData } from '@/lib/physics/mna-solver';
 import type { FieldSandboxControls } from '@/components/simulation/FieldSandbox';
 import type { CircuitWorkbenchControls } from '@/components/simulation/CircuitWorkbench';
+import type { PhysicsSimulationMode } from '@/lib/catalog/physics-catalog';
 
-export type UserRole = 'student' | 'instructor';
+export type AccountRole = 'student' | 'instructor' | 'admin' | 'super_admin';
+export type UserRole = 'guest' | AccountRole;
 
 export interface UserProfile {
   id: string;
   name: string;
+  username?: string;
   email: string;
   role: UserRole;
   avatar: string;
   classId: string;
   className: string;
-  password?: string;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+export interface ClassSection {
+  id: string;
+  name: string;
+  course: 'mechanics' | 'em';
+  instructorId: string | null;
+  instructorName: string | null;
+  studentCount: number;
+  createdAt: string;
+}
+
+export interface PendingAdminRequest {
+  id: string;
+  username: string;
+  email: string;
+  avatar: string;
+  status: 'pending' | 'approved' | 'rejected';
+  createdAt: string;
+  reviewedAt: string | null;
+  reviewedByName: string | null;
 }
 
 export interface CameraState {
@@ -51,7 +76,7 @@ export interface SceneSnapshot {
   timestamp: string;
   title: string;
   description?: string;
-  mode: 'field' | 'circuit' | 'projectile' | 'coulomb' | 'vectors' | 'kinematics12' | 'relative14' | 'motion15' | 'systems21' | 'forces22' | 'newton23' | 'newton24' | 'newton25' | 'gravity26' | 'friction27' | 'springs28' | 'resistive29' | 'circular210' | 'kinetic31' | 'work32' | 'potential33' | 'conservation34' | 'power35' | 'momentum41' | 'impulse42' | 'conservation43' | 'collisions44' | 'rotkin51' | 'linrot52' | 'torque53' | 'inertia54' | 'roteq55' | 'rotdyn56' | 'rotke61' | 'torquework62' | 'angmom63' | 'angcons64' | 'rolling65' | 'orbits66' | 'shm71' | 'shm72' | 'shm73' | 'shm74' | 'shm75' | 'charging82' | 'distributions84' | 'flux85' | 'gauss86' | 'potential91' | 'potential92' | 'energy93' | 'conductors101' | 'redistribution102' | 'capacitors103' | 'dielectrics104' | 'current111' | 'circuits112' | 'resistance113' | 'power114' | 'compound115' | 'loop116' | 'junction117' | 'rc118' | 'mag121' | 'mag122' | 'mag123' | 'mag124' | 'flux131' | 'induct132' | 'force133' | 'induct134' | 'lr135' | 'lc136';
+  mode: PhysicsSimulationMode;
   fieldData?: FieldSceneData;
   circuitData?: CircuitSceneData;
   camera?: CameraState;
@@ -61,9 +86,23 @@ export interface SavedExperiment {
   id: string;
   userId: string;
   userName: string;
+  userEmail?: string;
+  userRole?: UserRole;
   title: string;
   description: string;
+  mode?: string;
   createdAt: string;
+  updatedAt: string;
+  snapshot: SceneSnapshot;
+}
+
+export interface AutoSaveRecord {
+  id: string;
+  userId: string;
+  userName: string;
+  userEmail: string;
+  userRole: UserRole;
+  mode: PhysicsSimulationMode;
   updatedAt: string;
   snapshot: SceneSnapshot;
 }
@@ -93,15 +132,18 @@ export interface LabAssignment {
   topic: string;
   description?: string;
   course?: 'mechanics' | 'em';
+  classId?: string | null;
   dueDate?: string;
   assignedBy?: string;
+  assignedById?: string | null;
   createdAt?: string;
+  updatedAt?: string;
   objectives: string[];
   fixedParameters?: {
     q1Micro?: number;
     q2Micro?: number;
     kConstant?: number;
-    [key: string]: any;
+    [key: string]: unknown;
   };
   rubric?: {
     hypothesisMax: number;
@@ -119,6 +161,7 @@ export interface LabSubmission {
   studentId: string;
   studentName: string;
   studentEmail: string;
+  studentRole?: UserRole;
   classId: string;
   className: string;
   status: 'draft' | 'submitted' | 'graded';
@@ -135,4 +178,29 @@ export interface LabSubmission {
   comments?: CommentItem[];
   gradedAt?: string;
   gradedBy?: string;
+}
+
+export interface AdminOverviewData {
+  users: UserProfile[];
+  pendingAdminRequests: PendingAdminRequest[];
+  classes: ClassSection[];
+  savedScenes: SavedExperiment[];
+  autoSaves: AutoSaveRecord[];
+  assignments: LabAssignment[];
+  submissions: LabSubmission[];
+}
+
+export function formatRoleLabel(role: UserRole): string {
+  switch (role) {
+    case 'super_admin':
+      return 'Super Admin';
+    case 'admin':
+      return 'Admin';
+    case 'instructor':
+      return 'Teacher';
+    case 'student':
+      return 'Student';
+    default:
+      return 'Guest';
+  }
 }

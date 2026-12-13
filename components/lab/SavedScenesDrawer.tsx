@@ -13,8 +13,8 @@ import {
   RotateCcw,
   Clock,
   Layers,
-  FileText,
-  Check,
+  LogIn,
+  Lock,
 } from 'lucide-react';
 
 interface SavedScenesDrawerProps {
@@ -28,6 +28,8 @@ interface SavedScenesDrawerProps {
   onImportSceneJSON: (snapshot: SceneSnapshot) => void;
   lastAutoSave?: SceneSnapshot | null;
   onRestoreAutoSave?: () => void;
+  isGuest?: boolean;
+  onRequireSignIn?: () => void;
 }
 
 export const SavedScenesDrawer: React.FC<SavedScenesDrawerProps> = ({
@@ -41,6 +43,8 @@ export const SavedScenesDrawer: React.FC<SavedScenesDrawerProps> = ({
   onImportSceneJSON,
   lastAutoSave,
   onRestoreAutoSave,
+  isGuest = false,
+  onRequireSignIn,
 }) => {
   const [newTitle, setNewTitle] = useState('');
   const [newDescription, setNewDescription] = useState('');
@@ -106,17 +110,53 @@ export const SavedScenesDrawer: React.FC<SavedScenesDrawerProps> = ({
 
         {/* Content Body */}
         <div className="p-6 overflow-y-auto space-y-6 text-xs text-slate-300">
+          {isGuest && (
+            <div className="p-4 rounded-xl bg-cyan-950/35 border border-cyan-500/35 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-start gap-2.5 max-w-md">
+                <Lock className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
+                <div>
+                  <div className="font-bold text-white text-xs">
+                    Guest Session — Cloud Saving Disabled
+                  </div>
+                  <p className="text-[11px] text-slate-300 mt-0.5 leading-relaxed">
+                    Sign in to save 3D experiments and auto-saves to your server account across
+                    devices. Guests can still export or preview local JSON files.
+                  </p>
+                </div>
+              </div>
+              {onRequireSignIn && (
+                <button
+                  onClick={() => {
+                    onClose();
+                    onRequireSignIn();
+                  }}
+                  className="px-3.5 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 transition"
+                >
+                  <LogIn className="w-3.5 h-3.5" />
+                  <span>Sign In / Sign Up</span>
+                </button>
+              )}
+            </div>
+          )}
+
           {/* Top Actions: Save New, Export, Import */}
           <div className="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-slate-950 border border-slate-800">
             <div className="flex items-center space-x-2">
               <button
-                onClick={() => setIsSavingNew(prev => !prev)}
-                className="px-3 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-slate-950 font-semibold transition flex items-center space-x-1.5"
+                disabled={isGuest}
+                onClick={() => {
+                  if (isGuest) {
+                    onRequireSignIn?.();
+                    return;
+                  }
+                  setIsSavingNew(prev => !prev);
+                }}
+                className="px-3 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 disabled:opacity-40 disabled:cursor-not-allowed text-slate-950 font-semibold transition flex items-center space-x-1.5"
               >
                 <Plus className="w-4 h-4" />
                 <span>Save Current 3D Scene</span>
               </button>
-              {lastAutoSave && onRestoreAutoSave && (
+              {!isGuest && lastAutoSave && onRestoreAutoSave && (
                 <button
                   onClick={onRestoreAutoSave}
                   className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center space-x-1.5"
@@ -208,7 +248,7 @@ export const SavedScenesDrawer: React.FC<SavedScenesDrawerProps> = ({
           <div className="space-y-3">
             <div className="flex items-center justify-between text-slate-400 uppercase font-semibold text-[10px] tracking-wider">
               <span>Saved Experiment Versions ({savedExperiments.length})</span>
-              <span>Local &amp; Cloud Storage</span>
+              <span>Server Cloud Storage</span>
             </div>
 
             {savedExperiments.length === 0 ? (

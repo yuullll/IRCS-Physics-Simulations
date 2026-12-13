@@ -29,6 +29,7 @@ import {
   User,
   Activity,
   Gauge,
+  Shield,
 } from 'lucide-react';
 import dynamic from 'next/dynamic';
 import type { FieldSandboxControls } from '@/components/simulation/FieldSandbox';
@@ -366,6 +367,10 @@ const InstructorDashboardModal = dynamic(
   () => import('@/components/lab/InstructorDashboardModal').then(m => m.InstructorDashboardModal),
   { ssr: false }
 );
+const AdminControlPanelModal = dynamic(
+  () => import('@/components/admin/AdminControlPanelModal').then(m => m.AdminControlPanelModal),
+  { ssr: false }
+);
 import {
   ModelCatalogPortal,
   PhysicsModelSlot,
@@ -391,13 +396,14 @@ import { UnitModelSelectionView } from '@/components/catalog/UnitModelSelectionV
 import { getUnitThemePalette } from '@/lib/ui/unit-selection-data';
 import { SourceCharge, COULOMB_K } from '@/lib/physics/coulomb';
 import { CircuitComponentData } from '@/lib/physics/mna-solver';
-import { labStorage, MOCK_USERS } from '@/lib/services/labStorage';
+import { labStorage, GUEST_USER_PROFILE } from '@/lib/services/labStorage';
 import {
+  ClassSection,
   UserProfile,
-  UserRole,
   SceneSnapshot,
   LabSubmission,
   LabAssignment,
+  formatRoleLabel,
 } from '@/lib/types/lab';
 
 type LayerRoute =
@@ -411,9 +417,7 @@ type LayerRoute =
     }
   | { layer: 'slot-detail'; slot: PhysicsModelSlot };
 
-const STATIC_DEFAULT_USER = MOCK_USERS[1];
-const STATIC_USER_LIST = MOCK_USERS;
-const STATIC_EMPTY_USER_LIST: UserProfile[] = [];
+const STATIC_EMPTY_CLASSES: ClassSection[] = [];
 
 interface NavHistorySnapshot {
   canGoBack: boolean;
@@ -777,36 +781,35 @@ export default function SimulationCockpit({
     }
   }, [slotDetailOverride, navSnapshot.canGoForward, router]);
 
-  // Auth & Roles State (deterministic SSR snapshot and reactive subscription)
+  // Auth & Roles State (deterministic SSR snapshot and reactive cloud subscription)
   const currentUser = useSyncExternalStore(
     labStorage.subscribe,
     () => labStorage.getCurrentUser(),
-    () => STATIC_DEFAULT_USER
+    () => GUEST_USER_PROFILE
   );
   const isLoggedIn = useSyncExternalStore(
     labStorage.subscribe,
     () => labStorage.getIsLoggedIn(),
-    () => true
+    () => false
   );
-  const visibleUsers = useSyncExternalStore(
+  const classes = useSyncExternalStore(
     labStorage.subscribe,
-    () => labStorage.getVisibleUsersOnDevice(),
-    () => STATIC_USER_LIST
+    () => labStorage.getClasses(),
+    () => STATIC_EMPTY_CLASSES
   );
-  const allUsers = useSyncExternalStore(
+  const pendingAdminRequestCount = useSyncExternalStore(
     labStorage.subscribe,
-    () => labStorage.getAllUsers(),
-    () => STATIC_USER_LIST
+    () => labStorage.getPendingAdminRequestCount(),
+    () => 0
   );
-  const hiddenAccounts = useSyncExternalStore(
-    labStorage.subscribe,
-    () => labStorage.getHiddenAccountsOnDevice(),
-    () => STATIC_EMPTY_USER_LIST
-  );
+  const isGuest = !isLoggedIn || currentUser.role === 'guest';
+  const isAdminOrSuper =
+    isLoggedIn && (currentUser.role === 'admin' || currentUser.role === 'super_admin');
 
   const [isAutoSaving, setIsAutoSaving] = useState(false);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [isStudentAccountModalOpen, setIsStudentAccountModalOpen] = useState(false);
+  const [isAdminPanelOpen, setIsAdminPanelOpen] = useState(false);
 
   // Workflow Dialogs State
   const [isSavedScenesOpen, setIsSavedScenesOpen] = useState(false);
@@ -817,18 +820,16 @@ export default function SimulationCockpit({
     snapshot: SceneSnapshot;
   } | null>(null);
 
-  // Lab Assignment, Roster & Submissions State directly derived from reactive labStorage
+  // Lab Assignment, Roster & Submissions State directly derived from reactive cloud labStorage
   const courseAssignments = labStorage.getAssignmentsForCourse(activeCourse);
-  const assignment = courseAssignments[0] || labStorage.getAssignment();
+  const assignment = courseAssignments[0] || labStorage.getAssignment(undefined, activeCourse);
   const allAssignments = labStorage.getAllAssignments();
-  const currentSubmission = labStorage.getSubmissionForStudent(assignment.id, currentUser.id);
+  const currentSubmission = labStorage.getSubmissionForStudent(assignment.id);
   const teacherSubmissions = labStorage.getAllSubmissionsForTeacher();
   const classStudents = labStorage.getClassStudents();
-  const allSavedExperiments = labStorage.getSavedExperiments();
-  const savedExperiments = labStorage.getSavedExperiments(
-    currentUser.role === 'student' ? currentUser.id : undefined
-  );
-  const lastAutoSaveSnapshot = labStorage.getAutoSave(currentUser.id, activeMode);
+  const allSavedExperiments = labStorage.getInstructorVisibleScenes();
+  const savedExperiments = labStorage.getSavedExperiments();
+  const lastAutoSaveSnapshot = labStorage.getAutoSave(activeMode);
 
   // Field Sandbox State
   const [fieldControls, setFieldControls] = useState<FieldSandboxControls>({
@@ -1570,62 +1571,81 @@ export default function SimulationCockpit({
     [navigateTo]
   );
 
-  // Periodic Auto-Save when inside workspace
+  // Periodic Cloud Auto-Save when signed in inside workspace (disabled for Guests)
   useEffect(() => {
-    if (typeof window === 'undefined' || currentRoute.layer !== 'workspace') return;
+    if (typeof window === 'undefined' || currentRoute.layer !== 'workspace' || isGuest) return;
     const timer = setInterval(() => {
       if (reviewingStudentSnapshot) return;
       setIsAutoSaving(true);
       const snap = captureCurrentSnapshot('Auto-Saved Session');
-      labStorage.saveAutoSave(currentUser.id, activeMode, snap);
+      void labStorage.saveAutoSave(activeMode, snap).catch(() => {});
       setTimeout(() => setIsAutoSaving(false), 500);
     }, 12000);
 
     return () => clearInterval(timer);
-  }, [captureCurrentSnapshot, currentUser.id, activeMode, reviewingStudentSnapshot, currentRoute.layer]);
-
-  // Role / User Switcher
-  const handleSwitchUser = (userId: string) => {
-    const user = labStorage.setCurrentUser(userId);
-    setReviewingStudentSnapshot(null);
-    showToast(`Switched profile to ${user.name} (${user.role.toUpperCase()})`);
-  };
+  }, [captureCurrentSnapshot, isGuest, activeMode, reviewingStudentSnapshot, currentRoute.layer]);
 
   // Auth Modal handlers
-  const handleLogin = (email: string, password?: string): boolean => {
-    const user = labStorage.loginUser(email, password);
-    if (user) {
+  const handleLogin = async (identifier: string, password: string) => {
+    const res = await labStorage.loginUser(identifier, password);
+    if (res.ok) {
       setReviewingStudentSnapshot(null);
-      showToast(`Welcome back, ${user.name}! Signed in as ${user.role.toUpperCase()}.`);
-      return true;
+      showToast(
+        `Welcome back, ${res.user.name}! Signed in as ${formatRoleLabel(res.user.role)}.`
+      );
     }
-    return false;
+    return res;
   };
 
-  const handleRegister = (data: {
-    name: string;
+  const handleRegister = async (data: {
+    username: string;
     email: string;
-    password?: string;
-    role: UserRole;
+    password: string;
+    role: 'student' | 'instructor' | 'admin';
+    classId?: string;
     className?: string;
+    course?: 'mechanics' | 'em';
     avatar?: string;
   }) => {
-    const user = labStorage.registerUser(data);
+    const res = await labStorage.registerUser(data);
     setReviewingStudentSnapshot(null);
-    showToast(`Account created! Welcome, ${user.name} (${user.role.toUpperCase()}).`);
+    if (res.status === 'authenticated') {
+      showToast(
+        `Account created! Welcome, ${res.user.name} (${formatRoleLabel(res.user.role)}).`
+      );
+    } else if (res.status === 'pending_admin_approval') {
+      showToast('Administrator registration submitted and awaiting Yul Jiang approval.');
+    }
+    return res;
   };
 
   const handleLogout = () => {
-    labStorage.logoutUser();
-    setReviewingStudentSnapshot(null);
-    showToast('Signed out of profile.');
+    void (async () => {
+      await labStorage.logoutUser();
+      setReviewingStudentSnapshot(null);
+      setIsAdminPanelOpen(false);
+      setIsTeacherDashboardOpen(false);
+      setIsStudentAccountModalOpen(false);
+      showToast('Signed out. Browsing as Guest.');
+    })();
   };
 
   // Experiment Snapshot Management
   const handleSaveScene = (title: string, description: string) => {
+    if (isGuest) {
+      setIsAuthModalOpen(true);
+      showToast('Sign in to save experiment snapshots to your cloud account.');
+      return;
+    }
     const snap = captureCurrentSnapshot(title);
-    labStorage.saveExperiment(currentUser.id, title, description, snap);
-    showToast(`Snapshot "${title}" saved to your experiment catalog`);
+    void (async () => {
+      try {
+        await labStorage.saveExperiment(title, description, snap);
+        showToast(`Snapshot "${title}" saved to your cloud catalog`);
+      } catch (err) {
+        showToast(err instanceof Error ? err.message : 'Failed to save snapshot.');
+      }
+    })();
   };
 
   const handleLoadScene = (snapshot: SceneSnapshot) => {
@@ -1635,8 +1655,14 @@ export default function SimulationCockpit({
   };
 
   const handleDeleteScene = (id: string) => {
-    labStorage.deleteSavedExperiment(id);
-    showToast('Experiment snapshot deleted');
+    void (async () => {
+      try {
+        await labStorage.deleteSavedExperiment(id);
+        showToast('Experiment snapshot deleted');
+      } catch (err) {
+        showToast(err instanceof Error ? err.message : 'Failed to delete snapshot.');
+      }
+    })();
   };
 
   const handleExportCurrentScene = () => {
@@ -1647,137 +1673,246 @@ export default function SimulationCockpit({
 
   const handleImportSceneJSON = (snapshot: SceneSnapshot) => {
     restoreSnapshotIntoViewport(snapshot);
-    labStorage.saveExperiment(
-      currentUser.id,
-      snapshot.title || 'Imported Experiment',
-      'Imported from external JSON file',
-      snapshot
-    );
-    showToast(`Imported and restored "${snapshot.title}"`);
+    if (!isGuest) {
+      void labStorage
+        .saveExperiment(
+          snapshot.title || 'Imported Experiment',
+          'Imported from external JSON file',
+          snapshot
+        )
+        .catch(() => {});
+      showToast(`Imported and saved "${snapshot.title}" to your cloud catalog`);
+    } else {
+      showToast(`Previewing "${snapshot.title}" (Guest mode — sign in to save to cloud)`);
+    }
   };
 
   const handleRestoreAutoSave = () => {
-    const auto = labStorage.getAutoSave(currentUser.id, activeMode);
+    const auto = labStorage.getAutoSave(activeMode);
     if (auto) {
       restoreSnapshotIntoViewport(auto);
-      showToast('Restored previous auto-saved session');
+      showToast('Restored previous cloud auto-saved session');
     } else {
-      showToast('No auto-save found for this mode');
+      showToast('No cloud auto-save found for this mode');
     }
   };
 
   // Guided Lab Submissions
   const handleSaveDraft = (data: Partial<LabSubmission>) => {
-    labStorage.saveSubmissionDraft({
-      ...data,
-      assignmentId: assignment.id,
-      sceneSnapshot: captureCurrentSnapshot('Lab 01 Draft Snapshot'),
-    });
-    showToast('Lab draft and 3D scene snapshot saved');
+    if (isGuest) {
+      setIsAuthModalOpen(true);
+      showToast('Sign in to save lab report drafts to the cloud.');
+      return;
+    }
+    void (async () => {
+      try {
+        await labStorage.saveSubmissionDraft({
+          ...data,
+          assignmentId: assignment.id,
+          sceneSnapshot: captureCurrentSnapshot('Lab Draft Snapshot'),
+        });
+        showToast('Lab draft and 3D scene snapshot saved to cloud');
+      } catch (err) {
+        showToast(err instanceof Error ? err.message : 'Failed to save lab draft.');
+      }
+    })();
   };
 
   const handleSubmitLab = (submission: LabSubmission) => {
-    labStorage.submitLabReport(submission);
-    setIsGuidedLabOpen(false);
-    showToast('Lab 01 report submitted with 3D scene snapshot for instructor grading!');
+    if (isGuest) {
+      setIsAuthModalOpen(true);
+      showToast('Sign in to submit lab reports.');
+      return;
+    }
+    void (async () => {
+      try {
+        await labStorage.submitLabReport({
+          ...submission,
+          assignmentId: submission.assignmentId || assignment.id,
+        });
+        setIsGuidedLabOpen(false);
+        showToast('Lab report submitted with 3D scene snapshot for instructor grading!');
+      } catch (err) {
+        showToast(err instanceof Error ? err.message : 'Failed to submit lab report.');
+      }
+    })();
   };
 
-  // Instructor Administrative & Grading Actions (Gated by instructor role)
+  // Instructor Administrative & Grading Actions
   const handleGradeSubmission = (submissionId: string, grade: number, feedback: string) => {
-    if (currentUser.role !== 'instructor') {
-      showToast('Access Denied: Only instructors can grade submissions.');
+    if (
+      currentUser.role !== 'instructor' &&
+      currentUser.role !== 'admin' &&
+      currentUser.role !== 'super_admin'
+    ) {
+      showToast('Access Denied: Insufficient permissions to grade submissions.');
       return;
     }
-    const graded = labStorage.gradeSubmission(submissionId, grade, feedback, currentUser.name);
-    if (graded) {
-      showToast(`Grade (${grade}/100) and feedback saved for ${graded.studentName}`);
-    }
+    void (async () => {
+      try {
+        await labStorage.gradeSubmission(submissionId, grade, feedback);
+        showToast(`Grade (${grade}/100) and feedback saved`);
+      } catch (err) {
+        showToast(err instanceof Error ? err.message : 'Failed to save grade.');
+      }
+    })();
   };
 
-  const handleEnrollStudent = (data: { name: string; email: string; className?: string }) => {
-    if (currentUser.role !== 'instructor') {
-      showToast('Access Denied: Only instructors can enroll students.');
+  const handleEnrollStudent = (data: {
+    name: string;
+    email: string;
+    password?: string;
+    className?: string;
+  }) => {
+    if (
+      currentUser.role !== 'instructor' &&
+      currentUser.role !== 'admin' &&
+      currentUser.role !== 'super_admin'
+    ) {
+      showToast('Access Denied: Insufficient permissions to enroll students.');
       return;
     }
-    const stu = labStorage.enrollStudentInClass(data);
-    showToast(`Enrolled ${stu.name} (${stu.email}) into ${stu.className}`);
+    void (async () => {
+      try {
+        const stu = await labStorage.enrollStudentInClass(data);
+        showToast(`Enrolled ${stu.name} (${stu.email}) into ${stu.className}`);
+      } catch (err) {
+        showToast(err instanceof Error ? err.message : 'Failed to enroll student.');
+      }
+    })();
   };
 
   const handleRemoveStudent = (studentId: string, studentName: string) => {
-    if (currentUser.role !== 'instructor') {
-      showToast('Access Denied: Only instructors can remove students.');
+    if (
+      currentUser.role !== 'instructor' &&
+      currentUser.role !== 'admin' &&
+      currentUser.role !== 'super_admin'
+    ) {
+      showToast('Access Denied: Insufficient permissions to remove students.');
       return;
     }
-    labStorage.removeStudentFromClass(studentId);
-    showToast(`Removed ${studentName} from class roster`);
+    void (async () => {
+      try {
+        await labStorage.removeStudentFromClass(studentId);
+        showToast(`Removed ${studentName} from class roster`);
+      } catch (err) {
+        showToast(err instanceof Error ? err.message : 'Failed to remove student from class.');
+      }
+    })();
   };
 
   const handleUpdateStudent = (
     studentId: string,
     updates: { name?: string; email?: string; className?: string }
   ) => {
-    if (currentUser.role !== 'instructor') {
-      showToast('Access Denied: Only instructors can modify student records.');
+    if (
+      currentUser.role !== 'instructor' &&
+      currentUser.role !== 'admin' &&
+      currentUser.role !== 'super_admin'
+    ) {
+      showToast('Access Denied: Insufficient permissions to modify student records.');
       return;
     }
-    const updated = labStorage.updateStudentInfo(studentId, updates);
-    if (updated) {
-      showToast(`Updated student record for ${updated.name}`);
-    }
+    void (async () => {
+      try {
+        const updated = await labStorage.updateStudentInfo(studentId, updates);
+        showToast(`Updated student record for ${updated.name}`);
+      } catch (err) {
+        showToast(err instanceof Error ? err.message : 'Failed to update student record.');
+      }
+    })();
   };
 
-  const handleResetStudentSubmission = (studentId: string, studentName: string) => {
-    if (currentUser.role !== 'instructor') {
-      showToast('Access Denied: Only instructors can reset student work.');
+  const handleResetStudentSubmission = (submissionId: string, studentName: string) => {
+    if (
+      currentUser.role !== 'instructor' &&
+      currentUser.role !== 'admin' &&
+      currentUser.role !== 'super_admin'
+    ) {
+      showToast('Access Denied: Insufficient permissions to reset student work.');
       return;
     }
-    labStorage.resetStudentSubmission(studentId);
-    showToast(`Reset Lab 01 submission for ${studentName}`);
+    void (async () => {
+      try {
+        await labStorage.resetStudentSubmission(submissionId);
+        showToast(`Reset submission for ${studentName}`);
+      } catch (err) {
+        showToast(err instanceof Error ? err.message : 'Failed to reset submission.');
+      }
+    })();
   };
 
   const handleCreateAssignment = (data: Partial<LabAssignment>) => {
-    if (currentUser.role !== 'instructor') {
-      showToast('Access Denied: Only instructors can create assignments.');
+    if (
+      currentUser.role !== 'instructor' &&
+      currentUser.role !== 'admin' &&
+      currentUser.role !== 'super_admin'
+    ) {
+      showToast('Access Denied: Insufficient permissions to create assignments.');
       return;
     }
-    const created = labStorage.createAssignment({
-      ...data,
-      assignedBy: currentUser.name,
-    });
-    showToast(`Created & assigned lab: "${created.title}"`);
+    void (async () => {
+      try {
+        const created = await labStorage.createAssignment(data);
+        showToast(`Created & assigned lab: "${created.title}"`);
+      } catch (err) {
+        showToast(err instanceof Error ? err.message : 'Failed to create assignment.');
+      }
+    })();
   };
 
   const handleAddSubmissionComment = (submissionId: string, text: string) => {
-    const role = currentUser.role === 'instructor' ? 'instructor' : 'student';
-    labStorage.addSubmissionComment(submissionId, currentUser.id, currentUser.name, role, text);
-    showToast('Comment posted to submission');
+    if (isGuest) {
+      setIsAuthModalOpen(true);
+      showToast('Sign in to post submission comments.');
+      return;
+    }
+    void (async () => {
+      try {
+        await labStorage.addSubmissionComment(submissionId, text);
+        showToast('Comment posted to submission');
+      } catch (err) {
+        showToast(err instanceof Error ? err.message : 'Failed to post comment.');
+      }
+    })();
   };
 
-  // Student Account Choices & Device Privacy Actions
-  const handleDeleteMyAccount = () => {
-    const studentName = currentUser.name;
-    labStorage.deleteStudentAccount(currentUser.id);
-    showToast(`Account for ${studentName} was permanently deleted.`);
+  // Account & Security Self-Service Actions
+  const handleDeleteMyAccount = async () => {
+    const accountName = currentUser.name;
+    try {
+      await labStorage.deleteMyAccount();
+      setIsAdminPanelOpen(false);
+      setIsTeacherDashboardOpen(false);
+      showToast(`Account for ${accountName} was permanently deleted.`);
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : 'Failed to delete account.');
+      throw err;
+    }
   };
 
-  const handleResetMyProgress = () => {
-    labStorage.resetStudentProgress(currentUser.id);
-    showToast('Reset personal Lab 01 progress and submission.');
+  const handleResetMyProgress = async () => {
+    try {
+      await labStorage.resetMyProgress();
+      showToast('Reset personal lab progress and submissions.');
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : 'Failed to reset progress.');
+      throw err;
+    }
   };
 
-  const handleForgetAccountOnDevice = (userId: string, userName: string) => {
-    labStorage.forgetAccountOnDevice(userId);
-    showToast(`Removed access for ${userName} from this laptop screen.`);
+  const handleUpdateMyProfile = async (data: {
+    username?: string;
+    avatar?: string;
+    classId?: string;
+  }) => {
+    await labStorage.updateMyProfile(data);
+    showToast('Account profile updated.');
   };
 
-  const handleRestoreAllAccounts = () => {
-    labStorage.restoreAllAccountsOnDevice();
-    showToast('Restored all hidden accounts on this laptop screen.');
-  };
-
-  const handleUpdateStudentProfile = (name: string, avatar: string) => {
-    labStorage.updateStudentInfo(currentUser.id, { name });
-    showToast('Student profile updated.');
+  const handleChangeMyPassword = async (currentPassword: string, newPassword: string) => {
+    await labStorage.changeMyPassword(currentPassword, newPassword);
+    showToast('Password changed securely.');
   };
 
   const handleRestoreStudentSnapshot = (snapshot: SceneSnapshot, studentName: string) => {
@@ -2734,6 +2869,31 @@ export default function SimulationCockpit({
             <span className="hidden lg:inline">Lab Report</span>
           </button>
 
+          {/* Administrator & Super-Admin Control Panel Button */}
+          {isAdminOrSuper && (
+            <button
+              onClick={() => setIsAdminPanelOpen(true)}
+              className={`px-2.5 py-1.5 rounded-xl border transition flex items-center space-x-1.5 text-xs font-semibold ${
+                currentUser.role === 'super_admin'
+                  ? 'bg-violet-500/20 hover:bg-violet-500/30 text-violet-200 border-violet-500/40'
+                  : 'bg-fuchsia-500/15 hover:bg-fuchsia-500/25 text-fuchsia-200 border-fuchsia-500/35'
+              }`}
+              title="Open Administrator Control Panel"
+            >
+              <Shield
+                className={`w-3.5 h-3.5 ${
+                  currentUser.role === 'super_admin' ? 'text-violet-300' : 'text-fuchsia-300'
+                }`}
+              />
+              <span className="hidden md:inline">Admin Panel</span>
+              {currentUser.role === 'super_admin' && pendingAdminRequestCount > 0 && (
+                <span className="px-1.5 py-0.5 rounded-full bg-amber-500 text-black text-[10px] font-bold leading-none">
+                  {pendingAdminRequestCount}
+                </span>
+              )}
+            </button>
+          )}
+
           {/* Class Administration & Gradebook Button - ONLY for logged-in Instructor */}
           {isLoggedIn && currentUser.role === 'instructor' && (
             <button
@@ -2743,12 +2903,12 @@ export default function SimulationCockpit({
             >
               <Users className="w-3.5 h-3.5 text-amber-400" />
               <span className="hidden md:inline">
-                Class Admin ({classStudents.length})
+                Class Panel ({classStudents.length})
               </span>
             </button>
           )}
 
-          {/* Student Account Choices Button - for logged-in Students */}
+          {/* Account Settings Button - for logged-in Students */}
           {isLoggedIn && currentUser.role === 'student' && (
             <button
               onClick={() => setIsStudentAccountModalOpen(true)}
@@ -2759,7 +2919,7 @@ export default function SimulationCockpit({
                   ? 'bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border-emerald-500/30'
                   : 'bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border-cyan-500/30'
               }`}
-              title="Manage student account, privacy choices, reset progress, or delete account"
+              title="Manage account profile, change password, reset progress, or delete account"
             >
               <User
                 className={`w-3.5 h-3.5 ${
@@ -2803,14 +2963,12 @@ export default function SimulationCockpit({
           <UserRoleBar
             currentUser={currentUser}
             isLoggedIn={isLoggedIn}
-            allUsers={visibleUsers}
-            onSwitchUser={handleSwitchUser}
             onOpenAuthModal={() => setIsAuthModalOpen(true)}
             onLogout={handleLogout}
-            onForgetAccountOnDevice={handleForgetAccountOnDevice}
-            onOpenStudentAccountModal={() => setIsStudentAccountModalOpen(true)}
-            hiddenAccountsCount={hiddenAccounts.length}
-            onRestoreAllAccounts={handleRestoreAllAccounts}
+            onOpenAccountModal={() => setIsStudentAccountModalOpen(true)}
+            onOpenAdminPanel={() => setIsAdminPanelOpen(true)}
+            onOpenTeacherPanel={() => setIsTeacherDashboardOpen(true)}
+            pendingAdminRequestCount={pendingAdminRequestCount}
             course={activeUnitCourse}
             isUnitSelectionTheme={isUnitSelectionLayer}
           />
@@ -2847,11 +3005,20 @@ export default function SimulationCockpit({
           onOpenClassroom={() => {
             if (currentUser.role === 'instructor') {
               setIsTeacherDashboardOpen(true);
+            } else if (isAdminOrSuper) {
+              setIsAdminPanelOpen(true);
+            } else if (isGuest) {
+              setIsAuthModalOpen(true);
             } else {
               setIsStudentAccountModalOpen(true);
             }
           }}
-          onOpenStudentAccount={() => setIsStudentAccountModalOpen(true)}
+          onOpenAdminPanel={() => setIsAdminPanelOpen(true)}
+          onOpenAuthModal={() => setIsAuthModalOpen(true)}
+          onOpenStudentAccount={() => {
+            if (isGuest) setIsAuthModalOpen(true);
+            else setIsStudentAccountModalOpen(true);
+          }}
           onOpenSavedScenes={() => setIsSavedScenesOpen(true)}
           onOpenGuidedLab={() => setIsGuidedLabOpen(true)}
           onOpenTheory={() => setIsTheoryOpen(true)}
@@ -4442,23 +4609,35 @@ export default function SimulationCockpit({
           currentUser={currentUser}
           course={activeCourse}
           initialSubmission={currentSubmission}
+          isGuest={isGuest}
+          onRequireSignIn={() => setIsAuthModalOpen(true)}
           onSaveDraft={handleSaveDraft}
           onSubmitLab={handleSubmitLab}
           onAddComment={(text: string) => {
-            if (currentSubmission) {
-              handleAddSubmissionComment(currentSubmission.id, text);
-            } else {
-              const draft = labStorage.saveSubmissionDraft({
-                assignmentId: assignment.id,
-                studentComments: text,
-                sceneSnapshot: captureCurrentSnapshot('Lab Draft Snapshot'),
-              });
-              if (draft) {
-                handleAddSubmissionComment(draft.id, text);
-              }
+            if (isGuest) {
+              setIsAuthModalOpen(true);
+              showToast('Sign in to post lab report comments.');
+              return;
             }
+            void (async () => {
+              try {
+                if (currentSubmission) {
+                  await labStorage.addSubmissionComment(currentSubmission.id, text);
+                  showToast('Comment posted to submission');
+                } else {
+                  const draft = await labStorage.saveSubmissionDraft({
+                    assignmentId: assignment.id,
+                    sceneSnapshot: captureCurrentSnapshot('Lab Draft Snapshot'),
+                  });
+                  await labStorage.addSubmissionComment(draft.id, text);
+                  showToast('Draft created and comment posted');
+                }
+              } catch (err) {
+                showToast(err instanceof Error ? err.message : 'Failed to post comment.');
+              }
+            })();
           }}
-          getLiveSceneSnapshot={() => captureCurrentSnapshot('Lab 01 Submission Snapshot')}
+          getLiveSceneSnapshot={() => captureCurrentSnapshot('Lab Submission Snapshot')}
           liveSeparationDistance={liveDistance}
           liveCoulombForce={liveForce}
         />
@@ -4477,6 +4656,8 @@ export default function SimulationCockpit({
           onImportSceneJSON={handleImportSceneJSON}
           lastAutoSave={lastAutoSaveSnapshot}
           onRestoreAutoSave={handleRestoreAutoSave}
+          isGuest={isGuest}
+          onRequireSignIn={() => setIsAuthModalOpen(true)}
         />
       )}
 
@@ -4506,18 +4687,31 @@ export default function SimulationCockpit({
         />
       )}
 
-      {/* Student Account Choices & Privacy Modal */}
-      {isStudentAccountModalOpen && (
+      {/* Administrator & Super-Administrator Platform Control Panel */}
+      {isAdminPanelOpen && isAdminOrSuper && (
+        <AdminControlPanelModal
+          isOpen={isAdminPanelOpen}
+          onClose={() => setIsAdminPanelOpen(false)}
+          currentUser={currentUser}
+          course={activeCourse}
+          onRestoreSceneSnapshot={handleRestoreStudentSnapshot}
+          onToast={showToast}
+        />
+      )}
+
+      {/* Account & Security Settings Modal */}
+      {isStudentAccountModalOpen && !isGuest && (
         <StudentAccountModal
           isOpen={isStudentAccountModalOpen}
           onClose={() => setIsStudentAccountModalOpen(false)}
           currentUser={currentUser}
+          classes={classes}
           course={activeCourse}
           submission={currentSubmission}
           onDeleteAccount={handleDeleteMyAccount}
           onResetProgress={handleResetMyProgress}
-          onForgetOnDevice={() => handleForgetAccountOnDevice(currentUser.id, currentUser.name)}
-          onUpdateProfile={handleUpdateStudentProfile}
+          onUpdateProfile={handleUpdateMyProfile}
+          onChangePassword={handleChangeMyPassword}
         />
       )}
 
@@ -4526,11 +4720,10 @@ export default function SimulationCockpit({
         <AuthModal
           isOpen={isAuthModalOpen}
           onClose={() => setIsAuthModalOpen(false)}
-          currentUser={currentUser}
-          allUsers={allUsers}
+          classes={classes}
+          course={activeCourse}
           onLogin={handleLogin}
           onRegister={handleRegister}
-          onSwitchUser={handleSwitchUser}
         />
       )}
 

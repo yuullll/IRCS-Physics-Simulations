@@ -7,8 +7,9 @@ import {
   UserProfile,
   SavedExperiment,
   LabAssignment,
+  UserRole,
+  formatRoleLabel,
 } from '@/lib/types/lab';
-import { formatAccountDisplayName } from '@/lib/services/labStorage';
 import {
   GraduationCap,
   X,
@@ -50,10 +51,15 @@ interface InstructorDashboardModalProps {
   onGradeSubmission: (submissionId: string, grade: number, feedback: string) => void;
   onRestoreSceneSnapshot: (snapshot: SceneSnapshot, studentName: string) => void;
   onExportCSV: () => void;
-  onEnrollStudent?: (data: { name: string; email: string; className?: string }) => void;
+  onEnrollStudent?: (data: {
+    name: string;
+    email: string;
+    password?: string;
+    className?: string;
+  }) => void;
   onRemoveStudent?: (studentId: string, studentName: string) => void;
   onUpdateStudent?: (studentId: string, updates: { name?: string; email?: string; className?: string }) => void;
-  onResetStudentSubmission?: (studentId: string, studentName: string) => void;
+  onResetStudentSubmission?: (submissionId: string, studentName: string) => void;
   onCreateAssignment?: (data: Partial<LabAssignment>) => void;
   onAddComment?: (submissionId: string, text: string) => void;
   initialTab?: 'submissions' | 'roster' | 'assignments';
@@ -90,8 +96,9 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
   // Roster Management State
   const [newStudentName, setNewStudentName] = useState('');
   const [newStudentEmail, setNewStudentEmail] = useState('');
+  const [newStudentPassword, setNewStudentPassword] = useState('');
   const [newStudentClass, setNewStudentClass] = useState(
-    currentUser.className || (isMech ? 'AP Physics C: Mechanics (Period 2)' : 'AP Physics C: E&M (Period 3)')
+    currentUser.className || (isMech ? 'AP Physics C: Mechanics' : 'AP Physics C: Electricity & Magnetism')
   );
   const [confirmRemoveId, setConfirmRemoveId] = useState<string | null>(null);
   const [editingStudentId, setEditingStudentId] = useState<string | null>(null);
@@ -150,7 +157,11 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
 
   if (!isOpen) return null;
 
-  if (currentUser.role !== 'instructor') {
+  if (
+    currentUser.role !== 'instructor' &&
+    currentUser.role !== 'admin' &&
+    currentUser.role !== 'super_admin'
+  ) {
     return (
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fadeIn select-none">
         <div
@@ -164,11 +175,11 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
           <div>
             <h3 className="text-lg font-bold text-white tracking-tight">Access Denied: Instructor Only</h3>
             <p className="text-xs text-slate-300 mt-1 leading-relaxed">
-              Student accounts do not have administrative authorization to access the class portal, view student rosters, or manage submissions.
+              Guest and student accounts do not have authorization to access the class portal, view student rosters, or manage submissions.
             </p>
           </div>
           <div className="p-3 bg-white/[0.03] border border-white/10 rounded-2xl text-[11px] text-slate-400">
-            Currently logged in as student: <span className="text-white font-semibold">{formatAccountDisplayName(currentUser)}</span> ({currentUser.email})
+            Current role: <span className="text-white font-semibold">{currentUser.name}</span> ({formatRoleLabel(currentUser.role)})
           </div>
           <button
             onClick={onClose}
@@ -220,14 +231,16 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
 
   const handleEnrollSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!newStudentName.trim() || !newStudentEmail.trim() || !onEnrollStudent) return;
+    if (!newStudentEmail.trim() || !onEnrollStudent) return;
     onEnrollStudent({
       name: newStudentName.trim(),
       email: newStudentEmail.trim(),
+      password: newStudentPassword || undefined,
       className: newStudentClass.trim(),
     });
     setNewStudentName('');
     setNewStudentEmail('');
+    setNewStudentPassword('');
   };
 
   const handleCreateAssignmentSubmit = (e: React.FormEvent) => {
@@ -257,7 +270,7 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
     id: string;
     authorId: string;
     authorName: string;
-    authorRole: 'student' | 'instructor';
+    authorRole: UserRole;
     text: string;
     timestamp: string;
   }[] = [...threadComments];
@@ -460,41 +473,51 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
                   </span>
                   <span className="text-[11px] text-slate-400 font-mono">Instant Provisioning</span>
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                <div className="grid grid-cols-1 sm:grid-cols-12 gap-2">
                   <input
                     type="text"
-                    placeholder="Student Full Name (e.g. Elena Rostova)"
+                    placeholder="Name (for new student)"
                     value={newStudentName}
                     onChange={e => setNewStudentName(e.target.value)}
-                    className={`sm:col-span-4 rounded-lg px-3 py-2 text-xs text-white focus:outline-none border ${
+                    className={`sm:col-span-3 rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none border ${
                       isMech
                         ? 'bg-[#030a07] border-emerald-500/30 focus:border-emerald-400'
                         : 'bg-[#060a14] border-white/10 focus:border-sky-400'
                     }`}
-                    required
                   />
                   <input
                     type="email"
-                    placeholder="student@physics.edu"
+                    placeholder="student@school.edu *"
                     value={newStudentEmail}
                     onChange={e => setNewStudentEmail(e.target.value)}
-                    className={`sm:col-span-5 rounded-lg px-3 py-2 text-xs text-white focus:outline-none border ${
+                    className={`sm:col-span-4 rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none border ${
                       isMech
                         ? 'bg-[#030a07] border-emerald-500/30 focus:border-emerald-400'
                         : 'bg-[#060a14] border-white/10 focus:border-sky-400'
                     }`}
                     required
                   />
+                  <input
+                    type="password"
+                    placeholder="Init Pass (if new)"
+                    value={newStudentPassword}
+                    onChange={e => setNewStudentPassword(e.target.value)}
+                    className={`sm:col-span-3 rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none border ${
+                      isMech
+                        ? 'bg-[#030a07] border-emerald-500/30 focus:border-emerald-400'
+                        : 'bg-[#060a14] border-white/10 focus:border-sky-400'
+                    }`}
+                  />
                   <button
                     type="submit"
-                    className={`sm:col-span-3 px-3 py-2 rounded-lg font-bold text-xs transition flex items-center justify-center gap-1.5 shadow-sm ${
+                    className={`sm:col-span-2 px-2.5 py-2 rounded-lg font-bold text-xs transition flex items-center justify-center gap-1 shadow-sm ${
                       isMech
                         ? 'bg-emerald-500 hover:bg-emerald-400 text-slate-950'
                         : 'bg-sky-500 hover:bg-sky-400 text-slate-950'
                     }`}
                   >
                     <UserPlus className="w-3.5 h-3.5" />
-                    <span>Add Student</span>
+                    <span>Enroll</span>
                   </button>
                 </div>
               </form>
@@ -580,7 +603,7 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
                             ) : (
                               <div>
                                 <div className="font-semibold text-white flex items-center space-x-1.5">
-                                  <span>{formatAccountDisplayName(stu)}</span>
+                                  <span>{stu.name}</span>
                                   {stu.role === 'instructor' && (
                                     <span className="text-[10px] px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 font-normal">
                                       Instructor
@@ -1088,7 +1111,7 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
                     {onResetStudentSubmission && (
                       <button
                         onClick={() =>
-                          onResetStudentSubmission(selectedSub.studentId, selectedSub.studentName)
+                          onResetStudentSubmission(selectedSub.id, selectedSub.studentName)
                         }
                         className="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 font-medium transition flex items-center space-x-1.5"
                       >

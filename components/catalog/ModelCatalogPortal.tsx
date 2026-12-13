@@ -14,9 +14,10 @@ import {
   Orbit,
   ExternalLink,
   Layers,
+  Shield,
+  LogIn,
 } from 'lucide-react';
 import { UserProfile } from '@/lib/types/lab';
-import { formatAccountDisplayName } from '@/lib/services/labStorage';
 import { MathFormula } from '@/components/ui/MathFormula';
 import { getCoursePath, getUnitPath } from '@/lib/routes';
 
@@ -610,6 +611,8 @@ interface ModelCatalogPortalProps {
   onChangeCourse?: (course: PhysicsCourseId) => void;
   onSelectUnit?: (unit: PhysicsUnitModule) => void;
   onOpenClassroom: () => void;
+  onOpenAdminPanel?: () => void;
+  onOpenAuthModal?: () => void;
   onOpenStudentAccount?: () => void;
   onOpenSavedScenes: () => void;
   onOpenGuidedLab: () => void;
@@ -623,6 +626,8 @@ interface ModelCatalogPortalProps {
 export const ModelCatalogPortal: React.FC<ModelCatalogPortalProps> = ({
   activeCourse,
   onOpenClassroom,
+  onOpenAdminPanel,
+  onOpenAuthModal,
   onOpenStudentAccount,
   onOpenSavedScenes,
   onOpenGuidedLab,
@@ -1378,7 +1383,39 @@ export const ModelCatalogPortal: React.FC<ModelCatalogPortalProps> = ({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {currentUser.role === 'instructor' ? (
+            {currentUser.role === 'admin' || currentUser.role === 'super_admin' ? (
+              <div
+                onClick={onOpenAdminPanel}
+                className={`group cursor-pointer rounded-2xl border border-white/15 hover:border-violet-400/50 p-6 transition-all duration-200 flex flex-col justify-between shadow-xl ${
+                  isMechanics ? 'bg-[#071612]/90' : 'bg-[#0a1224]/90'
+                }`}
+              >
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-mono text-violet-400">
+                      {currentUser.role === 'super_admin'
+                        ? 'SUPER-ADMIN CONTROL PANEL'
+                        : 'ADMINISTRATOR CONTROL PANEL'}
+                    </span>
+                    <Shield className="w-5 h-5 text-violet-400" />
+                  </div>
+                  <h3 className="text-lg font-bold text-white group-hover:text-violet-300 transition-colors">
+                    Platform Accounts, Classes &amp; Cloud Data
+                  </h3>
+                  <p className="text-xs text-slate-300/85 leading-relaxed">
+                    Inspect, search, edit, and manage user accounts, roles, class enrollments,
+                    saved 3D scenes, auto-saves, lab assignments, and submissions on the server.
+                  </p>
+                </div>
+                <div className="pt-5 mt-5 border-t border-white/10 flex items-center justify-between text-xs font-mono">
+                  <span className="text-slate-400">Signed in as {currentUser.name}</span>
+                  <span className="text-violet-300 font-sans font-bold flex items-center gap-1">
+                    <span>Open Admin Panel</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </span>
+                </div>
+              </div>
+            ) : currentUser.role === 'instructor' ? (
               <div
                 onClick={onOpenClassroom}
                 className={`group cursor-pointer rounded-2xl border border-white/15 hover:border-amber-400/50 p-6 transition-all duration-200 flex flex-col justify-between shadow-xl ${
@@ -1396,8 +1433,8 @@ export const ModelCatalogPortal: React.FC<ModelCatalogPortalProps> = ({
                     Class Roster &amp; Student Management
                   </h3>
                   <p className="text-xs text-slate-300/85 leading-relaxed">
-                    View all enrolled students in {currentUser.className}, enroll new students,
-                    remove students from the roster, reset submissions, and grade 3D lab reports.
+                    View enrolled students in {currentUser.className || 'your class'}, enroll new
+                    students, manage lab assignments, and grade 3D lab reports.
                   </p>
                 </div>
                 <div className="pt-5 mt-5 border-t border-white/10 flex items-center justify-between text-xs font-mono">
@@ -1410,7 +1447,7 @@ export const ModelCatalogPortal: React.FC<ModelCatalogPortalProps> = ({
                   </span>
                 </div>
               </div>
-            ) : (
+            ) : currentUser.role === 'student' ? (
               <div
                 onClick={onOpenStudentAccount}
                 className={`group cursor-pointer rounded-2xl border border-white/15 hover:border-cyan-400/50 p-6 transition-all duration-200 flex flex-col justify-between shadow-xl ${
@@ -1420,23 +1457,53 @@ export const ModelCatalogPortal: React.FC<ModelCatalogPortalProps> = ({
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-mono text-cyan-400">
-                      STUDENT ACADEMIC ENROLLMENT
+                      STUDENT CLOUD ACCOUNT
                     </span>
                     <GraduationCap className="w-5 h-5 text-cyan-400" />
                   </div>
                   <h3 className="text-lg font-bold text-white group-hover:text-cyan-300 transition-colors">
-                    My Course &amp; Account Choices
+                    My Course &amp; Account Security
                   </h3>
                   <p className="text-xs text-slate-300/85 leading-relaxed">
-                    Enrolled as student {formatAccountDisplayName(currentUser)} in {currentUser.className}. Instructor:
-                    Dr. Robert Vance (Demo). Manage your account choices, reset progress, or manage device
-                    logins.
+                    Signed in as {currentUser.name} ({currentUser.className || 'Unassigned'}).
+                    Update your profile, change your class section or password, and manage your lab
+                    submissions.
                   </p>
                 </div>
                 <div className="pt-5 mt-5 border-t border-white/10 flex items-center justify-between text-xs font-mono">
-                  <span className="text-slate-400">Student Profile · Active</span>
+                  <span className="text-slate-400">Cloud Sync · Active</span>
                   <span className="text-cyan-400 font-sans font-bold flex items-center gap-1">
-                    <span>Account Choices</span>
+                    <span>Account Settings</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </span>
+                </div>
+              </div>
+            ) : (
+              <div
+                onClick={onOpenAuthModal}
+                className={`group cursor-pointer rounded-2xl border border-white/15 hover:border-cyan-400/50 p-6 transition-all duration-200 flex flex-col justify-between shadow-xl ${
+                  isMechanics ? 'bg-[#071612]/90' : 'bg-[#0a1224]/90'
+                }`}
+              >
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-mono text-cyan-400">
+                      CLOUD ACCOUNT ACCESS
+                    </span>
+                    <LogIn className="w-5 h-5 text-cyan-400" />
+                  </div>
+                  <h3 className="text-lg font-bold text-white group-hover:text-cyan-300 transition-colors">
+                    Sign In for Cloud Scenes &amp; Lab Reports
+                  </h3>
+                  <p className="text-xs text-slate-300/85 leading-relaxed">
+                    You are browsing in Guest Mode. Sign in or create a Student or Teacher account
+                    to save 3D experiments, auto-saves, and lab reports across devices.
+                  </p>
+                </div>
+                <div className="pt-5 mt-5 border-t border-white/10 flex items-center justify-between text-xs font-mono">
+                  <span className="text-slate-400">Guest Session · Read-Only</span>
+                  <span className="text-cyan-400 font-sans font-bold flex items-center gap-1">
+                    <span>Sign In / Sign Up</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </span>
                 </div>

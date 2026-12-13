@@ -5,3 +5,8 @@ coverage/
 *.log
 .env*
 !.env.example
+out/
+server/node_modules/
+*.db
+*.db-shm
+*.db-wal
