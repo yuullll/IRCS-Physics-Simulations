@@ -8,6 +8,7 @@ export default function nextConfig(phase: string): NextConfig {
         ? 'node_modules/.cache/next-dev'
         : '.next',
     reactStrictMode: true,
+    trailingSlash: true,
     eslint: {
       ignoreDuringBuilds: true,
     },

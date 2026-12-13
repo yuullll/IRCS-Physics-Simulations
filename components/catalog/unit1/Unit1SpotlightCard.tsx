@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useCallback, useRef } from 'react';
+import Link from 'next/link';
 import { computeCursorCardMetrics, getRestingCardMetrics } from '@/lib/ui/unit1-card-motion';
 import { getUnitThemePalette, type UnitThemeVariant } from '@/lib/ui/unit-selection-data';
 
@@ -26,7 +27,17 @@ type Unit1SpotlightButtonProps = Unit1SpotlightCardBaseProps & {
   'aria-label': string;
 };
 
-export type Unit1SpotlightCardProps = Unit1SpotlightSectionProps | Unit1SpotlightButtonProps;
+type Unit1SpotlightLinkProps = Unit1SpotlightCardBaseProps & {
+  as: 'link';
+  href: string;
+  onClick?: (e: React.MouseEvent<HTMLAnchorElement>) => void;
+  'aria-label': string;
+};
+
+export type Unit1SpotlightCardProps =
+  | Unit1SpotlightSectionProps
+  | Unit1SpotlightButtonProps
+  | Unit1SpotlightLinkProps;
 
 function prefersReducedMotion(): boolean {
   if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
@@ -115,8 +126,8 @@ export const Unit1SpotlightCard: React.FC<Unit1SpotlightCardProps> = props => {
   const baseClasses = `group relative overflow-hidden rounded-2xl border ${palette.cardBgClass} backdrop-blur-md shadow-[0_18px_42px_-20px_rgba(2,8,20,0.85)]`;
 
   const interactiveClasses =
-    props.as === 'button'
-      ? `w-full text-left cursor-pointer ${palette.cardBorderHoverClass} ${palette.cardShadowHoverClass} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${palette.cardFocusRingClass}`
+    props.as === 'button' || props.as === 'link'
+      ? `block w-full text-left cursor-pointer ${palette.cardBorderHoverClass} ${palette.cardShadowHoverClass} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${palette.cardFocusRingClass}`
       : '';
 
   const overlays = (
@@ -152,6 +163,27 @@ export const Unit1SpotlightCard: React.FC<Unit1SpotlightCardProps> = props => {
       />
     </>
   );
+
+  if (props.as === 'link') {
+    return (
+      <Link
+        href={props.href}
+        ref={node => {
+          cardRef.current = node;
+        }}
+        onClick={props.onClick}
+        onPointerMove={handlePointerMove}
+        onPointerLeave={handlePointerLeave}
+        aria-label={props['aria-label']}
+        data-testid={dataTestId}
+        style={initialStyle}
+        className={`${baseClasses} ${interactiveClasses} ${className}`}
+      >
+        {overlays}
+        <div className="relative z-10 h-full flex flex-col justify-between">{children}</div>
+      </Link>
+    );
+  }
 
   if (props.as === 'button') {
     return (

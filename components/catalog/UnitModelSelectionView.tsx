@@ -1,8 +1,10 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import type { PhysicsModelSlot, PhysicsUnitModule } from '@/components/catalog/ModelCatalogPortal';
+import { getCoursePath, getSimulationPathBySubtopicId } from '@/lib/routes';
 import {
   getSubtopicDisplayMeta,
   getUnitHeroSummary,
@@ -18,13 +20,12 @@ import { Unit1SpotlightCard } from '@/components/catalog/unit1/Unit1SpotlightCar
 
 interface UnitModelSelectionViewProps {
   unit: PhysicsUnitModule;
-  onBack: () => void;
+  onBack?: () => void;
   onSelectModel: (sim: PhysicsModelSlot) => void;
 }
 
 export const UnitModelSelectionView: React.FC<UnitModelSelectionViewProps> = ({
   unit,
-  onBack,
   onSelectModel,
 }) => {
   const course: UnitThemeVariant = unit.course === 'mechanics' ? 'mechanics' : 'em';
@@ -78,14 +79,13 @@ export const UnitModelSelectionView: React.FC<UnitModelSelectionViewProps> = ({
             </div>
 
             <div className="shrink-0">
-              <button
-                type="button"
-                onClick={onBack}
+              <Link
+                href={getCoursePath(unit.course)}
                 className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900/75 hover:bg-slate-800/90 border border-slate-700/60 ${palette.cardBorderHoverClass} text-slate-200 hover:text-white text-xs font-medium tracking-[0.01em] transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 ${palette.cardFocusRingClass}`}
               >
                 <ArrowLeft className="w-3.5 h-3.5 text-slate-400" />
                 <span>Back to Unit Selection</span>
-              </button>
+              </Link>
             </div>
           </div>
 
@@ -123,17 +123,22 @@ export const UnitModelSelectionView: React.FC<UnitModelSelectionViewProps> = ({
                   sim.description
                 );
 
-                return (
+                const simHref =
+                  sim.status === 'live' && sim.simulationMode
+                    ? getSimulationPathBySubtopicId(sub.id)
+                    : null;
+
+                return simHref ? (
                   <Unit1SpotlightCard
                     key={sub.id}
-                    as="button"
+                    as="link"
+                    href={simHref}
                     theme={course}
                     enableTilt
                     maxTiltDeg={1.2}
                     spotlightRadius={380}
                     data-testid={`unit-card-${sub.code}`}
                     aria-label={`Subtopic ${sub.code}: ${display.title} — Launch 3D Simulation`}
-                    onClick={() => onSelectModel(sim)}
                     className="p-6 min-h-[276px]"
                   >
                     <div className="space-y-4">
@@ -194,6 +199,33 @@ export const UnitModelSelectionView: React.FC<UnitModelSelectionViewProps> = ({
                         className={`w-4 h-4 opacity-90 transition-transform duration-200 ease-out group-hover:translate-x-1 motion-reduce:transform-none ${palette.accentTextClass} ${palette.accentTextHoverClass}`}
                         aria-hidden="true"
                       />
+                    </div>
+                  </Unit1SpotlightCard>
+                ) : (
+                  <Unit1SpotlightCard
+                    key={sub.id}
+                    as="button"
+                    theme={course}
+                    enableTilt
+                    maxTiltDeg={1.2}
+                    spotlightRadius={380}
+                    data-testid={`unit-card-${sub.code}`}
+                    aria-label={`Subtopic ${sub.code}: ${display.title} — Launch 3D Simulation`}
+                    onClick={() => onSelectModel(sim)}
+                    className="p-6 min-h-[276px]"
+                  >
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-[family-name:var(--font-jetbrains),ui-monospace,monospace] text-[11px] font-medium uppercase tracking-[0.12em] text-slate-400">
+                          SUBTOPIC {sub.code}
+                        </span>
+                      </div>
+                      <h2 className="text-[1.14rem] font-semibold tracking-[-0.01em] text-white leading-snug">
+                        {display.title}
+                      </h2>
+                      <p className="text-[13.5px] text-slate-300/80 leading-[1.58] tracking-[0.005em] pt-0.5">
+                        {display.description}
+                      </p>
                     </div>
                   </Unit1SpotlightCard>
                 );
@@ -274,14 +306,14 @@ export const UnitModelSelectionView: React.FC<UnitModelSelectionViewProps> = ({
                 return (
                   <Unit1SpotlightCard
                     key={summaryItem.id}
-                    as="button"
+                    as="link"
+                    href={getSimulationPathBySubtopicId(summaryItem.id)}
                     theme={course}
                     enableTilt
                     maxTiltDeg={1.1}
                     spotlightRadius={440}
                     data-testid={`unit-summary-card-${unit.unitNumber}`}
                     aria-label={`${summaryItem.title}: ${display.title} — Launch 3D Circuit Workbench`}
-                    onClick={() => onSelectModel(sim)}
                     className="p-6 min-h-[268px]"
                   >
                     <div className="space-y-4">
