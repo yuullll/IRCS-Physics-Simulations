@@ -14,6 +14,7 @@ import {
   type Lr135Params,
   type Lr135State,
 } from '@/lib/physics/lr-13-5';
+import { MathText, SvgMathText } from '@/components/simulation/unit13/MathText';
 
 export interface Lr135AnalysisPanelProps {
   params: Lr135Params;
@@ -123,9 +124,14 @@ export function Lr135AnalysisPanel({
           <text x={padL - 4} y={padT + 6} textAnchor="end" fill="#7dd3fc" fontSize="7.5" fontFamily="monospace">
             {maxI.toFixed(1)}A
           </text>
-          <text x={W * 0.54} y={H - 5} textAnchor="middle" fill="#94a3b8" fontSize="7.8" fontFamily="monospace">
-            t / τ (0..5.5) · Blue: I(t) · Gold dash: |V_L(t)|
-          </text>
+          <SvgMathText
+            x={W * 0.54}
+            y={H - 5}
+            textAnchor="middle"
+            fill="#94a3b8"
+            fontSize="7.8"
+            text="t / τ (0..5.5) · Blue: I(t) · Gold dash: |V_L(t)|"
+          />
         </svg>
       );
     }
@@ -156,9 +162,14 @@ export function Lr135AnalysisPanel({
           <path d={p2} fill="none" stroke={cmp.switchState === 'opened_decay' ? '#fb7185' : '#38bdf8'} strokeWidth="1.7" />
           <path d={pL} fill="none" stroke="#fbbf24" strokeWidth="2.1" />
           <line x1={xOf(cmp.tMs)} y1={padT} x2={xOf(cmp.tMs)} y2={H - padB} stroke="#22d3ee" strokeWidth="1.1" strokeDasharray="2 2" />
-          <text x={W * 0.54} y={H - 5} textAnchor="middle" fill="#94a3b8" fontSize="7.6" fontFamily="monospace">
-            Green: I₁ · Blue/Rose: I₂ · Gold: I_L (τ = {cmp.activeTauMs.toFixed(1)} ms)
-          </text>
+          <SvgMathText
+            x={W * 0.54}
+            y={H - 5}
+            textAnchor="middle"
+            fill="#94a3b8"
+            fontSize="7.6"
+            text={`Green: I_1 · Blue/Rose: I_2 · Gold: I_L (τ = ${cmp.activeTauMs.toFixed(1)} ms)`}
+          />
         </svg>
       );
     }
@@ -183,9 +194,14 @@ export function Lr135AnalysisPanel({
         <path d={pB} fill="none" stroke="#fbbf24" strokeWidth="2.1" />
         <circle cx={xOf(du.tMs)} cy={yOf(du.iNowA)} r="3.5" fill="#38bdf8" />
         <circle cx={xOf(du.tMs)} cy={yOf(du.iNowB)} r="3.5" fill="#fbbf24" />
-        <text x={W * 0.54} y={H - 5} textAnchor="middle" fill="#94a3b8" fontSize="7.8" fontFamily="monospace">
-          Blue: I_A(t) (τ_A={du.tauAMs.toFixed(0)}ms) · Gold: I_B(t) (τ_B={du.tauBMs.toFixed(0)}ms)
-        </text>
+        <SvgMathText
+          x={W * 0.54}
+          y={H - 5}
+          textAnchor="middle"
+          fill="#94a3b8"
+          fontSize="7.8"
+          text={`Blue: I_A(t) (τ_A=${du.tauAMs.toFixed(0)}ms) · Gold: I_B(t) (τ_B=${du.tauBMs.toFixed(0)}ms)`}
+        />
       </svg>
     );
   };
@@ -265,7 +281,7 @@ export function Lr135AnalysisPanel({
                       <td className="py-1 text-right">{result.compound.i2FinalA.toFixed(2)}A</td>
                     </tr>
                     <tr>
-                      <td className="py-1 text-amber-300">I_L (L+R₃)</td>
+                      <td className="py-1 text-amber-300 font-sans"><MathText text="I_L (L + R_3)" /></td>
                       <td className="py-1 text-right">{result.compound.iLInitialA.toFixed(2)}A</td>
                       <td className="py-1 text-right font-bold">{result.compound.iLNowA.toFixed(2)}A</td>
                       <td className="py-1 text-right">{result.compound.iLFinalA.toFixed(2)}A</td>
@@ -273,7 +289,7 @@ export function Lr135AnalysisPanel({
                   </tbody>
                 </table>
                 <div className="text-[10px] font-mono text-slate-300 pt-1 border-t border-white/10 flex justify-between">
-                  <span>Active R_eq: {result.compound.activeReqOhm.toFixed(2)} Ω</span>
+                  <span className="font-sans"><MathText text={`Active R_eq: ${result.compound.activeReqOhm.toFixed(2)} Ω`} /></span>
                   <span className="text-cyan-300">τ = {result.compound.activeTauMs.toFixed(1)} ms</span>
                 </div>
               </div>
@@ -283,9 +299,9 @@ export function Lr135AnalysisPanel({
                   Essential Asymptote &amp; Tangent Rules
                 </div>
                 <ul className="list-disc pl-4 space-y-1 text-slate-300">
-                  <li><strong>t = 0⁺:</strong> Inductor acts like an open switch (prevents sudden jump in I_L; V_L opposes applied voltage).</li>
-                  <li><strong>t = τ = L/R_eq:</strong> Initial tangent hits steady state; current reaches ~63% (rising) or ~37% (decaying).</li>
-                  <li><strong>t ≫ τ:</strong> Inductor acts like an ideal zero-resistance wire (V_L → 0).</li>
+                  <li><strong>t = 0⁺:</strong> <MathText text="Inductor acts like an open switch (prevents sudden jump in I_L; V_L opposes applied voltage)." /></li>
+                  <li><strong><MathText text="t = τ = L/R_eq:" /></strong> Initial tangent hits steady state; current reaches ~63% (rising) or ~37% (decaying).</li>
+                  <li><strong>t ≫ τ:</strong> <MathText text="Inductor acts like an ideal zero-resistance wire (V_L → 0)." /></li>
                 </ul>
               </div>
             )}
@@ -313,7 +329,7 @@ export function Lr135AnalysisPanel({
                       : 'bg-white/[0.02] border-white/10 text-slate-400 hover:text-slate-200'
                   }`}
                 >
-                  <div className="truncate">{d.title}</div>
+                  <div className="truncate"><MathText text={d.title} /></div>
                   <div className="text-[9px] font-mono text-sky-400/80">{d.ekRef}</div>
                 </button>
               ))}
@@ -321,11 +337,11 @@ export function Lr135AnalysisPanel({
 
             <div className="rounded-xl bg-slate-900/75 border border-sky-500/25 p-2.5 space-y-2">
               <div className="flex items-center justify-between">
-                <span className="font-semibold text-sky-200 text-[11px]">{activeDerivation.title}</span>
+                <span className="font-semibold text-sky-200 text-[11px]"><MathText text={activeDerivation.title} /></span>
                 <span className="text-[10px] font-mono text-amber-300">{activeDerivation.ekRef}</span>
               </div>
               <div className="rounded-lg bg-[#050c19] border border-white/10 px-2.5 py-1.5 font-serif text-[12px] text-cyan-200">
-                Target: {activeDerivation.targetFormula}
+                Target: <MathText text={activeDerivation.targetFormula} />
               </div>
 
               <div className="space-y-2">
@@ -335,8 +351,8 @@ export function Lr135AnalysisPanel({
                     className="rounded-lg bg-[#08152b] border border-sky-500/20 p-2 space-y-1"
                   >
                     <div className="text-[10px] font-mono text-sky-300">{st.step}</div>
-                    <div className="font-serif text-[12px] text-white">{st.formula}</div>
-                    <p className="text-[10.5px] text-slate-300 leading-relaxed">{st.note}</p>
+                    <div className="font-serif text-[12px] text-white"><MathText text={st.formula} /></div>
+                    <p className="text-[10.5px] text-slate-300 leading-relaxed"><MathText text={st.note} /></p>
                   </div>
                 ))}
               </div>
@@ -403,7 +419,7 @@ export function Lr135AnalysisPanel({
                   onClick={() => onApplyDualPreset(pr.patch)}
                   className="w-full text-left rounded-lg bg-[#060f20] hover:bg-sky-500/15 border border-white/10 hover:border-sky-400/40 px-2.5 py-1.5 text-[10.5px] text-slate-200 transition"
                 >
-                  {pr.label}
+                  <MathText text={pr.label} />
                 </button>
               ))}
             </div>
@@ -423,24 +439,24 @@ export function Lr135AnalysisPanel({
                 </thead>
                 <tbody className="divide-y divide-white/10">
                   <tr>
-                    <td className="py-1 text-slate-300">Time Constant τ</td>
-                    <td className="py-1 text-right text-sky-200">L / R_eq</td>
-                    <td className="py-1 text-right text-purple-200">R_eq C_eq</td>
+                    <td className="py-1 text-slate-300 font-sans">Time Constant τ</td>
+                    <td className="py-1 text-right text-sky-200"><MathText text="L / R_eq" /></td>
+                    <td className="py-1 text-right text-purple-200"><MathText text="R_eq C_eq" /></td>
                   </tr>
                   <tr>
-                    <td className="py-1 text-slate-300">At t = 0⁺ (Uncharged)</td>
+                    <td className="py-1 text-slate-300 font-sans">At t = 0⁺ (Uncharged)</td>
                     <td className="py-1 text-right text-rose-300">Open Switch</td>
                     <td className="py-1 text-right text-emerald-300">Short Wire</td>
                   </tr>
                   <tr>
-                    <td className="py-1 text-slate-300">At t ≫ τ (Steady)</td>
+                    <td className="py-1 text-slate-300 font-sans">At t ≫ τ (Steady)</td>
                     <td className="py-1 text-right text-emerald-300">Short Wire</td>
                     <td className="py-1 text-right text-rose-300">Open Switch</td>
                   </tr>
                   <tr>
-                    <td className="py-1 text-slate-300">Continuous Var.</td>
-                    <td className="py-1 text-right text-amber-200">Current I_L</td>
-                    <td className="py-1 text-right text-amber-200">Voltage V_C</td>
+                    <td className="py-1 text-slate-300 font-sans">Continuous Var.</td>
+                    <td className="py-1 text-right text-amber-200"><MathText text="Current I_L" /></td>
+                    <td className="py-1 text-right text-amber-200"><MathText text="Voltage V_C" /></td>
                   </tr>
                 </tbody>
               </table>
@@ -480,7 +496,7 @@ export function Lr135AnalysisPanel({
                       </span>
                     )}
                   </div>
-                  <p className="text-[11px] text-slate-100 leading-relaxed">{q.prompt}</p>
+                  <p className="text-[11px] text-slate-100 leading-relaxed"><MathText text={q.prompt} /></p>
                   <div className="space-y-1">
                     {q.choices.map((ch, idx) => {
                       const isPicked = selected === idx;
@@ -497,14 +513,14 @@ export function Lr135AnalysisPanel({
                               : 'bg-[#060f20] border-white/10 text-slate-300 hover:border-sky-400/40'
                           }`}
                         >
-                          {ch}
+                          <MathText text={ch} />
                         </button>
                       );
                     })}
                   </div>
                   {hasAnswered && (
                     <p className="text-[10.5px] text-sky-200/90 leading-relaxed bg-sky-950/50 border border-sky-500/20 rounded-lg p-2">
-                      {q.explanation}
+                      <MathText text={q.explanation} />
                     </p>
                   )}
                 </div>

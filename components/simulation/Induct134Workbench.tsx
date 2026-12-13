@@ -25,13 +25,16 @@ import {
 } from '@/lib/physics/induct-13-4';
 import { Induct134Viewport } from './induct134/Induct134Viewport';
 import { Induct134AnalysisPanel } from './induct134/Induct134AnalysisPanel';
+import { MathText } from './unit13/MathText';
 
 export interface Induct134WorkbenchProps {
   externalViewMode?: '3d' | '2d';
+  onViewModeChange?: (mode: '3d' | '2d') => void;
 }
 
 export function Induct134Workbench({
   externalViewMode = '3d',
+  onViewModeChange,
 }: Induct134WorkbenchProps) {
   const [params, setParams] = useState<Induct134Params>(DEFAULT_INDUCT134_PARAMS);
   const [showCedModal, setShowCedModal] = useState<boolean>(false);
@@ -137,10 +140,10 @@ export function Induct134Workbench({
           {proofPills.map((pill) => (
             <div
               key={pill.label}
-              className="flex items-center gap-1.5 rounded-lg bg-[#050c19] border border-white/10 px-2.5 py-1 text-[10.5px]"
+              className="flex items-center gap-1.5 rounded-lg bg-[#050c19] border border-sky-500/20 px-2.5 py-1 text-[11px]"
             >
-              <span className="text-slate-400 font-mono">{pill.label}:</span>
-              <span className={`font-mono font-bold ${pill.tone}`}>{pill.value}</span>
+              <span className="text-slate-400"><MathText text={pill.label} />:</span>
+              <span className={`font-mono font-semibold tabular-nums ${pill.tone}`}>{pill.value}</span>
             </div>
           ))}
           <button
@@ -184,10 +187,10 @@ export function Induct134Workbench({
             <div className="grid grid-cols-2 gap-1.5">
               {(
                 [
-                  { id: 'solenoid_builder', label: 'Solenoid L_sol', sub: '13.4.A.1.i–iii', icon: Magnet },
-                  { id: 'back_emf_lab', label: 'Self-EMF −LdI/dt', sub: '13.4.A.3', icon: Activity },
-                  { id: 'energy_resistor', label: 'Energy → R', sub: '13.4.A.2.i Heat', icon: Flame },
-                  { id: 'energy_capacitor', label: 'Energy → C', sub: '13.4.A.2.i LC', icon: BatteryCharging },
+                  { id: 'solenoid_builder', label: 'Solenoid L_sol', sub: 'Turns, Core & Area', icon: Magnet },
+                  { id: 'back_emf_lab', label: 'Self-EMF', sub: 'ℰ_i = −L dI/dt', icon: Activity },
+                  { id: 'energy_resistor', label: 'Energy → R', sub: 'U_L → Joule Heat', icon: Flame },
+                  { id: 'energy_capacitor', label: 'Energy → C', sub: 'U_L ↔ U_C Exchange', icon: BatteryCharging },
                 ] as { id: Induct134Mode; label: string; sub: string; icon: React.ComponentType<{ className?: string }> }[]
               ).map((m) => {
                 const Icon = m.icon;
@@ -206,10 +209,10 @@ export function Induct134Workbench({
                     }`}
                   >
                     <div className="flex items-center gap-1.5 text-[11px] font-semibold">
-                      <Icon className={`w-3.5 h-3.5 ${active ? 'text-sky-300' : 'text-slate-500'}`} />
-                      <span className="truncate">{m.label}</span>
+                      <Icon className={`w-3.5 h-3.5 shrink-0 ${active ? 'text-sky-300' : 'text-slate-500'}`} />
+                      <span className="truncate"><MathText text={m.label} /></span>
                     </div>
-                    <div className="text-[9.5px] font-mono text-sky-400/80 mt-0.5">{m.sub}</div>
+                    <div className="text-[9.5px] text-sky-300/80 mt-0.5 truncate"><MathText text={m.sub} /></div>
                   </button>
                 );
               })}
@@ -220,8 +223,8 @@ export function Induct134Workbench({
           {params.mode === 'solenoid_builder' && (
             <div className="space-y-2.5 border-t border-white/10 pt-3 text-[11px]">
               <div className="space-y-1">
-                <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
-                  Core Permeability μ_core
+                <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                  <MathText text="Core Permeability μ_core" />
                 </div>
                 <div className="grid grid-cols-2 gap-1.5">
                   {(Object.keys(CORE_MATERIALS) as CoreMaterialId[]).map((cid) => (
@@ -291,7 +294,7 @@ export function Induct134Workbench({
 
               <label className="block space-y-1">
                 <div className="flex justify-between">
-                  <span className="text-slate-300">Test Current I (U_L ∝ I²)</span>
+                  <span className="text-slate-300"><MathText text="Test Current I (U_L ∝ I²)" /></span>
                   <span className="font-mono text-emerald-300">{params.builderCurrentA.toFixed(1)} A</span>
                 </div>
                 <input
@@ -527,6 +530,7 @@ export function Induct134Workbench({
             params={params}
             result={result}
             viewMode={externalViewMode}
+            onViewModeChange={onViewModeChange}
             resetSimNonce={resetSimNonce}
           />
         </main>
@@ -541,7 +545,7 @@ export function Induct134Workbench({
           <Compass className="w-3 h-3" />
           {result.activeEkBadge}
         </span>
-        <p className="text-slate-200 truncate">{result.activeInsight}</p>
+        <p className="text-slate-200 truncate"><MathText text={result.activeInsight} /></p>
       </footer>
 
       {/* CED 13.4 COURSE REQUIREMENTS MODAL */}
@@ -573,10 +577,10 @@ export function Induct134Workbench({
 
               <div className="space-y-1.5">
                 <div className="font-mono text-[10px] text-cyan-300 uppercase">Essential Knowledge</div>
-                <ul className="list-disc pl-4 space-y-1 text-slate-300">
-                  <li><strong>13.4.A.1 &amp; i–iii:</strong> Inductance is the tendency of a conductor to oppose a change in current. Straight wires are modeled as L ≈ 0; a solenoid has significant inductance L_sol = μ_core N² A / ℓ.</li>
-                  <li><strong>13.4.A.2 &amp; i–ii:</strong> Inductors store energy in their magnetic field: U_L = ½ L I². Stored magnetic energy can dissipate through a resistor or charge a capacitor while obeying conservation laws.</li>
-                  <li><strong>13.4.A.3:</strong> Applying Faraday’s law to an inductor yields self-induced emf ℰ_i = −L (dI / dt).</li>
+                <ul className="list-disc pl-4 space-y-1.5 text-slate-300">
+                  <li><strong>13.4.A.1 &amp; i–iii:</strong> <MathText text="Inductance is the tendency of a conductor to oppose a change in current. Straight wires are modeled as L ≈ 0; a solenoid has significant inductance L_sol = μ_core N² A / ℓ." /></li>
+                  <li><strong>13.4.A.2 &amp; i–ii:</strong> <MathText text="Inductors store energy in their magnetic field: U_L = ½ L I². Stored magnetic energy can dissipate through a resistor or charge a capacitor while obeying conservation laws." /></li>
+                  <li><strong>13.4.A.3:</strong> <MathText text="Applying Faraday’s law to an inductor yields self-induced emf ℰ_i = −L (dI / dt)." /></li>
                 </ul>
               </div>
 

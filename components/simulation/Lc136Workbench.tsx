@@ -2,6 +2,18 @@
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  Activity,
+  BookOpen,
+  Compass,
+  FlaskConical,
+  Layers,
+  Pause,
+  Play,
+  RotateCcw,
+  Scale,
+  X,
+} from 'lucide-react';
+import {
   CapComboTopology,
   DEFAULT_LC136_PARAMS,
   ExperimentTrial,
@@ -15,20 +27,26 @@ import {
   simulateLcExperimentTrial,
 } from '@/lib/physics/lc-13-6';
 import { MathFormula } from '@/components/ui/MathFormula';
+import { MathText } from './unit13/MathText';
 import { Lc136Viewport } from './lc136/Lc136Viewport';
 import { Lc136AnalysisPanel } from './lc136/Lc136AnalysisPanel';
 
 interface Lc136WorkbenchProps {
   externalViewMode?: '3d' | '2d';
+  onViewModeChange?: (mode: '3d' | '2d') => void;
 }
 
-export function Lc136Workbench({ externalViewMode = '3d' }: Lc136WorkbenchProps) {
+export function Lc136Workbench({
+  externalViewMode = '3d',
+  onViewModeChange,
+}: Lc136WorkbenchProps) {
   const [params, setParams] = useState<Lc136Params>(DEFAULT_LC136_PARAMS);
   const [isPlaying, setIsPlaying] = useState<boolean>(true);
   const [playbackSpeed, setPlaybackSpeed] = useState<number>(1);
   const [showCedModal, setShowCedModal] = useState<boolean>(false);
   const [trials, setTrials] = useState<ExperimentTrial[]>([]);
   const [revealMystery, setRevealMystery] = useState<boolean>(false);
+  const [resetSimNonce, setResetSimNonce] = useState<number>(0);
 
   const paramsRef = useRef(params);
   useEffect(() => {
@@ -169,85 +187,121 @@ export function Lc136Workbench({ externalViewMode = '3d' }: Lc136WorkbenchProps)
     return `EK 13.6.A.2–3 (SHM Exchange): Charge obeys d²q/dt² = −(1/LC)q with ω = ${st.omegaRadS.toFixed(1)} rad/s — exact analog of a block-spring oscillator (m ↔ L, k ↔ 1/C) conserving U_C + U_L = ${st.energyTotalMJ.toFixed(2)} mJ.`;
   }, [params.mode, liveSummary]);
 
-  const modes: { id: Lc136Mode; label: string }[] = [
-    { id: 'ideal_lc', label: 'Ideal LC + SHM' },
-    { id: 'combo_caps', label: 'Cap Combos' },
-    { id: 'dual_lc_compare', label: 'Dual Compare' },
-    { id: 'exp_design_lab', label: 'Exp. Design Lab' },
+  const modes: { id: Lc136Mode; label: string; sub: string; icon: React.ComponentType<{ className?: string }> }[] = [
+    { id: 'ideal_lc', label: 'Ideal LC', sub: 'SHM & Energy', icon: Activity },
+    { id: 'combo_caps', label: 'Cap Banks', sub: 'C_eq + Single L', icon: Layers },
+    { id: 'dual_lc_compare', label: 'Dual A vs B', sub: 'Compare ω & I_max', icon: Scale },
+    { id: 'exp_design_lab', label: 'Inductance Lab', sub: 'T² vs C Fit', icon: FlaskConical },
+  ];
+
+  const proofPills = [
+    { label: 'ω = 1/√(LC)', value: `${liveSummary.state.omegaRadS.toFixed(1)} rad/s`, tone: 'text-sky-300' },
+    { label: 'T', value: `${liveSummary.state.periodMs.toFixed(2)} ms`, tone: 'text-cyan-300' },
+    { label: 'I_max', value: `${liveSummary.state.iMaxA.toFixed(3)} A`, tone: 'text-emerald-300' },
+    {
+      label: 'U_C + U_L',
+      value: `${(liveSummary.state.energyCMJ + liveSummary.state.energyLMJ).toFixed(2)} mJ`,
+      tone: 'text-amber-300',
+    },
   ];
 
   return (
     <div
       data-testid="lc136-workbench"
-      className="w-full h-full flex flex-col bg-[#060d1b] text-slate-100 overflow-hidden"
+      className="w-full h-full flex flex-col bg-[#060d1b] text-slate-100 pt-[70px] overflow-hidden select-none"
     >
-      {/* Top Sub-Header Bar */}
-      <div className="shrink-0 flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 bg-[#081326] border-b border-sky-500/25">
-        <div className="flex items-center gap-2.5">
-          <span className="rounded-md bg-sky-500/20 border border-sky-400/40 px-2 py-0.5 text-[10px] font-bold tracking-wider text-sky-200">
-            13.6 · LC CIRCUITS
-          </span>
-          <div className="text-xs text-sky-100 hidden sm:block">
+      {/* Unified Single-Row Top Header + Proof Strip (matching 13.1–13.5) */}
+      <header className="shrink-0 px-4 py-2 bg-[#071122]/95 border-b border-sky-500/25 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-3 min-w-0">
+          <div className="flex items-center gap-2">
+            <span className="px-2 py-0.5 rounded-md bg-sky-500/20 border border-sky-400/35 text-[10px] font-mono font-bold text-sky-300">
+              13.6
+            </span>
+            <h1 className="text-sm font-bold tracking-tight text-white truncate">
+              Circuits with Capacitors and Inductors (LC Circuits)
+            </h1>
+          </div>
+          <div className="hidden xl:flex items-center rounded-lg bg-[#050c19] border border-sky-500/25 px-2.5 py-1 text-sky-200 text-xs">
             <MathFormula formulaKey="sim-lc136-header" />
           </div>
         </div>
 
-        {/* Mode Switcher */}
-        <div className="flex items-center gap-1 bg-[#050c19] p-0.5 rounded-lg border border-sky-500/25">
-          {modes.map((m) => (
-            <button
-              key={m.id}
-              onClick={() => updateParams({ mode: m.id, timeMs: 0 })}
-              className={`px-2.5 py-1 rounded-md text-[11px] font-semibold transition ${
-                params.mode === m.id
-                  ? 'bg-sky-500/25 text-sky-100 border border-sky-400/50'
-                  : 'text-slate-400 hover:text-slate-200 border border-transparent'
-              }`}
+        <div className="flex flex-wrap items-center gap-2">
+          {proofPills.map((pill) => (
+            <div
+              key={pill.label}
+              className="flex items-center gap-1.5 rounded-lg bg-[#050c19] border border-sky-500/20 px-2.5 py-1 text-[11px]"
             >
-              {m.label}
-            </button>
+              <span className="text-slate-400"><MathText text={pill.label} />:</span>
+              <span className={`font-mono font-semibold tabular-nums ${pill.tone}`}>{pill.value}</span>
+            </div>
           ))}
+          <button
+            onClick={() => setShowCedModal(true)}
+            className="inline-flex items-center gap-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/35 px-2.5 py-1 text-[11px] font-semibold text-sky-200 transition"
+          >
+            <BookOpen className="w-3.5 h-3.5" />
+            CED 13.6
+          </button>
         </div>
-
-        <button
-          onClick={() => setShowCedModal(true)}
-          className="rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/40 px-2.5 py-1 text-[11px] font-semibold text-sky-200 transition"
-        >
-          CED 13.6 Guide
-        </button>
-      </div>
-
-      {/* Live Conservation & SHM Proof Strip */}
-      <div className="shrink-0 grid grid-cols-2 sm:grid-cols-5 gap-2 px-3.5 py-1.5 bg-[#071021] border-b border-sky-500/15 text-[10.5px] font-mono">
-        <div className="flex items-center justify-between bg-[#0a172e] rounded-lg px-2.5 py-1 border border-sky-500/15">
-          <span className="text-slate-400">ω = 1/√(LC)</span>
-          <span className="text-sky-300 font-semibold">{liveSummary.state.omegaRadS.toFixed(1)} rad/s</span>
-        </div>
-        <div className="flex items-center justify-between bg-[#0a172e] rounded-lg px-2.5 py-1 border border-sky-500/15">
-          <span className="text-slate-400">T = 2π√(LC)</span>
-          <span className="text-sky-200 font-semibold">{liveSummary.state.periodMs.toFixed(2)} ms</span>
-        </div>
-        <div className="flex items-center justify-between bg-[#0a172e] rounded-lg px-2.5 py-1 border border-emerald-500/20">
-          <span className="text-slate-400">I_max</span>
-          <span className="text-emerald-300 font-semibold">{liveSummary.state.iMaxA.toFixed(3)} A</span>
-        </div>
-        <div className="flex items-center justify-between bg-[#0a172e] rounded-lg px-2.5 py-1 border border-amber-500/20">
-          <span className="text-slate-400">U_C + U_L</span>
-          <span className="text-amber-300 font-semibold">
-            {(liveSummary.state.energyCMJ + liveSummary.state.energyLMJ).toFixed(2)} mJ
-          </span>
-        </div>
-        <div className="hidden sm:flex items-center justify-between bg-[#0a172e] rounded-lg px-2.5 py-1 border border-sky-500/15">
-          <span className="text-slate-400">Phase t/T</span>
-          <span className="text-slate-100 font-semibold">{liveSummary.state.cycleFraction.toFixed(2)} T</span>
-        </div>
-      </div>
+      </header>
 
       {/* Main 3-Column Body */}
       <div className="flex-1 flex min-h-0 overflow-hidden">
         {/* Left Controls Dock */}
         <aside className="w-[300px] shrink-0 bg-[#071122]/95 border-r border-sky-500/25 overflow-y-auto p-3 space-y-3 text-xs">
-          {/* Playback & Phase Jumpers */}
+          {/* Mode Selector (matching 13.1–13.5) */}
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-sky-300">
+                Lab Mode
+              </span>
+              <div className="flex items-center gap-1">
+                <button
+                  onClick={() => setIsPlaying((p) => !p)}
+                  className="p-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/30 text-sky-200 transition"
+                  title={isPlaying ? 'Pause' : 'Play'}
+                >
+                  {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
+                </button>
+                <button
+                  onClick={() => {
+                    setParams((prev) => ({ ...DEFAULT_LC136_PARAMS, mode: prev.mode }));
+                    setResetSimNonce((n) => n + 1);
+                  }}
+                  className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 transition"
+                  title="Reset parameters"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-1.5">
+              {modes.map((m) => {
+                const Icon = m.icon;
+                const active = params.mode === m.id;
+                return (
+                  <button
+                    key={m.id}
+                    onClick={() => updateParams({ mode: m.id, timeMs: 0 })}
+                    className={`rounded-xl p-2 text-left border transition ${
+                      active
+                        ? 'bg-sky-500/20 border-sky-400/55 text-white shadow-sm'
+                        : 'bg-white/[0.02] border-white/10 text-slate-400 hover:bg-white/[0.05] hover:text-slate-200'
+                    }`}
+                  >
+                    <div className="flex items-center gap-1.5 text-[11px] font-semibold">
+                      <Icon className={`w-3.5 h-3.5 shrink-0 ${active ? 'text-sky-300' : 'text-slate-500'}`} />
+                      <span className="truncate">{m.label}</span>
+                    </div>
+                    <div className="text-[9.5px] text-sky-300/80 mt-0.5 truncate"><MathText text={m.sub} /></div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Playback Speed & Phase Jumpers */}
           <div className="rounded-xl bg-[#09162c] border border-sky-500/20 p-2.5 space-y-2">
             <div className="flex items-center gap-1.5">
               <button
@@ -532,7 +586,7 @@ export function Lc136Workbench({ externalViewMode = '3d' }: Lc136WorkbenchProps)
               {/* Equivalent Capacitance & Live Branch Breakdown */}
               <div className="rounded-lg bg-[#050c19] border border-sky-500/20 p-2 space-y-1">
                 <div className="flex justify-between text-[10px]">
-                  <span className="text-slate-400">{liveSummary.combo.formulaText}</span>
+                  <span className="text-slate-400"><MathText text={liveSummary.combo.formulaText} /></span>
                   <span className="font-mono font-bold text-emerald-300">
                     {liveSummary.combo.cEqUF.toFixed(1)} µF
                   </span>
@@ -564,7 +618,7 @@ export function Lc136Workbench({ externalViewMode = '3d' }: Lc136WorkbenchProps)
                 </div>
                 <div>
                   <div className="flex justify-between text-[10px]">
-                    <span>L_A</span>
+                    <span><MathText text="L_A" /></span>
                     <span className="font-mono">{params.inductanceMH} mH</span>
                   </div>
                   <input
@@ -579,7 +633,7 @@ export function Lc136Workbench({ externalViewMode = '3d' }: Lc136WorkbenchProps)
                 </div>
                 <div>
                   <div className="flex justify-between text-[10px]">
-                    <span>C_A</span>
+                    <span><MathText text="C_A" /></span>
                     <span className="font-mono">{params.capacitanceUF} µF</span>
                   </div>
                   <input
@@ -594,7 +648,7 @@ export function Lc136Workbench({ externalViewMode = '3d' }: Lc136WorkbenchProps)
                 </div>
                 <div>
                   <div className="flex justify-between text-[10px]">
-                    <span>V_0A</span>
+                    <span><MathText text="V_0A" /></span>
                     <span className="font-mono">{params.initialVoltageV} V</span>
                   </div>
                   <input
@@ -615,7 +669,7 @@ export function Lc136Workbench({ externalViewMode = '3d' }: Lc136WorkbenchProps)
                 </div>
                 <div>
                   <div className="flex justify-between text-[10px]">
-                    <span>L_B</span>
+                    <span><MathText text="L_B" /></span>
                     <span className="font-mono">{params.inductanceBMH} mH</span>
                   </div>
                   <input
@@ -630,7 +684,7 @@ export function Lc136Workbench({ externalViewMode = '3d' }: Lc136WorkbenchProps)
                 </div>
                 <div>
                   <div className="flex justify-between text-[10px]">
-                    <span>C_B</span>
+                    <span><MathText text="C_B" /></span>
                     <span className="font-mono">{params.capacitanceBUF} µF</span>
                   </div>
                   <input
@@ -645,7 +699,7 @@ export function Lc136Workbench({ externalViewMode = '3d' }: Lc136WorkbenchProps)
                 </div>
                 <div>
                   <div className="flex justify-between text-[10px]">
-                    <span>V_0B</span>
+                    <span><MathText text="V_0B" /></span>
                     <span className="font-mono">{params.initialVoltageBV} V</span>
                   </div>
                   <input
@@ -724,7 +778,7 @@ export function Lc136Workbench({ externalViewMode = '3d' }: Lc136WorkbenchProps)
                   onClick={() => setRevealMystery((r) => !r)}
                   className="w-full rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 py-1.5 font-semibold text-[11px] text-amber-200"
                 >
-                  {revealMystery ? 'Close Sealed Lid' : 'Lift Lid & Reveal True L_x'}
+                  <MathText text={revealMystery ? 'Close Sealed Lid' : 'Lift Lid & Reveal True L_x'} />
                 </button>
               </div>
             </div>
@@ -736,6 +790,8 @@ export function Lc136Workbench({ externalViewMode = '3d' }: Lc136WorkbenchProps)
           <Lc136Viewport
             params={params}
             viewMode={externalViewMode}
+            onViewModeChange={onViewModeChange}
+            resetSimNonce={resetSimNonce}
             revealMystery={revealMystery}
           />
         </main>
@@ -754,12 +810,13 @@ export function Lc136Workbench({ externalViewMode = '3d' }: Lc136WorkbenchProps)
       </div>
 
       {/* Bottom Dynamic EK Insight Bar */}
-      <div className="shrink-0 px-4 py-2 bg-[#081429] border-t border-sky-500/25 flex items-center gap-2.5 text-[11px] text-slate-200">
-        <span className="shrink-0 rounded bg-sky-500/20 border border-sky-400/40 px-1.5 py-0.5 text-[9.5px] font-bold uppercase text-sky-300">
-          Live Physics Insight
+      <footer className="shrink-0 px-4 py-2 bg-[#071122]/95 border-t border-sky-500/25 flex items-center gap-3 text-xs">
+        <span className="shrink-0 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-sky-500/15 border border-sky-400/35 text-[10px] font-mono font-bold text-sky-300">
+          <Compass className="w-3 h-3" />
+          EK 13.6.A
         </span>
-        <span className="truncate">{dynamicInsight}</span>
-      </div>
+        <p className="text-slate-200 truncate"><MathText text={dynamicInsight} /></p>
+      </footer>
 
       {/* CED 13.6 Course Requirements Modal */}
       {showCedModal && (
@@ -774,7 +831,7 @@ export function Lc136Workbench({ externalViewMode = '3d' }: Lc136WorkbenchProps)
             <div className="flex items-start justify-between gap-3">
               <div>
                 <div className="text-[10px] font-bold uppercase tracking-wider text-sky-300">
-                  AP Physics C: Electricity & Magnetism · Unit 13 · CED p. 109
+                  AP Physics C: Electricity &amp; Magnetism · Unit 13 · CED p. 109
                 </div>
                 <h2 className="text-base font-bold text-white mt-0.5">
                   Topic 13.6: Circuits with Capacitors and Inductors (LC Circuits)
@@ -782,9 +839,9 @@ export function Lc136Workbench({ externalViewMode = '3d' }: Lc136WorkbenchProps)
               </div>
               <button
                 onClick={() => setShowCedModal(false)}
-                className="rounded-lg bg-slate-800 hover:bg-slate-700 px-2.5 py-1 text-slate-300"
+                className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition"
               >
-                Close
+                <X className="w-4 h-4" />
               </button>
             </div>
 
@@ -801,19 +858,19 @@ export function Lc136Workbench({ externalViewMode = '3d' }: Lc136WorkbenchProps)
               <div className="rounded-xl bg-[#050c19] border border-emerald-500/25 p-3">
                 <div className="font-bold text-emerald-300 text-[10.5px]">EK 13.6.A.1 · Conservation of Energy</div>
                 <p className="text-slate-300 mt-0.5">
-                  In circuits containing only a charged capacitor and an inductor (LC circuits), the maximum current in the inductor can be determined using conservation of energy: ½ C V₀² = Q₀²/(2C) = ½ L I_max².
+                  <MathText text="In circuits containing only a charged capacitor and an inductor (LC circuits), the maximum current in the inductor can be determined using conservation of energy: ½ C V_0² = Q_0²/(2C) = ½ L I_max²." />
                 </p>
               </div>
               <div className="rounded-xl bg-[#050c19] border border-sky-500/25 p-3">
                 <div className="font-bold text-sky-300 text-[10.5px]">EK 13.6.A.2 · Simple Harmonic Motion Model</div>
                 <p className="text-slate-300 mt-0.5">
-                  The time dependence of the charge stored in the capacitor is modeled as simple harmonic motion via the derived differential equation: <span className="font-mono text-sky-200">d²q/dt² = −(1 / LC) q</span>.
+                  <MathText text="The time dependence of the charge stored in the capacitor is modeled as simple harmonic motion via the derived differential equation: d²q/dt² = −(1 / LC) q." />
                 </p>
               </div>
               <div className="rounded-xl bg-[#050c19] border border-amber-500/25 p-3">
                 <div className="font-bold text-amber-300 text-[10.5px]">EK 13.6.A.3 · Angular Frequency</div>
                 <p className="text-slate-300 mt-0.5">
-                  Derived directly from the SHM differential equation: <span className="font-mono text-amber-200">ω = 1 / √(LC)</span>, with period <span className="font-mono">T = 2π√(LC)</span>.
+                  <MathText text="Derived directly from the SHM differential equation: ω = 1 / √(LC), with period T = 2π√(LC)." />
                 </p>
               </div>
             </div>

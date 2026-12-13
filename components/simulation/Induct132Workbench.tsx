@@ -24,13 +24,16 @@ import {
 } from '@/lib/physics/induct-13-2';
 import { Induct132Viewport } from './induct132/Induct132Viewport';
 import { Induct132AnalysisPanel } from './induct132/Induct132AnalysisPanel';
+import { MathText } from './unit13/MathText';
 
 export interface Induct132WorkbenchProps {
   externalViewMode?: '3d' | '2d';
+  onViewModeChange?: (mode: '3d' | '2d') => void;
 }
 
 export function Induct132Workbench({
   externalViewMode = '3d',
+  onViewModeChange,
 }: Induct132WorkbenchProps) {
   const [params, setParams] = useState<Induct132Params>(DEFAULT_INDUCT132_PARAMS);
   const [showCedModal, setShowCedModal] = useState<boolean>(false);
@@ -106,7 +109,7 @@ export function Induct132Workbench({
       return [
         { label: 'Region', value: ie.isInside ? 'Inside (r ≤ R)' : 'Outside (B=0!)', tone: 'text-sky-300' },
         { label: '|E_ind(r)|', value: `${Math.abs(ie.eFieldVPerM).toFixed(3)} V/m`, tone: 'text-amber-300' },
-        { label: '∮ E⃗·dℓ⃗', value: `${ie.circulationCheckMilliV.toFixed(2)} mV`, tone: 'text-cyan-300' },
+        { label: '∮ \\vec{E}·d\\vec{ℓ}', value: `${ie.circulationCheckMilliV.toFixed(2)} mV`, tone: 'text-cyan-300' },
         { label: '−dΦ_B/dt', value: `${ie.emfAroundLoopMilliV.toFixed(2)} mV`, tone: 'text-emerald-300' },
       ];
     }
@@ -144,10 +147,12 @@ export function Induct132Workbench({
           {proofPills.map((pill) => (
             <div
               key={pill.label}
-              className="flex items-center gap-1.5 rounded-lg bg-[#050c19] border border-white/10 px-2.5 py-1 text-[10.5px]"
+              className="flex items-center gap-1.5 rounded-lg bg-[#050c19] border border-sky-500/20 px-2.5 py-1 text-[11px]"
             >
-              <span className="text-slate-400 font-mono">{pill.label}:</span>
-              <span className={`font-mono font-bold ${pill.tone}`}>{pill.value}</span>
+              <span className="text-slate-400"><MathText text={pill.label} />:</span>
+              <span className={`font-mono font-semibold tabular-nums ${pill.tone}`}>
+                <MathText text={pill.value} />
+              </span>
             </div>
           ))}
           <button
@@ -191,10 +196,10 @@ export function Induct132Workbench({
             <div className="grid grid-cols-2 gap-1.5">
               {(
                 [
-                  { id: 'changing_b_coil', label: 'Changing B(t)', sub: '13.2.A.1.i,iii · Lenz', icon: Activity },
-                  { id: 'motional_rails', label: 'Rails & AC Gen', sub: '13.2.A.1.ii · dA/dt', icon: Sliders },
-                  { id: 'induced_efield', label: 'Induced E⃗(r)', sub: '13.2.A.3 · Maxwell #3', icon: Orbit },
-                  { id: 'em_wave_maxwell', label: 'EM Wave & c', sub: '13.2.A.4 · Boundary', icon: Radio },
+                  { id: 'changing_b_coil', label: 'Changing B(t)', sub: 'Faraday & Lenz', icon: Activity },
+                  { id: 'motional_rails', label: 'Rails & AC Gen', sub: 'Motional dA/dt', icon: Sliders },
+                  { id: 'induced_efield', label: 'Induced \\vec{E}(r)', sub: 'Maxwell #3 Loop', icon: Orbit },
+                  { id: 'em_wave_maxwell', label: 'EM Wave & c', sub: 'Wave Speed c', icon: Radio },
                 ] as { id: Induct132Mode; label: string; sub: string; icon: React.ComponentType<{ className?: string }> }[]
               ).map((m) => {
                 const Icon = m.icon;
@@ -210,10 +215,10 @@ export function Induct132Workbench({
                     }`}
                   >
                     <div className="flex items-center gap-1.5 text-[11px] font-semibold">
-                      <Icon className={`w-3.5 h-3.5 ${active ? 'text-sky-300' : 'text-slate-500'}`} />
-                      <span className="truncate">{m.label}</span>
+                      <Icon className={`w-3.5 h-3.5 shrink-0 ${active ? 'text-sky-300' : 'text-slate-500'}`} />
+                      <span className="truncate"><MathText text={m.label} /></span>
                     </div>
-                    <div className="text-[9.5px] font-mono text-sky-400/80 mt-0.5">{m.sub}</div>
+                    <div className="text-[9.5px] text-sky-300/80 mt-0.5 truncate"><MathText text={m.sub} /></div>
                   </button>
                 );
               })}
@@ -556,7 +561,7 @@ export function Induct132Workbench({
 
               <label className="block space-y-1">
                 <div className="flex justify-between">
-                  <span className="text-slate-300">Medium Index n = √(κμ_r)</span>
+                  <span className="text-slate-300"><MathText text="Medium Index n = √(κ μ_r)" /></span>
                   <span className="font-mono text-amber-300">{params.mediumIndexN.toFixed(2)}</span>
                 </div>
                 <input
@@ -602,7 +607,7 @@ export function Induct132Workbench({
                     : 'bg-[#050c19] border-white/10 text-slate-500'
                 }`}
               >
-                Lenz B⃗_ind
+                <MathText text="Lenz \vec{B}_ind" />
               </button>
               <button
                 onClick={() => updateParam('showLenzArrows', !params.showLenzArrows)}
@@ -612,7 +617,7 @@ export function Induct132Workbench({
                     : 'bg-[#050c19] border-white/10 text-slate-500'
                 }`}
               >
-                Brake F⃗_B
+                <MathText text="Brake \vec{F}_B" />
               </button>
             </div>
           </div>
@@ -624,6 +629,7 @@ export function Induct132Workbench({
             params={params}
             result={result}
             viewMode={externalViewMode}
+            onViewModeChange={onViewModeChange}
             resetSimNonce={resetSimNonce}
           />
         </main>
@@ -638,7 +644,7 @@ export function Induct132Workbench({
           <Compass className="w-3 h-3" />
           {result.activeEkBadge}
         </span>
-        <p className="text-slate-200 truncate">{result.activeInsight}</p>
+        <p className="text-slate-200 truncate"><MathText text={result.activeInsight} /></p>
       </footer>
 
       {/* CED 13.2 COURSE REQUIREMENTS MODAL */}
@@ -670,12 +676,12 @@ export function Induct132Workbench({
 
               <div className="space-y-1.5">
                 <div className="font-mono text-[10px] text-cyan-300 uppercase">Essential Knowledge</div>
-                <ul className="list-disc pl-4 space-y-1 text-slate-300">
-                  <li><strong>13.2.A.1:</strong> Faraday’s law: ℰ = −dΦ_B/dt = −d(B⃗·A⃗)/dt.</li>
-                  <li><strong>13.2.A.1.i–iii:</strong> Constant area (ℰ = −A dB_⊥/dt), constant field (ℰ = −B dA_⊥/dt), and multi-turn solenoid |ℰ_sol| = N |dΦ_B/dt|.</li>
+                <ul className="list-disc pl-4 space-y-1.5 text-slate-300">
+                  <li><strong>13.2.A.1:</strong> <MathText text="Faraday’s law: ℰ = −dΦ_B/dt = −d(\vec{B}·\vec{A})/dt." /></li>
+                  <li><strong>13.2.A.1.i–iii:</strong> <MathText text="Constant area (ℰ = −A dB_⊥/dt), constant field (ℰ = −B dA_⊥/dt), and multi-turn solenoid |ℰ_sol| = N |dΦ_B/dt|." /></li>
                   <li><strong>13.2.A.2.i–ii:</strong> Lenz’s law &amp; right-hand rule: induced emf drives current creating a magnetic field opposing the <em>change</em> in magnetic flux.</li>
-                  <li><strong>13.2.A.3:</strong> Maxwell’s third equation: ℰ = ∮ E⃗·dℓ⃗ = −dΦ_B/dt links changing magnetic flux to an induced non-conservative electric field.</li>
-                  <li><strong>13.2.A.4:</strong> Maxwell’s equations show EM waves travel in free space at c = 1/√(ε₀μ₀).</li>
+                  <li><strong>13.2.A.3:</strong> <MathText text="Maxwell’s third equation: ℰ = ∮ \vec{E}·d\vec{ℓ} = −dΦ_B/dt links changing magnetic flux to an induced non-conservative electric field." /></li>
+                  <li><strong>13.2.A.4:</strong> <MathText text="Maxwell’s equations show EM waves travel in free space at c = 1/√(ε_0 μ_0)." /></li>
                 </ul>
               </div>
 

@@ -4,12 +4,12 @@
  *
  * Pure deterministic physics engine (zero React / Three.js dependencies):
  *  - LO 13.2.A: Describe induced electric potential difference from changing magnetic flux
- *  - EK 13.2.A.1: Faraday’s law ℰ = -dΦ_B/dt = -d(B⃗·A⃗)/dt
+ *  - EK 13.2.A.1: Faraday’s law ℰ = -dΦ_B/dt = -d(B·A)/dt
  *  - EK 13.2.A.1.i: Constant area -> ℰ = -A_⊥ (dB/dt)
  *  - EK 13.2.A.1.ii: Constant field -> ℰ = -B (dA_⊥/dt) (motional rails & rotating AC coil)
  *  - EK 13.2.A.1.iii: Multi-turn solenoid / coil |ℰ_sol| = N |dΦ_B/dt|
- *  - EK 13.2.A.2.i–ii: Lenz’s law & right-hand rule (induced B⃗ opposes CHANGE in flux)
- *  - EK 13.2.A.3: Maxwell’s 3rd equation ℰ = ∮ E⃗·dℓ⃗ = -dΦ_B/dt (induced nonconservative E⃗ field)
+ *  - EK 13.2.A.2.i–ii: Lenz’s law & right-hand rule (induced B opposes CHANGE in flux)
+ *  - EK 13.2.A.3: Maxwell’s 3rd equation ℰ = ∮ E·dℓ = -dΦ_B/dt (induced nonconservative E field)
  *  - EK 13.2.A.4 & Boundary: c = 1/√(ε₀μ₀) EM wave speed (conceptual synthesis; derivation excluded)
  *  - Suggested AP Skills: 1.B, 2.A, 2.C, 3.A, 3.C
  */
@@ -49,7 +49,7 @@ export interface Induct132Params {
   genTurnsN: number; // 1 to 50 turns
   genOmegaRadS: number; // 1 to 10 rad/s
 
-  // Mode 3: Maxwell’s 3rd Eq — Induced Circular E⃗ Field (13.2.A.3)
+  // Mode 3: Maxwell’s 3rd Eq — Induced Circular E Field (13.2.A.3)
   solRegionRadiusCm: number; // R_reg: 3 to 9 cm
   dBdtTPerS: number; // -40 to +40 T/s (+ means B along +z is increasing)
   probeRadiusCm: number; // r: 0.5 to 15 cm
@@ -488,10 +488,10 @@ export function computeInduct132State(params: Induct132Params): Induct132State {
     activeEkBadge = '13.2.A.3 · Maxwell #3';
     activeInsight = inducedE.isInside
       ? `Inside solenoid (r = ${params.probeRadiusCm.toFixed(1)} cm ≤ R = ${params.solRegionRadiusCm.toFixed(1)} cm): non-conservative circular E_ind = (r/2)|dB/dt| = ${Math.abs(inducedE.eFieldVPerM).toFixed(3)} V/m (${inducedE.eLoopDir}).`
-      : `Outside solenoid (r > R, where B = 0!): changing enclosed flux STILL induces curly E_ind = R²|dB/dt|/(2r) = ${Math.abs(inducedE.eFieldVPerM).toFixed(3)} V/m with ∮ E⃗·dℓ⃗ = ${inducedE.circulationCheckMilliV.toFixed(2)} mV!`;
+      : `Outside solenoid (r > R, where B = 0!): changing enclosed flux STILL induces curly E_ind = R²|dB/dt|/(2r) = ${Math.abs(inducedE.eFieldVPerM).toFixed(3)} V/m with ∮ \\vec{E}·d\\vec{ℓ} = ${inducedE.circulationCheckMilliV.toFixed(2)} mV!`;
   } else {
     activeEkBadge = '13.2.A.4 · Boundary';
-    activeInsight = `Coupling Faraday’s Law (changing B⃗ → E⃗) with Ampère–Maxwell (changing E⃗ → B⃗) produces EM waves at c = 1/√(ε₀μ₀) = 2.998×10⁸ m/s (derivation beyond AP exam boundary).`;
+    activeInsight = `Coupling Faraday’s Law (changing \\vec{B} → \\vec{E}) with Ampère–Maxwell (changing \\vec{E} → \\vec{B}) produces EM waves at c = 1/√(ε₀μ₀) = 2.998×10⁸ m/s (derivation beyond AP exam boundary).`;
   }
 
   return {
@@ -571,7 +571,7 @@ export const DERIVATIONS_132: DerivationItem132[] = [
       {
         step: '3. Find braking force F_B',
         formula: 'I = B ℓ v / R  ⇒  F_B = I ℓ B = B² ℓ² v / R',
-        note: 'By Lenz’s law, F⃗_B strictly opposes velocity v⃗ (a velocity-proportional magnetic drag!).',
+        note: 'By Lenz’s law, \\vec{F}_B strictly opposes velocity \\vec{v} (a velocity-proportional magnetic drag!).',
       },
       {
         step: '4. Verify energy conservation',
@@ -589,7 +589,7 @@ export const DERIVATIONS_132: DerivationItem132[] = [
       {
         step: '1. Express projected area vs. time',
         formula: 'A_⊥(t) = A cos(ωt)  ⇒  Φ_B(t) = B A cos(ωt)',
-        note: 'Spinning at constant angular speed ω changes angle θ(t) = ωt between B⃗ and normal A⃗.',
+        note: 'Spinning at constant angular speed ω changes angle θ(t) = ωt between \\vec{B} and normal \\vec{A}.',
       },
       {
         step: '2. Differentiate with chain rule',
@@ -599,20 +599,20 @@ export const DERIVATIONS_132: DerivationItem132[] = [
       {
         step: '3. Apply Faraday’s law for N turns',
         formula: 'ℰ(t) = −N dΦ_B / dt = +N B A ω sin(ωt)',
-        note: 'Peak emf ℰ_max = NBAω occurs when Φ_B(t) = 0 (coil plane parallel to B⃗)!',
+        note: 'Peak emf ℰ_max = NBAω occurs when Φ_B(t) = 0 (coil plane parallel to \\vec{B})!',
       },
     ],
   },
   {
     id: 'maxwell_induced_e',
-    title: 'Maxwell’s 3rd Eq: Induced Circular E⃗(r)',
+    title: 'Maxwell’s 3rd Eq: Induced Circular \\vec{E}(r)',
     ekRef: 'EK 13.2.A.3',
     targetFormula: 'E_in = (r/2)|dB/dt| · E_out = (R²/2r)|dB/dt|',
     steps: [
       {
         step: '1. Choose circular path of radius r',
-        formula: '∮ E⃗ · dℓ⃗ = E(r) · 2π r = −dΦ_B / dt',
-        note: 'Cylindrical symmetry guarantees non-conservative circular E⃗ loops tangent to circles centered on the solenoid.',
+        formula: '∮ \\vec{E} · d\\vec{ℓ} = E(r) · 2π r = −dΦ_B / dt',
+        note: 'Cylindrical symmetry guarantees non-conservative circular \\vec{E} loops tangent to circles centered on the solenoid.',
       },
       {
         step: '2. Inside region (r ≤ R)',
@@ -622,7 +622,7 @@ export const DERIVATIONS_132: DerivationItem132[] = [
       {
         step: '3. Outside region (r > R)',
         formula: 'E(r)(2π r) = π R² |dB/dt|  ⇒  E_out(r) = (R² / 2r) |dB/dt|',
-        note: 'Flux saturates at πR²! Nonzero E⃗ exists outside the solenoid where B = 0, decaying as 1/r.',
+        note: 'Flux saturates at πR²! Nonzero \\vec{E} exists outside the solenoid where B = 0, decaying as 1/r.',
       },
     ],
   },
@@ -659,7 +659,7 @@ export const EXPERIMENT_DESIGNS_132: ExperimentDesign132[] = [
     question: 'Determine an unknown uniform magnetic field B using a sliding rod on conducting rails.',
     independentVar: 'Constant rod sliding speed v (measured with motion detector or photogates)',
     dependentVar: 'Induced emf |ℰ| across the open rail terminals (or I·R across known resistor R)',
-    controlledVars: ['Rail separation ℓ', 'Uniform magnetic field region B', 'Perpendicular orientation of rod to B⃗'],
+    controlledVars: ['Rail separation ℓ', 'Uniform magnetic field region B', 'Perpendicular orientation of rod to \\vec{B}'],
     apparatus: ['Parallel conducting rails with known spacing ℓ', 'Sliding brass/copper rod', 'Motion sensor / photogates', 'Millivoltmeter (high resistance)', 'Meterstick'],
     linearGraphAxes: 'Plot |ℰ| (vertical) vs. v (horizontal)',
     slopeMeaning: 'Since |ℰ| = (B ℓ) v, Slope = B ℓ ⇒ B = Slope / ℓ.',
@@ -687,13 +687,13 @@ export const SKILL_3C_QUESTIONS_132: Skill3CQuestion132[] = [
       'A uniform magnetic field pointing OUT of the page (+z, ⊙) through a stationary circular conducting loop is steadily DECREASING toward zero. What is the direction of the induced current?',
     choices: [
       'Counterclockwise (CCW), because its induced +z (⊙) magnetic field opposes the DECREASE in outward flux.',
-      'Clockwise (CW), because Lenz’s law always creates a field opposite to the external B⃗ vector.',
+      'Clockwise (CW), because Lenz’s law always creates a field opposite to the external \\vec{B} vector.',
       'Zero, because the magnetic field is getting weaker instead of stronger.',
       'Alternating CW and CCW until B reaches zero.',
     ],
     correctIndex: 0,
     explanation:
-      'Lenz’s law (13.2.A.2.i) opposes the CHANGE in flux (ΔΦ_B), NOT B⃗ itself. Since outward (+z) flux is decreasing, the loop generates an outward (+z) induced field to sustain it — requiring CCW current by the right-hand rule.',
+      'Lenz’s law (13.2.A.2.i) opposes the CHANGE in flux (ΔΦ_B), NOT \\vec{B} itself. Since outward (+z) flux is decreasing, the loop generates an outward (+z) induced field to sustain it — requiring CCW current by the right-hand rule.',
   },
   {
     id: 'q-plateau-zero',
@@ -723,7 +723,7 @@ export const SKILL_3C_QUESTIONS_132: Skill3CQuestion132[] = [
     ],
     correctIndex: 0,
     explanation:
-      'By Maxwell’s third equation ∮ E⃗·dℓ⃗ = −dΦ_B/dt (13.2.A.3), a circular path of radius r > R still encloses the changing flux πR²(dB/dt), inducing a nonzero tangential electric field E = R²|dB/dt|/(2r) that exerts force F = qE on the stationary charge!',
+      'By Maxwell’s third equation ∮ \\vec{E}·d\\vec{ℓ} = −dΦ_B/dt (13.2.A.3), a circular path of radius r > R still encloses the changing flux πR²(dB/dt), inducing a nonzero tangential electric field E = R²|dB/dt|/(2r) that exerts force F = qE on the stationary charge!',
   },
   {
     id: 'q-rail-resistance',
@@ -746,13 +746,13 @@ export const SKILL_3C_QUESTIONS_132: Skill3CQuestion132[] = [
     prompt:
       'How do Faraday’s Law (Maxwell #3) and Ampère–Maxwell’s Law (Maxwell #4) together explain electromagnetic waves traveling through vacuum at c = 1/√(ε₀μ₀)?',
     choices: [
-      'A changing B⃗ induces a changing E⃗ (Faraday), which in turn induces a changing B⃗ (Ampère–Maxwell), sustaining a wave at speed c = 1/√(ε₀μ₀).',
+      'A changing \\vec{B} induces a changing \\vec{E} (Faraday), which in turn induces a changing \\vec{B} (Ampère–Maxwell), sustaining a wave at speed c = 1/√(ε₀μ₀).',
       'Static charges emit magnetic waves that require a conducting medium to propagate.',
       'Faraday’s law alone produces light waves without needing Maxwell’s displacement current term.',
       'EM wave speed depends on the amplitude of the oscillating electric field E₀.',
     ],
     correctIndex: 0,
     explanation:
-      'Coupling Maxwell #3 (∮ E⃗·dℓ⃗ = −dΦ_B/dt) and Maxwell #4 (∮ B⃗·dℓ⃗ = μ₀ε₀ dΦ_E/dt in vacuum) yields a self-propagating transverse wave at speed c = 1/√(ε₀μ₀) ≈ 3.00×10⁸ m/s (13.2.A.4).',
+      'Coupling Maxwell #3 (∮ \\vec{E}·d\\vec{ℓ} = −dΦ_B/dt) and Maxwell #4 (∮ \\vec{B}·d\\vec{ℓ} = μ₀ε₀ dΦ_E/dt in vacuum) yields a self-propagating transverse wave at speed c = 1/√(ε₀μ₀) ≈ 3.00×10⁸ m/s (13.2.A.4).',
   },
 ];

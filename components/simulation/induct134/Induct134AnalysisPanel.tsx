@@ -14,6 +14,7 @@ import {
   type Induct134Params,
   type Induct134State,
 } from '@/lib/physics/induct-13-4';
+import { MathText, SvgMathText } from '@/components/simulation/unit13/MathText';
 
 export interface Induct134AnalysisPanelProps {
   params: Induct134Params;
@@ -76,9 +77,14 @@ export function Induct134AnalysisPanel({ params, result }: Induct134AnalysisPane
           <text x={padL - 4} y={padT + 6} textAnchor="end" fill="#7dd3fc" fontSize="7.8" fontFamily="monospace">
             {maxU.toFixed(0)}
           </text>
-          <text x={W * 0.54} y={H - 5} textAnchor="middle" fill="#94a3b8" fontSize="8" fontFamily="monospace">
-            Current I (0..10 A) · U_L = ½LI² [mJ] (Parabola)
-          </text>
+          <SvgMathText
+            x={W * 0.54}
+            y={H - 5}
+            textAnchor="middle"
+            fill="#94a3b8"
+            fontSize="8"
+            text="Current I (0..10 A) · U_L = ½ L I² [mJ] (Parabola)"
+          />
         </svg>
       );
     }
@@ -110,12 +116,15 @@ export function Induct134AnalysisPanel({ params, result }: Induct134AnalysisPane
           <text x={padL + 4} y={padT + 8} fill="#6ee7b7" fontSize="7.8" fontFamily="monospace">
             Green: I(t)
           </text>
-          <text x={W - padR - 4} y={padT + 8} textAnchor="end" fill="#fcd34d" fontSize="7.8" fontFamily="monospace">
-            Gold: ℰ_i = −L dI/dt
-          </text>
-          <text x={W * 0.54} y={H - 5} textAnchor="middle" fill="#94a3b8" fontSize="8" fontFamily="monospace">
-            Time t [s] · Steady I ⇒ ℰ_i = 0; Fast drop ⇒ big +kick
-          </text>
+          <SvgMathText x={W - padR - 4} y={padT + 8} textAnchor="end" fill="#fcd34d" fontSize="7.8" text="Gold: ℰ_i = −L dI/dt" />
+          <SvgMathText
+            x={W * 0.54}
+            y={H - 5}
+            textAnchor="middle"
+            fill="#94a3b8"
+            fontSize="8"
+            text="Time t [s] · Steady I ⇒ ℰ_i = 0; Fast drop ⇒ big +kick"
+          />
         </svg>
       );
     }
@@ -142,9 +151,14 @@ export function Induct134AnalysisPanel({ params, result }: Induct134AnalysisPane
           <path d={uLPath} fill="none" stroke="#38bdf8" strokeWidth="2.0" />
           <path d={uThPath} fill="none" stroke="#f97316" strokeWidth="2.0" />
           <line x1={xOf(rt.tSec)} y1={padT} x2={xOf(rt.tSec)} y2={H - padB} stroke="#fde047" strokeWidth="1.1" strokeDasharray="2 2" />
-          <text x={W * 0.54} y={H - 5} textAnchor="middle" fill="#94a3b8" fontSize="7.8" fontFamily="monospace">
-            Blue U_L(t) + Orange E_th(t) ≡ Green U_0 ({rt.u0MJ.toFixed(0)} mJ)
-          </text>
+          <SvgMathText
+            x={W * 0.54}
+            y={H - 5}
+            textAnchor="middle"
+            fill="#94a3b8"
+            fontSize="7.8"
+            text={`Blue U_L(t) + Orange E_th(t) ≡ Green U_0 (${rt.u0MJ.toFixed(0)} mJ)`}
+          />
         </svg>
       );
     }
@@ -171,9 +185,14 @@ export function Induct134AnalysisPanel({ params, result }: Induct134AnalysisPane
         <path d={uLPath} fill="none" stroke="#38bdf8" strokeWidth="2.0" />
         <path d={uCPath} fill="none" stroke="#fbbf24" strokeWidth="2.0" />
         <line x1={xOf(lc.tSec)} y1={padT} x2={xOf(lc.tSec)} y2={H - padB} stroke="#ffffff" strokeWidth="1.1" strokeDasharray="2 2" />
-        <text x={W * 0.54} y={H - 5} textAnchor="middle" fill="#94a3b8" fontSize="7.8" fontFamily="monospace">
-          Blue U_L(cos²ωt) + Gold U_C(sin²ωt) ≡ U_tot
-        </text>
+        <SvgMathText
+          x={W * 0.54}
+          y={H - 5}
+          textAnchor="middle"
+          fill="#94a3b8"
+          fontSize="7.8"
+          text="Blue U_L(cos²ωt) + Gold U_C(sin²ωt) ≡ U_tot"
+        />
       </svg>
     );
   };
@@ -232,19 +251,19 @@ export function Induct134AnalysisPanel({ params, result }: Induct134AnalysisPane
                   Solenoid Physical Properties
                 </div>
                 <div className="flex justify-between py-0.5 border-b border-white/5">
-                  <span className="text-slate-400">L_sol = μ_core N²A / ℓ</span>
+                  <span className="text-slate-400 font-sans"><MathText text="L_sol = μ_core N²A / ℓ" /></span>
                   <span className="text-cyan-300 font-bold">{result.solenoid.inductanceMH.toFixed(3)} mH</span>
                 </div>
                 <div className="flex justify-between py-0.5 border-b border-white/5">
-                  <span className="text-slate-400">Straight Wire Model</span>
+                  <span className="text-slate-400 font-sans">Straight Wire Model</span>
                   <span className="text-slate-400">≈ 0 mH (EK 13.4.A.1.i)</span>
                 </div>
                 <div className="flex justify-between py-0.5 border-b border-white/5">
-                  <span className="text-slate-400">U_L = ½ L I²</span>
+                  <span className="text-slate-400 font-sans"><MathText text="U_L = ½ L I²" /></span>
                   <span className="text-sky-300">{result.solenoid.energyStoredMJ.toFixed(3)} mJ</span>
                 </div>
                 <div className="flex justify-between py-0.5">
-                  <span className="text-slate-400">u_B · Vol = (B²/2μ)·Aℓ</span>
+                  <span className="text-slate-400 font-sans"><MathText text="u_B · Vol = (B²/2μ)·Aℓ" /></span>
                   <span className="text-emerald-300">{result.solenoid.energyFromDensityMJ.toFixed(3)} mJ</span>
                 </div>
               </div>
@@ -256,8 +275,8 @@ export function Induct134AnalysisPanel({ params, result }: Induct134AnalysisPane
                   Key Qualitative Graph Features
                 </div>
                 <ul className="list-disc pl-4 space-y-1 text-slate-300 text-[10.5px]">
-                  <li>Linear ramp in I(t) → <strong>constant</strong> horizontal step in ℰ_i(t).</li>
-                  <li>Flat steady plateau (dI/dt = 0) → <strong>ℰ_i = 0 V</strong> even at peak current!</li>
+                  <li><MathText text="Linear ramp in I(t) → constant horizontal step in ℰ_i(t)." /></li>
+                  <li><MathText text="Flat steady plateau (dI/dt = 0) → ℰ_i = 0 V even at peak current!" /></li>
                   <li>Steeper ramp-down → <strong>larger positive</strong> opposing voltage kick.</li>
                 </ul>
               </div>
@@ -275,11 +294,11 @@ export function Induct134AnalysisPanel({ params, result }: Induct134AnalysisPane
                       <span className="text-cyan-300">{(result.resistorTransfer.tauSec * 1000).toFixed(1)} ms</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-slate-400">Energy Decay τ_E = L/(2R)</span>
+                      <span className="text-slate-400 font-sans"><MathText text="Energy Decay τ_E = L/(2R)" /></span>
                       <span className="text-amber-300">{(result.resistorTransfer.tauSec * 500).toFixed(1)} ms</span>
                     </div>
                     <div className="flex justify-between pt-1 border-t border-white/10">
-                      <span className="text-slate-300">U_L + E_thermal</span>
+                      <span className="text-slate-300 font-sans"><MathText text="U_L + E_thermal" /></span>
                       <span className="text-emerald-300 font-bold">
                         {result.resistorTransfer.conservationCheckMJ.toFixed(2)} mJ (const)
                       </span>
@@ -288,15 +307,15 @@ export function Induct134AnalysisPanel({ params, result }: Induct134AnalysisPane
                 ) : (
                   <>
                     <div className="flex justify-between">
-                      <span className="text-slate-400">Natural Freq ω₀ = 1/√(LC)</span>
+                      <span className="text-slate-400 font-sans"><MathText text="Natural Freq ω_0 = 1/√(LC)" /></span>
                       <span className="text-cyan-300">{result.capacitorTransfer.omega0RadS.toFixed(1)} rad/s</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-slate-400">Peak V_max = I₀√(L/C)</span>
+                      <span className="text-slate-400 font-sans"><MathText text="Peak V_max = I_0√(L/C)" /></span>
                       <span className="text-amber-300">{result.capacitorTransfer.vCapMaxV.toFixed(2)} V</span>
                     </div>
                     <div className="flex justify-between pt-1 border-t border-white/10">
-                      <span className="text-slate-300">U_L + U_C</span>
+                      <span className="text-slate-300 font-sans"><MathText text="U_L + U_C" /></span>
                       <span className="text-emerald-300 font-bold">
                         {result.capacitorTransfer.uTotalMJ.toFixed(2)} mJ (const)
                       </span>
@@ -329,7 +348,7 @@ export function Induct134AnalysisPanel({ params, result }: Induct134AnalysisPane
                       : 'bg-white/[0.02] border-white/10 text-slate-400 hover:text-slate-200'
                   }`}
                 >
-                  <div className="truncate">{d.title}</div>
+                  <div className="truncate"><MathText text={d.title} /></div>
                   <div className="text-[9px] font-mono text-sky-400/80">{d.ekRef}</div>
                 </button>
               ))}
@@ -337,11 +356,11 @@ export function Induct134AnalysisPanel({ params, result }: Induct134AnalysisPane
 
             <div className="rounded-xl bg-slate-900/75 border border-sky-500/25 p-2.5 space-y-2">
               <div className="flex items-center justify-between">
-                <span className="font-semibold text-sky-200 text-[11px]">{activeDerivation.title}</span>
+                <span className="font-semibold text-sky-200 text-[11px]"><MathText text={activeDerivation.title} /></span>
                 <span className="text-[10px] font-mono text-amber-300">{activeDerivation.ekRef}</span>
               </div>
               <div className="rounded-lg bg-[#050c19] border border-white/10 px-2.5 py-1.5 font-serif text-[12px] text-cyan-200">
-                Target: {activeDerivation.targetFormula}
+                Target: <MathText text={activeDerivation.targetFormula} />
               </div>
 
               <div className="space-y-2">
@@ -351,8 +370,8 @@ export function Induct134AnalysisPanel({ params, result }: Induct134AnalysisPane
                     className="rounded-lg bg-[#08152b] border border-sky-500/20 p-2 space-y-1"
                   >
                     <div className="text-[10px] font-mono text-sky-300">{st.step}</div>
-                    <div className="font-serif text-[12px] text-white">{st.formula}</div>
-                    <p className="text-[10.5px] text-slate-300 leading-relaxed">{st.note}</p>
+                    <div className="font-serif text-[12px] text-white"><MathText text={st.formula} /></div>
+                    <p className="text-[10.5px] text-slate-300 leading-relaxed"><MathText text={st.note} /></p>
                   </div>
                 ))}
               </div>
@@ -397,8 +416,8 @@ export function Induct134AnalysisPanel({ params, result }: Induct134AnalysisPane
                 <thead>
                   <tr className="text-slate-400 border-b border-white/10">
                     <th className="py-1 text-left">Change</th>
-                    <th className="py-1 text-right">L_sol</th>
-                    <th className="py-1 text-right">U_L (same I)</th>
+                    <th className="py-1 text-right"><MathText text="L_sol" /></th>
+                    <th className="py-1 text-right"><MathText text="U_L (same I)" /></th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-white/10">
@@ -436,11 +455,11 @@ export function Induct134AnalysisPanel({ params, result }: Induct134AnalysisPane
               <div className="grid grid-cols-2 gap-2">
                 <div className="rounded-lg bg-[#060f20] border border-orange-400/25 p-2 space-y-0.5">
                   <div className="font-mono text-[9.5px] text-orange-300">Into Resistor (RL)</div>
-                  <div className="text-slate-300">Irreversible Joule heat E_th = ½LI₀²; decays monotonically (τ = L/R).</div>
+                  <div className="text-slate-300"><MathText text="Irreversible Joule heat E_th = ½ L I_0²; decays monotonically (τ = L/R)." /></div>
                 </div>
                 <div className="rounded-lg bg-[#060f20] border border-amber-400/25 p-2 space-y-0.5">
                   <div className="font-mono text-[9.5px] text-amber-300">Into Capacitor (LC)</div>
-                  <div className="text-slate-300">Reversible U_L ↔ U_C oscillation; peaks at ½CV_max² = ½LI₀².</div>
+                  <div className="text-slate-300"><MathText text="Reversible U_L ↔ U_C oscillation; peaks at ½ C V_max² = ½ L I_0²." /></div>
                 </div>
               </div>
             </div>
@@ -479,7 +498,7 @@ export function Induct134AnalysisPanel({ params, result }: Induct134AnalysisPane
                       </span>
                     )}
                   </div>
-                  <p className="text-[11px] text-slate-100 leading-relaxed">{q.prompt}</p>
+                  <p className="text-[11px] text-slate-100 leading-relaxed"><MathText text={q.prompt} /></p>
                   <div className="space-y-1">
                     {q.choices.map((ch, idx) => {
                       const isPicked = selected === idx;
@@ -496,14 +515,14 @@ export function Induct134AnalysisPanel({ params, result }: Induct134AnalysisPane
                               : 'bg-[#060f20] border-white/10 text-slate-300 hover:border-sky-400/40'
                           }`}
                         >
-                          {ch}
+                          <MathText text={ch} />
                         </button>
                       );
                     })}
                   </div>
                   {hasAnswered && (
                     <p className="text-[10.5px] text-sky-200/90 leading-relaxed bg-sky-950/50 border border-sky-500/20 rounded-lg p-2">
-                      {q.explanation}
+                      <MathText text={q.explanation} />
                     </p>
                   )}
                 </div>

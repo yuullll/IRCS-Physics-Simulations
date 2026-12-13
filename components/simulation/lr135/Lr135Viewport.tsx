@@ -4,11 +4,14 @@ import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import type { Lr135Params, Lr135State } from '@/lib/physics/lr-13-5';
+import { MathText } from '@/components/simulation/unit13/MathText';
+import { createOrbit2DSync, type Orbit2DSyncController } from '@/components/simulation/unit13/useOrbit2DSync';
 
 export interface Lr135ViewportProps {
   params: Lr135Params;
   result: Lr135State;
   viewMode: '3d' | '2d';
+  onViewModeChange?: (mode: '3d' | '2d') => void;
   resetSimNonce: number;
 }
 
@@ -155,6 +158,7 @@ export function Lr135Viewport({
   params,
   result,
   viewMode,
+  onViewModeChange,
   resetSimNonce,
 }: Lr135ViewportProps) {
   const mountRef = useRef<HTMLDivElement | null>(null);
@@ -162,7 +166,18 @@ export function Lr135Viewport({
   const cameraRef = useRef<THREE.PerspectiveCamera | null>(null);
   const rendererRef = useRef<THREE.WebGLRenderer | null>(null);
   const controlsRef = useRef<OrbitControls | null>(null);
+  const orbitSyncRef = useRef<Orbit2DSyncController | null>(null);
+  const viewModeRef = useRef<'3d' | '2d'>(viewMode);
+  const onViewModeChangeRef = useRef(onViewModeChange);
   const contentGroupRef = useRef<THREE.Group | null>(null);
+
+  useEffect(() => {
+    viewModeRef.current = viewMode;
+  }, [viewMode]);
+
+  useEffect(() => {
+    onViewModeChangeRef.current = onViewModeChange;
+  }, [onViewModeChange]);
 
   const segBeadsRef = useRef<SegmentBead[]>([]);
   const isPlayingRef = useRef<boolean>(params.isPlaying);
@@ -199,6 +214,12 @@ export function Lr135Viewport({
     controls.minDistance = 4.0;
     controls.maxDistance = 30;
     controlsRef.current = controls;
+    orbitSyncRef.current = createOrbit2DSync(
+      camera,
+      controls,
+      () => viewModeRef.current,
+      () => onViewModeChangeRef.current?.('3d')
+    );
 
     scene.add(new THREE.AmbientLight(0xcbe4ff, 0.78));
     const keyLight = new THREE.DirectionalLight(0xffffff, 1.0);
@@ -258,6 +279,8 @@ export function Lr135Viewport({
       cancelAnimationFrame(rafId);
       resizeObserver.disconnect();
       if (contentGroupRef.current) disposeGroup(contentGroupRef.current);
+      orbitSyncRef.current?.dispose();
+      orbitSyncRef.current = null;
       controls.dispose();
       renderer.dispose();
       if (renderer.domElement.parentNode === container) {
@@ -270,17 +293,30 @@ export function Lr135Viewport({
   useEffect(() => {
     const camera = cameraRef.current;
     const controls = controlsRef.current;
+    const sync = orbitSyncRef.current;
     if (!camera || !controls) return;
+    if (sync?.consumeSkipReset(viewMode)) return;
 
-    controls.target.set(0, 0, 0);
-    if (viewMode === '2d') {
-      camera.position.set(0, 0, 12.6);
-      camera.up.set(0, 1, 0);
+    const applyPose = () => {
+      controls.target.set(0, 0, 0);
+      if (viewMode === '2d') {
+        camera.position.set(0, 0, 12.6);
+        camera.up.set(0, 1, 0);
+      } else {
+        camera.position.set(2.0, 3.2, 11.4);
+        camera.up.set(0, 1, 0);
+      }
+      controls.update();
+      if (viewMode === '2d') {
+        sync?.mark2DPose();
+      }
+    };
+
+    if (sync) {
+      sync.runProgrammatic(applyPose);
     } else {
-      camera.position.set(2.0, 3.2, 11.4);
-      camera.up.set(0, 1, 0);
+      applyPose();
     }
-    controls.update();
   }, [viewMode, params.mode, resetSimNonce]);
 
   // Rebuild 3D circuit geometry
@@ -545,36 +581,36 @@ export function Lr135Viewport({
       <div ref={mountRef} className="w-full h-full" />
 
       {/* Top-Left Legend Overlay */}
-      <div className="pointer-events-none absolute top-3 left-3 flex flex-wrap items-center gap-2 rounded-xl bg-[#071122]/85 border border-sky-500/25 px-3 py-1.5 text-[11px] text-slate-200 backdrop-blur-md">
+      <div className="pointer-events-none absolute top-3 left-3 flex flex-wrap items-center gap-3 rounded-xl bg-[#071122]/85 border border-sky-500/25 px-3.5 py-2 text-[11px] text-slate-200 backdrop-blur-md shadow-lg">
         <span className="inline-flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-full bg-orange-400" />
-          Resistor R / V_R
+          <span className="w-2.5 h-2.5 rounded-full bg-orange-400 shrink-0" />
+          <MathText text="Resistor R / V_R" />
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
-          Inductor L / V_L
+          <span className="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0" />
+          <MathText text="Inductor L / V_L" />
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-full bg-sky-400" />
-          B⃗ Field / U_L
+          <span className="w-2.5 h-2.5 rounded-full bg-sky-400 shrink-0" />
+          <MathText text="\vec{B} Field / U_L" />
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
+          <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0" />
           Current I (+Fwd)
         </span>
         {params.mode === 'compound_lr' && (
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-rose-400" />
-            Reversed I₂
+            <span className="w-2.5 h-2.5 rounded-full bg-rose-400 shrink-0" />
+            <MathText text="Reversed I_2" />
           </span>
         )}
       </div>
 
       {/* Bottom-Left Camera Hint */}
-      <div className="pointer-events-none absolute bottom-3 left-3 rounded-lg bg-[#071122]/80 border border-white/10 px-2.5 py-1 text-[10px] font-mono text-slate-400">
+      <div className="pointer-events-none absolute bottom-3 left-3 rounded-lg bg-[#071122]/80 border border-white/10 px-2.5 py-1 text-[10px] text-slate-400 backdrop-blur-sm">
         {viewMode === '3d'
-          ? '3D Orbit: Drag to rotate · Scroll to zoom · Right-drag to pan'
-          : '2D Circuit View · Scroll to zoom · Right-drag to pan'}
+          ? '3D Orbit · Drag to rotate · Scroll to zoom · Right-drag to pan'
+          : '2D View · Drag to orbit into 3D · Scroll to zoom'}
       </div>
     </div>
   );

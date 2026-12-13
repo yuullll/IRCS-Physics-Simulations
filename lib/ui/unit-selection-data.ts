@@ -602,42 +602,42 @@ export const ALL_SUBTOPIC_DISPLAY: Record<string, Unit1SubtopicDisplay> = {
     code: '13.1',
     title: 'Magnetic Flux',
     description:
-      'Tilt arbitrary shapes through uniform magnetic fields, integrate nonuniform spatial fields across differential area strips, audit outward normals on closed surfaces, and compare paired flux scenarios.',
+      'Tilt loops in uniform fields, integrate nonuniform flux, and check closed surfaces.',
     diagramLabel: 'Tilted rectangular loop pierced by uniform magnetic field arrows with perpendicular normal area vector, angle arc, and projected cross-sectional shadow',
   },
   'sub-13-2': {
     code: '13.2',
     title: 'Electromagnetic Induction',
     description:
-      'Induce emfs with changing magnetic fields, sliding rails, and rotating coils, apply Lenz’s law with the right-hand rule, probe non-conservative circular electric fields, and explore transverse electromagnetic waves.',
+      'Induce emfs via changing fields, sliding rails, rotating coils, and EM waves.',
     diagramLabel: 'Multi-turn copper coil pierced by a changing magnetic field with opposing Lenz field arrow beside a sliding conducting rod on parallel rails',
   },
   'sub-13-3': {
     code: '13.3',
     title: 'Induced Currents and Magnetic Forces',
     description:
-      'Inspect segment-only magnetic braking forces during field entry and exit, solve coasting and falling-loop differential equations to terminal velocity, and analyze rotational magnetic braking torques.',
+      'Explore magnetic braking forces, terminal-velocity falling loops, and spin drag.',
     diagramLabel: 'Rectangular conducting loop entering a magnetic field zone with leftward braking force on the leading edge and canceling vertical forces on in-field segments',
   },
   'sub-13-4': {
     code: '13.4',
     title: 'Inductance',
     description:
-      'Design solenoids with variable turns, dimensions, and magnetic cores, trace self-induced back-emf polarity across changing currents, and conserve magnetic field energy transferred into resistors or capacitors.',
+      'Design solenoids with magnetic cores, probe back-emf, and track energy transfer.',
     diagramLabel: 'Copper solenoid inductor with magnetic core and axial field lines beside energy towers showing magnetic energy transferring to a resistor or capacitor',
   },
   'sub-13-5': {
     code: '13.5',
     title: 'Resistors & Inductors (LR Circuits)',
     description:
-      'Analyze series and compound LR circuits via Kirchhoff’s loop rule, time constant τ = L/R_eq with 63% rise and 37% decay milestones, initial tangent intersections, and inductor energy dissipation.',
+      'Analyze LR growth and decay, time constant τ, tangent proofs, and heat dissipation.',
     diagramLabel: 'Series LR circuit loop with battery, resistor, and coiled inductor beside an exponential current rise curve showing its initial tangent hitting the steady-state asymptote at one time constant',
   },
   'sub-13-6': {
     code: '13.6',
     title: 'Capacitors & Inductors (LC Circuits)',
     description:
-      'Explore LC harmonic oscillation via d²q/dt² = −(1/LC)q, ω = 1/√(LC), electric-magnetic energy conservation, series and parallel capacitor banks, and T² versus C inductance experiments.',
+      'Visualize LC harmonic oscillation, capacitor banks, energy exchange, and coil labs.',
     diagramLabel: 'LC oscillating loop with parallel-plate capacitor electric field and copper solenoid magnetic field beside quadrature charge and current waves',
   },
 };

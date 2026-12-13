@@ -3,6 +3,7 @@
 import React from 'react';
 import { Unit1PhysicsDiagram } from '@/components/catalog/unit1/Unit1PhysicsDiagrams';
 import { getUnitThemePalette, type UnitThemeVariant } from '@/lib/ui/unit-selection-data';
+import { SvgMathText } from '@/components/simulation/unit13/MathText';
 
 interface UnitPhysicsDiagramProps {
   subtopicId: string;
@@ -2642,7 +2643,7 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
               <path d="M 67 44 A 14 14 0 0 0 64 35" fill="none" stroke="#fde047" strokeWidth="1.2" />
             </g>
             <g style={layerStyle(6.4, 4.6)}>
-              {/* Perpendicular area normal vector A⃗ */}
+              {/* Perpendicular area normal vector A */}
               <line x1="53" y1="44" x2="82" y2="27" stroke="#fbbf24" strokeWidth="1.85" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
               {/* Reference horizontal B arrow from center */}
               <line x1="53" y1="44" x2="84" y2="44" stroke={primary} strokeWidth="1.6" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
@@ -2650,8 +2651,8 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
               <text x="84" y="24" fill="#fcd34d" fontSize="7" fontFamily="serif" fontStyle="italic">A</text>
               <text x="72" y="38" fill="#fde047" fontSize="6.6" fontFamily="serif" fontStyle="italic">θ</text>
               <text x="20" y="19" fill="#7dd3fc" fontSize="6.8" fontFamily="serif" fontStyle="italic">B</text>
-              <text x="104" y="74" textAnchor="middle" fill="#67e8f9" fontSize="6.4" fontFamily="serif">A_⊥</text>
-              <text x="56" y="81" textAnchor="middle" fill={highlight} fontSize="6.4" fontFamily="serif">Φ_B = ∫ B·dA</text>
+              <SvgMathText x="104" y="74" textAnchor="middle" fill="#67e8f9" fontSize="6.4" fontFamily="serif" subOffset={1.6} text="A_⊥" />
+              <SvgMathText x="56" y="81" textAnchor="middle" fill={highlight} fontSize="6.4" fontFamily="serif" subOffset={1.6} text="Φ_B = ∫ B·dA" />
             </g>
           </>
         )}
@@ -2686,8 +2687,8 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
               {/* Velocity arrow v (emerald) & braking force arrow F_B (rose) on sliding rod */}
               <line x1="101" y1="36" x2="117" y2="36" stroke="#34d399" strokeWidth="1.6" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
               <line x1="97" y1="52" x2="83" y2="52" stroke="#fb7185" strokeWidth="1.5" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
-              <text x="34" y="19" textAnchor="middle" fill="#fcd34d" fontSize="6.4" fontFamily="serif">B_ind (Lenz)</text>
-              <text x="34" y="75" textAnchor="middle" fill={highlight} fontSize="6.4" fontFamily="serif">ℰ = −N dΦ/dt</text>
+              <SvgMathText x="34" y="19" textAnchor="middle" fill="#fcd34d" fontSize="6.4" fontFamily="serif" subOffset={1.5} text="B_ind (Lenz)" />
+              <SvgMathText x="34" y="75" textAnchor="middle" fill={highlight} fontSize="6.4" fontFamily="serif" subOffset={1.5} text="ℰ = −N dΦ_B/dt" />
               <text x="112" y="32" textAnchor="middle" fill="#6ee7b7" fontSize="6.6" fontFamily="serif" fontStyle="italic">v</text>
               <text x="87" y="75" textAnchor="middle" fill="#7dd3fc" fontSize="6.4" fontFamily="serif">ℰ = Bℓv</text>
             </g>
@@ -2728,9 +2729,9 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
               {/* Rightward velocity arrow v on trailing half */}
               <line x1="12" y1="43" x2="27" y2="43" stroke="#34d399" strokeWidth="1.5" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
               <text x="16" y="38" fill="#6ee7b7" fontSize="6.6" fontFamily="serif" fontStyle="italic">v</text>
-              <text x="48" y="24" textAnchor="middle" fill="#fda4af" fontSize="6.6" fontFamily="serif" fontStyle="italic">F_B</text>
-              <text x="109" y="24" textAnchor="middle" fill="#6ee7b7" fontSize="6.4" fontFamily="serif" fontStyle="italic">v_T</text>
-              <text x="58" y="80" textAnchor="middle" fill={highlight} fontSize="6.3" fontFamily="serif">F_B = B²w²v / R</text>
+              <SvgMathText x="48" y="24" textAnchor="middle" fill="#fda4af" fontSize="6.6" fontFamily="serif" subOffset={1.5} text="F_B" />
+              <SvgMathText x="109" y="24" textAnchor="middle" fill="#6ee7b7" fontSize="6.4" fontFamily="serif" subOffset={1.5} text="v_T" />
+              <SvgMathText x="58" y="80" textAnchor="middle" fill={highlight} fontSize="6.3" fontFamily="serif" subOffset={1.5} text="F_B = B²w²v / R" />
             </g>
           </>
         )}
@@ -2759,10 +2760,10 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
             <g style={layerStyle(6.4, 4.6)}>
               {/* Opposing self-induced emf arrow above solenoid */}
               <line x1="60" y1="21" x2="32" y2="21" stroke="#fbbf24" strokeWidth="1.6" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
-              <text x="46" y="16" textAnchor="middle" fill="#fcd34d" fontSize="6.4" fontFamily="serif">ℰ_i = −L dI/dt</text>
+              <SvgMathText x="46" y="16" textAnchor="middle" fill="#fcd34d" fontSize="6.4" fontFamily="serif" subOffset={1.5} text="ℰ_i = −L dI/dt" />
               <text x="46" y="75" textAnchor="middle" fill={highlight} fontSize="6.3" fontFamily="serif">L = μ N²A / ℓ</text>
-              <text x="96" y="74" textAnchor="middle" fill="#7dd3fc" fontSize="6.2" fontFamily="serif">U_L</text>
-              <text x="111" y="74" textAnchor="middle" fill="#fcd34d" fontSize="6.2" fontFamily="serif">U_C</text>
+              <SvgMathText x="96" y="74" textAnchor="middle" fill="#7dd3fc" fontSize="6.2" fontFamily="serif" subOffset={1.5} text="U_L" />
+              <SvgMathText x="111" y="74" textAnchor="middle" fill="#fcd34d" fontSize="6.2" fontFamily="serif" subOffset={1.5} text="U_C" />
             </g>
           </>
         )}

@@ -4,10 +4,10 @@
  *
  * Pure deterministic physics engine (zero React / Three.js dependencies):
  *  - LO 13.1.A: Describe magnetic flux through an arbitrary area or geometric shape
- *  - EK 13.1.A.1: Constant field flux Φ_B = B⃗ · A⃗ = B A cos θ
- *  - EK 13.1.A.1.i: Area vector A⃗ perpendicular to surface plane and outward from a closed surface
- *  - EK 13.1.A.1.ii: Sign of flux determined by dot product B⃗ · A⃗ (+, 0, −)
- *  - EK 13.1.A.2: Surface integral Φ_B = ∫ B⃗ · dA⃗ for nonuniform fields & arbitrary curved/planar surfaces
+ *  - EK 13.1.A.1: Constant field flux Φ_B = B · A = B A cos θ
+ *  - EK 13.1.A.1.i: Area vector A perpendicular to surface plane and outward from a closed surface
+ *  - EK 13.1.A.1.ii: Sign of flux determined by dot product B · A (+, 0, −)
+ *  - EK 13.1.A.2: Surface integral Φ_B = ∫ B · dA for nonuniform fields & arbitrary curved/planar surfaces
  *  - Suggested AP Skills: 1.A, 2.A, 2.C, 3.B
  */
 
@@ -42,13 +42,13 @@ export interface Flux131Params {
   // Mode 1: Uniform Field & Tilted Arbitrary Shapes (13.1.A.1)
   planarShape: PlanarShapeId;
   uniformFieldMT: number; // 0 to 120 mT (along +x)
-  tiltAngleDeg: number; // 0 to 180 deg (angle between B⃗ and normal A⃗)
-  flipNormal: boolean; // flips A⃗ → -A⃗ to test EK 13.1.A.1.ii sign convention
+  tiltAngleDeg: number; // 0 to 180 deg (angle between \\vec{B} and normal \\vec{A})
+  flipNormal: boolean; // flips \\vec{A} → -\\vec{A} to test EK 13.1.A.1.ii sign convention
   autoRotateLoop: boolean; // rotates θ(t) smoothly in viewport
   shapeWidthCm: number; // 4 to 20 cm (or diameter for circle/semicircle)
   shapeHeightCm: number; // 4 to 20 cm
 
-  // Mode 2: Nonuniform Surface Integral ∫ B⃗ · dA⃗ (13.1.A.2)
+  // Mode 2: Nonuniform Surface Integral ∫ B · dA (13.1.A.2)
   nonuniformPreset: NonuniformPresetId;
   wireCurrentA: number; // -30 to +30 A
   loopDistanceCm: number; // d: 2 to 12 cm from wire (or origin offset)
@@ -133,8 +133,8 @@ export interface UniformTiltResult {
   areaCm2: number;
   areaM2: number;
   effectiveAreaCm2: number; // A * |cos θ|
-  normalAngleDeg: number; // effective θ between B⃗ and A⃗ (0..180)
-  planeAngleDeg: number; // angle between B⃗ and surface plane (90 - θ_acute)
+  normalAngleDeg: number; // effective θ between \\vec{B} and \\vec{A} (0..180)
+  planeAngleDeg: number; // angle between \\vec{B} and surface plane (90 - θ_acute)
   cosTheta: number;
   fluxMicroWb: number; // Φ_B in μWb (10^-6 Wb)
   fluxMaxMicroWb: number; // B * A in μWb
@@ -243,7 +243,7 @@ export function computeUniformTilt(params: Flux131Params): UniformTiltResult {
   const cosTheta = cleanZero(Math.cos(rad));
   const sinTheta = cleanZero(Math.sin(rad));
 
-  // B⃗ along +x, area normal in xy-plane: Â = (cos θ, sin θ, 0)
+  // B along +x, area normal in xy-plane: Â = (cos θ, sin θ, 0)
   const normalVec: Vec3 = { x: cosTheta, y: sinTheta, z: 0 };
   const bTesla = params.uniformFieldMT * 1e-3;
   const fluxMaxMicroWb = cleanZero(bTesla * areaM2 * 1e6);
@@ -405,7 +405,7 @@ function classifyFaceRole(fluxMicroWb: number): 'exiting' | 'entering' | 'grazin
 }
 
 export function computeClosedSurface(params: Flux131Params): ClosedSurfaceResult {
-  const bTesla = params.closedFieldMT * 1e-3; // B⃗ = (+B, 0, 0)
+  const bTesla = params.closedFieldMT * 1e-3; // \\vec{B} = (+B, 0, 0)
   const Lcm = Math.max(4, params.closedScaleCm);
   const faces: ClosedFaceFlux[] = [];
 
@@ -418,7 +418,7 @@ export function computeClosedSurface(params: Flux131Params): ClosedSurfaceResult
     // Let α = prismAngleDeg be the wedge angle at the bottom-right corner (between bottom base and hypotenuse)!
     // Then H = L, base width W = H / tan α, slant length S = H / sin α.
     // Outward normal of slanted face = (+sin α, +cos α, 0).
-    // Check dot product with B⃗ = (B, 0, 0): B · A_slant = B (S · D) sin α = B (H / sin α) D sin α = +B H D!
+    // Check dot product with B = (B, 0, 0): B · A_slant = B (S · D) sin α = B (H / sin α) D sin α = +B H D!
     // Back face: B · A_back = B (H · D) (-1) = -B H D! Exact cancellation!
     const alphaRad = (params.prismAngleDeg * Math.PI) / 180;
     const sinA = Math.sin(alphaRad);
@@ -522,7 +522,7 @@ export function computeClosedSurface(params: Flux131Params): ClosedSurfaceResult
       },
       {
         id: 'curved-dome',
-        label: 'Curved Hemispherical Dome (∫ B⃗·dA⃗)',
+        label: 'Curved Hemispherical Dome (∫ \\vec{B}·d\\vec{A})',
         areaCm2: cleanZero(domeAreaCm2),
         normal: { x: 1, y: 0, z: 0 }, // effective outward axis
         angleToBDeg: 0,
@@ -544,8 +544,8 @@ export function computeClosedSurface(params: Flux131Params): ClosedSurfaceResult
     params.closedShape === 'triangular_prism'
       ? 'Slanted face has larger area S·D = (H·D)/sin α, but cos(90°−α) = sin α cancels exactly → Φ_slant = +BHD = −Φ_back!'
       : params.closedShape === 'hemisphere_cap'
-      ? 'Although the hemisphere surface area is 2πR², integrating B⃗·dA⃗ over the curved dome gives +B(πR²) = exact projected disk flux!'
-      : 'Rotating the cube tilts individual faces, yet opposite outward normals always pair so ∮ B⃗·dA⃗ = Φ_out + Φ_in ≡ 0!';
+      ? 'Although the hemisphere surface area is 2πR², integrating \\vec{B}·d\\vec{A} over the curved dome gives +B(πR²) = exact projected disk flux!'
+      : 'Rotating the cube tilts individual faces, yet opposite outward normals always pair so ∮ \\vec{B}·d\\vec{A} = Φ_out + Φ_in ≡ 0!';
 
   return {
     shape: params.closedShape,
@@ -618,11 +618,11 @@ export function computeFlux131State(params: Flux131Params): Flux131State {
     activeEkBadge = uniform.signStatus === 'negative' ? '13.1.A.1.ii' : '13.1.A.1';
     activeInsight =
       uniform.signStatus === 'zero'
-        ? `Normal vector A⃗ is perpendicular to B⃗ (θ = 90°, plane parallel to field) → zero field lines pierce the surface, so Φ_B = B·A = 0.`
+        ? `Normal vector \\vec{A} is perpendicular to \\vec{B} (θ = 90°, plane parallel to field) → zero field lines pierce the surface, so Φ_B = B·A = 0.`
         : `Normal angle θ = ${uniform.normalAngleDeg.toFixed(0)}° (plane angle ${uniform.planeAngleDeg.toFixed(0)}°) gives projected area A_⊥ = ${uniform.effectiveAreaCm2.toFixed(1)} cm² and ${uniform.signStatus} flux Φ_B = ${uniform.fluxMicroWb.toFixed(2)} μWb.`;
   } else if (params.mode === 'nonuniform_integral') {
     activeEkBadge = '13.1.A.2';
-    activeInsight = `${params.riemannStrips}-strip Riemann sum gives ${nonuniform.riemannFluxMicroWb.toFixed(3)} μWb vs. exact ∫ B⃗·dA⃗ = ${nonuniform.exactFluxMicroWb.toFixed(3)} μWb (error ${nonuniform.errorPct.toFixed(2)}%).`;
+    activeInsight = `${params.riemannStrips}-strip Riemann sum gives ${nonuniform.riemannFluxMicroWb.toFixed(3)} μWb vs. exact ∫ \\vec{B}·d\\vec{A} = ${nonuniform.exactFluxMicroWb.toFixed(3)} μWb (error ${nonuniform.errorPct.toFixed(2)}%).`;
   } else if (params.mode === 'closed_surface') {
     activeEkBadge = '13.1.A.1.i · Closed';
     activeInsight = `${closed.lawNote} Exiting (+${closed.fluxExitingMicroWb.toFixed(2)} μWb) + Entering (${closed.fluxEnteringMicroWb.toFixed(2)} μWb) = ${closed.netFluxMicroWb.toFixed(2)} μWb.`;
@@ -668,19 +668,19 @@ export const DERIVATIONS_131: DerivationItem131[] = [
     targetFormula: 'Φ_B = B A cos θ = B A sin φ_plane',
     steps: [
       {
-        step: '1. Define area vector A⃗',
-        formula: 'A⃗ = A n̂  (n̂ ⊥ plane of loop)',
+        step: '1. Define area vector \\vec{A}',
+        formula: '\\vec{A} = A n̂  (n̂ ⊥ plane of loop)',
         note: 'The area vector is ALWAYS perpendicular to the surface plane — never parallel to it (13.1.A.1.i).',
       },
       {
         step: '2. Take vector dot product',
-        formula: 'Φ_B = B⃗ · A⃗ = |B⃗| |A⃗| cos θ',
-        note: 'θ is the angle between B⃗ and the normal n̂. If a problem gives angle φ to the surface plane, θ = 90° − φ so cos θ = sin φ.',
+        formula: 'Φ_B = \\vec{B} · \\vec{A} = |\\vec{B}| |\\vec{A}| cos θ',
+        note: 'θ is the angle between \\vec{B} and the normal n̂. If a problem gives angle φ to the surface plane, θ = 90° − φ so cos θ = sin φ.',
       },
       {
         step: '3. Determine flux sign',
         formula: '0° ≤ θ < 90° ⇒ +Φ_B · θ = 90° ⇒ 0 · 90° < θ ≤ 180° ⇒ −Φ_B',
-        note: 'Sign comes strictly from the cosine of the angle between B⃗ and n̂ (13.1.A.1.ii).',
+        note: 'Sign comes strictly from the cosine of the angle between \\vec{B} and n̂ (13.1.A.1.ii).',
       },
       {
         step: '4. Geometric projection view',
@@ -698,7 +698,7 @@ export const DERIVATIONS_131: DerivationItem131[] = [
       {
         step: '1. Write spatial field B(x)',
         formula: 'B(x) = μ₀ I / (2π x)',
-        note: 'Since B varies with distance x from the wire, constant-field Φ = BA cannot be used; integrate ∫ B⃗·dA⃗.',
+        note: 'Since B varies with distance x from the wire, constant-field Φ = BA cannot be used; integrate ∫ \\vec{B}·d\\vec{A}.',
       },
       {
         step: '2. Choose parallel strip dA',
@@ -749,7 +749,7 @@ export const DERIVATIONS_131: DerivationItem131[] = [
     id: 'wedge_closed_flux',
     title: 'Closed Wedge / Curved Cap Projection Theorem',
     ekRef: 'EK 13.1.A.1.i–ii',
-    targetFormula: 'Φ_slant = +B H D · ∮ B⃗ · dA⃗ = 0',
+    targetFormula: 'Φ_slant = +B H D · ∮ \\vec{B} · d\\vec{A} = 0',
     steps: [
       {
         step: '1. Assign outward normals',
@@ -795,14 +795,14 @@ export const SKILL_3B_QUESTIONS_131: Skill3BQuestion131[] = [
     prompt:
       'A uniform magnetic field B makes an angle of 30° with the PLANE of a flat circular loop of area A. What is the magnitude of the magnetic flux through the loop?',
     choices: [
-      '½ B A  (since θ between B⃗ and normal A⃗ is 60°, and cos 60° = sin 30° = ½)',
+      '½ B A  (since θ between \\vec{B} and normal \\vec{A} is 60°, and cos 60° = sin 30° = ½)',
       '(√3 / 2) B A  (using cos 30° directly)',
       'B A  (because field lines pass through the entire circle)',
       '0  (because the field is not perpendicular to the loop)',
     ],
     correctIndex: 0,
     explanation:
-      'In Φ_B = B⃗·A⃗ = BA cos θ, θ is the angle between B⃗ and the area vector A⃗ (perpendicular to the plane). A 30° angle with the plane corresponds to θ = 90° − 30° = 60° with the normal, giving BA cos 60° = ½ BA.',
+      'In Φ_B = \\vec{B}·\\vec{A} = BA cos θ, θ is the angle between \\vec{B} and the area vector \\vec{A} (perpendicular to the plane). A 30° angle with the plane corresponds to θ = 90° − 30° = 60° with the normal, giving BA cos 60° = ½ BA.',
   },
   {
     id: 'q-hemisphere-cap',
@@ -817,7 +817,7 @@ export const SKILL_3B_QUESTIONS_131: Skill3BQuestion131[] = [
     ],
     correctIndex: 0,
     explanation:
-      'Closing the dome with its flat base forms a closed surface with net flux ∮ B⃗·dA⃗ = 0. Since Φ_base = −B(πR²), the integral over the curved hemisphere MUST be Φ_dome = +B(πR²).',
+      'Closing the dome with its flat base forms a closed surface with net flux ∮ \\vec{B}·d\\vec{A} = 0. Since Φ_base = −B(πR²), the integral over the curved hemisphere MUST be Φ_dome = +B(πR²).',
   },
   {
     id: 'q-wire-shift',
@@ -840,14 +840,14 @@ export const SKILL_3B_QUESTIONS_131: Skill3BQuestion131[] = [
     prompt:
       'A closed cube rests in a uniform magnetic field directed along +x̂. Which statement about the magnetic flux through its faces is physically accurate?',
     choices: [
-      'Flux is negative on the face where B⃗ enters (opposite outward n̂), positive where B⃗ exits, and their sum is 0.',
+      'Flux is negative on the face where \\vec{B} enters (opposite outward n̂), positive where \\vec{B} exits, and their sum is 0.',
       'Flux is positive on every face pierced by field lines because flux is an unsigned count of lines.',
-      'Flux is zero on every individual face because ∮ B⃗·dA⃗ = 0.',
+      'Flux is zero on every individual face because ∮ \\vec{B}·d\\vec{A} = 0.',
       'Flux sign depends on whether the cube is made of copper or plastic.',
     ],
     correctIndex: 0,
     explanation:
-      'By EK 13.1.A.1.i–ii, area vectors on a closed surface point outward, and the sign of flux comes from B⃗·A⃗. Entering field lines yield negative flux, exiting lines yield positive flux, and together they sum to zero.',
+      'By EK 13.1.A.1.i–ii, area vectors on a closed surface point outward, and the sign of flux comes from \\vec{B}·\\vec{A}. Entering field lines yield negative flux, exiting lines yield positive flux, and together they sum to zero.',
   },
   {
     id: 'q-double-radius-tilt',

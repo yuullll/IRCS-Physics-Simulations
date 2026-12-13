@@ -22,13 +22,16 @@ import {
 } from '@/lib/physics/force-13-3';
 import { Force133Viewport } from './force133/Force133Viewport';
 import { Force133AnalysisPanel } from './force133/Force133AnalysisPanel';
+import { MathText } from './unit13/MathText';
 
 export interface Force133WorkbenchProps {
   externalViewMode?: '3d' | '2d';
+  onViewModeChange?: (mode: '3d' | '2d') => void;
 }
 
 export function Force133Workbench({
   externalViewMode = '3d',
+  onViewModeChange,
 }: Force133WorkbenchProps) {
   const [params, setParams] = useState<Force133Params>(DEFAULT_FORCE133_PARAMS);
   const [showCedModal, setShowCedModal] = useState<boolean>(false);
@@ -147,10 +150,10 @@ export function Force133Workbench({
           {proofPills.map((pill) => (
             <div
               key={pill.label}
-              className="flex items-center gap-1.5 rounded-lg bg-[#050c19] border border-white/10 px-2.5 py-1 text-[10.5px]"
+              className="flex items-center gap-1.5 rounded-lg bg-[#050c19] border border-sky-500/20 px-2.5 py-1 text-[11px]"
             >
-              <span className="text-slate-400 font-mono">{pill.label}:</span>
-              <span className={`font-mono font-bold ${pill.tone}`}>{pill.value}</span>
+              <span className="text-slate-400"><MathText text={pill.label} />:</span>
+              <span className={`font-mono font-semibold tabular-nums ${pill.tone}`}>{pill.value}</span>
             </div>
           ))}
           <button
@@ -194,10 +197,10 @@ export function Force133Workbench({
             <div className="grid grid-cols-2 gap-1.5">
               {(
                 [
-                  { id: 'loop_transit', label: 'Loop Transit', sub: '13.3.A.1–2 Zones', icon: ArrowRight },
-                  { id: 'coasting_ode', label: 'Coasting ODE', sub: '13.3.A.4 Brake', icon: Gauge },
-                  { id: 'falling_terminal', label: 'Falling Loop', sub: '13.3.A.4 Term. v_T', icon: ArrowDown },
-                  { id: 'rotational_torque', label: 'Spin Torque', sub: '13.3.A.2 Couple τ', icon: RotateCw },
+                  { id: 'loop_transit', label: 'Loop Transit', sub: 'In-Field Segments', icon: ArrowRight },
+                  { id: 'coasting_ode', label: 'Coasting ODE', sub: 'Magnetic Braking', icon: Gauge },
+                  { id: 'falling_terminal', label: 'Falling Loop', sub: 'Terminal Speed v_T', icon: ArrowDown },
+                  { id: 'rotational_torque', label: 'Spin Torque', sub: 'Braking Couple τ', icon: RotateCw },
                 ] as { id: Force133Mode; label: string; sub: string; icon: React.ComponentType<{ className?: string }> }[]
               ).map((m) => {
                 const Icon = m.icon;
@@ -216,10 +219,10 @@ export function Force133Workbench({
                     }`}
                   >
                     <div className="flex items-center gap-1.5 text-[11px] font-semibold">
-                      <Icon className={`w-3.5 h-3.5 ${active ? 'text-sky-300' : 'text-slate-500'}`} />
+                      <Icon className={`w-3.5 h-3.5 shrink-0 ${active ? 'text-sky-300' : 'text-slate-500'}`} />
                       <span className="truncate">{m.label}</span>
                     </div>
-                    <div className="text-[9.5px] font-mono text-sky-400/80 mt-0.5">{m.sub}</div>
+                    <div className="text-[9.5px] text-sky-300/80 mt-0.5 truncate"><MathText text={m.sub} /></div>
                   </button>
                 );
               })}
@@ -338,7 +341,7 @@ export function Force133Workbench({
                     }}
                     className="rounded-lg bg-[#050c19] hover:bg-rose-500/15 border border-white/10 py-1 text-[10px] font-mono text-rose-200 transition"
                   >
-                    Fast (v₀ &gt; v_T)
+                    <MathText text="Fast (v_0 > v_T)" />
                   </button>
                 </div>
               </>
@@ -378,7 +381,7 @@ export function Force133Workbench({
                 </label>
                 <label className="block space-y-1">
                   <div className="flex justify-between">
-                    <span className="text-slate-300">Rotational Inertia I_rot</span>
+                    <span className="text-slate-300"><MathText text="Rotational Inertia I_rot" /></span>
                     <span className="font-mono text-cyan-300">{params.rotInertiaGm2.toFixed(1)} g·m²</span>
                   </div>
                   <input
@@ -476,7 +479,7 @@ export function Force133Workbench({
                     : 'bg-[#050c19] border-white/10 text-slate-500'
                 }`}
               >
-                Segment F⃗_B
+                <MathText text="Segment \vec{F}_B" />
               </button>
               <button
                 onClick={() => updateParam('showVelocityAndFbd', !params.showVelocityAndFbd)}
@@ -486,7 +489,7 @@ export function Force133Workbench({
                     : 'bg-[#050c19] border-white/10 text-slate-500'
                 }`}
               >
-                v⃗ &amp; FBD
+                <MathText text="\vec{v} & FBD" />
               </button>
             </div>
           </div>
@@ -498,6 +501,7 @@ export function Force133Workbench({
             params={params}
             result={result}
             viewMode={externalViewMode}
+            onViewModeChange={onViewModeChange}
             resetSimNonce={resetSimNonce}
           />
         </main>
@@ -512,7 +516,7 @@ export function Force133Workbench({
           <Compass className="w-3 h-3" />
           {result.activeEkBadge}
         </span>
-        <p className="text-slate-200 truncate">{result.activeInsight}</p>
+        <p className="text-slate-200 truncate"><MathText text={result.activeInsight} /></p>
       </footer>
 
       {/* CED 13.3 COURSE REQUIREMENTS MODAL */}
@@ -546,10 +550,10 @@ export function Force133Workbench({
 
               <div className="space-y-1.5">
                 <div className="font-mono text-[10px] text-cyan-300 uppercase">Essential Knowledge</div>
-                <ul className="list-disc pl-4 space-y-1 text-slate-300">
-                  <li><strong>13.3.A.1:</strong> When an induced current is created in a conductive loop, the already-present magnetic field exerts a magnetic force on the moving charge carriers: F⃗_B = ∫ I (dℓ⃗ × B⃗).</li>
+                <ul className="list-disc pl-4 space-y-1.5 text-slate-300">
+                  <li><strong>13.3.A.1:</strong> <MathText text="When an induced current is created in a conductive loop, the already-present magnetic field exerts a magnetic force on the moving charge carriers: \vec{F}_B = ∫ I (d\vec{ℓ} × \vec{B})." /></li>
                   <li><strong>13.3.A.2:</strong> Magnetic forces are ONLY exerted on the segments of the loop that are within the external magnetic field, and may cause translational or rotational acceleration.</li>
-                  <li><strong>13.3.A.3:</strong> The force on a conducting loop is proportional to the induced current, which depends on dΦ_B/dt, loop resistance R, and loop velocity v.</li>
+                  <li><strong>13.3.A.3:</strong> <MathText text="The force on a conducting loop is proportional to the induced current, which depends on dΦ_B/dt, loop resistance R, and loop velocity v." /></li>
                   <li><strong>13.3.A.4:</strong> Newton’s second law can be applied to a conducting loop moving in a magnetic field as it experiences an induced emf.</li>
                 </ul>
               </div>

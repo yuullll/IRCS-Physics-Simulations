@@ -23,13 +23,16 @@ import {
 } from '@/lib/physics/lr-13-5';
 import { Lr135Viewport } from './lr135/Lr135Viewport';
 import { Lr135AnalysisPanel } from './lr135/Lr135AnalysisPanel';
+import { MathText } from './unit13/MathText';
 
 export interface Lr135WorkbenchProps {
   externalViewMode?: '3d' | '2d';
+  onViewModeChange?: (mode: '3d' | '2d') => void;
 }
 
 export function Lr135Workbench({
   externalViewMode = '3d',
+  onViewModeChange,
 }: Lr135WorkbenchProps) {
   const [params, setParams] = useState<Lr135Params>(DEFAULT_LR135_PARAMS);
   const [showCedModal, setShowCedModal] = useState<boolean>(false);
@@ -112,7 +115,7 @@ export function Lr135Workbench({
     return [
       { label: 'τ_A / τ_B', value: `${du.tauAMs.toFixed(0)} / ${du.tauBMs.toFixed(0)} ms`, tone: 'text-cyan-300' },
       { label: 'I_max A/B', value: `${du.iMaxA.toFixed(1)} / ${du.iMaxB.toFixed(1)} A`, tone: 'text-sky-300' },
-      { label: 'dI/dt|_0 A/B', value: `${du.dIdt0A.toFixed(0)} / ${du.dIdt0B.toFixed(0)} A/s`, tone: 'text-amber-300' },
+      { label: '(dI/dt)_0 A/B', value: `${du.dIdt0A.toFixed(0)} / ${du.dIdt0B.toFixed(0)} A/s`, tone: 'text-amber-300' },
       { label: 'U_B / U_A', value: `${du.uMaxRatioBtoA.toFixed(2)}×`, tone: 'text-emerald-300' },
     ];
   }, [params.mode, result]);
@@ -142,10 +145,10 @@ export function Lr135Workbench({
           {proofPills.map((pill) => (
             <div
               key={pill.label}
-              className="flex items-center gap-1.5 rounded-lg bg-[#050c19] border border-white/10 px-2.5 py-1 text-[10.5px]"
+              className="flex items-center gap-1.5 rounded-lg bg-[#050c19] border border-sky-500/20 px-2.5 py-1 text-[11px]"
             >
-              <span className="text-slate-400 font-mono">{pill.label}:</span>
-              <span className={`font-mono font-bold ${pill.tone}`}>{pill.value}</span>
+              <span className="text-slate-400"><MathText text={pill.label} />:</span>
+              <span className={`font-mono font-semibold tabular-nums ${pill.tone}`}>{pill.value}</span>
             </div>
           ))}
           <button
@@ -189,10 +192,10 @@ export function Lr135Workbench({
             <div className="grid grid-cols-2 gap-1.5">
               {(
                 [
-                  { id: 'series_energize', label: 'LR Energize', sub: '63% @ τ · ODE', icon: Activity },
-                  { id: 'series_decay', label: 'LR Decay', sub: '37% @ τ · Heat', icon: Flame },
-                  { id: 'compound_lr', label: 'Compound LR', sub: 'R₁, R₂, R₃ + L', icon: GitBranch },
-                  { id: 'dual_lr_compare', label: 'Dual A vs B', sub: 'Skill 2.C Lab', icon: Scale },
+                  { id: 'series_energize', label: 'LR Energize', sub: '63% at τ · Rise', icon: Activity },
+                  { id: 'series_decay', label: 'LR Decay', sub: '37% at τ · Heat', icon: Flame },
+                  { id: 'compound_lr', label: 'Compound LR', sub: 'R_1, R_2, R_3 + L', icon: GitBranch },
+                  { id: 'dual_lr_compare', label: 'Dual A vs B', sub: 'Compare τ & I_max', icon: Scale },
                 ] as { id: Lr135Mode; label: string; sub: string; icon: React.ComponentType<{ className?: string }> }[]
               ).map((m) => {
                 const Icon = m.icon;
@@ -211,10 +214,10 @@ export function Lr135Workbench({
                     }`}
                   >
                     <div className="flex items-center gap-1.5 text-[11px] font-semibold">
-                      <Icon className={`w-3.5 h-3.5 ${active ? 'text-sky-300' : 'text-slate-500'}`} />
+                      <Icon className={`w-3.5 h-3.5 shrink-0 ${active ? 'text-sky-300' : 'text-slate-500'}`} />
                       <span className="truncate">{m.label}</span>
                     </div>
-                    <div className="text-[9.5px] font-mono text-sky-400/80 mt-0.5">{m.sub}</div>
+                    <div className="text-[9.5px] text-sky-300/80 mt-0.5 truncate"><MathText text={m.sub} /></div>
                   </button>
                 );
               })}
@@ -440,9 +443,9 @@ export function Lr135Workbench({
               <div className="rounded-xl bg-sky-950/30 border border-sky-500/25 p-2 space-y-1.5">
                 <div className="font-mono text-[9.5px] text-sky-300 uppercase">Circuit A (Left · Sky)</div>
                 <div className="flex justify-between">
-                  <span>ℰ_A: {params.dualEmfA_V}V</span>
-                  <span>L_A: {params.dualL_A_mH}mH</span>
-                  <span>R_A: {params.dualR_A_Ohm}Ω</span>
+                  <span><MathText text={`ℰ_A: ${params.dualEmfA_V} V`} /></span>
+                  <span><MathText text={`L_A: ${params.dualL_A_mH} mH`} /></span>
+                  <span><MathText text={`R_A: ${params.dualR_A_Ohm} Ω`} /></span>
                 </div>
                 <div className="grid grid-cols-3 gap-1">
                   <input type="range" min={4} max={24} step={2} value={params.dualEmfA_V} onChange={(e) => updateParam('dualEmfA_V', Number(e.target.value))} className="w-full accent-sky-400" />
@@ -454,9 +457,9 @@ export function Lr135Workbench({
               <div className="rounded-xl bg-amber-950/25 border border-amber-500/25 p-2 space-y-1.5">
                 <div className="font-mono text-[9.5px] text-amber-300 uppercase">Circuit B (Right · Gold)</div>
                 <div className="flex justify-between">
-                  <span>ℰ_B: {params.dualEmfB_V}V</span>
-                  <span>L_B: {params.dualL_B_mH}mH</span>
-                  <span>R_B: {params.dualR_B_Ohm}Ω</span>
+                  <span><MathText text={`ℰ_B: ${params.dualEmfB_V} V`} /></span>
+                  <span><MathText text={`L_B: ${params.dualL_B_mH} mH`} /></span>
+                  <span><MathText text={`R_B: ${params.dualR_B_Ohm} Ω`} /></span>
                 </div>
                 <div className="grid grid-cols-3 gap-1">
                   <input type="range" min={4} max={24} step={2} value={params.dualEmfB_V} onChange={(e) => updateParam('dualEmfB_V', Number(e.target.value))} className="w-full accent-amber-400" />
@@ -503,6 +506,7 @@ export function Lr135Workbench({
             params={params}
             result={result}
             viewMode={externalViewMode}
+            onViewModeChange={onViewModeChange}
             resetSimNonce={resetSimNonce}
           />
         </main>
@@ -521,7 +525,7 @@ export function Lr135Workbench({
           <Compass className="w-3 h-3" />
           {result.activeEkBadge}
         </span>
-        <p className="text-slate-200 truncate">{result.activeInsight}</p>
+        <p className="text-slate-200 truncate"><MathText text={result.activeInsight} /></p>
       </footer>
 
       {/* CED 13.5 COURSE REQUIREMENTS MODAL */}
@@ -555,11 +559,11 @@ export function Lr135Workbench({
 
               <div className="space-y-1.5">
                 <div className="font-mono text-[10px] text-cyan-300 uppercase">Essential Knowledge</div>
-                <ul className="list-disc pl-4 space-y-1 text-slate-300">
+                <ul className="list-disc pl-4 space-y-1.5 text-slate-300">
                   <li><strong>13.5.A.1:</strong> A resistor dissipates energy stored in an inductor as the current changes.</li>
-                  <li><strong>13.5.A.2:</strong> Kirchhoff’s loop rule on a series LR circuit yields the ODE: ℰ = I R + L (dI / dt).</li>
-                  <li><strong>13.5.A.3.i–iv:</strong> Time constant τ = L / R_eq is the time to reach steady state at the initial rate of change, reaching ~63% when rising from zero or ~37% when decaying from I₀.</li>
-                  <li><strong>13.5.A.4.i–iii:</strong> Immediately when a switch closes/opens, induced emf equals and opposes the applied potential difference; V_L(t), I(t), and U_L(t) are exponential with asymptotes; for t ≫ τ the inductor acts like a zero-resistance conducting wire.</li>
+                  <li><strong>13.5.A.2:</strong> <MathText text="Kirchhoff’s loop rule on a series LR circuit yields the ODE: ℰ = I R + L (dI / dt)." /></li>
+                  <li><strong>13.5.A.3.i–iv:</strong> <MathText text="Time constant τ = L / R_eq is the time to reach steady state at the initial rate of change, reaching ~63% when rising from zero or ~37% when decaying from I_0." /></li>
+                  <li><strong>13.5.A.4.i–iii:</strong> <MathText text="Immediately when a switch closes/opens, induced emf equals and opposes the applied potential difference; V_L(t), I(t), and U_L(t) are exponential with asymptotes; for t ≫ τ the inductor acts like a zero-resistance conducting wire." /></li>
                 </ul>
               </div>
 

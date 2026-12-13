@@ -4,11 +4,14 @@ import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import type { Induct132Params, Induct132State } from '@/lib/physics/induct-13-2';
+import { MathText } from '@/components/simulation/unit13/MathText';
+import { createOrbit2DSync, type Orbit2DSyncController } from '@/components/simulation/unit13/useOrbit2DSync';
 
 export interface Induct132ViewportProps {
   params: Induct132Params;
   result: Induct132State;
   viewMode: '3d' | '2d';
+  onViewModeChange?: (mode: '3d' | '2d') => void;
   resetSimNonce: number;
 }
 
@@ -97,6 +100,7 @@ export function Induct132Viewport({
   params,
   result,
   viewMode,
+  onViewModeChange,
   resetSimNonce,
 }: Induct132ViewportProps) {
   const mountRef = useRef<HTMLDivElement | null>(null);
@@ -104,7 +108,18 @@ export function Induct132Viewport({
   const cameraRef = useRef<THREE.PerspectiveCamera | null>(null);
   const rendererRef = useRef<THREE.WebGLRenderer | null>(null);
   const controlsRef = useRef<OrbitControls | null>(null);
+  const orbitSyncRef = useRef<Orbit2DSyncController | null>(null);
+  const viewModeRef = useRef<'3d' | '2d'>(viewMode);
+  const onViewModeChangeRef = useRef(onViewModeChange);
   const contentGroupRef = useRef<THREE.Group | null>(null);
+
+  useEffect(() => {
+    viewModeRef.current = viewMode;
+  }, [viewMode]);
+
+  useEffect(() => {
+    onViewModeChangeRef.current = onViewModeChange;
+  }, [onViewModeChange]);
 
   const orbitBeadsRef = useRef<OrbitBead[]>([]);
   const railBeadsRef = useRef<{ beads: RailBead[]; corners: THREE.Vector3[] } | null>(null);
@@ -167,6 +182,12 @@ export function Induct132Viewport({
     controls.minDistance = 4.0;
     controls.maxDistance = 30;
     controlsRef.current = controls;
+    orbitSyncRef.current = createOrbit2DSync(
+      camera,
+      controls,
+      () => viewModeRef.current,
+      () => onViewModeChangeRef.current?.('3d')
+    );
 
     scene.add(new THREE.AmbientLight(0xcbe4ff, 0.78));
     const keyLight = new THREE.DirectionalLight(0xffffff, 1.0);
@@ -281,6 +302,8 @@ export function Induct132Viewport({
       cancelAnimationFrame(rafId);
       resizeObserver.disconnect();
       if (contentGroupRef.current) disposeGroup(contentGroupRef.current);
+      orbitSyncRef.current?.dispose();
+      orbitSyncRef.current = null;
       controls.dispose();
       renderer.dispose();
       if (renderer.domElement.parentNode === container) {
@@ -293,25 +316,38 @@ export function Induct132Viewport({
   useEffect(() => {
     const camera = cameraRef.current;
     const controls = controlsRef.current;
+    const sync = orbitSyncRef.current;
     if (!camera || !controls) return;
+    if (sync?.consumeSkipReset(viewMode)) return;
 
-    controls.target.set(0, 0, 0);
-    if (viewMode === '2d') {
-      camera.position.set(0, 0, 12.8);
-      camera.up.set(0, 1, 0);
-    } else {
-      if (params.mode === 'changing_b_coil') {
-        camera.position.set(4.2, 3.2, 9.6);
-      } else if (params.mode === 'motional_rails') {
-        camera.position.set(2.4, 3.8, 10.6);
-      } else if (params.mode === 'induced_efield') {
-        camera.position.set(3.8, 3.6, 10.2);
+    const applyPose = () => {
+      controls.target.set(0, 0, 0);
+      if (viewMode === '2d') {
+        camera.position.set(0, 0, 12.8);
+        camera.up.set(0, 1, 0);
       } else {
-        camera.position.set(4.2, 3.4, 9.4);
+        if (params.mode === 'changing_b_coil') {
+          camera.position.set(4.2, 3.2, 9.6);
+        } else if (params.mode === 'motional_rails') {
+          camera.position.set(2.4, 3.8, 10.6);
+        } else if (params.mode === 'induced_efield') {
+          camera.position.set(3.8, 3.6, 10.2);
+        } else {
+          camera.position.set(4.2, 3.4, 9.4);
+        }
+        camera.up.set(0, 1, 0);
       }
-      camera.up.set(0, 1, 0);
+      controls.update();
+      if (viewMode === '2d') {
+        sync?.mark2DPose();
+      }
+    };
+
+    if (sync) {
+      sync.runProgrammatic(applyPose);
+    } else {
+      applyPose();
     }
-    controls.update();
   }, [viewMode, params.mode, resetSimNonce]);
 
   // Rebuild physics geometry when parameters or state change
@@ -539,7 +575,7 @@ export function Induct132Viewport({
         rod.position.set(rodX, 0, 0.04);
         group.add(rod);
 
-        // Velocity vector v⃗ (emerald) & opposing magnetic braking force F⃗_B (rose)
+        // Velocity vector v (emerald) & opposing magnetic braking force F_B (rose)
         if (Math.abs(params.barVelocityMs) > 0.1) {
           const vDir = params.barVelocityMs >= 0 ? 1 : -1;
           group.add(
@@ -584,11 +620,11 @@ export function Induct132Viewport({
           railBeadsRef.current = { beads, corners };
         }
       } else {
-        // Rotating AC Generator coil spinning around y-axis in uniform +x B⃗ field
+        // Rotating AC Generator coil spinning around y-axis in uniform +x B field
         const sideW = params.railLengthCm * 0.11;
         const half = sideW * 0.5;
 
-        // Uniform horizontal B⃗ field arrows (+x)
+        // Uniform horizontal B field arrows (+x)
         for (const yy of [-1.4, 0, 1.4]) {
           for (const zz of [-1.2, 1.2]) {
             group.add(
@@ -624,7 +660,7 @@ export function Induct132Viewport({
             )
           );
         }
-        // Translucent coil face + normal arrow A⃗
+        // Translucent coil face + normal arrow A
         const face = new THREE.Mesh(
           new THREE.PlaneGeometry(sideW, sideW),
           new THREE.MeshBasicMaterial({
@@ -652,7 +688,7 @@ export function Induct132Viewport({
     }
 
     // =========================================================================
-    // MODE 3: MAXWELL'S 3RD EQUATION — INDUCED CIRCULAR E⃗ FIELD
+    // MODE 3: MAXWELL'S 3RD EQUATION — INDUCED CIRCULAR E FIELD
     // =========================================================================
     else if (params.mode === 'induced_efield') {
       const ie = result.inducedE;
@@ -719,7 +755,7 @@ export function Induct132Viewport({
             )
           );
 
-          // Tangential E⃗ arrows scaled proportionally to E(r)/E_peak
+          // Tangential E arrows scaled proportionally to E(r)/E_peak
           const eRatio =
             rc <= params.solRegionRadiusCm
               ? rc / params.solRegionRadiusCm
@@ -829,32 +865,36 @@ export function Induct132Viewport({
       <div ref={mountRef} className="w-full h-full" />
 
       {/* Top-Left Legend Overlay */}
-      <div className="pointer-events-none absolute top-3 left-3 flex flex-wrap items-center gap-2 rounded-xl bg-[#071122]/85 border border-sky-500/25 px-3 py-1.5 text-[11px] text-slate-200 backdrop-blur-md">
+      <div className="pointer-events-none absolute top-3 left-3 flex flex-wrap items-center gap-3 rounded-xl bg-[#071122]/85 border border-sky-500/25 px-3.5 py-2 text-[11px] text-slate-200 backdrop-blur-md shadow-lg">
         <span className="inline-flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-full bg-sky-400" />
-          B⃗_ext Field
+          <span className="w-2.5 h-2.5 rounded-full bg-sky-400 shrink-0" />
+          <MathText text="\vec{B}_ext Field" />
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
-          {params.mode === 'induced_efield' || params.mode === 'em_wave_maxwell'
-            ? 'Induced E⃗'
-            : 'Lenz B⃗_ind / Coil'}
+          <span className="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0" />
+          <MathText
+            text={
+              params.mode === 'induced_efield' || params.mode === 'em_wave_maxwell'
+                ? 'Induced \\vec{E}'
+                : 'Lenz \\vec{B}_ind / Coil'
+            }
+          />
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
-          CCW (+I) / v⃗
+          <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0" />
+          <MathText text="CCW (+I) / \vec{v}" />
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-full bg-rose-400" />
-          CW (−I) / F⃗_brake
+          <span className="w-2.5 h-2.5 rounded-full bg-rose-400 shrink-0" />
+          <MathText text="CW (−I) / \vec{F}_brake" />
         </span>
       </div>
 
       {/* Bottom-Left Camera Hint */}
-      <div className="pointer-events-none absolute bottom-3 left-3 rounded-lg bg-[#071122]/80 border border-white/10 px-2.5 py-1 text-[10px] font-mono text-slate-400">
+      <div className="pointer-events-none absolute bottom-3 left-3 rounded-lg bg-[#071122]/80 border border-white/10 px-2.5 py-1 text-[10px] text-slate-400 backdrop-blur-sm">
         {viewMode === '3d'
-          ? '3D Orbit: Drag to rotate · Scroll to zoom · Right-drag to pan'
-          : '2D Face-On View · Scroll to zoom · Right-drag to pan'}
+          ? '3D Orbit · Drag to rotate · Scroll to zoom · Right-drag to pan'
+          : '2D View · Drag to orbit into 3D · Scroll to zoom'}
       </div>
     </div>
   );

@@ -50,7 +50,7 @@ test('EK 13.1.A.1 & 13.1.A.1.i–ii: Constant field Φ_B = B A cos θ works acro
   assert.ok(Math.abs(circ.fluxMicroWb - 2 * semi.fluxMicroWb) < 1e-6);
 });
 
-test('EK 13.1.A.2: Nonuniform ∫ B⃗·dA⃗ matches exact wire logarithm, linear triangle centroid, and quadratic integrals', () => {
+test('EK 13.1.A.2: Nonuniform ∫ B·dA matches exact wire logarithm, linear triangle centroid, and quadratic integrals', () => {
   // Rectangular loop near long straight wire: Φ = (μ₀ I h / 2π) ln((d+w)/d)
   const I = 20;
   const dCm = 4;
@@ -104,7 +104,7 @@ test('EK 13.1.A.2: Nonuniform ∫ B⃗·dA⃗ matches exact wire logarithm, line
   assert.ok(quadRes.errorPct < 0.1);
 });
 
-test('EK 13.1.A.1.i–ii Closed Surfaces: Wedge, rotated cube, and hemisphere all satisfy ∮ B⃗·dA⃗ = 0 with opposite entering/exiting flux', () => {
+test('EK 13.1.A.1.i–ii Closed Surfaces: Wedge, rotated cube, and hemisphere all satisfy ∮ B·dA = 0 with opposite entering/exiting flux', () => {
   for (const closedShape of ['triangular_prism', 'tilted_cube', 'hemisphere_cap'] as const) {
     const res = computeFlux131State(
       makeParams({

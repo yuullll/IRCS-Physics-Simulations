@@ -15,6 +15,7 @@ import {
   fitLinearT2vsC,
   generateLcWaveform,
 } from '@/lib/physics/lc-13-6';
+import { MathText } from '@/components/simulation/unit13/MathText';
 
 type SkillTab = '1B' | '2B' | '2C' | '3A' | '3B';
 
@@ -363,9 +364,9 @@ export const Lc136AnalysisPanel: React.FC<Lc136AnalysisPanelProps> = ({
                 {/* Plot 2: Energy U_C(t), U_L(t), U_total */}
                 <div className="rounded-xl bg-[#09162c] border border-sky-500/20 p-2.5">
                   <div className="flex items-center justify-between mb-1.5 text-[10px]">
-                    <span className="font-semibold text-emerald-300">U_C(t)</span>
-                    <span className="font-semibold text-sky-300">U_L(t)</span>
-                    <span className="font-semibold text-amber-300">U_tot = {uMax.toFixed(2)} mJ</span>
+                    <span className="font-semibold text-emerald-300"><MathText text="U_C(t)" /></span>
+                    <span className="font-semibold text-sky-300"><MathText text="U_L(t)" /></span>
+                    <span className="font-semibold text-amber-300"><MathText text={`U_tot = ${uMax.toFixed(2)} mJ`} /></span>
                   </div>
                   <svg viewBox={`0 0 ${plotW} ${plotH}`} className="w-full rounded-lg bg-[#050c19]">
                     {/* Total energy line */}
@@ -410,8 +411,8 @@ export const Lc136AnalysisPanel: React.FC<Lc136AnalysisPanelProps> = ({
                     <line x1={playX} y1={padT} x2={playX} y2={plotH - padB} stroke="#fbbf24" strokeWidth="1.2" />
                   </svg>
                   <div className="mt-1.5 text-[10px] text-slate-300 leading-relaxed">
-                    Notice <span className="text-emerald-300">U_C ∝ cos²(ωt)</span> and{' '}
-                    <span className="text-sky-300">U_L ∝ sin²(ωt)</span> complete a full energy cycle every{' '}
+                    Notice <span className="text-emerald-300"><MathText text="U_C ∝ cos²(ωt)" /></span> and{' '}
+                    <span className="text-sky-300"><MathText text="U_L ∝ sin²(ωt)" /></span> complete a full energy cycle every{' '}
                     <span className="text-amber-300 font-semibold">T/2</span> (frequency <span className="font-mono">2ω</span>), crossing at{' '}
                     <span className="font-mono">T/8, 3T/8, 5T/8…</span>.
                   </div>
@@ -420,18 +421,18 @@ export const Lc136AnalysisPanel: React.FC<Lc136AnalysisPanelProps> = ({
             ) : (
               <div className="rounded-xl bg-[#09162c] border border-sky-500/20 p-2.5 space-y-2">
                 <div className="flex items-center justify-between text-[10px]">
-                  <span className="font-semibold text-amber-200">Linearized Plot: T² = (4π² L_x) C</span>
+                  <span className="font-semibold text-amber-200"><MathText text="Linearized Plot: T² = (4π² L_x) C" /></span>
                   <span className="font-mono text-sky-300">{trials.length} pts</span>
                 </div>
                 {renderLinearizationSvg()}
                 {linearFit ? (
                   <div className="grid grid-cols-2 gap-1.5 text-[10px] font-mono">
                     <div className="rounded-lg bg-[#050c19] p-2 border border-sky-500/20">
-                      <div className="text-slate-400">Slope m = ΔT²/ΔC</div>
+                      <div className="text-slate-400 font-sans">Slope m = ΔT²/ΔC</div>
                       <div className="text-amber-300 font-bold">{linearFit.slopeMs2PerUF.toFixed(3)} H</div>
                     </div>
                     <div className="rounded-lg bg-[#050c19] p-2 border border-sky-500/20">
-                      <div className="text-slate-400">L_est = m / (4π²)</div>
+                      <div className="text-slate-400 font-sans"><MathText text="L_est = m / (4π²)" /></div>
                       <div className="text-emerald-300 font-bold">{linearFit.estimatedInductanceMH.toFixed(2)} mH</div>
                     </div>
                   </div>
@@ -473,7 +474,7 @@ export const Lc136AnalysisPanel: React.FC<Lc136AnalysisPanelProps> = ({
                 Skill 2.B · Step-by-Step Computational Pathway
               </div>
               <div className="text-[10px] text-slate-400">
-                Calculate ω, T, Q₀, U₀, I_max, and partial-charge states with SI units
+                <MathText text="Calculate ω, T, Q_0, U_0, I_max, and partial-charge states with SI units" />
               </div>
             </div>
 
@@ -519,12 +520,12 @@ export const Lc136AnalysisPanel: React.FC<Lc136AnalysisPanelProps> = ({
                     <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-sky-500/25 text-[9.5px] font-bold text-sky-200">
                       {step.stepNumber}
                     </span>
-                    <span className="text-[10.5px] font-semibold text-slate-100">{step.title}</span>
+                    <span className="text-[10.5px] font-semibold text-slate-100"><MathText text={step.title} /></span>
                   </div>
-                  <div className="font-mono text-[10px] text-sky-300">{step.equation}</div>
-                  <div className="font-mono text-[9.5px] text-slate-400 mt-0.5">{step.substitution}</div>
-                  <div className="font-mono text-[10.5px] font-semibold text-emerald-300 mt-1">
-                    ⇒ {step.result}
+                  <div className="text-[10.5px] text-sky-300"><MathText text={step.equation} /></div>
+                  <div className="text-[10px] text-slate-400 mt-0.5"><MathText text={step.substitution} /></div>
+                  <div className="text-[10.5px] font-semibold text-emerald-300 mt-1">
+                    ⇒ <MathText text={step.result} />
                   </div>
                 </div>
               ))}
@@ -544,7 +545,7 @@ export const Lc136AnalysisPanel: React.FC<Lc136AnalysisPanelProps> = ({
                       className="w-full flex items-center justify-between px-2.5 py-2 text-left hover:bg-sky-500/10"
                     >
                       <div>
-                        <div className="text-[10.5px] font-semibold text-slate-100">{d.title}</div>
+                        <div className="text-[10.5px] font-semibold text-slate-100"><MathText text={d.title} /></div>
                         <div className="text-[9.5px] text-sky-400">{d.ekRef}</div>
                       </div>
                       <span className="text-slate-400 text-xs">{open ? '−' : '+'}</span>
@@ -553,9 +554,9 @@ export const Lc136AnalysisPanel: React.FC<Lc136AnalysisPanelProps> = ({
                       <div className="px-2.5 pb-2.5 space-y-1.5 border-t border-sky-500/15 pt-2">
                         {d.steps.map((s) => (
                           <div key={s.label} className="rounded-lg bg-[#050c19] p-2">
-                            <div className="text-[9.5px] font-semibold text-amber-300">{s.label}</div>
-                            <div className="font-mono text-[10px] text-sky-200 mt-0.5">{s.math}</div>
-                            <div className="text-[9.5px] text-slate-400 mt-0.5 leading-snug">{s.note}</div>
+                            <div className="text-[9.5px] font-semibold text-amber-300"><MathText text={s.label} /></div>
+                            <div className="text-[10.5px] text-sky-200 mt-0.5"><MathText text={s.math} /></div>
+                            <div className="text-[9.5px] text-slate-400 mt-0.5 leading-snug"><MathText text={s.note} /></div>
                           </div>
                         ))}
                       </div>
@@ -612,8 +613,8 @@ export const Lc136AnalysisPanel: React.FC<Lc136AnalysisPanelProps> = ({
                     onClick={() => onUpdateParams({ ...pr.patch, timeMs: 0 })}
                     className="rounded-lg bg-[#050c19] hover:bg-sky-500/15 border border-sky-500/25 p-2 text-left transition"
                   >
-                    <div className="text-[10.5px] font-semibold text-sky-200">{pr.label}</div>
-                    <div className="text-[9.5px] text-slate-400">{pr.sub}</div>
+                    <div className="text-[10.5px] font-semibold text-sky-200"><MathText text={pr.label} /></div>
+                    <div className="text-[9.5px] text-slate-400"><MathText text={pr.sub} /></div>
                   </button>
                 ))}
               </div>
@@ -640,13 +641,13 @@ export const Lc136AnalysisPanel: React.FC<Lc136AnalysisPanelProps> = ({
                     <span className="text-right text-emerald-300">{dualCompare.periodRatioBtoA.toFixed(2)}×</span>
                   </div>
                   <div className="grid grid-cols-4 py-1">
-                    <span className="text-slate-300">I_max (A)</span>
+                    <span className="text-slate-300 font-sans"><MathText text="I_max (A)" /></span>
                     <span className="text-right">{dualCompare.circuitA.iMaxA.toFixed(2)}</span>
                     <span className="text-right">{dualCompare.circuitB.iMaxA.toFixed(2)}</span>
                     <span className="text-right text-emerald-300">{dualCompare.iMaxRatioBtoA.toFixed(2)}×</span>
                   </div>
                   <div className="grid grid-cols-4 py-1">
-                    <span className="text-slate-300">U_tot (mJ)</span>
+                    <span className="text-slate-300 font-sans"><MathText text="U_tot (mJ)" /></span>
                     <span className="text-right">{dualCompare.circuitA.energyTotalMJ.toFixed(2)}</span>
                     <span className="text-right">{dualCompare.circuitB.energyTotalMJ.toFixed(2)}</span>
                     <span className="text-right text-emerald-300">{dualCompare.energyRatioBtoA.toFixed(2)}×</span>
@@ -662,10 +663,10 @@ export const Lc136AnalysisPanel: React.FC<Lc136AnalysisPanelProps> = ({
               </div>
               <div className="grid grid-cols-5 text-[9px] text-slate-400 pb-1 border-b border-slate-800">
                 <span>Time</span>
-                <span className="text-right">q / Q₀</span>
-                <span className="text-right">I / I_m</span>
-                <span className="text-right">U_C</span>
-                <span className="text-right">U_L</span>
+                <span className="text-right"><MathText text="q / Q_0" /></span>
+                <span className="text-right"><MathText text="I / I_max" /></span>
+                <span className="text-right"><MathText text="U_C" /></span>
+                <span className="text-right"><MathText text="U_L" /></span>
               </div>
               <div className="divide-y divide-slate-800/70 font-mono text-[9.5px]">
                 {[
@@ -706,8 +707,8 @@ export const Lc136AnalysisPanel: React.FC<Lc136AnalysisPanelProps> = ({
                   ['ω = 1/√(LC)', 'ω = √(k/m)', 'Angular frequency'],
                 ].map(([lc, shm, role]) => (
                   <div key={lc} className="grid grid-cols-3 bg-[#050c19] rounded px-2 py-1 text-[9.5px]">
-                    <span className="text-sky-300">{lc}</span>
-                    <span className="text-emerald-300">{shm}</span>
+                    <span className="text-sky-300"><MathText text={lc} /></span>
+                    <span className="text-emerald-300"><MathText text={shm} /></span>
                     <span className="text-slate-400 text-right font-sans">{role}</span>
                   </div>
                 ))}
@@ -721,7 +722,7 @@ export const Lc136AnalysisPanel: React.FC<Lc136AnalysisPanelProps> = ({
           <>
             <div>
               <div className="text-[11px] font-semibold text-sky-200">
-                Skill 3.A · Experimental Design to Measure Unknown L_x
+                <MathText text="Skill 3.A · Experimental Design to Measure Unknown L_x" />
               </div>
               <div className="text-[10px] text-slate-400">
                 Design a linearized T² vs. C experiment using a known capacitor decade box
@@ -734,10 +735,10 @@ export const Lc136AnalysisPanel: React.FC<Lc136AnalysisPanelProps> = ({
                 AP Experimental Protocol
               </div>
               <ol className="list-decimal list-inside space-y-1 text-[10.5px] text-slate-300 leading-snug">
-                <li>Connect unknown coil <span className="font-mono text-sky-300">L_x</span> to a known variable capacitor <span className="font-mono text-emerald-300">C</span> charged to fixed <span className="font-mono">V₀</span>.</li>
-                <li>Flip switch to LC loop; measure full oscillation period <span className="font-mono text-amber-300">T</span> on the oscilloscope across ≥ 5 values of <span className="font-mono">C</span>.</li>
-                <li>Linearize <span className="font-mono text-sky-200">T = 2π√(L_x C)</span> as <span className="font-mono text-amber-200">T² = (4π² L_x) C</span>.</li>
-                <li>Compute best-fit slope <span className="font-mono">m = Δ(T²)/ΔC</span> ⇒ <span className="font-mono text-emerald-300">L_x = m / (4π²)</span>.</li>
+                <li><MathText text="Connect unknown coil L_x to a known variable capacitor C charged to fixed V_0." /></li>
+                <li>Flip switch to LC loop; measure full oscillation period <span className="text-amber-300 font-semibold">T</span> on the oscilloscope across ≥ 5 values of <span className="font-semibold">C</span>.</li>
+                <li><MathText text="Linearize T = 2π√(L_x C) as T² = (4π² L_x) C." /></li>
+                <li><MathText text="Compute best-fit slope m = Δ(T²)/ΔC ⇒ L_x = m / (4π²)." /></li>
               </ol>
             </div>
 
@@ -810,7 +811,7 @@ export const Lc136AnalysisPanel: React.FC<Lc136AnalysisPanelProps> = ({
                   <span>C (µF)</span>
                   <span className="text-right">T (ms)</span>
                   <span className="text-right">T² (ms²)</span>
-                  <span className="text-right">I_max (A)</span>
+                  <span className="text-right"><MathText text="I_max (A)" /></span>
                 </div>
                 <div className="divide-y divide-slate-800/60 font-mono text-[9.5px]">
                   {trials.map((tr) => (
@@ -835,16 +836,20 @@ export const Lc136AnalysisPanel: React.FC<Lc136AnalysisPanelProps> = ({
                 <div className="font-mono text-[10.5px] text-slate-100">
                   Slope m = {linearFit.slopeMs2PerUF.toFixed(3)} ms²/µF (= H)
                 </div>
-                <div className="font-mono text-[11px] font-bold text-emerald-300">
-                  Recovered L_est = m / (4π²) = {linearFit.estimatedInductanceMH.toFixed(2)} mH
+                <div className="text-[11px] font-bold text-emerald-300">
+                  <MathText text={`Recovered L_est = m / (4π²) = ${linearFit.estimatedInductanceMH.toFixed(2)} mH`} />
                 </div>
                 <button
                   onClick={onToggleRevealMystery}
                   className="w-full mt-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 py-1.5 text-[10.5px] font-semibold text-amber-200 transition"
                 >
-                  {revealMystery
-                    ? `True L_x = ${linearFit.trueInductanceMH.toFixed(1)} mH (Error: ${linearFit.percentError >= 0 ? '+' : ''}${linearFit.percentError.toFixed(2)}%)`
-                    : 'Lift Housing Lid & Reveal True L_x'}
+                  <MathText
+                    text={
+                      revealMystery
+                        ? `True L_x = ${linearFit.trueInductanceMH.toFixed(1)} mH (Error: ${linearFit.percentError >= 0 ? '+' : ''}${linearFit.percentError.toFixed(2)}%)`
+                        : 'Lift Housing Lid & Reveal True L_x'
+                    }
+                  />
                 </button>
               </div>
             )}
@@ -882,7 +887,7 @@ export const Lc136AnalysisPanel: React.FC<Lc136AnalysisPanelProps> = ({
                         </span>
                       )}
                     </div>
-                    <p className="text-[10.5px] text-slate-200 leading-relaxed">{q.prompt}</p>
+                    <p className="text-[10.5px] text-slate-200 leading-relaxed"><MathText text={q.prompt} /></p>
                     <div className="space-y-1">
                       {q.options.map((opt) => {
                         const selected = chosen === opt.id;
@@ -899,7 +904,7 @@ export const Lc136AnalysisPanel: React.FC<Lc136AnalysisPanelProps> = ({
                             className={`w-full text-left rounded-lg border px-2.5 py-1.5 text-[10.5px] transition ${cls}`}
                           >
                             <span className="font-mono font-bold mr-1.5 uppercase">{opt.id}.</span>
-                            {opt.text}
+                            <MathText text={opt.text} />
                           </button>
                         );
                       })}
@@ -907,7 +912,7 @@ export const Lc136AnalysisPanel: React.FC<Lc136AnalysisPanelProps> = ({
                     {chosen && (
                       <div className="rounded-lg bg-[#050c19] border border-sky-500/25 p-2 text-[10px] text-slate-300 leading-relaxed">
                         <span className="font-semibold text-sky-300">{q.ekRef}: </span>
-                        {q.explanation}
+                        <MathText text={q.explanation} />
                       </div>
                     )}
                   </div>

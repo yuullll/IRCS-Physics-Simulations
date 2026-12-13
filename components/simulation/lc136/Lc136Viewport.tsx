@@ -10,10 +10,14 @@ import {
   evaluateDualLcCompare,
   evaluateLcState,
 } from '@/lib/physics/lc-13-6';
+import { MathText } from '@/components/simulation/unit13/MathText';
+import { createOrbit2DSync, type Orbit2DSyncController } from '@/components/simulation/unit13/useOrbit2DSync';
 
 interface Lc136ViewportProps {
   params: Lc136Params;
   viewMode: '3d' | '2d';
+  onViewModeChange?: (mode: '3d' | '2d') => void;
+  resetSimNonce?: number;
   revealMystery: boolean;
 }
 
@@ -284,11 +288,17 @@ function updateBArrows(bArrows: FieldArrowPair[], normI: number, maxLen: number)
 export const Lc136Viewport: React.FC<Lc136ViewportProps> = ({
   params,
   viewMode,
+  onViewModeChange,
+  resetSimNonce = 0,
   revealMystery,
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const cameraRef = useRef<THREE.PerspectiveCamera | null>(null);
+  const controlsRef = useRef<OrbitControls | null>(null);
+  const orbitSyncRef = useRef<Orbit2DSyncController | null>(null);
   const paramsRef = useRef(params);
   const viewModeRef = useRef(viewMode);
+  const onViewModeChangeRef = useRef(onViewModeChange);
   const revealRef = useRef(revealMystery);
 
   useEffect(() => {
@@ -298,6 +308,10 @@ export const Lc136Viewport: React.FC<Lc136ViewportProps> = ({
   useEffect(() => {
     viewModeRef.current = viewMode;
   }, [viewMode]);
+
+  useEffect(() => {
+    onViewModeChangeRef.current = onViewModeChange;
+  }, [onViewModeChange]);
 
   useEffect(() => {
     revealRef.current = revealMystery;
@@ -314,6 +328,7 @@ export const Lc136Viewport: React.FC<Lc136ViewportProps> = ({
     const height = container.clientHeight || 520;
     const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 120);
     camera.position.set(0.3, 7.6, 11.4);
+    cameraRef.current = camera;
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     renderer.setSize(width, height);
@@ -326,6 +341,13 @@ export const Lc136Viewport: React.FC<Lc136ViewportProps> = ({
     controls.target.set(0, 0.2, 0.3);
     controls.maxDistance = 28;
     controls.minDistance = 4;
+    controlsRef.current = controls;
+    orbitSyncRef.current = createOrbit2DSync(
+      camera,
+      controls,
+      () => viewModeRef.current,
+      () => onViewModeChangeRef.current?.('3d')
+    );
 
     // Lighting
     const ambient = new THREE.AmbientLight(0xdbeafe, 0.72);
@@ -786,25 +808,11 @@ export const Lc136Viewport: React.FC<Lc136ViewportProps> = ({
     });
     ro.observe(container);
 
-    let lastAppliedViewMode: '3d' | '2d' | null = null;
     let rafId = 0;
 
     const animate = () => {
       rafId = requestAnimationFrame(animate);
       const p = paramsRef.current;
-
-      // Smoothly switch 3D vs 2D camera on toggle
-      if (viewModeRef.current !== lastAppliedViewMode) {
-        lastAppliedViewMode = viewModeRef.current;
-        if (viewModeRef.current === '2d') {
-          camera.position.set(0, 15.2, 0.01);
-          controls.target.set(0, 0, 0.25);
-        } else {
-          camera.position.set(0.3, 7.6, 11.4);
-          controls.target.set(0, 0.2, 0.3);
-        }
-        controls.update();
-      }
 
       idealGroup.visible = p.mode === 'ideal_lc';
       comboGroup.visible = p.mode === 'combo_caps';
@@ -1022,6 +1030,8 @@ export const Lc136Viewport: React.FC<Lc136ViewportProps> = ({
     return () => {
       cancelAnimationFrame(rafId);
       ro.disconnect();
+      orbitSyncRef.current?.dispose();
+      orbitSyncRef.current = null;
       controls.dispose();
       renderer.dispose();
       if (renderer.domElement.parentNode === container) {
@@ -1029,6 +1039,36 @@ export const Lc136Viewport: React.FC<Lc136ViewportProps> = ({
       }
     };
   }, []);
+
+  // Camera framing with 2D -> 3D drag sync
+  useEffect(() => {
+    const camera = cameraRef.current;
+    const controls = controlsRef.current;
+    const sync = orbitSyncRef.current;
+    if (!camera || !controls) return;
+    if (sync?.consumeSkipReset(viewMode)) return;
+
+    const applyPose = () => {
+      if (viewMode === '2d') {
+        camera.position.set(0, 15.2, 0.01);
+        controls.target.set(0, 0, 0.25);
+      } else {
+        camera.position.set(0.3, 7.6, 11.4);
+        controls.target.set(0, 0.2, 0.3);
+      }
+      camera.up.set(0, 1, 0);
+      controls.update();
+      if (viewMode === '2d') {
+        sync?.mark2DPose();
+      }
+    };
+
+    if (sync) {
+      sync.runProgrammatic(applyPose);
+    } else {
+      applyPose();
+    }
+  }, [viewMode, params.mode, resetSimNonce]);
 
   // Compute concise HUD overlay data
   const hud = (() => {
@@ -1083,32 +1123,36 @@ export const Lc136Viewport: React.FC<Lc136ViewportProps> = ({
       <div ref={containerRef} className="w-full h-full" />
 
       {/* Top-Left Live HUD Overlay */}
-      <div className="pointer-events-none absolute top-3 left-3 max-w-[440px] rounded-xl bg-[#071122]/85 backdrop-blur-md border border-sky-500/30 px-3.5 py-2.5 shadow-lg">
+      <div className="pointer-events-none absolute top-3 left-3 max-w-[440px] rounded-xl bg-[#071122]/85 backdrop-blur-md border border-sky-500/25 px-3.5 py-2.5 shadow-lg">
         <div className="flex items-center gap-2 mb-1">
-          <span className="h-2 w-2 rounded-full bg-sky-400 animate-pulse" />
+          <span className="h-2 w-2 rounded-full bg-sky-400 animate-pulse shrink-0" />
           <span className="text-[10px] font-bold tracking-wider uppercase text-sky-300">
-            {hud.badge}
+            <MathText text={hud.badge} />
           </span>
         </div>
-        <div className="text-[11px] font-mono text-slate-100 leading-snug">{hud.line1}</div>
-        <div className="text-[11px] font-mono text-emerald-300/90 leading-snug mt-0.5">{hud.line2}</div>
+        <div className="text-[11px] text-slate-100 leading-snug"><MathText text={hud.line1} /></div>
+        <div className="text-[11px] text-emerald-300/90 leading-snug mt-0.5"><MathText text={hud.line2} /></div>
       </div>
 
-      {/* Bottom-Left 3D Legend Overlay */}
-      <div className="pointer-events-none absolute bottom-3 left-3 flex flex-wrap items-center gap-2 rounded-lg bg-[#071122]/80 backdrop-blur-md border border-sky-500/20 px-2.5 py-1.5 text-[10px] text-slate-300">
-        <span className="inline-flex items-center gap-1">
-          <span className="w-2 h-2 rounded-full bg-emerald-400" />
-          E-Field / U_C
+      {/* Bottom-Left Legend & Camera Status */}
+      <div className="pointer-events-none absolute bottom-3 left-3 flex flex-wrap items-center gap-3 rounded-lg bg-[#071122]/80 backdrop-blur-sm border border-white/10 px-3 py-1.5 text-[10px] text-slate-300">
+        <span className="inline-flex items-center gap-1.5">
+          <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
+          <MathText text="\vec{E}-Field / U_C" />
         </span>
-        <span className="inline-flex items-center gap-1">
-          <span className="w-2 h-2 rounded-full bg-sky-400" />
-          B-Field / U_L
+        <span className="inline-flex items-center gap-1.5">
+          <span className="w-2 h-2 rounded-full bg-sky-400 shrink-0" />
+          <MathText text="\vec{B}-Field / U_L" />
         </span>
-        <span className="inline-flex items-center gap-1">
-          <span className="w-2 h-2 rounded-full bg-amber-400" />
+        <span className="inline-flex items-center gap-1.5">
+          <span className="w-2 h-2 rounded-full bg-amber-400 shrink-0" />
           Inductor / Total U
         </span>
-        <span className="text-slate-500">· Drag to orbit · Scroll to zoom</span>
+        <span className="text-slate-400 border-l border-white/10 pl-2">
+          {viewMode === '3d'
+            ? '3D Orbit · Drag to rotate · Scroll to zoom'
+            : '2D View · Drag to orbit into 3D · Scroll to zoom'}
+        </span>
       </div>
     </div>
   );

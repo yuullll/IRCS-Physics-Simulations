@@ -14,6 +14,7 @@ import {
   type Flux131Params,
   type Flux131State,
 } from '@/lib/physics/flux-13-1';
+import { MathText, SvgMathText } from '@/components/simulation/unit13/MathText';
 
 export interface Flux131AnalysisPanelProps {
   params: Flux131Params;
@@ -92,9 +93,14 @@ export function Flux131AnalysisPanel({
           <text x={padL - 4} y={H - padB} textAnchor="end" fill="#fda4af" fontSize="8" fontFamily="monospace">
             −{maxAbs.toFixed(0)}
           </text>
-          <text x={xOf(90)} y={H - 5} textAnchor="middle" fill="#94a3b8" fontSize="8" fontFamily="monospace">
-            θ = 90° (0) · Φ_B(θ) = BA cos θ (μWb)
-          </text>
+          <SvgMathText
+            x={xOf(90)}
+            y={H - 5}
+            textAnchor="middle"
+            fill="#94a3b8"
+            fontSize="8"
+            text="θ = 90° (0) · Φ_B(θ) = B A cos θ (μWb)"
+          />
         </svg>
       );
     }
@@ -187,9 +193,7 @@ export function Flux131AnalysisPanel({
           rx="3"
           fill="#38bdf8"
         />
-        <text x={padL - 5} y={44} textAnchor="end" fill="#7dd3fc" fontSize="9" fontFamily="monospace" fontWeight="700">
-          Φ_A
-        </text>
+        <SvgMathText x={padL - 5} y={44} textAnchor="end" fill="#7dd3fc" fontSize="9" fontWeight="700" text="Φ_A" />
         {/* Scenario B */}
         <rect
           x={cmp.fluxBMicroWb >= 0 ? midX : midX - barB}
@@ -199,12 +203,15 @@ export function Flux131AnalysisPanel({
           rx="3"
           fill="#f59e0b"
         />
-        <text x={padL - 5} y={82} textAnchor="end" fill="#fcd34d" fontSize="9" fontFamily="monospace" fontWeight="700">
-          Φ_B
-        </text>
-        <text x={midX} y={H - 5} textAnchor="middle" fill="#cbd5e1" fontSize="8" fontFamily="monospace">
-          Φ_A = {cmp.fluxAMicroWb.toFixed(1)} μWb · Φ_B = {cmp.fluxBMicroWb.toFixed(1)} μWb
-        </text>
+        <SvgMathText x={padL - 5} y={82} textAnchor="end" fill="#fcd34d" fontSize="9" fontWeight="700" text="Φ_B" />
+        <SvgMathText
+          x={midX}
+          y={H - 5}
+          textAnchor="middle"
+          fill="#cbd5e1"
+          fontSize="8"
+          text={`Φ_A = ${cmp.fluxAMicroWb.toFixed(1)} μWb · Φ_B = ${cmp.fluxBMicroWb.toFixed(1)} μWb`}
+        />
       </svg>
     );
   };
@@ -270,19 +277,19 @@ export function Flux131AnalysisPanel({
                       </td>
                     </tr>
                     <tr>
-                      <td className="py-1 text-slate-400">Normal Angle θ (B⃗ to A⃗)</td>
+                      <td className="py-1 text-slate-400 font-sans"><MathText text="Normal Angle θ (\vec{B} to \vec{A})" /></td>
                       <td className="py-1 text-right text-amber-300">{result.uniform.normalAngleDeg.toFixed(1)}°</td>
                     </tr>
                     <tr>
-                      <td className="py-1 text-slate-400">Plane Angle φ (B⃗ to surface)</td>
+                      <td className="py-1 text-slate-400 font-sans"><MathText text="Plane Angle φ (\vec{B} to surface)" /></td>
                       <td className="py-1 text-right text-slate-300">{result.uniform.planeAngleDeg.toFixed(1)}°</td>
                     </tr>
                     <tr>
-                      <td className="py-1 text-slate-400">Projected A_⊥ = A|cos θ|</td>
+                      <td className="py-1 text-slate-400 font-sans"><MathText text="Projected A_⊥ = A|cos θ|" /></td>
                       <td className="py-1 text-right text-cyan-300">{result.uniform.effectiveAreaCm2.toFixed(1)} cm²</td>
                     </tr>
                     <tr>
-                      <td className="py-1 text-slate-400">Signed Flux Φ_B = B⃗·A⃗</td>
+                      <td className="py-1 text-slate-400 font-sans"><MathText text="Signed Flux Φ_B = \vec{B}·\vec{A}" /></td>
                       <td
                         className={`py-1 text-right font-bold ${
                           result.uniform.signStatus === 'positive'
@@ -303,11 +310,11 @@ export function Flux131AnalysisPanel({
 
             {params.mode === 'nonuniform_integral' && (
               <div className="rounded-xl bg-slate-900/70 border border-white/10 p-2.5 space-y-2">
-                <div className="text-[10px] font-mono uppercase tracking-wider text-cyan-300">
-                  Surface Integral ∫ B⃗·dA⃗ Audit
+                <div className="text-[10px] font-semibold uppercase tracking-wider text-cyan-300">
+                  <MathText text="Surface Integral ∫ \vec{B}·d\vec{A} Audit" />
                 </div>
-                <div className="rounded-lg bg-[#050c19] border border-sky-500/20 px-2 py-1.5 font-serif text-[11.5px] text-sky-200">
-                  {result.nonuniform.analyticFormulaLabel}
+                <div className="rounded-lg bg-[#050c19] border border-sky-500/20 px-2.5 py-1.5 font-serif text-[11.5px] text-sky-200">
+                  <MathText text={result.nonuniform.analyticFormulaLabel} />
                 </div>
                 <table className="w-full text-[11px] font-mono">
                   <tbody className="divide-y divide-white/10">
@@ -330,7 +337,7 @@ export function Flux131AnalysisPanel({
                       </td>
                     </tr>
                     <tr>
-                      <td className="py-1 text-slate-400">Exact Integral ∫ B⃗·dA⃗</td>
+                      <td className="py-1 text-slate-400 font-sans"><MathText text="Exact Integral ∫ \vec{B}·d\vec{A}" /></td>
                       <td className="py-1 text-right text-emerald-300 font-bold">
                         {result.nonuniform.exactFluxMicroWb.toFixed(3)} μWb
                       </td>
@@ -356,7 +363,7 @@ export function Flux131AnalysisPanel({
                       className="flex items-center justify-between rounded-lg bg-[#060f20] border border-white/5 px-2 py-1.5 text-[10.5px]"
                     >
                       <div className="min-w-0 pr-2">
-                        <div className="font-semibold text-slate-200 truncate">{f.label}</div>
+                        <div className="font-semibold text-slate-200 truncate"><MathText text={f.label} /></div>
                         <div className="text-[9.5px] font-mono text-slate-400">
                           A = {f.areaCm2.toFixed(1)} cm² · θ = {f.angleToBDeg.toFixed(0)}°
                         </div>
@@ -376,7 +383,7 @@ export function Flux131AnalysisPanel({
                     </div>
                   ))}
                   <div className="flex items-center justify-between pt-1 border-t border-white/10 font-mono text-[11px]">
-                    <span className="text-slate-300">Closed Sum ∮ B⃗·dA⃗</span>
+                    <span className="text-slate-300 font-sans"><MathText text="Closed Sum ∮ \vec{B}·d\vec{A}" /></span>
                     <span className="text-sky-300 font-bold">{result.closed.netFluxMicroWb.toFixed(2)} μWb</span>
                   </div>
                 </div>
@@ -403,12 +410,12 @@ export function Flux131AnalysisPanel({
                       <td className="py-1 text-right">{result.compare.areaBCm2.toFixed(1)} cm²</td>
                     </tr>
                     <tr>
-                      <td className="py-1 text-slate-300">Projected A_⊥</td>
+                      <td className="py-1 text-slate-300 font-sans"><MathText text="Projected A_⊥" /></td>
                       <td className="py-1 text-right">{result.compare.effAreaACm2.toFixed(1)} cm²</td>
                       <td className="py-1 text-right">{result.compare.effAreaBCm2.toFixed(1)} cm²</td>
                     </tr>
                     <tr>
-                      <td className="py-1 text-slate-300">Signed Φ_B</td>
+                      <td className="py-1 text-slate-300 font-sans"><MathText text="Signed Φ_B" /></td>
                       <td className="py-1 text-right text-sky-200">{result.compare.fluxAMicroWb.toFixed(1)} μWb</td>
                       <td className="py-1 text-right text-amber-200">{result.compare.fluxBMicroWb.toFixed(1)} μWb</td>
                     </tr>
@@ -440,7 +447,7 @@ export function Flux131AnalysisPanel({
                       : 'bg-white/[0.02] border-white/10 text-slate-400 hover:text-slate-200'
                   }`}
                 >
-                  <div className="truncate">{d.title}</div>
+                  <div className="truncate"><MathText text={d.title} /></div>
                   <div className="text-[9px] font-mono text-sky-400/80">{d.ekRef}</div>
                 </button>
               ))}
@@ -448,11 +455,11 @@ export function Flux131AnalysisPanel({
 
             <div className="rounded-xl bg-slate-900/75 border border-sky-500/25 p-2.5 space-y-2">
               <div className="flex items-center justify-between">
-                <span className="font-semibold text-sky-200 text-[11px]">{activeDerivation.title}</span>
+                <span className="font-semibold text-sky-200 text-[11px]"><MathText text={activeDerivation.title} /></span>
                 <span className="text-[10px] font-mono text-amber-300">{activeDerivation.ekRef}</span>
               </div>
               <div className="rounded-lg bg-[#050c19] border border-white/10 px-2.5 py-1.5 font-serif text-[12px] text-cyan-200">
-                Target: {activeDerivation.targetFormula}
+                Target: <MathText text={activeDerivation.targetFormula} />
               </div>
 
               <div className="space-y-2">
@@ -462,8 +469,8 @@ export function Flux131AnalysisPanel({
                     className="rounded-lg bg-[#08152b] border border-sky-500/20 p-2 space-y-1"
                   >
                     <div className="text-[10px] font-mono text-sky-300">{st.step}</div>
-                    <div className="font-serif text-[12px] text-white">{st.formula}</div>
-                    <p className="text-[10.5px] text-slate-300 leading-relaxed">{st.note}</p>
+                    <div className="font-serif text-[12px] text-white"><MathText text={st.formula} /></div>
+                    <p className="text-[10.5px] text-slate-300 leading-relaxed"><MathText text={st.note} /></p>
                   </div>
                 ))}
               </div>
@@ -501,7 +508,7 @@ export function Flux131AnalysisPanel({
             </div>
 
             <div className="rounded-xl bg-sky-950/35 border border-sky-500/25 p-2.5 space-y-2">
-              <div className="text-[11px] font-semibold text-white">{result.compare.verdictLabel}</div>
+              <div className="text-[11px] font-semibold text-white"><MathText text={result.compare.verdictLabel} /></div>
               <div className="grid grid-cols-2 gap-2 font-mono text-[10.5px]">
                 <div className="rounded-lg bg-[#050c19] border border-sky-400/30 p-2">
                   <div className="text-sky-300 text-[9.5px]">SCENARIO A</div>
@@ -523,9 +530,9 @@ export function Flux131AnalysisPanel({
                 </div>
               </div>
               <div className="flex justify-between font-mono text-[10.5px] pt-1 border-t border-white/10">
-                <span className="text-slate-400">Ratio Φ_B / Φ_A</span>
+                <span className="text-slate-400 font-sans"><MathText text="Ratio Φ_B / Φ_A" /></span>
                 <span className="text-cyan-300 font-bold">
-                  {result.compare.ratioBtoA !== null ? `${result.compare.ratioBtoA.toFixed(3)}×` : 'Undefined (Φ_A = 0)'}
+                  {result.compare.ratioBtoA !== null ? `${result.compare.ratioBtoA.toFixed(3)}×` : <MathText text="Undefined (Φ_A = 0)" />}
                 </span>
               </div>
             </div>
@@ -600,15 +607,15 @@ export function Flux131AnalysisPanel({
                   onClick={() => onApplyComparePreset(item.preset)}
                   className="w-full text-left rounded-lg bg-[#060f20] hover:bg-sky-500/15 border border-white/10 hover:border-sky-400/40 px-2.5 py-2 text-[10.5px] text-slate-200 transition"
                 >
-                  {item.label}
+                  <MathText text={item.label} />
                 </button>
               ))}
             </div>
 
             {/* Orientation Snapshot Table for Mode 1 */}
             <div className="rounded-xl bg-slate-900/70 border border-white/10 p-2.5 space-y-1.5">
-              <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
-                Orientation Landmarks (Φ_max = {result.uniform.fluxMaxMicroWb.toFixed(1)} μWb)
+              <div className="text-[10px] uppercase tracking-wider text-slate-400">
+                <MathText text={`Orientation Landmarks (Φ_max = ${result.uniform.fluxMaxMicroWb.toFixed(1)} μWb)`} />
               </div>
               <div className="grid grid-cols-5 gap-1 text-center font-mono text-[10px]">
                 {[0, 45, 60, 90, 180].map((deg) => {
@@ -659,7 +666,7 @@ export function Flux131AnalysisPanel({
                       </span>
                     )}
                   </div>
-                  <p className="text-[11px] text-slate-100 leading-relaxed">{q.prompt}</p>
+                  <p className="text-[11px] text-slate-100 leading-relaxed"><MathText text={q.prompt} /></p>
                   <div className="space-y-1">
                     {q.choices.map((ch, idx) => {
                       const isPicked = selected === idx;
@@ -676,14 +683,14 @@ export function Flux131AnalysisPanel({
                               : 'bg-[#060f20] border-white/10 text-slate-300 hover:border-sky-400/40'
                           }`}
                         >
-                          {ch}
+                          <MathText text={ch} />
                         </button>
                       );
                     })}
                   </div>
                   {hasAnswered && (
                     <p className="text-[10.5px] text-sky-200/90 leading-relaxed bg-sky-950/50 border border-sky-500/20 rounded-lg p-2">
-                      {q.explanation}
+                      <MathText text={q.explanation} />
                     </p>
                   )}
                 </div>

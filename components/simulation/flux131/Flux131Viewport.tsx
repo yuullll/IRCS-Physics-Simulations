@@ -4,11 +4,14 @@ import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import type { Flux131Params, Flux131State, PlanarShapeId } from '@/lib/physics/flux-13-1';
+import { MathText } from '@/components/simulation/unit13/MathText';
+import { createOrbit2DSync, type Orbit2DSyncController } from '@/components/simulation/unit13/useOrbit2DSync';
 
 export interface Flux131ViewportProps {
   params: Flux131Params;
   result: Flux131State;
   viewMode: '3d' | '2d';
+  onViewModeChange?: (mode: '3d' | '2d') => void;
   resetSimNonce: number;
 }
 
@@ -142,6 +145,7 @@ export function Flux131Viewport({
   params,
   result,
   viewMode,
+  onViewModeChange,
   resetSimNonce,
 }: Flux131ViewportProps) {
   const mountRef = useRef<HTMLDivElement | null>(null);
@@ -149,9 +153,20 @@ export function Flux131Viewport({
   const cameraRef = useRef<THREE.PerspectiveCamera | null>(null);
   const rendererRef = useRef<THREE.WebGLRenderer | null>(null);
   const controlsRef = useRef<OrbitControls | null>(null);
+  const orbitSyncRef = useRef<Orbit2DSyncController | null>(null);
+  const viewModeRef = useRef<'3d' | '2d'>(viewMode);
+  const onViewModeChangeRef = useRef(onViewModeChange);
   const contentGroupRef = useRef<THREE.Group | null>(null);
   const beadsRef = useRef<FlowBead[]>([]);
   const isPlayingRef = useRef<boolean>(params.isPlaying);
+
+  useEffect(() => {
+    viewModeRef.current = viewMode;
+  }, [viewMode]);
+
+  useEffect(() => {
+    onViewModeChangeRef.current = onViewModeChange;
+  }, [onViewModeChange]);
 
   useEffect(() => {
     isPlayingRef.current = params.isPlaying;
@@ -185,6 +200,12 @@ export function Flux131Viewport({
     controls.minDistance = 4.0;
     controls.maxDistance = 30;
     controlsRef.current = controls;
+    orbitSyncRef.current = createOrbit2DSync(
+      camera,
+      controls,
+      () => viewModeRef.current,
+      () => onViewModeChangeRef.current?.('3d')
+    );
 
     scene.add(new THREE.AmbientLight(0xcbe4ff, 0.78));
     const keyLight = new THREE.DirectionalLight(0xffffff, 1.0);
@@ -252,6 +273,8 @@ export function Flux131Viewport({
       cancelAnimationFrame(rafId);
       resizeObserver.disconnect();
       if (contentGroupRef.current) disposeGroup(contentGroupRef.current);
+      orbitSyncRef.current?.dispose();
+      orbitSyncRef.current = null;
       controls.dispose();
       renderer.dispose();
       if (renderer.domElement.parentNode === container) {
@@ -264,25 +287,38 @@ export function Flux131Viewport({
   useEffect(() => {
     const camera = cameraRef.current;
     const controls = controlsRef.current;
+    const sync = orbitSyncRef.current;
     if (!camera || !controls) return;
+    if (sync?.consumeSkipReset(viewMode)) return;
 
-    controls.target.set(0, 0, 0);
-    if (viewMode === '2d') {
-      camera.position.set(0, 0, 12.6);
-      camera.up.set(0, 1, 0);
-    } else {
-      if (params.mode === 'uniform_tilt') {
-        camera.position.set(4.5, 3.6, 9.6);
-      } else if (params.mode === 'nonuniform_integral') {
-        camera.position.set(2.4, 5.2, 9.4);
-      } else if (params.mode === 'closed_surface') {
-        camera.position.set(5.2, 4.0, 9.2);
+    const applyPose = () => {
+      controls.target.set(0, 0, 0);
+      if (viewMode === '2d') {
+        camera.position.set(0, 0, 12.6);
+        camera.up.set(0, 1, 0);
       } else {
-        camera.position.set(0.0, 3.4, 11.4);
+        if (params.mode === 'uniform_tilt') {
+          camera.position.set(4.5, 3.6, 9.6);
+        } else if (params.mode === 'nonuniform_integral') {
+          camera.position.set(2.4, 5.2, 9.4);
+        } else if (params.mode === 'closed_surface') {
+          camera.position.set(5.2, 4.0, 9.2);
+        } else {
+          camera.position.set(0.0, 3.4, 11.4);
+        }
+        camera.up.set(0, 1, 0);
       }
-      camera.up.set(0, 1, 0);
+      controls.update();
+      if (viewMode === '2d') {
+        sync?.mark2DPose();
+      }
+    };
+
+    if (sync) {
+      sync.runProgrammatic(applyPose);
+    } else {
+      applyPose();
     }
-    controls.update();
   }, [viewMode, params.mode, resetSimNonce]);
 
   // Rebuild physics geometry when params/result update
@@ -314,7 +350,7 @@ export function Flux131Viewport({
           ? 0xfda4af
           : 0xcbd5e1;
 
-      // Uniform magnetic field B⃗ along +x
+      // Uniform magnetic field B along +x
       if (params.showFieldLines && params.uniformFieldMT > 0.5) {
         const arrowCount = Math.max(3, Math.min(5, Math.round(2 + params.uniformFieldMT / 35)));
         const span = 3.2;
@@ -373,7 +409,7 @@ export function Flux131Viewport({
       platePivot.rotation.z = (u.normalAngleDeg * Math.PI) / 180;
       group.add(platePivot);
 
-      // Normal area vector A⃗ (golden arrow along (cos θ, sin θ, 0))
+      // Normal area vector A (golden arrow along (cos θ, sin θ, 0))
       if (params.showNormals) {
         const normalDir = new THREE.Vector3(u.normalVec.x, u.normalVec.y, 0);
         group.add(
@@ -385,7 +421,7 @@ export function Flux131Viewport({
             0.052
           )
         );
-        // Reference B⃗ unit vector from origin along +x to illustrate angle θ clearly
+        // Reference B unit vector from origin along +x to illustrate angle θ clearly
         group.add(
           createArrowMesh(
             new THREE.Vector3(0, 0, 0),
@@ -396,7 +432,7 @@ export function Flux131Viewport({
           )
         );
 
-        // Angle θ arc in xy-plane from +x to A⃗
+        // Angle θ arc in xy-plane from +x to A
         if (u.normalAngleDeg > 2) {
           const arcPts: THREE.Vector3[] = [];
           const steps = 28;
@@ -444,7 +480,7 @@ export function Flux131Viewport({
     }
 
     // =========================================================================
-    // MODE 2: NONUNIFORM SURFACE INTEGRAL Φ_B = ∫ B⃗ · dA⃗
+    // MODE 2: NONUNIFORM SURFACE INTEGRAL Φ_B = ∫ B · dA
     // =========================================================================
     else if (params.mode === 'nonuniform_integral') {
       const ni = result.nonuniform;
@@ -866,7 +902,7 @@ export function Flux131Viewport({
           }
         }
 
-        // Loop plate: default normal is +z; rotate X by -90° so θ=0° has normal +y (aligned with B⃗ = +y), then rotate Z by -tiltDeg!
+        // Loop plate: default normal is +z; rotate X by -90° so θ=0° has normal +y (aligned with B = +y), then rotate Z by -tiltDeg!
         const pivot = new THREE.Group();
         pivot.position.set(sd.xCenter, 0.25, 0);
         const plate = createShapePlate(sd.shape, sd.sizeW, sd.sizeW, fillCol, sd.accent, 0.45);
@@ -875,7 +911,7 @@ export function Flux131Viewport({
         pivot.rotation.z = -(sd.tiltDeg * Math.PI) / 180;
         group.add(pivot);
 
-        // Normal arrow A⃗ from loop center
+        // Normal arrow A from loop center
         if (params.showNormals) {
           const rad = (sd.tiltDeg * Math.PI) / 180;
           group.add(
@@ -908,35 +944,35 @@ export function Flux131Viewport({
       <div ref={mountRef} className="w-full h-full" />
 
       {/* Top-Left Legend Overlay */}
-      <div className="pointer-events-none absolute top-3 left-3 flex flex-wrap items-center gap-2 rounded-xl bg-[#071122]/85 border border-sky-500/25 px-3 py-1.5 text-[11px] text-slate-200 backdrop-blur-md">
+      <div className="pointer-events-none absolute top-3 left-3 flex flex-wrap items-center gap-3 rounded-xl bg-[#071122]/85 border border-sky-500/25 px-3.5 py-2 text-[11px] text-slate-200 backdrop-blur-md shadow-lg">
         <span className="inline-flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-full bg-sky-400" />
-          B⃗ Field
+          <span className="w-2.5 h-2.5 rounded-full bg-sky-400 shrink-0" />
+          <MathText text="\vec{B} Field" />
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
-          Normal A⃗
+          <span className="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0" />
+          <MathText text="Normal \vec{A}" />
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
-          +Φ (Exiting)
+          <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0" />
+          <MathText text="+Φ_B (Exiting)" />
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-full bg-rose-400" />
-          −Φ (Entering)
+          <span className="w-2.5 h-2.5 rounded-full bg-rose-400 shrink-0" />
+          <MathText text="−Φ_B (Entering)" />
         </span>
         {params.mode === 'dual_compare' && (
-          <span className="inline-flex items-center gap-1.5 text-cyan-200 font-mono">
+          <span className="inline-flex items-center gap-1.5 text-cyan-200 font-medium pl-1 border-l border-white/10">
             Left: A · Right: B
           </span>
         )}
       </div>
 
       {/* Bottom-Left Camera Hint */}
-      <div className="pointer-events-none absolute bottom-3 left-3 rounded-lg bg-[#071122]/80 border border-white/10 px-2.5 py-1 text-[10px] font-mono text-slate-400">
+      <div className="pointer-events-none absolute bottom-3 left-3 rounded-lg bg-[#071122]/80 border border-white/10 px-2.5 py-1 text-[10px] text-slate-400 backdrop-blur-sm">
         {viewMode === '3d'
-          ? '3D Orbit: Drag to rotate · Scroll to zoom · Right-drag to pan'
-          : '2D Projection View · Scroll to zoom · Right-drag to pan'}
+          ? '3D Orbit · Drag to rotate · Scroll to zoom · Right-drag to pan'
+          : '2D View · Drag to orbit into 3D · Scroll to zoom'}
       </div>
     </div>
   );

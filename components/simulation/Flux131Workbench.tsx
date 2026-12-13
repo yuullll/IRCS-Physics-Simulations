@@ -25,13 +25,16 @@ import {
 } from '@/lib/physics/flux-13-1';
 import { Flux131Viewport } from './flux131/Flux131Viewport';
 import { Flux131AnalysisPanel } from './flux131/Flux131AnalysisPanel';
+import { MathText } from './unit13/MathText';
 
 export interface Flux131WorkbenchProps {
   externalViewMode?: '3d' | '2d';
+  onViewModeChange?: (mode: '3d' | '2d') => void;
 }
 
 export function Flux131Workbench({
   externalViewMode = '3d',
+  onViewModeChange,
 }: Flux131WorkbenchProps) {
   const [params, setParams] = useState<Flux131Params>(DEFAULT_FLUX131_PARAMS);
   const [showCedModal, setShowCedModal] = useState<boolean>(false);
@@ -92,7 +95,7 @@ export function Flux131Workbench({
       const u = result.uniform;
       return [
         {
-          label: 'Φ_B = B⃗·A⃗',
+          label: 'Φ_B = \\vec{B}·\\vec{A}',
           value: `${u.fluxMicroWb > 0 ? '+' : ''}${u.fluxMicroWb.toFixed(2)} μWb`,
           tone:
             u.signStatus === 'positive'
@@ -109,7 +112,7 @@ export function Flux131Workbench({
     if (params.mode === 'nonuniform_integral') {
       const ni = result.nonuniform;
       return [
-        { label: 'Exact ∫ B⃗·dA⃗', value: `${ni.exactFluxMicroWb.toFixed(3)} μWb`, tone: 'text-emerald-300' },
+        { label: 'Exact ∫ \\vec{B}·d\\vec{A}', value: `${ni.exactFluxMicroWb.toFixed(3)} μWb`, tone: 'text-emerald-300' },
         { label: `Riemann (${params.riemannStrips})`, value: `${ni.riemannFluxMicroWb.toFixed(3)} μWb`, tone: 'text-cyan-300' },
         { label: 'Error', value: `${ni.errorPct.toFixed(2)}%`, tone: 'text-amber-300' },
         { label: '⟨B⟩', value: `${ni.averageFieldMT.toFixed(2)} mT`, tone: 'text-sky-300' },
@@ -120,7 +123,7 @@ export function Flux131Workbench({
       return [
         { label: 'Φ_out (+)', value: `+${cl.fluxExitingMicroWb.toFixed(1)} μWb`, tone: 'text-emerald-300' },
         { label: 'Φ_in (−)', value: `${cl.fluxEnteringMicroWb.toFixed(1)} μWb`, tone: 'text-rose-300' },
-        { label: '∮ B⃗·dA⃗', value: `${cl.netFluxMicroWb.toFixed(2)} μWb`, tone: 'text-cyan-300' },
+        { label: '∮ \\vec{B}·d\\vec{A}', value: `${cl.netFluxMicroWb.toFixed(2)} μWb`, tone: 'text-cyan-300' },
         { label: 'Faces', value: `${cl.faces.length}`, tone: 'text-sky-300' },
       ];
     }
@@ -162,10 +165,10 @@ export function Flux131Workbench({
           {proofPills.map((pill) => (
             <div
               key={pill.label}
-              className="flex items-center gap-1.5 rounded-lg bg-[#050c19] border border-white/10 px-2.5 py-1 text-[10.5px]"
+              className="flex items-center gap-1.5 rounded-lg bg-[#050c19] border border-sky-500/20 px-2.5 py-1 text-[11px]"
             >
-              <span className="text-slate-400 font-mono">{pill.label}:</span>
-              <span className={`font-mono font-bold ${pill.tone}`}>{pill.value}</span>
+              <span className="text-slate-400"><MathText text={pill.label} />:</span>
+              <span className={`font-mono font-semibold tabular-nums ${pill.tone}`}>{pill.value}</span>
             </div>
           ))}
           <button
@@ -209,10 +212,10 @@ export function Flux131Workbench({
             <div className="grid grid-cols-2 gap-1.5">
               {(
                 [
-                  { id: 'uniform_tilt', label: 'Uniform & Tilt', sub: '13.1.A.1 · B⃗·A⃗', icon: Sliders },
-                  { id: 'nonuniform_integral', label: '∫ B⃗·dA⃗ Lab', sub: '13.1.A.2 · Calc', icon: Grid2x2 },
-                  { id: 'closed_surface', label: 'Closed Surface', sub: '13.1.A.1.i Outward', icon: Box },
-                  { id: 'dual_compare', label: 'Dual Compare', sub: 'Skill 2.C A vs B', icon: Scale },
+                  { id: 'uniform_tilt', label: 'Uniform & Tilt', sub: '\\vec{B}·\\vec{A} = BA cos θ', icon: Sliders },
+                  { id: 'nonuniform_integral', label: 'Surface Integral', sub: '∫ \\vec{B}·d\\vec{A} Strips', icon: Grid2x2 },
+                  { id: 'closed_surface', label: 'Closed Surface', sub: 'Outward ∮ = 0', icon: Box },
+                  { id: 'dual_compare', label: 'Dual Compare', sub: 'Scenario A vs. B', icon: Scale },
                 ] as { id: Flux131Mode; label: string; sub: string; icon: React.ComponentType<{ className?: string }> }[]
               ).map((m) => {
                 const Icon = m.icon;
@@ -228,10 +231,10 @@ export function Flux131Workbench({
                     }`}
                   >
                     <div className="flex items-center gap-1.5 text-[11px] font-semibold">
-                      <Icon className={`w-3.5 h-3.5 ${active ? 'text-sky-300' : 'text-slate-500'}`} />
+                      <Icon className={`w-3.5 h-3.5 shrink-0 ${active ? 'text-sky-300' : 'text-slate-500'}`} />
                       <span className="truncate">{m.label}</span>
                     </div>
-                    <div className="text-[9.5px] font-mono text-sky-400/80 mt-0.5">{m.sub}</div>
+                    <div className="text-[9.5px] text-sky-300/80 mt-0.5 truncate"><MathText text={m.sub} /></div>
                   </button>
                 );
               })}
@@ -272,7 +275,7 @@ export function Flux131Workbench({
               <div className="space-y-2.5 text-[11px]">
                 <label className="block space-y-1">
                   <div className="flex justify-between">
-                    <span className="text-slate-300">Normal Angle θ (B⃗ to A⃗)</span>
+                    <span className="text-slate-300"><MathText text="Normal Angle θ (\vec{B} to \vec{A})" /></span>
                     <span className="font-mono text-amber-300">{params.tiltAngleDeg}°</span>
                   </div>
                   <input
@@ -693,7 +696,7 @@ export function Flux131Workbench({
                 </div>
                 <label className="block">
                   <div className="flex justify-between text-[10px]">
-                    <span>B_A: {params.compFieldAMT} mT</span>
+                    <span><MathText text={`B_A: ${params.compFieldAMT} mT`} /></span>
                     <span>Size: {params.compSizeACm} cm</span>
                   </div>
                   <div className="grid grid-cols-2 gap-1.5">
@@ -719,7 +722,7 @@ export function Flux131Workbench({
                 </label>
                 <label className="block">
                   <div className="flex justify-between text-[10px]">
-                    <span>Tilt θ_A</span>
+                    <span><MathText text="Tilt θ_A" /></span>
                     <span className="font-mono text-sky-300">{params.compTiltADeg}°</span>
                   </div>
                   <input
@@ -754,7 +757,7 @@ export function Flux131Workbench({
                 </div>
                 <label className="block">
                   <div className="flex justify-between text-[10px]">
-                    <span>B_B: {params.compFieldBMT} mT</span>
+                    <span><MathText text={`B_B: ${params.compFieldBMT} mT`} /></span>
                     <span>Size: {params.compSizeBCm} cm</span>
                   </div>
                   <div className="grid grid-cols-2 gap-1.5">
@@ -780,7 +783,7 @@ export function Flux131Workbench({
                 </label>
                 <label className="block">
                   <div className="flex justify-between text-[10px]">
-                    <span>Tilt θ_B</span>
+                    <span><MathText text="Tilt θ_B" /></span>
                     <span className="font-mono text-amber-300">{params.compTiltBDeg}°</span>
                   </div>
                   <input
@@ -811,7 +814,7 @@ export function Flux131Workbench({
                     : 'bg-[#050c19] border-white/10 text-slate-500'
                 }`}
               >
-                B⃗ Lines
+                <MathText text="\vec{B} Lines" />
               </button>
               <button
                 onClick={() => updateParam('showNormals', !params.showNormals)}
@@ -821,7 +824,7 @@ export function Flux131Workbench({
                     : 'bg-[#050c19] border-white/10 text-slate-500'
                 }`}
               >
-                Normal A⃗
+                <MathText text="Normal \vec{A}" />
               </button>
               <button
                 onClick={() => updateParam('showProjectedShadow', !params.showProjectedShadow)}
@@ -831,7 +834,7 @@ export function Flux131Workbench({
                     : 'bg-[#050c19] border-white/10 text-slate-500'
                 }`}
               >
-                Shadow A_⊥
+                <MathText text="Shadow A_⊥" />
               </button>
             </div>
           </div>
@@ -843,6 +846,7 @@ export function Flux131Workbench({
             params={params}
             result={result}
             viewMode={externalViewMode}
+            onViewModeChange={onViewModeChange}
             resetSimNonce={resetSimNonce}
           />
         </main>
@@ -861,7 +865,7 @@ export function Flux131Workbench({
           <Compass className="w-3 h-3" />
           {result.activeEkBadge}
         </span>
-        <p className="text-slate-200 truncate">{result.activeInsight}</p>
+        <p className="text-slate-200 truncate"><MathText text={result.activeInsight} /></p>
       </footer>
 
       {/* CED 13.1 COURSE REQUIREMENTS MODAL */}
@@ -893,11 +897,11 @@ export function Flux131Workbench({
 
               <div className="space-y-1.5">
                 <div className="font-mono text-[10px] text-cyan-300 uppercase">Essential Knowledge</div>
-                <ul className="list-disc pl-4 space-y-1 text-slate-300">
-                  <li><strong>13.1.A.1:</strong> For a magnetic field B⃗ that is constant across an area A⃗, the magnetic flux is Φ_B = B⃗ · A⃗ = B A cos θ.</li>
+                <ul className="list-disc pl-4 space-y-1.5 text-slate-300">
+                  <li><strong>13.1.A.1:</strong> <MathText text="For a magnetic field \vec{B} that is constant across an area \vec{A}, the magnetic flux is Φ_B = \vec{B} · \vec{A} = B A cos θ." /></li>
                   <li><strong>13.1.A.1.i:</strong> The area vector is defined as perpendicular to the plane of the surface and outward from a closed surface.</li>
                   <li><strong>13.1.A.1.ii:</strong> The sign of flux is given by the dot product of the magnetic field vector and the area vector.</li>
-                  <li><strong>13.1.A.2:</strong> The total magnetic flux passing through a surface is defined by the surface integral Φ_B = ∫ B⃗ · dA⃗.</li>
+                  <li><strong>13.1.A.2:</strong> <MathText text="The total magnetic flux passing through a surface is defined by the surface integral Φ_B = ∫ \vec{B} · d\vec{A}." /></li>
                 </ul>
               </div>
 

@@ -15,6 +15,7 @@ import {
   type Force133Params,
   type Force133State,
 } from '@/lib/physics/force-13-3';
+import { MathText, SvgMathText } from '@/components/simulation/unit13/MathText';
 
 export interface Force133AnalysisPanelProps {
   params: Force133Params;
@@ -59,7 +60,7 @@ export function Force133AnalysisPanel({ params, result }: Force133AnalysisPanelP
         steps: [
           `1. Induced emf: ℰ = B w v = (${B.toFixed(2)})(${wM.toFixed(2)})(${params.transitSpeedMs.toFixed(1)}) = ${(B * wM * params.transitSpeedMs).toFixed(3)} V`,
           `2. Induced current: I = ℰ / R = ${((B * wM * params.transitSpeedMs) / R).toFixed(3)} A`,
-          `3. Magnetic force: |F_B| = I w B = B²w²v / R = ${fMag.toFixed(3)} N (leftward, opposing v⃗)`,
+          `3. Magnetic force: |F_B| = I w B = B²w²v / R = ${fMag.toFixed(3)} N (leftward, opposing \\vec{v})`,
         ],
       };
     }
@@ -213,9 +214,7 @@ export function Force133AnalysisPanel({ params, result }: Force133AnalysisPanelP
         <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-[132px] rounded-lg bg-[#050b18] border border-sky-500/20">
           {/* Magnetic field zone */}
           <rect x={z0} y={24} width={Math.max(4, z1 - z0)} height={74} fill="rgba(14, 165, 233, 0.16)" stroke="#38bdf8" strokeDasharray="3 2" />
-          <text x={(z0 + z1) * 0.5} y={36} textAnchor="middle" fill="#7dd3fc" fontSize="8" fontFamily="monospace">
-            B⃗ Zone (⊗)
-          </text>
+          <SvgMathText x={(z0 + z1) * 0.5} y={36} textAnchor="middle" fill="#7dd3fc" fontSize="8" text="\vec{B} Zone (⊗)" />
           {/* Loop rectangle */}
           <rect x={l0} y={40} width={Math.max(6, l1 - l0)} height={42} fill="none" stroke="#fbbf24" strokeWidth="2.2" />
           {/* Braking force arrow if nonzero */}
@@ -229,9 +228,14 @@ export function Force133AnalysisPanel({ params, result }: Force133AnalysisPanelP
               strokeWidth="2.4"
             />
           )}
-          <text x={W * 0.5} y={H - 6} textAnchor="middle" fill="#cbd5e1" fontSize="8" fontFamily="monospace">
-            {tr.phase.toUpperCase()} · I = {tr.currentA.toFixed(2)} A · F_x = {tr.netForceXN.toFixed(3)} N
-          </text>
+          <SvgMathText
+            x={W * 0.5}
+            y={H - 6}
+            textAnchor="middle"
+            fill="#cbd5e1"
+            fontSize="8"
+            text={`${tr.phase.replace('_', ' ').toUpperCase()} · I = ${tr.currentA.toFixed(2)} A · F_x = ${tr.netForceXN.toFixed(3)} N`}
+          />
         </svg>
       );
     }
@@ -265,9 +269,14 @@ export function Force133AnalysisPanel({ params, result }: Force133AnalysisPanelP
                 strokeWidth="1.2"
                 strokeDasharray="3.5 2.5"
               />
-              <text x={W - padR - 2} y={yOf(result.falling.vTerminalMs) - 3} textAnchor="end" fill="#6ee7b7" fontSize="8" fontFamily="monospace">
-                v_T = {result.falling.vTerminalMs.toFixed(2)} m/s
-              </text>
+              <SvgMathText
+                x={W - padR - 2}
+                y={yOf(result.falling.vTerminalMs) - 3}
+                textAnchor="end"
+                fill="#6ee7b7"
+                fontSize="8"
+                text={`v_T = ${result.falling.vTerminalMs.toFixed(2)} m/s`}
+              />
             </>
           )}
           <path d={dPath} fill="none" stroke="#38bdf8" strokeWidth="2.1" />
@@ -370,8 +379,8 @@ export function Force133AnalysisPanel({ params, result }: Force133AnalysisPanelP
                       className="flex items-center justify-between rounded-lg bg-[#060f20] border border-white/5 px-2 py-1.5 text-[10.5px]"
                     >
                       <div className="min-w-0 pr-2">
-                        <div className="font-semibold text-slate-200 truncate">{seg.label}</div>
-                        <div className="text-[9.5px] text-slate-400">{seg.note}</div>
+                        <div className="font-semibold text-slate-200 truncate"><MathText text={seg.label} /></div>
+                        <div className="text-[9.5px] text-slate-400"><MathText text={seg.note} /></div>
                       </div>
                       <span
                         className={`font-mono font-bold shrink-0 ${
@@ -414,11 +423,11 @@ export function Force133AnalysisPanel({ params, result }: Force133AnalysisPanelP
                       <td className="py-1 text-right text-sky-300">{result.coasting.kNowJ.toFixed(3)} J</td>
                     </tr>
                     <tr>
-                      <td className="py-1 text-slate-400">Joule Heat E_thermal(t)</td>
+                      <td className="py-1 text-slate-400 font-sans"><MathText text="Joule Heat E_thermal(t)" /></td>
                       <td className="py-1 text-right text-amber-300">{result.coasting.eThermalJ.toFixed(3)} J</td>
                     </tr>
                     <tr>
-                      <td className="py-1 text-slate-400">Stopping Distance x_max</td>
+                      <td className="py-1 text-slate-400 font-sans"><MathText text="Stopping Distance x_max" /></td>
                       <td className="py-1 text-right text-white font-bold">{result.coasting.xMaxM.toFixed(2)} m</td>
                     </tr>
                   </tbody>
@@ -428,29 +437,29 @@ export function Force133AnalysisPanel({ params, result }: Force133AnalysisPanelP
 
             {params.mode === 'falling_terminal' && (
               <div className="rounded-xl bg-slate-900/70 border border-white/10 p-2.5 space-y-2">
-                <div className="text-[10px] font-mono uppercase tracking-wider text-cyan-300">
-                  Vertical FBD Balance (ΣF_y = mg − F_B = ma)
+                <div className="text-[10px] font-semibold uppercase tracking-wider text-cyan-300">
+                  <MathText text="Vertical FBD Balance (ΣF_y = mg − F_B = ma)" />
                 </div>
                 <table className="w-full text-[11px] font-mono">
                   <tbody className="divide-y divide-white/10">
                     <tr>
-                      <td className="py-1 text-slate-400">Gravity mg (Down)</td>
+                      <td className="py-1 text-slate-400 font-sans">Gravity mg (Down)</td>
                       <td className="py-1 text-right text-amber-300">{result.falling.mgN.toFixed(3)} N</td>
                     </tr>
                     <tr>
-                      <td className="py-1 text-slate-400">Magnetic F_B (Up)</td>
+                      <td className="py-1 text-slate-400 font-sans"><MathText text="Magnetic F_B (Up)" /></td>
                       <td className="py-1 text-right text-rose-300">{result.falling.fBrakeUpN.toFixed(3)} N</td>
                     </tr>
                     <tr>
-                      <td className="py-1 text-slate-400">Net Force ΣF (Down)</td>
+                      <td className="py-1 text-slate-400 font-sans">Net Force ΣF (Down)</td>
                       <td className="py-1 text-right text-sky-300">{result.falling.fNetDownN.toFixed(3)} N</td>
                     </tr>
                     <tr>
-                      <td className="py-1 text-slate-400">Acceleration a(t)</td>
+                      <td className="py-1 text-slate-400 font-sans">Acceleration a(t)</td>
                       <td className="py-1 text-right text-cyan-300">{result.falling.aNowMs2.toFixed(2)} m/s²</td>
                     </tr>
                     <tr>
-                      <td className="py-1 text-slate-400">Terminal Speed v_T</td>
+                      <td className="py-1 text-slate-400 font-sans"><MathText text="Terminal Speed v_T" /></td>
                       <td className="py-1 text-right text-emerald-300 font-bold">{result.falling.vTerminalMs.toFixed(2)} m/s</td>
                     </tr>
                   </tbody>
@@ -466,23 +475,23 @@ export function Force133AnalysisPanel({ params, result }: Force133AnalysisPanelP
                 <table className="w-full text-[11px] font-mono">
                   <tbody className="divide-y divide-white/10">
                     <tr>
-                      <td className="py-1 text-slate-400">Net Force ΣF⃗</td>
+                      <td className="py-1 text-slate-400 font-sans"><MathText text="Net Force Σ\vec{F}" /></td>
                       <td className="py-1 text-right text-slate-300">0.000 N (pure couple)</td>
                     </tr>
                     <tr>
-                      <td className="py-1 text-slate-400">Side-Arm Force |F_arm|</td>
+                      <td className="py-1 text-slate-400 font-sans"><MathText text="Side-Arm Force |F_arm|" /></td>
                       <td className="py-1 text-right text-rose-300">{result.rotational.armForceMagN.toFixed(3)} N</td>
                     </tr>
                     <tr>
-                      <td className="py-1 text-slate-400">Braking Torque τ_B</td>
+                      <td className="py-1 text-slate-400 font-sans"><MathText text="Braking Torque τ_B" /></td>
                       <td className="py-1 text-right text-amber-300">{result.rotational.torqueBrakeNm.toFixed(4)} N·m</td>
                     </tr>
                     <tr>
-                      <td className="py-1 text-slate-400">Angular Accel. α(t)</td>
+                      <td className="py-1 text-slate-400 font-sans">Angular Accel. α(t)</td>
                       <td className="py-1 text-right text-cyan-300">{result.rotational.alphaNowRadS2.toFixed(2)} rad/s²</td>
                     </tr>
                     <tr>
-                      <td className="py-1 text-slate-400">K_rot + E_th ≡ K_rot,0</td>
+                      <td className="py-1 text-slate-400 font-sans"><MathText text="K_rot + E_th ≡ K_rot,0" /></td>
                       <td className="py-1 text-right text-emerald-300">{result.rotational.kRot0J.toFixed(4)} J</td>
                     </tr>
                   </tbody>
@@ -500,7 +509,7 @@ export function Force133AnalysisPanel({ params, result }: Force133AnalysisPanelP
             </div>
 
             <div className="rounded-xl bg-slate-900/75 border border-sky-500/25 p-2.5 space-y-2.5">
-              <p className="text-[11px] text-slate-200 leading-relaxed">{calcDrill.prompt}</p>
+              <p className="text-[11px] text-slate-200 leading-relaxed"><MathText text={calcDrill.prompt} /></p>
               <div className="space-y-1.5">
                 {calcDrill.options.map((opt, idx) => {
                   const chosen = calcChoice === idx;
@@ -510,7 +519,7 @@ export function Force133AnalysisPanel({ params, result }: Force133AnalysisPanelP
                     <button
                       key={opt}
                       onClick={() => setCalcChoice(idx)}
-                      className={`w-full text-left rounded-lg px-2.5 py-1.5 text-[11px] font-mono border transition flex items-center justify-between ${
+                      className={`w-full text-left rounded-lg px-2.5 py-1.5 text-[11px] border transition flex items-center justify-between ${
                         showState && isRight
                           ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-200'
                           : showState && chosen && !isRight
@@ -518,7 +527,7 @@ export function Force133AnalysisPanel({ params, result }: Force133AnalysisPanelP
                           : 'bg-[#060f20] border-white/10 text-slate-200 hover:border-sky-400/40'
                       }`}
                     >
-                      <span>{opt}</span>
+                      <span><MathText text={opt} /></span>
                       {showState && isRight && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-300 shrink-0" />}
                       {showState && chosen && !isRight && <XCircle className="w-3.5 h-3.5 text-rose-300 shrink-0" />}
                     </button>
@@ -530,8 +539,8 @@ export function Force133AnalysisPanel({ params, result }: Force133AnalysisPanelP
                 <div className="rounded-lg bg-[#050c19] border border-sky-500/20 p-2 space-y-1">
                   <div className="text-[10px] font-mono uppercase text-cyan-300">Step-by-Step Pathway</div>
                   {calcDrill.steps.map((line) => (
-                    <div key={line} className="text-[10.5px] text-slate-300 font-mono leading-relaxed">
-                      {line}
+                    <div key={line} className="text-[10.5px] text-slate-300 leading-relaxed">
+                      <MathText text={line} />
                     </div>
                   ))}
                 </div>
@@ -584,25 +593,25 @@ export function Force133AnalysisPanel({ params, result }: Force133AnalysisPanelP
                     <td className="py-1 text-right text-cyan-300 font-bold">{scalingRows.current}</td>
                   </tr>
                   <tr>
-                    <td className="py-1 text-slate-400">Force F_B = B²w²v / R</td>
+                    <td className="py-1 text-slate-400 font-sans"><MathText text="Force F_B = B²w²v / R" /></td>
                     <td className="py-1 text-right text-rose-300 font-bold">{scalingRows.force}</td>
                   </tr>
                   <tr>
-                    <td className="py-1 text-slate-400">Time Constant τ = mR/(B²w²)</td>
+                    <td className="py-1 text-slate-400 font-sans"><MathText text="Time Constant τ = mR/(B²w²)" /></td>
                     <td className="py-1 text-right text-amber-300 font-bold">{scalingRows.tau}</td>
                   </tr>
                   <tr>
-                    <td className="py-1 text-slate-400">Stopping Dist. x_max = mv₀R/(B²w²)</td>
+                    <td className="py-1 text-slate-400 font-sans"><MathText text="Stopping Dist. x_max = mv₀R/(B²w²)" /></td>
                     <td className="py-1 text-right text-emerald-300 font-bold">{scalingRows.xMax}</td>
                   </tr>
                   <tr>
-                    <td className="py-1 text-slate-400">Terminal Speed v_T = mgR/(B²w²)</td>
+                    <td className="py-1 text-slate-400 font-sans"><MathText text="Terminal Speed v_T = mgR/(B²w²)" /></td>
                     <td className="py-1 text-right text-emerald-300 font-bold">{scalingRows.vTerm}</td>
                   </tr>
                 </tbody>
               </table>
               <p className="text-[10.5px] text-sky-200/90 leading-relaxed bg-sky-950/50 border border-sky-500/20 rounded-lg p-2">
-                {scalingRows.reason}
+                <MathText text={scalingRows.reason} />
               </p>
             </div>
           </div>
@@ -640,7 +649,7 @@ export function Force133AnalysisPanel({ params, result }: Force133AnalysisPanelP
                       </span>
                     )}
                   </div>
-                  <p className="text-[11px] text-slate-100 leading-relaxed">{q.prompt}</p>
+                  <p className="text-[11px] text-slate-100 leading-relaxed"><MathText text={q.prompt} /></p>
                   <div className="space-y-1">
                     {q.choices.map((ch, idx) => {
                       const isPicked = selected === idx;
@@ -657,14 +666,14 @@ export function Force133AnalysisPanel({ params, result }: Force133AnalysisPanelP
                               : 'bg-[#060f20] border-white/10 text-slate-300 hover:border-sky-400/40'
                           }`}
                         >
-                          {ch}
+                          <MathText text={ch} />
                         </button>
                       );
                     })}
                   </div>
                   {hasAnswered && (
                     <p className="text-[10.5px] text-sky-200/90 leading-relaxed bg-sky-950/50 border border-sky-500/20 rounded-lg p-2">
-                      {q.explanation}
+                      <MathText text={q.explanation} />
                     </p>
                   )}
                 </div>

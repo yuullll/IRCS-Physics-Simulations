@@ -3070,17 +3070,17 @@ export default function SimulationCockpit() {
             ) : activeMode === 'mag124' ? (
               <Mag124Workbench externalViewMode={mag124ViewMode} />
             ) : activeMode === 'flux131' ? (
-              <Flux131Workbench externalViewMode={flux131ViewMode} />
+              <Flux131Workbench externalViewMode={flux131ViewMode} onViewModeChange={setFlux131ViewMode} />
             ) : activeMode === 'induct132' ? (
-              <Induct132Workbench externalViewMode={induct132ViewMode} />
+              <Induct132Workbench externalViewMode={induct132ViewMode} onViewModeChange={setInduct132ViewMode} />
             ) : activeMode === 'force133' ? (
-              <Force133Workbench externalViewMode={force133ViewMode} />
+              <Force133Workbench externalViewMode={force133ViewMode} onViewModeChange={setForce133ViewMode} />
             ) : activeMode === 'induct134' ? (
-              <Induct134Workbench externalViewMode={induct134ViewMode} />
+              <Induct134Workbench externalViewMode={induct134ViewMode} onViewModeChange={setInduct134ViewMode} />
             ) : activeMode === 'lr135' ? (
-              <Lr135Workbench externalViewMode={lr135ViewMode} />
+              <Lr135Workbench externalViewMode={lr135ViewMode} onViewModeChange={setLr135ViewMode} />
             ) : activeMode === 'lc136' ? (
-              <Lc136Workbench externalViewMode={lc136ViewMode} />
+              <Lc136Workbench externalViewMode={lc136ViewMode} onViewModeChange={setLc136ViewMode} />
             ) : activeMode === 'vectors' ? (
               <ScalarsVectorsWorkbench
                 onToast={showToast}

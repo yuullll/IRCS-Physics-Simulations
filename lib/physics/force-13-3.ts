@@ -3,9 +3,9 @@
  * Induced Currents and Magnetic Forces (CED Page 104)
  *
  * Pure deterministic physics engine (zero React / Three.js dependencies):
- *  - LO 13.3.A: Describe the force exerted on a conductor due to interaction between external B⃗ and induced current
- *  - EK 13.3.A.1: F⃗_B = ∫ I (dℓ⃗ × B⃗)
- *  - EK 13.3.A.2: Forces act ONLY on segments inside the external B⃗ field; cause translational or rotational acceleration
+ *  - LO 13.3.A: Describe the force exerted on a conductor due to interaction between external B and induced current
+ *  - EK 13.3.A.1: F_B = ∫ I (dℓ × B)
+ *  - EK 13.3.A.2: Forces act ONLY on segments inside the external B field; cause translational or rotational acceleration
  *  - EK 13.3.A.3: Force ∝ I_ind, which depends on dΦ_B/dt, loop resistance R, and loop velocity v
  *  - EK 13.3.A.4: Newton’s 2nd law applied to conducting loops/rods moving in magnetic fields (braking ODE & terminal velocity)
  *  - Suggested AP Skills: 1.A, 2.B, 2.D, 3.B
@@ -233,7 +233,7 @@ export function computeLoopTransit(params: Force133Params): LoopTransitResult {
   const currentDirLabel: 'CCW (+)' | 'Zero' | 'CW (−)' =
     Math.abs(currentA) < 1e-6 ? 'Zero' : currentA > 0 ? 'CCW (+)' : 'CW (−)';
 
-  // Segment-by-segment force F⃗ = I (ℓ⃗ × B⃗) where B⃗ = (0, 0, -B):
+  // Segment-by-segment force F = I (ℓ × B) where B = (0, 0, -B):
   // Leading (right) edge: CCW current goes +y -> (+y) × (-z) = (-x) => Fx = -I w B (if in field!)
   // Trailing (left) edge: CCW current goes -y -> (-y) × (-z) = (+x) => Fx = +I w B (note: when exiting I < 0 so Fx < 0 STILL brakes left!)
   // Top edge (overlap portion): CCW current goes -x -> (-x) × (-z) = (-y) => Fy = -I * overlap * B
@@ -254,9 +254,9 @@ export function computeLoopTransit(params: Force133Params): LoopTransitResult {
       fyN: 0,
       note: leadInField
         ? Math.abs(fLeadX) > 1e-6
-          ? 'Inside B⃗: feels leftward braking force!'
-          : 'Inside B⃗, but I = 0 → F = 0'
-        : 'Outside B⃗ field → F = 0 (EK 13.3.A.2)',
+          ? 'Inside \\vec{B}: feels leftward braking force!'
+          : 'Inside \\vec{B}, but I = 0 → F = 0'
+        : 'Outside \\vec{B} field → F = 0 (EK 13.3.A.2)',
     },
     {
       id: 'trailing',
@@ -267,9 +267,9 @@ export function computeLoopTransit(params: Force133Params): LoopTransitResult {
       fyN: 0,
       note: trailInField
         ? Math.abs(fTrailX) > 1e-6
-          ? 'Inside B⃗: reversed CW current STILL brakes left!'
-          : 'Inside B⃗, but I = 0 → F = 0'
-        : 'Outside B⃗ field → F = 0 (EK 13.3.A.2)',
+          ? 'Inside \\vec{B}: reversed CW current STILL brakes left!'
+          : 'Inside \\vec{B}, but I = 0 → F = 0'
+        : 'Outside \\vec{B} field → F = 0 (EK 13.3.A.2)',
     },
     {
       id: 'top',
@@ -579,7 +579,7 @@ export const SKILL_3B_QUESTIONS_133: Skill3BQuestion133[] = [
     id: 'q-fully-inside',
     ekRef: 'EK 13.3.A.1–2',
     prompt:
-      'A rectangular conducting loop travels at constant speed v completely INSIDE a wide, uniform magnetic field region (all four edges inside B⃗). What is the net magnetic force on the loop?',
+      'A rectangular conducting loop travels at constant speed v completely INSIDE a wide, uniform magnetic field region (all four edges inside \\vec{B}). What is the net magnetic force on the loop?',
     choices: [
       'Zero, because Φ_B is constant while completely inside → I_ind = 0 → F_B = 0 on every segment.',
       'Leftward (opposing v), because moving charges in the loop always feel a Lorentz drag.',
@@ -588,7 +588,7 @@ export const SKILL_3B_QUESTIONS_133: Skill3BQuestion133[] = [
     ],
     correctIndex: 0,
     explanation:
-      'While completely inside a uniform B⃗ field, dΦ_B/dt = 0, so no current is induced (I_ind = 0). By F⃗_B = ∫ I(dℓ⃗ × B⃗), zero current means zero magnetic force on every segment.',
+      'While completely inside a uniform \\vec{B} field, dΦ_B/dt = 0, so no current is induced (I_ind = 0). By \\vec{F}_B = ∫ I(d\\vec{ℓ} × \\vec{B}), zero current means zero magnetic force on every segment.',
   },
   {
     id: 'q-exiting-force',
@@ -596,14 +596,14 @@ export const SKILL_3B_QUESTIONS_133: Skill3BQuestion133[] = [
     prompt:
       'As the same loop moves rightward OUT of the uniform magnetic field zone (right edge outside, left edge still inside), which segment experiences the net horizontal magnetic force and in which direction?',
     choices: [
-      'The LEFT (trailing) edge inside B⃗ experiences a LEFTWARD braking force opposing motion.',
-      'The RIGHT (leading) edge outside B⃗ experiences a rightward pulling force.',
+      'The LEFT (trailing) edge inside \\vec{B} experiences a LEFTWARD braking force opposing motion.',
+      'The RIGHT (leading) edge outside \\vec{B} experiences a rightward pulling force.',
       'The LEFT edge experiences a RIGHTWARD force because the induced current reversed direction.',
       'All four edges feel equal leftward forces.',
     ],
     correctIndex: 0,
     explanation:
-      'Forces act ONLY on segments inside B⃗ (13.3.A.2). During exit, the induced current reverses from CCW to CW, AND the active segment switches from right edge to left edge — two sign flips yield a LEFTWARD braking force again!',
+      'Forces act ONLY on segments inside \\vec{B} (13.3.A.2). During exit, the induced current reverses from CCW to CW, AND the active segment switches from right edge to left edge — two sign flips yield a LEFTWARD braking force again!',
   },
   {
     id: 'q-double-b-terminal',
@@ -639,7 +639,7 @@ export const SKILL_3B_QUESTIONS_133: Skill3BQuestion133[] = [
     id: 'q-rotational-couple',
     ekRef: 'EK 13.3.A.2',
     prompt:
-      'A closed rectangular copper coil spins freely about its central axis in a uniform magnetic field B⃗. What do the magnetic forces on its opposite side arms produce?',
+      'A closed rectangular copper coil spins freely about its central axis in a uniform magnetic field \\vec{B}. What do the magnetic forces on its opposite side arms produce?',
     choices: [
       'Zero net translational force, but a retarding magnetic torque τ_B that causes angular deceleration.',
       'A net sideways translational acceleration without affecting the rotation speed ω.',
@@ -648,6 +648,6 @@ export const SKILL_3B_QUESTIONS_133: Skill3BQuestion133[] = [
     ],
     correctIndex: 0,
     explanation:
-      'Opposite arms carry equal and opposite induced currents in the same uniform B⃗, so their magnetic forces form a pure couple (ΣF⃗ = 0, Στ⃗ ≠ 0) opposing rotation (13.3.A.2), converting rotational kinetic energy into Joule heat.',
+      'Opposite arms carry equal and opposite induced currents in the same uniform \\vec{B}, so their magnetic forces form a pure couple (Σ\\vec{F} = 0, Σ\\vec{τ} ≠ 0) opposing rotation (13.3.A.2), converting rotational kinetic energy into Joule heat.',
   },
 ];

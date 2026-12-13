@@ -19,6 +19,7 @@ import {
   type Induct132Params,
   type Induct132State,
 } from '@/lib/physics/induct-13-2';
+import { MathText, SvgMathText } from '@/components/simulation/unit13/MathText';
 
 export interface Induct132AnalysisPanelProps {
   params: Induct132Params;
@@ -131,9 +132,14 @@ export function Induct132AnalysisPanel({ params, result }: Induct132AnalysisPane
             <text x={padL - 4} y={H - padB} textAnchor="end" fill="#7dd3fc" fontSize="7.5" fontFamily="monospace">
               −{maxFlux.toFixed(1)}
             </text>
-            <text x={W * 0.55} y={H - 4} textAnchor="middle" fill="#94a3b8" fontSize="7.8" fontFamily="monospace">
-              Single-Loop Φ_B(t) [mWb] vs. t [0..{tMax.toFixed(1)} s]
-            </text>
+            <SvgMathText
+              x={W * 0.55}
+              y={H - 4}
+              textAnchor="middle"
+              fill="#94a3b8"
+              fontSize="7.8"
+              text={`Single-Loop Φ_B(t) [mWb] vs. t [0..${tMax.toFixed(1)} s]`}
+            />
           </svg>
 
           {/* Graph 2: Induced EMF ℰ(t) = -N dΦ_B/dt */}
@@ -148,9 +154,14 @@ export function Induct132AnalysisPanel({ params, result }: Induct132AnalysisPane
             <text x={padL - 4} y={H - padB} textAnchor="end" fill="#fcd34d" fontSize="7.5" fontFamily="monospace">
               −{maxEmf.toFixed(0)}
             </text>
-            <text x={W * 0.55} y={H - 4} textAnchor="middle" fill="#94a3b8" fontSize="7.8" fontFamily="monospace">
-              Induced ℰ(t) = −N dΦ_B/dt [mV] vs. t [s]
-            </text>
+            <SvgMathText
+              x={W * 0.55}
+              y={H - 4}
+              textAnchor="middle"
+              fill="#94a3b8"
+              fontSize="7.8"
+              text="Induced ℰ(t) = −N dΦ_B/dt [mV] vs. t [s]"
+            />
           </svg>
         </div>
       );
@@ -178,21 +189,26 @@ export function Induct132AnalysisPanel({ params, result }: Induct132AnalysisPane
           <text x={xOf(params.solRegionRadiusCm)} y={padT + 9} textAnchor="middle" fill="#7dd3fc" fontSize="8" fontFamily="monospace">
             R={params.solRegionRadiusCm}cm
           </text>
-          <text x={W * 0.54} y={124} textAnchor="middle" fill="#94a3b8" fontSize="8" fontFamily="monospace">
-            |E_ind(r)| [V/m] · Linear inside (∝ r), 1/r outside
-          </text>
+          <SvgMathText
+            x={W * 0.54}
+            y={124}
+            textAnchor="middle"
+            fill="#94a3b8"
+            fontSize="8"
+            text="|E_ind(r)| [V/m] · Linear inside (∝ r), 1/r outside"
+          />
         </svg>
       );
     }
 
     // Mode 4: Maxwell 4-Equation Synthesis Card
     return (
-      <div className="rounded-xl bg-[#050b18] border border-sky-500/25 p-2.5 space-y-1.5 font-mono text-[10.5px]">
-        <div className="text-sky-300 uppercase text-[10px]">Maxwell’s Coupled Wave Equations</div>
-        <div className="text-amber-300">3. Faraday: ∮ E⃗·dℓ⃗ = −dΦ_B/dt (changing B⃗ → E⃗)</div>
-        <div className="text-cyan-300">4. Ampère–Maxwell: ∮ B⃗·dℓ⃗ = μ₀ε₀ dΦ_E/dt (changing E⃗ → B⃗)</div>
-        <div className="text-emerald-300 font-bold pt-1 border-t border-white/10">
-          c = 1/√(ε₀μ₀) = {(SPEED_OF_LIGHT / 1e8).toFixed(4)} × 10⁸ m/s
+      <div className="rounded-xl bg-[#050b18] border border-sky-500/25 p-2.5 space-y-2 text-[11px]">
+        <div className="text-sky-300 uppercase text-[10px] font-semibold tracking-wider">Maxwell’s Coupled Wave Equations</div>
+        <div className="text-amber-300"><MathText text="3. Faraday: ∮ \vec{E}·d\vec{ℓ} = −dΦ_B/dt (changing \vec{B} → \vec{E})" /></div>
+        <div className="text-cyan-300"><MathText text="4. Ampère–Maxwell: ∮ \vec{B}·d\vec{ℓ} = μ_0 ε_0 dΦ_E/dt (changing \vec{E} → \vec{B})" /></div>
+        <div className="text-emerald-300 font-semibold pt-1 border-t border-white/10">
+          <MathText text={`c = 1/√(ε_0 μ_0) = ${(SPEED_OF_LIGHT / 1e8).toFixed(4)} × 10^8 m/s`} />
         </div>
       </div>
     );
@@ -324,7 +340,7 @@ export function Induct132AnalysisPanel({ params, result }: Induct132AnalysisPane
                       : 'bg-white/[0.02] border-white/10 text-slate-400 hover:text-slate-200'
                   }`}
                 >
-                  <div className="truncate">{d.title}</div>
+                  <div className="truncate"><MathText text={d.title} /></div>
                   <div className="text-[9px] font-mono text-sky-400/80">{d.ekRef}</div>
                 </button>
               ))}
@@ -332,11 +348,11 @@ export function Induct132AnalysisPanel({ params, result }: Induct132AnalysisPane
 
             <div className="rounded-xl bg-slate-900/75 border border-sky-500/25 p-2.5 space-y-2">
               <div className="flex items-center justify-between">
-                <span className="font-semibold text-sky-200 text-[11px]">{activeDerivation.title}</span>
+                <span className="font-semibold text-sky-200 text-[11px]"><MathText text={activeDerivation.title} /></span>
                 <span className="text-[10px] font-mono text-amber-300">{activeDerivation.ekRef}</span>
               </div>
               <div className="rounded-lg bg-[#050c19] border border-white/10 px-2.5 py-1.5 font-serif text-[12px] text-cyan-200">
-                Target: {activeDerivation.targetFormula}
+                Target: <MathText text={activeDerivation.targetFormula} />
               </div>
 
               <div className="space-y-2">
@@ -346,8 +362,8 @@ export function Induct132AnalysisPanel({ params, result }: Induct132AnalysisPane
                     className="rounded-lg bg-[#08152b] border border-sky-500/20 p-2 space-y-1"
                   >
                     <div className="text-[10px] font-mono text-sky-300">{st.step}</div>
-                    <div className="font-serif text-[12px] text-white">{st.formula}</div>
-                    <p className="text-[10.5px] text-slate-300 leading-relaxed">{st.note}</p>
+                    <div className="font-serif text-[12px] text-white"><MathText text={st.formula} /></div>
+                    <p className="text-[10.5px] text-slate-300 leading-relaxed"><MathText text={st.note} /></p>
                   </div>
                 ))}
               </div>
@@ -394,13 +410,13 @@ export function Induct132AnalysisPanel({ params, result }: Induct132AnalysisPane
                   <tr className="text-slate-400 border-b border-white/10">
                     <th className="py-1 text-left">Radius</th>
                     <th className="py-1 text-right">Formula</th>
-                    <th className="py-1 text-right">|E_ind|</th>
+                    <th className="py-1 text-right"><MathText text="|E_ind|" /></th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-white/10">
                   <tr>
                     <td className="py-1 text-cyan-300">r = ½ R</td>
-                    <td className="py-1 text-right text-slate-300">½ E_edge</td>
+                    <td className="py-1 text-right text-slate-300"><MathText text="½ E_edge" /></td>
                     <td className="py-1 text-right text-amber-300">
                       {(result.inducedE.ePeakAtEdgeVPerM * 0.5).toFixed(3)} V/m
                     </td>
@@ -414,7 +430,7 @@ export function Induct132AnalysisPanel({ params, result }: Induct132AnalysisPane
                   </tr>
                   <tr>
                     <td className="py-1 text-cyan-300">r = 2 R (B=0!)</td>
-                    <td className="py-1 text-right text-slate-300">½ E_edge</td>
+                    <td className="py-1 text-right text-slate-300"><MathText text="½ E_edge" /></td>
                     <td className="py-1 text-right text-amber-300">
                       {(result.inducedE.ePeakAtEdgeVPerM * 0.5).toFixed(3)} V/m
                     </td>
@@ -437,7 +453,7 @@ export function Induct132AnalysisPanel({ params, result }: Induct132AnalysisPane
                     <th className="py-1 text-left">Modification</th>
                     <th className="py-1 text-right">|ℰ|</th>
                     <th className="py-1 text-right">I</th>
-                    <th className="py-1 text-right">F_brake</th>
+                    <th className="py-1 text-right"><MathText text="F_brake" /></th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-white/10">
@@ -494,22 +510,22 @@ export function Induct132AnalysisPanel({ params, result }: Induct132AnalysisPane
             <div className="rounded-xl bg-slate-900/75 border border-sky-500/25 p-2.5 space-y-2.5 text-[11px]">
               <div>
                 <div className="text-[9.5px] font-mono uppercase text-amber-300">Scientific Question</div>
-                <p className="text-slate-100 mt-0.5 leading-relaxed">{activeExp.question}</p>
+                <p className="text-slate-100 mt-0.5 leading-relaxed"><MathText text={activeExp.question} /></p>
               </div>
               <div className="grid grid-cols-1 gap-1.5 text-[10.5px]">
                 <div className="rounded-lg bg-[#060f20] border border-white/5 p-2">
                   <span className="text-cyan-300 font-mono">Independent: </span>
-                  <span className="text-slate-200">{activeExp.independentVar}</span>
+                  <span className="text-slate-200"><MathText text={activeExp.independentVar} /></span>
                 </div>
                 <div className="rounded-lg bg-[#060f20] border border-white/5 p-2">
                   <span className="text-emerald-300 font-mono">Dependent: </span>
-                  <span className="text-slate-200">{activeExp.dependentVar}</span>
+                  <span className="text-slate-200"><MathText text={activeExp.dependentVar} /></span>
                 </div>
                 <div className="rounded-lg bg-[#060f20] border border-white/5 p-2">
                   <div className="text-slate-400 font-mono mb-0.5">Controlled Variables:</div>
                   <ul className="list-disc pl-4 text-slate-300 space-y-0.5">
                     {activeExp.controlledVars.map((cv) => (
-                      <li key={cv}>{cv}</li>
+                      <li key={cv}><MathText text={cv} /></li>
                     ))}
                   </ul>
                 </div>
@@ -521,14 +537,14 @@ export function Induct132AnalysisPanel({ params, result }: Induct132AnalysisPane
                         key={a}
                         className="px-1.5 py-0.5 rounded bg-sky-500/10 border border-sky-400/25 text-[9.5px] text-sky-200"
                       >
-                        {a}
+                        <MathText text={a} />
                       </span>
                     ))}
                   </div>
                 </div>
                 <div className="rounded-lg bg-sky-950/50 border border-sky-400/30 p-2">
-                  <div className="text-sky-300 font-mono text-[10px]">{activeExp.linearGraphAxes}</div>
-                  <div className="text-amber-200 font-mono text-[10.5px] mt-0.5">{activeExp.slopeMeaning}</div>
+                  <div className="text-sky-300 text-[10px]"><MathText text={activeExp.linearGraphAxes} /></div>
+                  <div className="text-amber-200 text-[10.5px] mt-0.5"><MathText text={activeExp.slopeMeaning} /></div>
                 </div>
               </div>
             </div>
@@ -567,7 +583,7 @@ export function Induct132AnalysisPanel({ params, result }: Induct132AnalysisPane
                       </span>
                     )}
                   </div>
-                  <p className="text-[11px] text-slate-100 leading-relaxed">{q.prompt}</p>
+                  <p className="text-[11px] text-slate-100 leading-relaxed"><MathText text={q.prompt} /></p>
                   <div className="space-y-1">
                     {q.choices.map((ch, idx) => {
                       const isPicked = selected === idx;
@@ -584,14 +600,14 @@ export function Induct132AnalysisPanel({ params, result }: Induct132AnalysisPane
                               : 'bg-[#060f20] border-white/10 text-slate-300 hover:border-sky-400/40'
                           }`}
                         >
-                          {ch}
+                          <MathText text={ch} />
                         </button>
                       );
                     })}
                   </div>
                   {hasAnswered && (
                     <p className="text-[10.5px] text-sky-200/90 leading-relaxed bg-sky-950/50 border border-sky-500/20 rounded-lg p-2">
-                      {q.explanation}
+                      <MathText text={q.explanation} />
                     </p>
                   )}
                 </div>
