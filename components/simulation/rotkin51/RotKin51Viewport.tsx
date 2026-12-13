@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { registerOrbitControlsCamera } from '@/lib/services/sceneBridge';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {
   type RotKin51Evaluation,
@@ -533,6 +534,7 @@ export function RotKin51Viewport({
     orthoCam.lookAt(0, 0, 0);
 
     const controls = new OrbitControls(perspCam, renderer.domElement);
+    const unregisterSceneCamera = registerOrbitControlsCamera(controls);
     controls.enableDamping = true;
     controls.dampingFactor = 0.08;
     controls.minDistance = 4.8;
@@ -1263,6 +1265,7 @@ export function RotKin51Viewport({
       requestRenderRef.current = null;
       if (rafId) window.cancelAnimationFrame(rafId);
       ro.disconnect();
+      unregisterSceneCamera();
       controls.dispose();
       envTex.dispose();
       pmrem.dispose();

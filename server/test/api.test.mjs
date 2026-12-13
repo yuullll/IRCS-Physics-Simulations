@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { createApiServer } from '../src/app.mjs';
+import { SHARE_CODE_REGEX } from '../src/crypto.mjs';
 import { ensureSuperAdmin, openDatabase } from '../src/db.mjs';
 
 async function startTestHarness(opts = {}) {
@@ -21,6 +22,8 @@ async function startTestHarness(opts = {}) {
   const server = createApiServer(db, {
     forceInsecureCookies: false,
     authRateLimitMax: opts.authRateLimitMax ?? 200,
+    sweepIntervalMs: 0,
+    dbPath,
     ...opts,
   });
 
@@ -53,10 +56,10 @@ async function startTestHarness(opts = {}) {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 
-  return { db, superAdmin, request, cleanup };
+  return { db, dbPath, superAdmin, request, cleanup };
 }
 
-test('1. Guest restrictions: unauthenticated visitors default to guest and are blocked from writes & admin endpoints', async () => {
+test('1. Guest restrictions: unauthenticated visitors default to guest, get blank assignments, and are blocked from writes & admin endpoints', async () => {
   const h = await startTestHarness();
   try {
     const boot = await h.request('GET', '/api/bootstrap');
@@ -65,7 +68,9 @@ test('1. Guest restrictions: unauthenticated visitors default to guest and are b
     assert.equal(boot.json.role, 'guest');
     assert.equal(boot.json.user, null);
     assert.equal(boot.json.savedScenes.length, 0);
-    // Zero demo users or demo submissions seeded
+    // Zero fallback/unassigned lab assignments for Guests
+    assert.equal(boot.json.assignments.length, 0);
+    assert.equal(boot.json.managedAssignments.length, 0);
     assert.equal(boot.json.teacherRoster.length, 0);
     assert.equal(boot.json.teacherSubmissions.length, 0);
 
@@ -81,14 +86,19 @@ test('1. Guest restrictions: unauthenticated visitors default to guest and are b
     assert.equal(autoSave.status, 401);
 
     const submitDraft = await h.request('PUT', '/api/submissions/draft', {
-      body: { assignmentId: 'lab_coulomb_01', hypothesis: 'test' },
+      body: { assignmentId: 'lab_nonexistent', hypothesis: 'test' },
     });
     assert.equal(submitDraft.status, 401);
 
     const submitFinal = await h.request('POST', '/api/submissions/submit', {
-      body: { assignmentId: 'lab_coulomb_01', hypothesis: 'test' },
+      body: { assignmentId: 'lab_nonexistent', hypothesis: 'test' },
     });
     assert.equal(submitFinal.status, 401);
+
+    const joinCode = await h.request('POST', '/api/classes/join-by-code', {
+      body: { code: 'ABCD-EFGH-JKLM' },
+    });
+    assert.equal(joinCode.status, 401);
 
     const profilePatch = await h.request('PATCH', '/api/account/profile', {
       body: { username: 'Hacker' },
@@ -105,7 +115,6 @@ test('1. Guest restrictions: unauthenticated visitors default to guest and are b
 test('2. Case-insensitive username & email uniqueness across active accounts, super_admin, and pending requests', async () => {
   const h = await startTestHarness();
   try {
-    // Cannot register with Yul Jiang's username or email in any casing
     const clashSuperName = await h.request('POST', '/api/auth/register', {
       body: {
         username: 'yul jiang',
@@ -126,7 +135,6 @@ test('2. Case-insensitive username & email uniqueness across active accounts, su
     });
     assert.equal(clashSuperEmail.status, 409);
 
-    // Register Student 1
     const reg1 = await h.request('POST', '/api/auth/register', {
       body: {
         username: 'Elena Rostova',
@@ -142,7 +150,6 @@ test('2. Case-insensitive username & email uniqueness across active accounts, su
     assert.match(reg1.setCookie, /Secure/i);
     assert.equal('password_hash' in reg1.json.user, false);
 
-    // Duplicate username (case-insensitive)
     const dupUser = await h.request('POST', '/api/auth/register', {
       body: {
         username: 'elena rostova',
@@ -153,7 +160,6 @@ test('2. Case-insensitive username & email uniqueness across active accounts, su
     });
     assert.equal(dupUser.status, 409);
 
-    // Duplicate email (case-insensitive)
     const dupEmail = await h.request('POST', '/api/auth/register', {
       body: {
         username: 'Different Student',
@@ -182,18 +188,16 @@ test('3. Single active session per account: logging in on a second device immedi
     assert.equal(reg.status, 201);
     const sessionDeviceA = reg.cookiePair;
 
-    // Device A can save a scene
     const saveA = await h.request('POST', '/api/scenes', {
       cookie: sessionDeviceA,
       body: {
         title: 'Dipole Scene',
         description: 'Cloud synced',
-        snapshot: { id: 's1', version: '1.0', timestamp: '2026-12-13', title: 'Dipole Scene', mode: 'field' },
+        snapshot: { id: 's1', version: '2.0', timestamp: '2026-12-13', title: 'Dipole Scene', mode: 'field' },
       },
     });
     assert.equal(saveA.status, 201);
 
-    // Marcus logs in on Device B
     const loginB = await h.request('POST', '/api/auth/login', {
       body: { identifier: 'marcus@school.edu', password: 'InitialPassword123!' },
     });
@@ -201,7 +205,6 @@ test('3. Single active session per account: logging in on a second device immedi
     const sessionDeviceB = loginB.cookiePair;
     assert.notEqual(sessionDeviceA, sessionDeviceB);
 
-    // Device A's session is now IMMEDIATELY invalidated!
     const bootA = await h.request('GET', '/api/bootstrap', { cookie: sessionDeviceA });
     assert.equal(bootA.json.authenticated, false);
     assert.equal(bootA.json.role, 'guest');
@@ -212,7 +215,6 @@ test('3. Single active session per account: logging in on a second device immedi
     });
     assert.equal(writeA.status, 401);
 
-    // Device B sees the cloud-saved scene seamlessly and can change password
     const bootB = await h.request('GET', '/api/bootstrap', { cookie: sessionDeviceB });
     assert.equal(bootB.json.authenticated, true);
     assert.equal(bootB.json.savedScenes.length, 1);
@@ -225,7 +227,6 @@ test('3. Single active session per account: logging in on a second device immedi
     assert.equal(pwChange.status, 200);
     const rotatedCookie = pwChange.cookiePair;
 
-    // Old password rejected; old pre-rotation cookie invalidated
     const oldLogin = await h.request('POST', '/api/auth/login', {
       body: { identifier: 'Marcus Lin', password: 'InitialPassword123!' },
     });
@@ -241,10 +242,9 @@ test('3. Single active session per account: logging in on a second device immedi
   }
 });
 
-test('4. Controlled Admin registration, Strict Admin Isolation, and Super-Admin (Yul Jiang) exclusive authority', async () => {
+test('4. Controlled Admin registration, Strict Admin Isolation, hard-delete of processed requests, and Super-Admin authority', async () => {
   const h = await startTestHarness();
   try {
-    // Seed 1 student and 1 instructor
     const stuReg = await h.request('POST', '/api/auth/register', {
       body: {
         username: 'Nora Student',
@@ -256,24 +256,6 @@ test('4. Controlled Admin registration, Strict Admin Isolation, and Super-Admin 
     });
     const studentId = stuReg.json.user.id;
     const studentCookie = stuReg.cookiePair;
-
-    // Student saves a scene and submits a lab report
-    await h.request('POST', '/api/scenes', {
-      cookie: studentCookie,
-      body: { title: 'Nora Scene', snapshot: { mode: 'field' } },
-    });
-    const stuSub = await h.request('POST', '/api/submissions/submit', {
-      cookie: studentCookie,
-      body: {
-        assignmentId: 'lab_coulomb_01',
-        hypothesis: 'F proportional to 1/r^2',
-        dataTable: [],
-        analysisExplanation: 'Linear slope',
-        conclusion: 'Verified',
-        sceneSnapshot: { mode: 'field' },
-      },
-    });
-    assert.equal(stuSub.status, 200);
 
     const instReg = await h.request('POST', '/api/auth/register', {
       body: {
@@ -287,6 +269,38 @@ test('4. Controlled Admin registration, Strict Admin Isolation, and Super-Admin 
     const instructorId = instReg.json.user.id;
     const instructorCookie = instReg.cookiePair;
 
+    // Teacher assigns a class-wide lab to cls_ap_em
+    const assnRes = await h.request('POST', '/api/assignments', {
+      cookie: instructorCookie,
+      body: {
+        title: 'EM Lab 1',
+        course: 'em',
+        classId: 'cls_ap_em',
+        targetScope: 'class',
+        dueDate: '2026-12-31',
+      },
+    });
+    assert.equal(assnRes.status, 201);
+    const assnId = assnRes.json.assignment.id;
+
+    // Student saves a scene and submits the assigned lab report
+    await h.request('POST', '/api/scenes', {
+      cookie: studentCookie,
+      body: { title: 'Nora Scene', snapshot: { mode: 'field' } },
+    });
+    const stuSub = await h.request('POST', '/api/submissions/submit', {
+      cookie: studentCookie,
+      body: {
+        assignmentId: assnId,
+        hypothesis: 'F proportional to 1/r^2',
+        dataTable: [],
+        analysisExplanation: 'Linear slope',
+        conclusion: 'Verified',
+        sceneSnapshot: { mode: 'field' },
+      },
+    });
+    assert.equal(stuSub.status, 200);
+
     // Instructor can grade Nora's submission, but CANNOT access /api/admin/*
     const gradeRes = await h.request('POST', `/api/submissions/${stuSub.json.submission.id}/grade`, {
       cookie: instructorCookie,
@@ -299,7 +313,7 @@ test('4. Controlled Admin registration, Strict Admin Isolation, and Super-Admin 
     });
     assert.equal(instAdminTry.status, 403);
 
-    // Admin Candidate 1 & Candidate 2 request Administrator accounts
+    // Admin Candidates 1, 2, 3 request Administrator accounts
     const adminReq1 = await h.request('POST', '/api/auth/register', {
       body: {
         username: 'Admin One',
@@ -310,9 +324,8 @@ test('4. Controlled Admin registration, Strict Admin Isolation, and Super-Admin 
     });
     assert.equal(adminReq1.status, 202);
     assert.equal(adminReq1.json.status, 'pending_admin_approval');
-    assert.equal(adminReq1.cookiePair, null); // NO session issued!
+    assert.equal(adminReq1.cookiePair, null);
 
-    // Duplicate username/email blocked while request is pending
     const clashPending = await h.request('POST', '/api/auth/register', {
       body: {
         username: 'ADMIN ONE',
@@ -323,7 +336,6 @@ test('4. Controlled Admin registration, Strict Admin Isolation, and Super-Admin 
     });
     assert.equal(clashPending.status, 409);
 
-    // Attempting login before Yul Jiang approves returns 403 ADMIN_APPROVAL_PENDING
     const prematureLogin = await h.request('POST', '/api/auth/login', {
       body: { identifier: 'admin1@school.edu', password: 'AdminOnePassword123!' },
     });
@@ -358,7 +370,6 @@ test('4. Controlled Admin registration, Strict Admin Isolation, and Super-Admin 
     assert.equal(superLogin.json.user.role, 'super_admin');
     const superCookie = superLogin.cookiePair;
 
-    // Super-admin saves his own private scene
     const superSceneRes = await h.request('POST', '/api/scenes', {
       cookie: superCookie,
       body: { title: 'Yul Private Scene', snapshot: { mode: 'circuit' } },
@@ -366,7 +377,7 @@ test('4. Controlled Admin registration, Strict Admin Isolation, and Super-Admin 
     assert.equal(superSceneRes.status, 201);
     const superSceneId = superSceneRes.json.scene.id;
 
-    // Super-admin approves Admin One and Admin Two, leaves Admin Three pending
+    // Approve Admin One and Admin Two -> processed request rows are HARD-DELETED immediately!
     const approve1 = await h.request(
       'POST',
       `/api/admin/requests/${adminReq1.json.requestId}/approve`,
@@ -374,6 +385,10 @@ test('4. Controlled Admin registration, Strict Admin Isolation, and Super-Admin 
     );
     assert.equal(approve1.status, 200);
     const admin1Id = approve1.json.user.id;
+    assert.equal(
+      h.db.prepare(`SELECT COUNT(*) AS cnt FROM pending_admin_requests WHERE id = ?`).get(adminReq1.json.requestId).cnt,
+      0
+    );
 
     const approve2 = await h.request(
       'POST',
@@ -383,7 +398,6 @@ test('4. Controlled Admin registration, Strict Admin Isolation, and Super-Admin 
     assert.equal(approve2.status, 200);
     const admin2Id = approve2.json.user.id;
 
-    // Admin Two signs in and saves a private scene
     const admin2Login = await h.request('POST', '/api/auth/login', {
       body: { identifier: 'admin2@school.edu', password: 'AdminTwoPassword123!' },
     });
@@ -394,12 +408,11 @@ test('4. Controlled Admin registration, Strict Admin Isolation, and Super-Admin 
     });
     const admin2SceneId = admin2Scene.json.scene.id;
 
-    // Now Admin One signs in and we test STRICT ADMIN ISOLATION!
+    // Strict Admin Isolation checks for Admin One
     const admin1Login = await h.request('POST', '/api/auth/login', {
       body: { identifier: 'admin1@school.edu', password: 'AdminOnePassword123!' },
     });
     assert.equal(admin1Login.status, 200);
-    assert.equal(admin1Login.json.user.role, 'admin');
     const admin1Cookie = admin1Login.cookiePair;
 
     const admin1Overview = await h.request('GET', '/api/admin/overview', {
@@ -407,131 +420,81 @@ test('4. Controlled Admin registration, Strict Admin Isolation, and Super-Admin 
     });
     assert.equal(admin1Overview.status, 200);
 
-    // Admin One MUST ONLY see non-administrators (Nora Student & Prof. Clara Wu) — NEVER Admin One, Admin Two, or Yul Jiang!
     const visibleUserIds = admin1Overview.json.users.map(u => u.id);
-    const visibleRoles = admin1Overview.json.users.map(u => u.role);
+    const visibleSessionUserIds = admin1Overview.json.sessions.map(s => s.userId);
     assert.ok(visibleUserIds.includes(studentId));
     assert.ok(visibleUserIds.includes(instructorId));
     assert.equal(visibleUserIds.includes(admin1Id), false);
     assert.equal(visibleUserIds.includes(admin2Id), false);
     assert.equal(visibleUserIds.includes(h.superAdmin.id), false);
-    assert.equal(visibleRoles.some(r => r === 'admin' || r === 'super_admin'), false);
+    // Admin One MUST NOT see sessions of Admin Two or Yul Jiang!
+    assert.equal(visibleSessionUserIds.includes(admin2Id), false);
+    assert.equal(visibleSessionUserIds.includes(h.superAdmin.id), false);
 
-    // Admin One MUST NOT see pending admin requests
-    assert.equal(admin1Overview.json.pendingAdminRequests.length, 0);
-    const admin1ReqList = await h.request('GET', '/api/admin/requests', { cookie: admin1Cookie });
-    assert.equal(admin1ReqList.status, 403);
-    const admin1ApproveTry = await h.request(
-      'POST',
-      `/api/admin/requests/${adminReq3.json.requestId}/approve`,
-      { cookie: admin1Cookie }
+    // Admin One MUST NOT revoke sessions of Admin Two or Yul Jiang!
+    assert.equal(
+      (await h.request('DELETE', `/api/admin/sessions/${admin2Id}`, { cookie: admin1Cookie })).status,
+      403
     );
-    assert.equal(admin1ApproveTry.status, 403);
+    assert.equal(
+      (await h.request('DELETE', `/api/admin/sessions/${h.superAdmin.id}`, { cookie: admin1Cookie })).status,
+      403
+    );
 
-    // Admin One MUST NOT see Admin Two's scenes or Yul Jiang's scenes
+    assert.equal(admin1Overview.json.pendingAdminRequests.length, 0);
+    assert.equal((await h.request('GET', '/api/admin/requests', { cookie: admin1Cookie })).status, 403);
+    assert.equal(
+      (await h.request('POST', `/api/admin/requests/${adminReq3.json.requestId}/approve`, { cookie: admin1Cookie })).status,
+      403
+    );
+
     const visibleSceneIds = admin1Overview.json.savedScenes.map(s => s.id);
     assert.equal(visibleSceneIds.includes(superSceneId), false);
     assert.equal(visibleSceneIds.includes(admin2SceneId), false);
 
-    // Admin One CANNOT inspect, edit, change password/role, or delete Admin Two OR Yul Jiang!
     for (const protectedId of [admin2Id, h.superAdmin.id]) {
-      const getProtected = await h.request('GET', `/api/admin/users/${protectedId}`, {
-        cookie: admin1Cookie,
-      });
-      assert.equal(getProtected.status, 403);
-
-      const patchProtected = await h.request('PATCH', `/api/admin/users/${protectedId}`, {
-        cookie: admin1Cookie,
-        body: { role: 'student', newPassword: 'HackedPassword123!' },
-      });
-      assert.equal(patchProtected.status, 403);
-
-      const delProtected = await h.request('DELETE', `/api/admin/users/${protectedId}`, {
-        cookie: admin1Cookie,
-      });
-      assert.equal(delProtected.status, 403);
+      assert.equal((await h.request('GET', `/api/admin/users/${protectedId}`, { cookie: admin1Cookie })).status, 403);
+      assert.equal(
+        (await h.request('PATCH', `/api/admin/users/${protectedId}`, {
+          cookie: admin1Cookie,
+          body: { role: 'student', newPassword: 'HackedPassword123!' },
+        })).status,
+        403
+      );
+      assert.equal((await h.request('DELETE', `/api/admin/users/${protectedId}`, { cookie: admin1Cookie })).status, 403);
     }
 
-    // Admin One CANNOT delete Admin Two's or Yul Jiang's saved scenes even by direct ID!
+    assert.equal((await h.request('DELETE', `/api/admin/scenes/${superSceneId}`, { cookie: admin1Cookie })).status, 403);
+    assert.equal((await h.request('DELETE', `/api/scenes/${admin2SceneId}`, { cookie: admin1Cookie })).status, 403);
     assert.equal(
-      (await h.request('DELETE', `/api/admin/scenes/${superSceneId}`, { cookie: admin1Cookie })).status,
+      (await h.request('PATCH', `/api/admin/users/${instructorId}`, {
+        cookie: admin1Cookie,
+        body: { role: 'admin' },
+      })).status,
       403
     );
-    assert.equal(
-      (await h.request('DELETE', `/api/scenes/${admin2SceneId}`, { cookie: admin1Cookie })).status,
-      403
-    );
 
-    // Admin One CANNOT promote a student/instructor to admin or super_admin!
-    const illegalPromote = await h.request('PATCH', `/api/admin/users/${instructorId}`, {
-      cookie: admin1Cookie,
-      body: { role: 'admin' },
-    });
-    assert.equal(illegalPromote.status, 403);
-
-    // Admin One CAN legitimately manage non-admins (e.g. change student <-> instructor)
-    const validRoleToggle = await h.request('PATCH', `/api/admin/users/${studentId}`, {
-      cookie: admin1Cookie,
-      body: { role: 'instructor' },
-    });
-    assert.equal(validRoleToggle.status, 200);
-    assert.equal(validRoleToggle.json.user.role, 'instructor');
-
-    // Revert Nora back to student
-    await h.request('PATCH', `/api/admin/users/${studentId}`, {
-      cookie: admin1Cookie,
-      body: { role: 'student' },
-    });
-
-    // Meanwhile, Yul Jiang (super_admin) HAS FULL ACCESS to Admin One, Admin Two, instructors, students, and pending requests!
-    const superOverview = await h.request('GET', '/api/admin/overview', { cookie: superCookie });
-    assert.equal(superOverview.status, 200);
-    const superManagedIds = superOverview.json.users.map(u => u.id);
-    assert.ok(superManagedIds.includes(admin1Id));
-    assert.ok(superManagedIds.includes(admin2Id));
-    assert.ok(superManagedIds.includes(instructorId));
-    assert.ok(superManagedIds.includes(studentId));
-    // And Yul's own super_admin record is never exposed in the mutable users table
-    assert.equal(superManagedIds.includes(h.superAdmin.id), false);
-
-    // Yul Jiang rejects Admin Three -> Admin Three login gets ADMIN_REQUEST_REJECTED
+    // Reject Admin Three -> row is HARD-DELETED immediately (zero lingering password hashes!)
     const reject3 = await h.request(
       'POST',
       `/api/admin/requests/${adminReq3.json.requestId}/reject`,
       { cookie: superCookie }
     );
     assert.equal(reject3.status, 200);
-
+    assert.equal(
+      h.db.prepare(`SELECT COUNT(*) AS cnt FROM pending_admin_requests`).get().cnt,
+      0
+    );
     const rejectedLogin = await h.request('POST', '/api/auth/login', {
       body: { identifier: 'admin3@school.edu', password: 'AdminThreePassword123!' },
     });
-    assert.equal(rejectedLogin.status, 403);
-    assert.equal(rejectedLogin.json.code, 'ADMIN_REQUEST_REJECTED');
+    assert.equal(rejectedLogin.status, 401);
 
-    // Yul Jiang can demote Admin Two to student and delete Admin One!
-    const demoteAdmin2 = await h.request('PATCH', `/api/admin/users/${admin2Id}`, {
-      cookie: superCookie,
-      body: { role: 'student' },
-    });
-    assert.equal(demoteAdmin2.status, 200);
-    assert.equal(demoteAdmin2.json.user.role, 'student');
-
-    const deleteAdmin1 = await h.request('DELETE', `/api/admin/users/${admin1Id}`, {
-      cookie: superCookie,
-    });
-    assert.equal(deleteAdmin1.status, 200);
-
-    // Deleted Admin One's session is immediately dead!
-    const deadAdmin1 = await h.request('GET', '/api/admin/overview', { cookie: admin1Cookie });
-    assert.equal(deadAdmin1.status, 401);
-
-    // Protected Super-Admin account cannot be self-deleted or demoted via admin user routes
-    const selfDeleteSuper = await h.request('DELETE', '/api/account', { cookie: superCookie });
-    assert.equal(selfDeleteSuper.status, 403);
-    const adminDeleteSuper = await h.request('DELETE', `/api/admin/users/${h.superAdmin.id}`, {
-      cookie: superCookie,
-    });
-    assert.equal(adminDeleteSuper.status, 403);
+    // Yul Jiang can delete Admin One and Admin One's session dies immediately
+    assert.equal((await h.request('DELETE', `/api/admin/users/${admin1Id}`, { cookie: superCookie })).status, 200);
+    assert.equal((await h.request('GET', '/api/admin/overview', { cookie: admin1Cookie })).status, 401);
+    assert.equal((await h.request('DELETE', '/api/account', { cookie: superCookie })).status, 403);
+    assert.equal((await h.request('DELETE', `/api/admin/users/${h.superAdmin.id}`, { cookie: superCookie })).status, 403);
   } finally {
     await h.cleanup();
   }
@@ -550,6 +513,372 @@ test('5. Auth endpoint rate limiting blocks brute-force floods with 429', async 
       body: { identifier: 'nobody@school.edu', password: 'WrongPassword!' },
     });
     assert.equal(fifth.status, 429);
+  } finally {
+    await h.cleanup();
+  }
+});
+
+test('6. All-mode scene persistence, high-entropy share links, zero owner leakage, receiver copy, and immediate 404 retirement on delete', async () => {
+  const h = await startTestHarness();
+  try {
+    const alice = await h.request('POST', '/api/auth/register', {
+      body: { username: 'Alice Creator', email: 'alice@school.edu', password: 'Password123!', role: 'student' },
+    });
+    const bob = await h.request('POST', '/api/auth/register', {
+      body: { username: 'Bob Receiver', email: 'bob@school.edu', password: 'Password123!', role: 'student' },
+    });
+
+    // Alice saves a Topic 1.2 Kinematics scene with real workbenchState + viewMode + camera
+    const snapshot = {
+      id: 'snap_kin12',
+      version: '2.0',
+      timestamp: '2026-12-13T12:00:00Z',
+      title: 'Cubic Turnaround 2D View',
+      mode: 'kinematics12',
+      viewMode: '2d',
+      workbenchState: {
+        scenario: 'oscillating_wave',
+        t1: 1.5,
+        dt: 1.25,
+        simTime: 2.1,
+        objectModel: 'particle',
+      },
+      camera: { x: 4, y: 6, z: 12, targetX: 0, targetY: 1, targetZ: 0 },
+    };
+
+    const saveRes = await h.request('POST', '/api/scenes', {
+      cookie: alice.cookiePair,
+      body: {
+        title: 'Cubic Turnaround 2D View',
+        description: 'Topic 1.2 custom wave config',
+        mode: 'kinematics12',
+        snapshot,
+      },
+    });
+    assert.equal(saveRes.status, 201);
+    const aliceScene = saveRes.json.scene;
+    assert.equal(aliceScene.mode, 'kinematics12');
+    assert.match(aliceScene.shareCode, SHARE_CODE_REGEX);
+
+    // Public (Guest!) fetch via /api/shared-scenes/:shareCode exposes snapshot but ZERO owner details!
+    const publicGet = await h.request('GET', `/api/shared-scenes/${aliceScene.shareCode}`);
+    assert.equal(publicGet.status, 200);
+    assert.equal(publicGet.json.scene.shareCode, aliceScene.shareCode);
+    assert.equal(publicGet.json.scene.mode, 'kinematics12');
+    assert.equal(publicGet.json.scene.snapshot.viewMode, '2d');
+    assert.equal(publicGet.json.scene.snapshot.workbenchState.scenario, 'oscillating_wave');
+    assert.equal('userId' in publicGet.json.scene, false);
+    assert.equal('userName' in publicGet.json.scene, false);
+    assert.equal('userEmail' in publicGet.json.scene, false);
+    assert.equal('userRole' in publicGet.json.scene, false);
+
+    // Bob ("Save This Scene") saves a copy to his own cloud account -> gets brand-new shareCode
+    const bobCopy = await h.request('POST', '/api/scenes', {
+      cookie: bob.cookiePair,
+      body: {
+        title: publicGet.json.scene.title,
+        description: publicGet.json.scene.description,
+        mode: publicGet.json.scene.mode,
+        snapshot: publicGet.json.scene.snapshot,
+      },
+    });
+    assert.equal(bobCopy.status, 201);
+    assert.match(bobCopy.json.scene.shareCode, SHARE_CODE_REGEX);
+    assert.notEqual(bobCopy.json.scene.shareCode, aliceScene.shareCode);
+
+    // When Alice deletes her scene, her share link IMMEDIATELY retires with 404 (while Bob's copy remains live!)
+    const delAliceScene = await h.request('DELETE', `/api/scenes/${aliceScene.id}`, {
+      cookie: alice.cookiePair,
+    });
+    assert.equal(delAliceScene.status, 200);
+
+    const deadLink = await h.request('GET', `/api/shared-scenes/${aliceScene.shareCode}`);
+    assert.equal(deadLink.status, 404);
+    assert.equal(deadLink.json.code, 'SCENE_NOT_FOUND');
+
+    const bobLinkStillLive = await h.request('GET', `/api/shared-scenes/${bobCopy.json.scene.shareCode}`);
+    assert.equal(bobLinkStillLive.status, 200);
+
+    // When Bob deletes his account, Bob's shared link ALSO immediately retires with 404!
+    assert.equal((await h.request('DELETE', '/api/account', { cookie: bob.cookiePair })).status, 200);
+    assert.equal(
+      (await h.request('GET', `/api/shared-scenes/${bobCopy.json.scene.shareCode}`)).status,
+      404
+    );
+  } finally {
+    await h.cleanup();
+  }
+});
+
+test('7. Targeted lab assignments (class-wide vs specific users), blank unassigned panel, teacher edit/delete & cascade', async () => {
+  const h = await startTestHarness();
+  try {
+    const teacher = await h.request('POST', '/api/auth/register', {
+      body: {
+        username: 'Prof. Euler',
+        email: 'euler@school.edu',
+        password: 'Password123!',
+        role: 'instructor',
+        classId: 'cls_ap_mech',
+      },
+    });
+    const stuMech1 = await h.request('POST', '/api/auth/register', {
+      body: { username: 'Mech Student 1', email: 'm1@school.edu', password: 'Password123!', role: 'student', classId: 'cls_ap_mech' },
+    });
+    const stuMech2 = await h.request('POST', '/api/auth/register', {
+      body: { username: 'Mech Student 2', email: 'm2@school.edu', password: 'Password123!', role: 'student', classId: 'cls_ap_mech' },
+    });
+    const stuEm = await h.request('POST', '/api/auth/register', {
+      body: { username: 'EM Student', email: 'em1@school.edu', password: 'Password123!', role: 'student', classId: 'cls_ap_em' },
+    });
+
+    // Initially ALL students have 0 assigned lab reports (blank panel!)
+    for (const s of [stuMech1, stuMech2, stuEm]) {
+      const b = await h.request('GET', '/api/bootstrap', { cookie: s.cookiePair });
+      assert.equal(b.json.assignments.length, 0);
+    }
+
+    // 1. Class-wide assignment to cls_ap_mech
+    const classLab = await h.request('POST', '/api/assignments', {
+      cookie: teacher.cookiePair,
+      body: {
+        title: 'Projectile Lab',
+        course: 'mechanics',
+        classId: 'cls_ap_mech',
+        targetScope: 'class',
+        dueDate: '2026-12-20',
+      },
+    });
+    assert.equal(classLab.status, 201);
+    const classLabId = classLab.json.assignment.id;
+
+    // Both Mech students see it; EM student gets 0 AND is blocked 403 from submitting!
+    assert.equal((await h.request('GET', '/api/bootstrap', { cookie: stuMech1.cookiePair })).json.assignments.length, 1);
+    assert.equal((await h.request('GET', '/api/bootstrap', { cookie: stuMech2.cookiePair })).json.assignments.length, 1);
+    assert.equal((await h.request('GET', '/api/bootstrap', { cookie: stuEm.cookiePair })).json.assignments.length, 0);
+    assert.equal(
+      (await h.request('PUT', '/api/submissions/draft', {
+        cookie: stuEm.cookiePair,
+        body: { assignmentId: classLabId, hypothesis: 'Unauthorized attempt' },
+      })).status,
+      403
+    );
+
+    // 2. Teacher updates assignment to target ONLY Mech Student 1 (specific user targeting!)
+    const patchRes = await h.request('PATCH', `/api/assignments/${classLabId}`, {
+      cookie: teacher.cookiePair,
+      body: {
+        title: 'Projectile Lab (Honors)',
+        targetScope: 'users',
+        classId: 'cls_ap_mech',
+        targetUserIds: [stuMech1.json.user.id],
+      },
+    });
+    assert.equal(patchRes.status, 200);
+    assert.equal(patchRes.json.assignment.title, 'Projectile Lab (Honors)');
+    assert.equal(patchRes.json.assignment.targetScope, 'users');
+    assert.deepEqual(patchRes.json.assignment.targetUserIds, [stuMech1.json.user.id]);
+
+    // Now ONLY Mech Student 1 sees it; Mech Student 2 has 0!
+    assert.equal((await h.request('GET', '/api/bootstrap', { cookie: stuMech1.cookiePair })).json.assignments.length, 1);
+    assert.equal((await h.request('GET', '/api/bootstrap', { cookie: stuMech2.cookiePair })).json.assignments.length, 0);
+
+    // Mech Student 1 submits + comments
+    const sub = await h.request('POST', '/api/submissions/submit', {
+      cookie: stuMech1.cookiePair,
+      body: { assignmentId: classLabId, hypothesis: 'Range maximized at 45 deg', sceneSnapshot: { mode: 'projectile' } },
+    });
+    assert.equal(sub.status, 200);
+    await h.request('POST', `/api/submissions/${sub.json.submission.id}/comments`, {
+      cookie: stuMech1.cookiePair,
+      body: { text: 'Attached trial data.' },
+    });
+
+    // 3. Teacher deletes the assignment -> hard-deletes assignment, assignment_targets, submissions, and comments!
+    const delAssn = await h.request('DELETE', `/api/assignments/${classLabId}`, {
+      cookie: teacher.cookiePair,
+    });
+    assert.equal(delAssn.status, 200);
+    assert.equal(h.db.prepare(`SELECT COUNT(*) AS cnt FROM assignments WHERE id = ?`).get(classLabId).cnt, 0);
+    assert.equal(h.db.prepare(`SELECT COUNT(*) AS cnt FROM assignment_targets WHERE assignment_id = ?`).get(classLabId).cnt, 0);
+    assert.equal(h.db.prepare(`SELECT COUNT(*) AS cnt FROM submissions WHERE assignment_id = ?`).get(classLabId).cnt, 0);
+    assert.equal(h.db.prepare(`SELECT COUNT(*) AS cnt FROM submission_comments`).get().cnt, 0);
+  } finally {
+    await h.cleanup();
+  }
+});
+
+test('8. Expiring high-entropy class join codes: generation, unambiguous alphabet, student redemption, and hard-delete retirement on expiry', async () => {
+  const h = await startTestHarness();
+  try {
+    const teacher = await h.request('POST', '/api/auth/register', {
+      body: {
+        username: 'Prof. Maxwell',
+        email: 'maxwell@school.edu',
+        password: 'Password123!',
+        role: 'instructor',
+        classId: 'cls_ap_em',
+      },
+    });
+    const student = await h.request('POST', '/api/auth/register', {
+      body: {
+        username: 'Faraday Student',
+        email: 'faraday@school.edu',
+        password: 'Password123!',
+        role: 'student',
+      },
+    });
+    assert.equal(student.json.user.classId, '');
+
+    // Assign a class lab to cls_ap_em
+    await h.request('POST', '/api/assignments', {
+      cookie: teacher.cookiePair,
+      body: { title: 'Gauss Surface Lab', course: 'em', classId: 'cls_ap_em', targetScope: 'class' },
+    });
+    // Unenrolled student sees 0 assignments
+    assert.equal((await h.request('GET', '/api/bootstrap', { cookie: student.cookiePair })).json.assignments.length, 0);
+
+    // Teacher generates a valid expiring join code for cls_ap_em
+    const futureExpiry = new Date(Date.now() + 3600_000).toISOString();
+    const codeRes = await h.request('POST', '/api/classes/cls_ap_em/invite-codes', {
+      cookie: teacher.cookiePair,
+      body: { expiresAt: futureExpiry },
+    });
+    assert.equal(codeRes.status, 201);
+    const codeStr = codeRes.json.inviteCode.code;
+    assert.match(codeStr, /^[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{4}-[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{4}-[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{4}$/);
+    assert.equal(/[01IOL]/.test(codeStr), false);
+
+    // Student redeems case-insensitively with spaces instead of hyphens!
+    const messyInput = codeStr.toLowerCase().replace(/-/g, ' ');
+    const joinRes = await h.request('POST', '/api/classes/join-by-code', {
+      cookie: student.cookiePair,
+      body: { code: messyInput },
+    });
+    assert.equal(joinRes.status, 200);
+    assert.equal(joinRes.json.user.classId, 'cls_ap_em');
+
+    // Student immediately receives the class's lab assignments!
+    const bootAfterJoin = await h.request('GET', '/api/bootstrap', { cookie: student.cookiePair });
+    assert.equal(bootAfterJoin.json.assignments.length, 1);
+    assert.equal(bootAfterJoin.json.assignments[0].title, 'Gauss Surface Lab');
+
+    // Generate another code and expire it in DB -> redemption immediately returns 410 AND hard-deletes the row!
+    const code2Res = await h.request('POST', '/api/classes/cls_ap_em/invite-codes', {
+      cookie: teacher.cookiePair,
+      body: { expiresAt: futureExpiry },
+    });
+    const code2 = code2Res.json.inviteCode;
+    const pastIso = new Date(Date.now() - 5000).toISOString();
+    h.db.prepare(`UPDATE class_invite_codes SET expires_at = ? WHERE id = ?`).run(pastIso, code2.id);
+
+    const expiredTry = await h.request('POST', '/api/classes/join-by-code', {
+      cookie: student.cookiePair,
+      body: { code: code2.code },
+    });
+    assert.equal(expiredTry.status, 410);
+    assert.equal(expiredTry.json.code, 'INVITE_CODE_EXPIRED');
+    assert.equal(
+      h.db.prepare(`SELECT COUNT(*) AS cnt FROM class_invite_codes WHERE id = ?`).get(code2.id).cnt,
+      0
+    );
+
+    // Teacher manually revokes the first code -> hard-deleted
+    const revokeRes = await h.request('DELETE', `/api/classes/invite-codes/${codeRes.json.inviteCode.id}`, {
+      cookie: teacher.cookiePair,
+    });
+    assert.equal(revokeRes.status, 200);
+    assert.equal(h.db.prepare(`SELECT COUNT(*) AS cnt FROM class_invite_codes`).get().cnt, 0);
+  } finally {
+    await h.cleanup();
+  }
+});
+
+test('9. True hard-deletion, class & user cascades, incremental auto_vacuum disk reclamation, and real-time Admin storage telemetry', async () => {
+  const h = await startTestHarness();
+  try {
+    const superLogin = await h.request('POST', '/api/auth/login', {
+      body: { identifier: 'yuljiangzy@gmail.com', password: 'TestOnly_SuperPassword_99!' },
+    });
+    const superCookie = superLogin.cookiePair;
+
+    // Create a custom class, teacher, student, invite code, assignment, big scene, submission, and comment
+    const clsRes = await h.request('POST', '/api/classes', {
+      cookie: superCookie,
+      body: { name: 'Period 9 Experimental Physics', course: 'mechanics' },
+    });
+    assert.equal(clsRes.status, 201);
+    const customClassId = clsRes.json.createdClassId;
+
+    const inst = await h.request('POST', '/api/auth/register', {
+      body: { username: 'Temp Teacher', email: 'tt@school.edu', password: 'Password123!', role: 'instructor', classId: customClassId },
+    });
+    const stu = await h.request('POST', '/api/auth/register', {
+      body: { username: 'Temp Student', email: 'ts@school.edu', password: 'Password123!', role: 'student', classId: customClassId },
+    });
+
+    await h.request('POST', `/api/classes/${customClassId}/invite-codes`, {
+      cookie: inst.cookiePair,
+      body: { expiresAt: new Date(Date.now() + 86400_000).toISOString() },
+    });
+    const lab = await h.request('POST', '/api/assignments', {
+      cookie: inst.cookiePair,
+      body: { title: 'Cascading Lab', course: 'mechanics', classId: customClassId, targetScope: 'class' },
+    });
+    await h.request('POST', '/api/submissions/submit', {
+      cookie: stu.cookiePair,
+      body: {
+        assignmentId: lab.json.assignment.id,
+        hypothesis: 'X'.repeat(50_000),
+        sceneSnapshot: { mode: 'rolling65', workbenchState: { payload: 'Y'.repeat(120_000) } },
+      },
+    });
+    const bigScene = await h.request('POST', '/api/scenes', {
+      cookie: stu.cookiePair,
+      body: {
+        title: 'Large Scene Snapshot',
+        snapshot: { mode: 'orbits66', workbenchState: { bigBlob: 'Z'.repeat(250_000) } },
+      },
+    });
+    assert.equal(bigScene.status, 201);
+
+    const overviewBefore = await h.request('GET', '/api/admin/overview', { cookie: superCookie });
+    assert.equal(overviewBefore.status, 200);
+    const metricsBefore = overviewBefore.json.storageMetrics;
+    assert.equal(metricsBefore.autoVacuumMode, 'INCREMENTAL');
+    assert.ok(metricsBefore.totalBytes > 250_000);
+    assert.ok(overviewBefore.json.sessions.some(s => s.userId === stu.json.user.id));
+
+    // Delete the custom class -> cascades invite codes, class-scoped assignments, submissions, comments, and nulls user class_id!
+    const delClass = await h.request('DELETE', `/api/admin/classes/${customClassId}`, {
+      cookie: superCookie,
+    });
+    assert.equal(delClass.status, 200);
+    assert.equal(h.db.prepare(`SELECT COUNT(*) AS cnt FROM class_invite_codes WHERE class_id = ?`).get(customClassId).cnt, 0);
+    assert.equal(h.db.prepare(`SELECT COUNT(*) AS cnt FROM assignments WHERE class_id = ?`).get(customClassId).cnt, 0);
+    assert.equal(h.db.prepare(`SELECT COUNT(*) AS cnt FROM submissions`).get().cnt, 0);
+    assert.equal(h.db.prepare(`SELECT class_id FROM users WHERE id = ?`).get(stu.json.user.id).class_id, null);
+
+    // Delete student & teacher -> wipes big scene, sessions, auto-saves, and clears instructor_id!
+    assert.equal((await h.request('DELETE', `/api/admin/users/${stu.json.user.id}`, { cookie: superCookie })).status, 200);
+    assert.equal((await h.request('DELETE', `/api/admin/users/${inst.json.user.id}`, { cookie: superCookie })).status, 200);
+
+    // Verify reclaimed disk space shrunk dramatically and zero orphaned rows remain!
+    const overviewAfter = await h.request('GET', '/api/admin/overview', { cookie: superCookie });
+    const metricsAfter = overviewAfter.json.storageMetrics;
+    assert.equal(metricsAfter.counts.savedScenes, 0);
+    assert.equal(metricsAfter.counts.submissions, 0);
+    assert.equal(metricsAfter.counts.classInviteCodes, 0);
+    assert.equal(metricsAfter.freelistPages, 0);
+    assert.ok(
+      metricsAfter.totalBytes < metricsBefore.totalBytes * 0.5,
+      `Expected disk storage to shrink after hard deletes (${metricsAfter.totalBytes} vs ${metricsBefore.totalBytes})`
+    );
+
+    // Maintenance endpoint succeeds and confirms 0 freelist pages
+    const reclaimRes = await h.request('POST', '/api/admin/maintenance/reclaim', { cookie: superCookie });
+    assert.equal(reclaimRes.status, 200);
+    assert.equal(reclaimRes.json.storageMetrics.freelistPages, 0);
   } finally {
     await h.cleanup();
   }

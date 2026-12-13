@@ -1,4 +1,5 @@
 'use client';
+import { useSceneSnapshotBridge } from '@/lib/services/sceneBridge';
 
 import React, { useEffect, useMemo, useState } from 'react';
 import {
@@ -46,6 +47,19 @@ export const Conservation34Workbench: React.FC<Conservation34WorkbenchProps> = (
   const [activeTab, setActiveTab] = useState<Conservation34Tab>('1B');
   const [showCedModal, setShowCedModal] = useState<boolean>(false);
   const [trials, setTrials] = useState<ConservationTrialPoint34[]>(INITIAL_CONSERVATION_TRIALS_34);
+
+  useSceneSnapshotBridge(
+    'conservation34',
+    () => ({ params, isPlaying, activeTab, trials }),
+    saved => {
+      if (saved.params && typeof saved.params === 'object') {
+        setParams(prev => ({ ...prev, ...(saved.params as typeof prev) }));
+      }
+      if (typeof saved.isPlaying === 'boolean') setIsPlaying(saved.isPlaying);
+      if (typeof saved.activeTab === 'string') setActiveTab(() => saved.activeTab as typeof activeTab);
+      if (Array.isArray(saved.trials)) setTrials(() => saved.trials as typeof trials);
+    }
+  );
 
   const evaluation = useMemo(() => evaluateConservation34(params), [params]);
 

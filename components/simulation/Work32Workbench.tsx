@@ -1,4 +1,5 @@
 'use client';
+import { useSceneSnapshotBridge } from '@/lib/services/sceneBridge';
 
 import React, { useEffect, useMemo, useState } from 'react';
 import {
@@ -42,6 +43,19 @@ export const Work32Workbench: React.FC<Work32WorkbenchProps> = ({
   const [activeTab, setActiveTab] = useState<Work32Tab>('1C');
   const [showCedModal, setShowCedModal] = useState<boolean>(false);
   const [trials, setTrials] = useState<WorkTrialPoint32[]>(INITIAL_WORK_TRIALS_32);
+
+  useSceneSnapshotBridge(
+    'work32',
+    () => ({ params, isPlaying, activeTab, trials }),
+    saved => {
+      if (saved.params && typeof saved.params === 'object') {
+        setParams(prev => ({ ...prev, ...(saved.params as typeof prev) }));
+      }
+      if (typeof saved.isPlaying === 'boolean') setIsPlaying(saved.isPlaying);
+      if (typeof saved.activeTab === 'string') setActiveTab(() => saved.activeTab as typeof activeTab);
+      if (Array.isArray(saved.trials)) setTrials(() => saved.trials as typeof trials);
+    }
+  );
 
   const evaluation = useMemo(() => evaluateWork32(params), [params]);
 

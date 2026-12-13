@@ -1,4 +1,5 @@
 'use client';
+import { useSceneSnapshotBridge } from '@/lib/services/sceneBridge';
 
 import React, { useEffect, useMemo, useState } from 'react';
 import {
@@ -80,6 +81,19 @@ export const Dielectrics104Workbench: React.FC<Dielectrics104WorkbenchProps> = (
   const [animPhase, setAnimPhase] = useState<number>(0);
   const [showCedModal, setShowCedModal] = useState<boolean>(false);
   const [labTrials, setLabTrials] = useState<LabTrialPoint[]>([]);
+
+  useSceneSnapshotBridge(
+    'dielectrics104',
+    () => ({ config, activeTab, isPlaying, labTrials }),
+    saved => {
+      if (saved.config && typeof saved.config === 'object') {
+        setConfig(prev => ({ ...prev, ...(saved.config as typeof prev) }));
+      }
+      if (typeof saved.activeTab === 'string') setActiveTab(() => saved.activeTab as AnalysisTab104);
+      if (typeof saved.isPlaying === 'boolean') setIsPlaying(saved.isPlaying);
+      if (Array.isArray(saved.labTrials)) setLabTrials(() => saved.labTrials as LabTrialPoint[]);
+    }
+  );
 
   const viewMode: '3d' | '2d' = externalViewMode;
   const metrics = useMemo(() => computeDielectrics104Metrics(config), [config]);

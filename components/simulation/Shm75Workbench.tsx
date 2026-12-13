@@ -1,4 +1,5 @@
 'use client';
+import { useSceneSnapshotBridge } from '@/lib/services/sceneBridge';
 
 import React, { useCallback, useMemo, useRef, useState } from 'react';
 import {
@@ -37,6 +38,16 @@ export function Shm75Workbench({
   externalViewMode = '3d',
 }: Shm75WorkbenchProps) {
   const [params, setParams] = useState<Shm75Params>(DEFAULT_SHM75_PARAMS);
+
+  useSceneSnapshotBridge(
+    'shm75',
+    () => ({ params }),
+    saved => {
+      if (saved.params && typeof saved.params === 'object') {
+        setParams(prev => ({ ...prev, ...(saved.params as typeof prev) }));
+      }
+    }
+  );
   const [showCedModal, setShowCedModal] = useState<boolean>(false);
   const [resetSimNonce, setResetSimNonce] = useState<number>(0);
   const simTimeRef = useRef<number>(0);

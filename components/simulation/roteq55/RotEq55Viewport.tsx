@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { registerOrbitControlsCamera } from '@/lib/services/sceneBridge';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import type {
   RotEq55Mode,
@@ -316,6 +317,7 @@ export function RotEq55Viewport({
     );
 
     const controls = new OrbitControls(perspCamera, renderer.domElement);
+    const unregisterSceneCamera = registerOrbitControlsCamera(controls);
     controls.enableDamping = !isSoftwareGl;
     controls.dampingFactor = 0.08;
     controls.enablePan = true;
@@ -1457,6 +1459,7 @@ export function RotEq55Viewport({
       resetMotionRef.current = null;
       ro.disconnect();
       controls.removeEventListener('change', onControlChange);
+      unregisterSceneCamera();
       controls.dispose();
       if (frameId !== null) {
         if (isTimeout) window.clearTimeout(frameId);

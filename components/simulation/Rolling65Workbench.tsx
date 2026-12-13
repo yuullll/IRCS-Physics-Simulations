@@ -1,4 +1,5 @@
 'use client';
+import { useSceneSnapshotBridge } from '@/lib/services/sceneBridge';
 
 import React, { useCallback, useMemo, useState } from 'react';
 import {
@@ -40,6 +41,16 @@ export function Rolling65Workbench({
   externalViewMode = '3d',
 }: Rolling65WorkbenchProps) {
   const [params, setParams] = useState<Rolling65Params>(DEFAULT_ROLLING65_PARAMS);
+
+  useSceneSnapshotBridge(
+    'rolling65',
+    () => ({ params }),
+    saved => {
+      if (saved.params && typeof saved.params === 'object') {
+        setParams(prev => ({ ...prev, ...(saved.params as typeof prev) }));
+      }
+    }
+  );
   const [showCedModal, setShowCedModal] = useState<boolean>(false);
   const [resetSimNonce, setResetSimNonce] = useState<number>(0);
 

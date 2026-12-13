@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { registerOrbitControlsCamera } from '@/lib/services/sceneBridge';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {
   Redistribution102Evaluation,
@@ -447,6 +448,7 @@ export const Redistribution102Viewport: React.FC<Redistribution102ViewportProps>
     scene.add(rimLight);
 
     const controls = new OrbitControls(camera, renderer.domElement);
+    const unregisterSceneCamera = registerOrbitControlsCamera(controls);
     controls.enableDamping = !isSoftwareGl;
     controls.dampingFactor = 0.08;
     controls.minDistance = 4.4;
@@ -1195,6 +1197,7 @@ export const Redistribution102Viewport: React.FC<Redistribution102ViewportProps>
       disposeObjectTree(dynamicRoot);
       disposeObjectTree(deckGroup);
       deckTex.dispose();
+      unregisterSceneCamera();
       controls.dispose();
       pmrem.dispose();
       renderer.dispose();

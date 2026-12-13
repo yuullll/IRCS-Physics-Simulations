@@ -30,6 +30,52 @@ export interface ClassSection {
   createdAt: string;
 }
 
+export interface ClassInviteCode {
+  id: string;
+  classId: string;
+  className: string;
+  course: 'mechanics' | 'em';
+  code: string;
+  createdById: string | null;
+  createdByName: string;
+  expiresAt: string;
+  createdAt: string;
+}
+
+export interface ActiveSessionRecord {
+  userId: string;
+  userName: string;
+  userEmail: string;
+  userRole: UserRole;
+  ipAddress: string;
+  userAgent: string;
+  createdAt: string;
+  expiresAt: string;
+}
+
+export interface StorageMetrics {
+  dbBytes: number;
+  walBytes: number;
+  shmBytes: number;
+  totalBytes: number;
+  pageSize: number;
+  pageCount: number;
+  freelistPages: number;
+  autoVacuumMode: string;
+  counts: {
+    users: number;
+    sessions: number;
+    pendingAdminRequests: number;
+    classes: number;
+    classInviteCodes: number;
+    savedScenes: number;
+    autoSaves: number;
+    assignments: number;
+    submissions: number;
+    comments: number;
+  };
+}
+
 export interface PendingAdminRequest {
   id: string;
   username: string;
@@ -77,6 +123,8 @@ export interface SceneSnapshot {
   title: string;
   description?: string;
   mode: PhysicsSimulationMode;
+  viewMode?: '3d' | '2d';
+  workbenchState?: Record<string, unknown>;
   fieldData?: FieldSceneData;
   circuitData?: CircuitSceneData;
   camera?: CameraState;
@@ -84,6 +132,7 @@ export interface SceneSnapshot {
 
 export interface SavedExperiment {
   id: string;
+  shareCode: string;
   userId: string;
   userName: string;
   userEmail?: string;
@@ -91,6 +140,16 @@ export interface SavedExperiment {
   title: string;
   description: string;
   mode?: string;
+  createdAt: string;
+  updatedAt: string;
+  snapshot: SceneSnapshot;
+}
+
+export interface PublicSharedScene {
+  shareCode: string;
+  title: string;
+  description: string;
+  mode: PhysicsSimulationMode;
   createdAt: string;
   updatedAt: string;
   snapshot: SceneSnapshot;
@@ -125,6 +184,12 @@ export interface CommentItem {
   timestamp: string;
 }
 
+export interface AssignmentTargetUser {
+  id: string;
+  name: string;
+  email: string;
+}
+
 export interface LabAssignment {
   id: string;
   title: string;
@@ -133,6 +198,10 @@ export interface LabAssignment {
   description?: string;
   course?: 'mechanics' | 'em';
   classId?: string | null;
+  className?: string | null;
+  targetScope?: 'class' | 'users';
+  targetUserIds?: string[];
+  targetUsers?: AssignmentTargetUser[];
   dueDate?: string;
   assignedBy?: string;
   assignedById?: string | null;
@@ -182,12 +251,15 @@ export interface LabSubmission {
 
 export interface AdminOverviewData {
   users: UserProfile[];
+  sessions: ActiveSessionRecord[];
   pendingAdminRequests: PendingAdminRequest[];
   classes: ClassSection[];
+  classInviteCodes: ClassInviteCode[];
   savedScenes: SavedExperiment[];
   autoSaves: AutoSaveRecord[];
   assignments: LabAssignment[];
   submissions: LabSubmission[];
+  storageMetrics: StorageMetrics;
 }
 
 export function formatRoleLabel(role: UserRole): string {

@@ -1,4 +1,5 @@
 'use client';
+import { useSceneSnapshotBridge } from '@/lib/services/sceneBridge';
 
 import React, { useCallback, useMemo, useState } from 'react';
 import {
@@ -33,6 +34,17 @@ export function RotEq55Workbench({
 }: RotEq55WorkbenchProps) {
   const [params, setParams] = useState<RotEq55Params>(DEFAULT_ROTEQ55_PARAMS);
   const [selectedMatrixForceIdx, setSelectedMatrixForceIdx] = useState<0 | 1>(0);
+
+  useSceneSnapshotBridge(
+    'roteq55',
+    () => ({ params, selectedMatrixForceIdx }),
+    saved => {
+      if (saved.params && typeof saved.params === 'object') {
+        setParams(prev => ({ ...prev, ...(saved.params as typeof prev) }));
+      }
+      if (typeof saved.selectedMatrixForceIdx === 'number' && Number.isFinite(saved.selectedMatrixForceIdx)) setSelectedMatrixForceIdx(saved.selectedMatrixForceIdx === 1 ? 1 : 0);
+    }
+  );
   const [showCedModal, setShowCedModal] = useState<boolean>(false);
   const [resetSimNonce, setResetSimNonce] = useState<number>(0);
 

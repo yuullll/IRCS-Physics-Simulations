@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { registerOrbitControlsCamera } from '@/lib/services/sceneBridge';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {
   Capacitors103Evaluation,
@@ -396,6 +397,7 @@ export const Capacitors103Viewport: React.FC<Capacitors103ViewportProps> = ({
     dynamicGroupRef.current = dynamicGroup;
 
     const controls = new OrbitControls(camera, renderer.domElement);
+    const unregisterSceneCamera = registerOrbitControlsCamera(controls);
     controls.target.set(0, 1.32, 0);
     controls.enableDamping = !isSoftwareGl;
     controls.dampingFactor = 0.08;
@@ -482,6 +484,7 @@ export const Capacitors103Viewport: React.FC<Capacitors103ViewportProps> = ({
       window.clearTimeout(frameId);
       ro.disconnect();
       controls.removeEventListener('change', requestRender);
+      unregisterSceneCamera();
       controls.dispose();
       disposeObject3D(dynamicGroup);
       disposeObject3D(benchGroup);

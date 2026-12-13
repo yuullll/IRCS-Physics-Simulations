@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { registerOrbitControlsCamera } from '@/lib/services/sceneBridge';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {
   formatPowerW,
@@ -650,6 +651,7 @@ export function Power114Viewport({
     pmrem.dispose();
 
     const controls = new OrbitControls(camera, renderer.domElement);
+    const unregisterSceneCamera = registerOrbitControlsCamera(controls);
     controls.enableDamping = true;
     controls.dampingFactor = 0.07;
     controls.minDistance = 4.2;
@@ -789,6 +791,7 @@ export function Power114Viewport({
     return () => {
       cancelAnimationFrame(rafId);
       resizeObserver.disconnect();
+      unregisterSceneCamera();
       controls.dispose();
       if (dynamicRootRef.current) {
         disposeObjectTree(dynamicRootRef.current);

@@ -1,4 +1,5 @@
 'use client';
+import { useSceneSnapshotBridge } from '@/lib/services/sceneBridge';
 
 import React, { useMemo, useState } from 'react';
 import {
@@ -67,6 +68,45 @@ export const Kinematics12Workbench: React.FC<Kinematics12WorkbenchProps> = ({
   const [isLeftCollapsed, setIsLeftCollapsed] = useState<boolean>(false);
   const [isRightCollapsed, setIsRightCollapsed] = useState<boolean>(false);
   const [isCedModalOpen, setIsCedModalOpen] = useState<boolean>(false);
+
+  useSceneSnapshotBridge(
+    'kinematics12',
+    () => ({
+      scenario,
+      paramsByScenario,
+      t1,
+      dt,
+      simTime,
+      isPlaying,
+      playbackSpeed,
+      objectModel,
+      showDeltaR,
+      showVAvg,
+      showVInst,
+      showAInst,
+      showAComponents,
+    }),
+    saved => {
+      if (typeof saved.scenario === 'string') setScenario(() => saved.scenario as MotionScenarioId);
+      if (saved.paramsByScenario && typeof saved.paramsByScenario === 'object') {
+        setParamsByScenario(prev => ({
+          ...prev,
+          ...(saved.paramsByScenario as typeof prev),
+        }));
+      }
+      if (typeof saved.t1 === 'number' && Number.isFinite(saved.t1)) setT1(saved.t1);
+      if (typeof saved.dt === 'number' && Number.isFinite(saved.dt)) setDt(saved.dt);
+      if (typeof saved.simTime === 'number' && Number.isFinite(saved.simTime)) setSimTime(saved.simTime);
+      if (typeof saved.isPlaying === 'boolean') setIsPlaying(saved.isPlaying);
+      if (typeof saved.playbackSpeed === 'number' && Number.isFinite(saved.playbackSpeed)) setPlaybackSpeed(saved.playbackSpeed);
+      if (typeof saved.objectModel === 'string') setObjectModel(() => saved.objectModel as ObjectModelMode);
+      if (typeof saved.showDeltaR === 'boolean') setShowDeltaR(saved.showDeltaR);
+      if (typeof saved.showVAvg === 'boolean') setShowVAvg(saved.showVAvg);
+      if (typeof saved.showVInst === 'boolean') setShowVInst(saved.showVInst);
+      if (typeof saved.showAInst === 'boolean') setShowAInst(saved.showAInst);
+      if (typeof saved.showAComponents === 'boolean') setShowAComponents(saved.showAComponents);
+    }
+  );
 
   const descriptor = useMemo(
     () => MOTION_SCENARIOS.find(s => s.id === scenario) || MOTION_SCENARIOS[0],

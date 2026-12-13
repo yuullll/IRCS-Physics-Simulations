@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { registerOrbitControlsCamera } from '@/lib/services/sceneBridge';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {
   Conservation43Evaluation,
@@ -262,6 +263,7 @@ export const Conservation43Viewport: React.FC<Conservation43ViewportProps> = ({
     scene.environment = envTex;
 
     const controls = new OrbitControls(camera, renderer.domElement);
+    const unregisterSceneCamera = registerOrbitControlsCamera(controls);
     controls.enableDamping = true;
     controls.dampingFactor = 0.08;
     controls.minDistance = 4.2;
@@ -1116,6 +1118,7 @@ export const Conservation43Viewport: React.FC<Conservation43ViewportProps> = ({
       ro.disconnect();
       if (rafPending) cancelAnimationFrame(rafPending);
       controls.removeEventListener('change', scheduleRender);
+      unregisterSceneCamera();
       controls.dispose();
       scene.traverse(obj => {
         const mesh = obj as THREE.Mesh;

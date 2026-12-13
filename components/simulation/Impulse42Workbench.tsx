@@ -1,4 +1,5 @@
 'use client';
+import { useSceneSnapshotBridge } from '@/lib/services/sceneBridge';
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -46,6 +47,19 @@ export const Impulse42Workbench: React.FC<Impulse42WorkbenchProps> = ({
   const [activeTab, setActiveTab] = useState<Impulse42Tab>('1C');
   const [showCedModal, setShowCedModal] = useState<boolean>(false);
   const [trials, setTrials] = useState<ImpulseTrialPoint[]>(INITIAL_IMPULSE_TRIALS_42);
+
+  useSceneSnapshotBridge(
+    'impulse42',
+    () => ({ params, isPlaying, activeTab, trials }),
+    saved => {
+      if (saved.params && typeof saved.params === 'object') {
+        setParams(prev => ({ ...prev, ...(saved.params as typeof prev) }));
+      }
+      if (typeof saved.isPlaying === 'boolean') setIsPlaying(saved.isPlaying);
+      if (typeof saved.activeTab === 'string') setActiveTab(() => saved.activeTab as typeof activeTab);
+      if (Array.isArray(saved.trials)) setTrials(() => saved.trials as typeof trials);
+    }
+  );
   const lastFrameRef = useRef<number | null>(null);
 
   const evaluation = useMemo(() => evaluateImpulse42(params), [params]);

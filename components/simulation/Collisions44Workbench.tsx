@@ -1,4 +1,5 @@
 'use client';
+import { useSceneSnapshotBridge } from '@/lib/services/sceneBridge';
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -49,6 +50,19 @@ export const Collisions44Workbench: React.FC<Collisions44WorkbenchProps> = ({
   const [activeTab, setActiveTab] = useState<Collisions44Tab>('1A');
   const [showCedModal, setShowCedModal] = useState<boolean>(false);
   const [trials, setTrials] = useState<Collisions44TrialPoint[]>(INITIAL_TRIALS_44);
+
+  useSceneSnapshotBridge(
+    'collisions44',
+    () => ({ params, isPlaying, activeTab, trials }),
+    saved => {
+      if (saved.params && typeof saved.params === 'object') {
+        setParams(prev => ({ ...prev, ...(saved.params as typeof prev) }));
+      }
+      if (typeof saved.isPlaying === 'boolean') setIsPlaying(saved.isPlaying);
+      if (typeof saved.activeTab === 'string') setActiveTab(() => saved.activeTab as typeof activeTab);
+      if (Array.isArray(saved.trials)) setTrials(() => saved.trials as typeof trials);
+    }
+  );
   const [mysteryGuess, setMysteryGuess] = useState<Record<string, CollisionClassification>>({});
   const lastFrameRef = useRef<number | null>(null);
 

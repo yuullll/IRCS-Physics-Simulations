@@ -1,4 +1,5 @@
 'use client';
+import { useSceneSnapshotBridge } from '@/lib/services/sceneBridge';
 
 import React, { useCallback, useMemo, useState } from 'react';
 import {
@@ -63,6 +64,16 @@ export function Resistance113Workbench({
   externalViewMode = '3d',
 }: Resistance113WorkbenchProps) {
   const [params, setParams] = useState<Resistance113Params>(DEFAULT_RESISTANCE113_PARAMS);
+
+  useSceneSnapshotBridge(
+    'resistance113',
+    () => ({ params }),
+    saved => {
+      if (saved.params && typeof saved.params === 'object') {
+        setParams(prev => ({ ...prev, ...(saved.params as typeof prev) }));
+      }
+    }
+  );
   const [showCedModal, setShowCedModal] = useState<boolean>(false);
   const [resetNonce, setResetNonce] = useState<number>(0);
 

@@ -1,4 +1,5 @@
 'use client';
+import { useSceneSnapshotBridge } from '@/lib/services/sceneBridge';
 
 import React, { useMemo, useState } from 'react';
 import {
@@ -44,6 +45,16 @@ const MODE_BUTTONS: Array<{
 
 export default function Loop116Workbench({ viewMode }: Loop116WorkbenchProps) {
   const [params, setParams] = useState<KirchhoffLoop116Params>(DEFAULT_KIRCHHOFF_LOOP_116_PARAMS);
+
+  useSceneSnapshotBridge(
+    'loop116',
+    () => ({ params }),
+    saved => {
+      if (saved.params && typeof saved.params === 'object') {
+        setParams(prev => ({ ...prev, ...(saved.params as typeof prev) }));
+      }
+    }
+  );
   const [resetNonce, setResetNonce] = useState(0);
   const [showCedModal, setShowCedModal] = useState(false);
 

@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { registerOrbitControlsCamera } from '@/lib/services/sceneBridge';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {
   cleanZero,
@@ -733,6 +734,7 @@ export function AngMom63Viewport({
     pmremGenerator.dispose();
 
     const controls = new OrbitControls(perspCamera, renderer.domElement);
+    const unregisterSceneCamera = registerOrbitControlsCamera(controls);
     controls.enableDamping = !isSoftwareGl;
     controls.dampingFactor = 0.06;
     controls.target.set(0.28, -0.05, 0);
@@ -1645,6 +1647,7 @@ export function AngMom63Viewport({
       cancelAnimationFrame(frameId);
       clearTimeout(frameId);
       window.removeEventListener('resize', handleResize);
+      unregisterSceneCamera();
       controls.dispose();
       disposeObject3D(dynamicGroup);
       metalBump.dispose();

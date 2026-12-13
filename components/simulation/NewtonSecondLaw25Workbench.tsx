@@ -1,4 +1,5 @@
 'use client';
+import { useSceneSnapshotBridge } from '@/lib/services/sceneBridge';
 
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
@@ -85,6 +86,18 @@ export const NewtonSecondLaw25Workbench: React.FC<NewtonSecondLaw25WorkbenchProp
   const [isPlaying, setIsPlaying] = useState(false);
   const [isCedOpen, setIsCedOpen] = useState(false);
   const [plottedPoints, setPlottedPoints] = useState<PlottedDataPoint[]>([]);
+
+  useSceneSnapshotBridge(
+    'newton25',
+    () => ({ params, isPlaying, plottedPoints }),
+    saved => {
+      if (saved.params && typeof saved.params === 'object') {
+        setParams(prev => ({ ...prev, ...(saved.params as typeof prev) }));
+      }
+      if (typeof saved.isPlaying === 'boolean') setIsPlaying(saved.isPlaying);
+      if (Array.isArray(saved.plottedPoints)) setPlottedPoints(() => saved.plottedPoints as typeof plottedPoints);
+    }
+  );
 
   const evaluation = useMemo(() => evaluateNewton25(params), [params]);
 

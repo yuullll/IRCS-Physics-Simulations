@@ -1,4 +1,5 @@
 'use client';
+import { useSceneSnapshotBridge } from '@/lib/services/sceneBridge';
 
 import React, { useCallback, useMemo, useState } from 'react';
 import {
@@ -62,6 +63,16 @@ function formatSigned(val: number, decimals = 1): string {
 
 export function AngMom63Workbench({ externalViewMode = '3d' }: AngMom63WorkbenchProps) {
   const [params, setParams] = useState<AngMom63Params>(DEFAULT_ANGMOM63_PARAMS);
+
+  useSceneSnapshotBridge(
+    'angmom63',
+    () => ({ params }),
+    saved => {
+      if (saved.params && typeof saved.params === 'object') {
+        setParams(prev => ({ ...prev, ...(saved.params as typeof prev) }));
+      }
+    }
+  );
   const [showCedModal, setShowCedModal] = useState<boolean>(false);
   const [resetSimNonce, setResetSimNonce] = useState<number>(0);
 

@@ -1,4 +1,5 @@
 'use client';
+import { useSceneSnapshotBridge } from '@/lib/services/sceneBridge';
 
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
@@ -87,6 +88,19 @@ export const ForcesFbd22Workbench: React.FC<ForcesFbd22WorkbenchProps> = ({
   const [isPlaying, setIsPlaying] = useState(false);
   const [isCedOpen, setIsCedOpen] = useState(false);
   const [records, setRecords] = useState<Forces22Record[]>([]);
+
+  useSceneSnapshotBridge(
+    'forces22',
+    () => ({ params, builderSelectedIds, isPlaying, records }),
+    saved => {
+      if (saved.params && typeof saved.params === 'object') {
+        setParams(prev => ({ ...prev, ...(saved.params as typeof prev) }));
+      }
+      if (Array.isArray(saved.builderSelectedIds)) setBuilderSelectedIds(() => saved.builderSelectedIds as typeof builderSelectedIds);
+      if (typeof saved.isPlaying === 'boolean') setIsPlaying(saved.isPlaying);
+      if (Array.isArray(saved.records)) setRecords(() => saved.records as typeof records);
+    }
+  );
 
   const evaluation = useMemo(
     () => evaluateForces22(params, builderSelectedIds),

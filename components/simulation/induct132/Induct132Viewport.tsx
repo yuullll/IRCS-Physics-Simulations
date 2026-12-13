@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { registerOrbitControlsCamera } from '@/lib/services/sceneBridge';
 import type { Induct132Params, Induct132State } from '@/lib/physics/induct-13-2';
 import { MathText } from '@/components/simulation/unit13/MathText';
 import { createOrbit2DSync, type Orbit2DSyncController } from '@/components/simulation/unit13/useOrbit2DSync';
@@ -177,6 +178,7 @@ export function Induct132Viewport({
     rendererRef.current = renderer;
 
     const controls = new OrbitControls(camera, renderer.domElement);
+    const unregisterSceneCamera = registerOrbitControlsCamera(controls);
     controls.enableDamping = true;
     controls.dampingFactor = 0.08;
     controls.minDistance = 4.0;
@@ -304,6 +306,7 @@ export function Induct132Viewport({
       if (contentGroupRef.current) disposeGroup(contentGroupRef.current);
       orbitSyncRef.current?.dispose();
       orbitSyncRef.current = null;
+      unregisterSceneCamera();
       controls.dispose();
       renderer.dispose();
       if (renderer.domElement.parentNode === container) {

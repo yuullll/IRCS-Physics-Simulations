@@ -8,6 +8,15 @@ const SCRYPT_R = 8;
 const SCRYPT_P = 1;
 const SCRYPT_KEYLEN = 64;
 
+// 64-character URL-safe Base64url alphabet (64^11 ≈ 7.38 × 10^19 unique 11-char share codes)
+const SHARE_CODE_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-';
+export const SHARE_CODE_LENGTH = 11;
+export const SHARE_CODE_REGEX = /^[A-Za-z0-9_-]{11}$/;
+
+// Unambiguous uppercase join-code alphabet (excludes 0/O/1/I/L; length 12 formatted XXXX-XXXX-XXXX)
+const INVITE_CODE_ALPHABET = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
+export const INVITE_CODE_LENGTH = 12;
+
 /**
  * Hashes a plaintext password using Node's native CSPRNG salt + scrypt KDF.
  */
@@ -86,4 +95,49 @@ export function hashSessionToken(rawToken) {
 
 export function generateId(prefix) {
   return `${prefix}_${crypto.randomUUID().replace(/-/g, '').slice(0, 16)}`;
+}
+
+/**
+ * Generates a cryptographically random 11-character YouTube-style Base64url share code.
+ * Since 64 divides 256 evenly, `byte & 63` is strictly uniform with zero modulo bias.
+ */
+export function generateShareCode() {
+  const bytes = crypto.randomBytes(SHARE_CODE_LENGTH);
+  let out = '';
+  for (let i = 0; i < SHARE_CODE_LENGTH; i++) {
+    out += SHARE_CODE_ALPHABET[bytes[i] & 63];
+  }
+  return out;
+}
+
+/**
+ * Generates a cryptographically random 12-character unambiguous uppercase class join code
+ * formatted as XXXX-XXXX-XXXX using unbiased rejection sampling.
+ */
+export function generateClassInviteCode() {
+  const alphaLen = INVITE_CODE_ALPHABET.length;
+  const maxUnbiasedByte = Math.floor(256 / alphaLen) * alphaLen;
+  let normalized = '';
+
+  while (normalized.length < INVITE_CODE_LENGTH) {
+    const buf = crypto.randomBytes(24);
+    for (let i = 0; i < buf.length && normalized.length < INVITE_CODE_LENGTH; i++) {
+      if (buf[i] < maxUnbiasedByte) {
+        normalized += INVITE_CODE_ALPHABET[buf[i] % alphaLen];
+      }
+    }
+  }
+
+  return {
+    normalized,
+    formatted: `${normalized.slice(0, 4)}-${normalized.slice(4, 8)}-${normalized.slice(8, 12)}`,
+  };
+}
+
+/**
+ * Normalizes a student-entered class join code by stripping hyphens/spaces and uppercasing.
+ */
+export function normalizeClassInviteCode(raw) {
+  if (typeof raw !== 'string') return '';
+  return raw.replace(/[\s-]+/g, '').toUpperCase();
 }

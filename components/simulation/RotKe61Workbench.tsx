@@ -1,4 +1,5 @@
 'use client';
+import { useSceneSnapshotBridge } from '@/lib/services/sceneBridge';
 
 import React, { useCallback, useMemo, useState } from 'react';
 import {
@@ -71,6 +72,16 @@ export function RotKe61Workbench({
   externalViewMode = '3d',
 }: RotKe61WorkbenchProps) {
   const [params, setParams] = useState<RotKe61Params>(DEFAULT_ROTKE61_PARAMS);
+
+  useSceneSnapshotBridge(
+    'rotke61',
+    () => ({ params }),
+    saved => {
+      if (saved.params && typeof saved.params === 'object') {
+        setParams(prev => ({ ...prev, ...(saved.params as typeof prev) }));
+      }
+    }
+  );
   const [showCedModal, setShowCedModal] = useState<boolean>(false);
   const [resetSimNonce, setResetSimNonce] = useState<number>(0);
 

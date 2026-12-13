@@ -1,4 +1,5 @@
 'use client';
+import { useSceneSnapshotBridge } from '@/lib/services/sceneBridge';
 
 import React, { useMemo, useState } from 'react';
 import {
@@ -50,6 +51,18 @@ export default function Junction117Workbench({
   const [resetNonce, setResetNonce] = useState(0);
   const [trials, setTrials] = useState<RecordedJunctionTrial[]>(() =>
     generateDefaultAmmeterTrials(12.0, 4.0).slice(0, 3),
+  );
+
+  useSceneSnapshotBridge(
+    'junction117',
+    () => ({ params, activeSkillTab, trials }),
+    saved => {
+      if (saved.params && typeof saved.params === 'object') {
+        setParams(prev => ({ ...prev, ...(saved.params as typeof prev) }));
+      }
+      if (typeof saved.activeSkillTab === 'string') setActiveSkillTab(() => saved.activeSkillTab as typeof activeSkillTab);
+      if (Array.isArray(saved.trials)) setTrials(() => saved.trials as typeof trials);
+    }
   );
 
   const result = useMemo(() => computeKirchhoffJunction117(params), [params]);

@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { registerOrbitControlsCamera } from '@/lib/services/sceneBridge';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {
   Conservation34Evaluation,
@@ -399,6 +400,7 @@ export const Conservation34Viewport: React.FC<Conservation34ViewportProps> = ({
     scene.environment = envTex;
 
     const controls = new OrbitControls(perspCam, renderer.domElement);
+    const unregisterSceneCamera = registerOrbitControlsCamera(controls);
     controls.enableDamping = true;
     controls.dampingFactor = 0.08;
     controls.maxPolarAngle = Math.PI * 0.495;
@@ -1585,6 +1587,7 @@ export const Conservation34Viewport: React.FC<Conservation34ViewportProps> = ({
       cancelAnimationFrame(rafId);
       window.removeEventListener('resize', handleResize);
       controls.removeEventListener('change', requestRender);
+      unregisterSceneCamera();
       controls.dispose();
       floorTex.dispose();
       envTex.dispose();

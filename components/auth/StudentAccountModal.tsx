@@ -12,6 +12,7 @@ import {
   CheckCircle2,
   AlertCircle,
   BookOpen,
+  KeyRound,
 } from 'lucide-react';
 
 interface StudentAccountModalProps {
@@ -28,6 +29,7 @@ interface StudentAccountModalProps {
     classId?: string;
   }) => Promise<void>;
   onChangePassword: (currentPassword: string, newPassword: string) => Promise<void>;
+  onJoinClassByCode?: (code: string) => Promise<string>;
   course?: 'mechanics' | 'em';
 }
 
@@ -43,6 +45,7 @@ export const StudentAccountModal: React.FC<StudentAccountModalProps> = ({
   onResetProgress,
   onUpdateProfile,
   onChangePassword,
+  onJoinClassByCode,
   course = 'mechanics',
 }) => {
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
@@ -62,6 +65,12 @@ export const StudentAccountModal: React.FC<StudentAccountModalProps> = ({
   const [pwBusy, setPwBusy] = useState(false);
   const [pwError, setPwError] = useState<string | null>(null);
   const [pwSuccess, setPwSuccess] = useState<string | null>(null);
+
+  // Student Class Join Code State
+  const [joinCodeInput, setJoinCodeInput] = useState('');
+  const [joinCodeBusy, setJoinCodeBusy] = useState(false);
+  const [joinCodeError, setJoinCodeError] = useState<string | null>(null);
+  const [joinCodeSuccess, setJoinCodeSuccess] = useState<string | null>(null);
 
   if (!isOpen || currentUser.role === 'guest') return null;
 
@@ -122,6 +131,28 @@ export const StudentAccountModal: React.FC<StudentAccountModalProps> = ({
       setPwError(err instanceof Error ? err.message : 'Failed to change password.');
     } finally {
       setPwBusy(false);
+    }
+  };
+
+  const handleJoinCodeSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!onJoinClassByCode) return;
+    setJoinCodeError(null);
+    setJoinCodeSuccess(null);
+    const cleaned = joinCodeInput.trim();
+    if (!cleaned) {
+      setJoinCodeError('Please enter a class join code.');
+      return;
+    }
+    setJoinCodeBusy(true);
+    try {
+      const joinedClassName = await onJoinClassByCode(cleaned);
+      setJoinCodeInput('');
+      setJoinCodeSuccess(`Enrolled in ${joinedClassName}! Assigned class lab reports are now synced.`);
+    } catch (err) {
+      setJoinCodeError(err instanceof Error ? err.message : 'Invalid or expired class join code.');
+    } finally {
+      setJoinCodeBusy(false);
     }
   };
 
@@ -306,6 +337,56 @@ export const StudentAccountModal: React.FC<StudentAccountModalProps> = ({
               </div>
             )}
           </div>
+
+          {/* Join Class with Expiring Code (Students) */}
+          {currentUser.role === 'student' && onJoinClassByCode && (
+            <form
+              onSubmit={handleJoinCodeSubmit}
+              className="p-4 rounded-2xl bg-[#050811] border border-emerald-500/25 space-y-3 text-xs"
+            >
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-400 font-bold flex items-center gap-1.5">
+                  <KeyRound className="w-3.5 h-3.5" />
+                  <span>Join Class with Code</span>
+                </span>
+                <span className="text-[10px] font-mono text-slate-500">XXXX-XXXX-XXXX</span>
+              </div>
+              <p className="text-[11px] text-slate-400 leading-relaxed">
+                Enter the 12-character class join code provided by your teacher to enroll immediately and sync your class&apos;s lab assignments.
+              </p>
+
+              {joinCodeError && (
+                <div className="p-2.5 rounded-xl bg-rose-950/50 border border-rose-800/80 text-rose-300 text-[11px] flex items-center gap-2">
+                  <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                  <span>{joinCodeError}</span>
+                </div>
+              )}
+
+              {joinCodeSuccess && (
+                <div className="p-2.5 rounded-xl bg-emerald-950/50 border border-emerald-700/70 text-emerald-300 text-[11px] flex items-center gap-2">
+                  <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                  <span>{joinCodeSuccess}</span>
+                </div>
+              )}
+
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  value={joinCodeInput}
+                  onChange={e => setJoinCodeInput(e.target.value)}
+                  placeholder="Enter join code (e.g. 7K4M-9P2X-R8WN)"
+                  className="flex-1 px-3 py-2 bg-slate-950 border border-white/10 rounded-xl text-white font-mono uppercase tracking-wider placeholder:normal-case placeholder:tracking-normal placeholder-slate-500 focus:outline-none focus:border-emerald-400"
+                />
+                <button
+                  type="submit"
+                  disabled={joinCodeBusy || !joinCodeInput.trim()}
+                  className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-slate-950 font-bold text-xs transition shrink-0"
+                >
+                  {joinCodeBusy ? 'Joining…' : 'Join Class'}
+                </button>
+              </div>
+            </form>
+          )}
 
           {/* Change Password Section */}
           <form

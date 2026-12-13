@@ -1,4 +1,5 @@
 'use client';
+import { useSceneSnapshotBridge } from '@/lib/services/sceneBridge';
 
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
@@ -80,6 +81,18 @@ export const NewtonFirstLaw24Workbench: React.FC<NewtonFirstLaw24WorkbenchProps>
   const [isPlaying, setIsPlaying] = useState(false);
   const [isCedOpen, setIsCedOpen] = useState(false);
   const [records, setRecords] = useState<Newton24Record[]>([]);
+
+  useSceneSnapshotBridge(
+    'newton24',
+    () => ({ params, isPlaying, records }),
+    saved => {
+      if (saved.params && typeof saved.params === 'object') {
+        setParams(prev => ({ ...prev, ...(saved.params as typeof prev) }));
+      }
+      if (typeof saved.isPlaying === 'boolean') setIsPlaying(saved.isPlaying);
+      if (Array.isArray(saved.records)) setRecords(() => saved.records as typeof records);
+    }
+  );
 
   const evaluation = useMemo(() => evaluateNewton24(params), [params]);
 

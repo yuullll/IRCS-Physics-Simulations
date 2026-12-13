@@ -1,4 +1,5 @@
 'use client';
+import { useSceneSnapshotBridge } from '@/lib/services/sceneBridge';
 
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
@@ -80,6 +81,19 @@ export const Springs28Workbench: React.FC<Springs28WorkbenchProps> = ({
   const [controlsCollapsed, setControlsCollapsed] = useState(false);
   const [showCedModal, setShowCedModal] = useState(false);
   const [labTrials, setLabTrials] = useState<SpringLabTrial[]>(INITIAL_SPRING_TRIALS_28);
+
+  useSceneSnapshotBridge(
+    'springs28',
+    () => ({ params, isPlaying, simTimeS, labTrials }),
+    saved => {
+      if (saved.params && typeof saved.params === 'object') {
+        setParams(prev => ({ ...prev, ...(saved.params as typeof prev) }));
+      }
+      if (typeof saved.isPlaying === 'boolean') setIsPlaying(saved.isPlaying);
+      if (typeof saved.simTimeS === 'number' && Number.isFinite(saved.simTimeS)) setSimTimeS(saved.simTimeS);
+      if (Array.isArray(saved.labTrials)) setLabTrials(() => saved.labTrials as typeof labTrials);
+    }
+  );
 
   const viewMode: '3d' | '2d' = externalViewMode ?? '3d';
 

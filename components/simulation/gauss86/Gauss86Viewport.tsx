@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { registerOrbitControlsCamera } from '@/lib/services/sceneBridge';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {
   Gauss86Evaluation,
@@ -338,6 +339,7 @@ export const Gauss86Viewport: React.FC<Gauss86ViewportProps> = props => {
     scene.add(dynamicGroup);
 
     const controls = new OrbitControls(perspCamera, renderer.domElement);
+    const unregisterSceneCamera = registerOrbitControlsCamera(controls);
     controls.target.set(0, 0.15, 0);
     controls.enableDamping = !isSoftwareGl;
     controls.dampingFactor = 0.08;
@@ -1051,6 +1053,7 @@ export const Gauss86Viewport: React.FC<Gauss86ViewportProps> = props => {
       window.removeEventListener('resize', handleResize);
       cancelAnimationFrame(frameId);
       clearTimeout(frameId);
+      unregisterSceneCamera();
       controls.dispose();
       disposeObject3D(dynamicGroup);
       disposeObject3D(floorGroup);

@@ -1,4 +1,5 @@
 'use client';
+import { useSceneSnapshotBridge } from '@/lib/services/sceneBridge';
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -88,6 +89,20 @@ export const ChargeDistributions84Workbench: React.FC<ChargeDistributions84Workb
   const [isSweeping, setIsSweeping] = useState(false);
   const [isCedOpen, setIsCedOpen] = useState(false);
   const [records, setRecords] = useState<DistributionComparisonRecord[]>([]);
+
+  useSceneSnapshotBridge(
+    'distributions84',
+    () => ({ params, showSymmetryTwin, showDiffVectors, showFieldGrid, records }),
+    saved => {
+      if (saved.params && typeof saved.params === 'object') {
+        setParams(prev => ({ ...prev, ...(saved.params as typeof prev) }));
+      }
+      if (typeof saved.showSymmetryTwin === 'boolean') setShowSymmetryTwin(saved.showSymmetryTwin);
+      if (typeof saved.showDiffVectors === 'boolean') setShowDiffVectors(saved.showDiffVectors);
+      if (typeof saved.showFieldGrid === 'boolean') setShowFieldGrid(saved.showFieldGrid);
+      if (Array.isArray(saved.records)) setRecords(() => saved.records as typeof records);
+    }
+  );
 
   const sweepTimerRef = useRef<number | null>(null);
 

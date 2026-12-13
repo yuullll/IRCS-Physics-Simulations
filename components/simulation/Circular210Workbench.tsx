@@ -1,4 +1,5 @@
 'use client';
+import { useSceneSnapshotBridge } from '@/lib/services/sceneBridge';
 
 import React, { useEffect, useMemo, useState } from 'react';
 import {
@@ -45,6 +46,19 @@ export const Circular210Workbench: React.FC<Circular210WorkbenchProps> = ({
   const [activeTab, setActiveTab] = useState<Circular210Tab>('1A');
   const [showCedModal, setShowCedModal] = useState<boolean>(false);
   const [trials, setTrials] = useState<CircularTrialPoint[]>(INITIAL_CIRCULAR_TRIALS_210);
+
+  useSceneSnapshotBridge(
+    'circular210',
+    () => ({ params, isPlaying, activeTab, trials }),
+    saved => {
+      if (saved.params && typeof saved.params === 'object') {
+        setParams(prev => ({ ...prev, ...(saved.params as typeof prev) }));
+      }
+      if (typeof saved.isPlaying === 'boolean') setIsPlaying(saved.isPlaying);
+      if (typeof saved.activeTab === 'string') setActiveTab(() => saved.activeTab as typeof activeTab);
+      if (Array.isArray(saved.trials)) setTrials(() => saved.trials as typeof trials);
+    }
+  );
 
   const evaluation = useMemo(() => evaluateCircular210(params), [params]);
 

@@ -1,4 +1,5 @@
 'use client';
+import { useSceneSnapshotBridge } from '@/lib/services/sceneBridge';
 
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
@@ -36,6 +37,16 @@ export function Induct132Workbench({
   onViewModeChange,
 }: Induct132WorkbenchProps) {
   const [params, setParams] = useState<Induct132Params>(DEFAULT_INDUCT132_PARAMS);
+
+  useSceneSnapshotBridge(
+    'induct132',
+    () => ({ params }),
+    saved => {
+      if (saved.params && typeof saved.params === 'object') {
+        setParams(prev => ({ ...prev, ...(saved.params as typeof prev) }));
+      }
+    }
+  );
   const [showCedModal, setShowCedModal] = useState<boolean>(false);
   const [resetSimNonce, setResetSimNonce] = useState<number>(0);
 

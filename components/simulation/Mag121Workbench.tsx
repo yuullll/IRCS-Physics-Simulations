@@ -1,4 +1,5 @@
 'use client';
+import { useSceneSnapshotBridge } from '@/lib/services/sceneBridge';
 
 import React, { useMemo, useState } from 'react';
 import {
@@ -69,6 +70,18 @@ export default function Mag121Workbench({
   const [activeSkillTab, setActiveSkillTab] = useState<Mag121SkillTab>('1.A');
   const [showCedModal, setShowCedModal] = useState(false);
   const [isPlaying, setIsPlaying] = useState(true);
+
+  useSceneSnapshotBridge(
+    'mag121',
+    () => ({ params, activeSkillTab, isPlaying }),
+    saved => {
+      if (saved.params && typeof saved.params === 'object') {
+        setParams(prev => ({ ...prev, ...(saved.params as typeof prev) }));
+      }
+      if (typeof saved.activeSkillTab === 'string') setActiveSkillTab(() => saved.activeSkillTab as typeof activeSkillTab);
+      if (typeof saved.isPlaying === 'boolean') setIsPlaying(saved.isPlaying);
+    }
+  );
   const [resetNonce, setResetNonce] = useState(0);
 
   const result = useMemo(() => computeMag121(params), [params]);

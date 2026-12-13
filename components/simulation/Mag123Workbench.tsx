@@ -1,4 +1,5 @@
 'use client';
+import { useSceneSnapshotBridge } from '@/lib/services/sceneBridge';
 
 import React, { useCallback, useMemo, useState } from 'react';
 import {
@@ -33,6 +34,16 @@ export function Mag123Workbench({
   externalViewMode = '3d',
 }: Mag123WorkbenchProps) {
   const [params, setParams] = useState<Mag123Params>(DEFAULT_MAG123_PARAMS);
+
+  useSceneSnapshotBridge(
+    'mag123',
+    () => ({ params }),
+    saved => {
+      if (saved.params && typeof saved.params === 'object') {
+        setParams(prev => ({ ...prev, ...(saved.params as typeof prev) }));
+      }
+    }
+  );
   const [showCedModal, setShowCedModal] = useState<boolean>(false);
   const [resetSimNonce, setResetSimNonce] = useState<number>(0);
 

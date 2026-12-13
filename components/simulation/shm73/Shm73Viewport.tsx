@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { registerOrbitControlsCamera } from '@/lib/services/sceneBridge';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {
   computeShm73Metrics,
@@ -1039,6 +1040,7 @@ export default function Shm73Viewport({
     scene.add(rimLight);
 
     const controls = new OrbitControls(camera, renderer.domElement);
+    const unregisterSceneCamera = registerOrbitControlsCamera(controls);
     controls.enableDamping = true;
     controls.dampingFactor = 0.07;
     controls.target.set(0.15, 0.95, 0);
@@ -1213,6 +1215,7 @@ export default function Shm73Viewport({
       cancelAnimationFrame(rafId);
       if (swTimerId) clearTimeout(swTimerId);
       window.removeEventListener('resize', handleResize);
+      unregisterSceneCamera();
       controls.dispose();
       disposeObject3D(sceneRoot);
       if (envTex) envTex.dispose();

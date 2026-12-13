@@ -1,4 +1,5 @@
 'use client';
+import { useSceneSnapshotBridge } from '@/lib/services/sceneBridge';
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -54,6 +55,18 @@ export const Capacitors103Workbench: React.FC<Capacitors103WorkbenchProps> = ({
   const [params, setParams] = useState<Capacitors103Params>(DEFAULT_CAPACITORS_103_PARAMS);
   const [activeTab, setActiveTab] = useState<AnalysisTab103>('sketches');
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
+
+  useSceneSnapshotBridge(
+    'capacitors103',
+    () => ({ params, activeTab, isPlaying }),
+    saved => {
+      if (saved.params && typeof saved.params === 'object') {
+        setParams(prev => ({ ...prev, ...(saved.params as typeof prev) }));
+      }
+      if (typeof saved.activeTab === 'string') setActiveTab(() => saved.activeTab as typeof activeTab);
+      if (typeof saved.isPlaying === 'boolean') setIsPlaying(saved.isPlaying);
+    }
+  );
   const [flowPhase, setFlowPhase] = useState<number>(0);
   const [showCedModal, setShowCedModal] = useState<boolean>(false);
 

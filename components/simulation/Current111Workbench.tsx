@@ -1,4 +1,5 @@
 'use client';
+import { useSceneSnapshotBridge } from '@/lib/services/sceneBridge';
 
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
@@ -59,6 +60,16 @@ export function Current111Workbench({
   externalViewMode = '3d',
 }: Current111WorkbenchProps) {
   const [params, setParams] = useState<Current111Params>(DEFAULT_CURRENT111_PARAMS);
+
+  useSceneSnapshotBridge(
+    'current111',
+    () => ({ params }),
+    saved => {
+      if (saved.params && typeof saved.params === 'object') {
+        setParams(prev => ({ ...prev, ...(saved.params as typeof prev) }));
+      }
+    }
+  );
   const [showCedModal, setShowCedModal] = useState<boolean>(false);
   const [resetSimNonce, setResetSimNonce] = useState<number>(0);
 

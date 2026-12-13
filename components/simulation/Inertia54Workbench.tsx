@@ -1,4 +1,5 @@
 'use client';
+import { useSceneSnapshotBridge } from '@/lib/services/sceneBridge';
 
 import React, { useCallback, useMemo, useState } from 'react';
 import {
@@ -35,6 +36,17 @@ export function Inertia54Workbench({
 }: Inertia54WorkbenchProps) {
   const [params, setParams] = useState<Inertia54Params>(DEFAULT_INERTIA54_PARAMS);
   const [selectedMassIdx, setSelectedMassIdx] = useState<0 | 1 | 2>(1);
+
+  useSceneSnapshotBridge(
+    'inertia54',
+    () => ({ params, selectedMassIdx }),
+    saved => {
+      if (saved.params && typeof saved.params === 'object') {
+        setParams(prev => ({ ...prev, ...(saved.params as typeof prev) }));
+      }
+      if (typeof saved.selectedMassIdx === 'number' && Number.isFinite(saved.selectedMassIdx)) setSelectedMassIdx(Math.max(0, Math.min(2, Math.round(saved.selectedMassIdx))) as 0 | 1 | 2);
+    }
+  );
   const [showCedModal, setShowCedModal] = useState<boolean>(false);
   const [resetSpinNonce, setResetSpinNonce] = useState<number>(0);
 

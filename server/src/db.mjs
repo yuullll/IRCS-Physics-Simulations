@@ -1,66 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { generateId, hashPassword } from './crypto.mjs';
-
-const DEFAULT_ASSIGNMENTS = [
-  {
-    id: 'lab_coulomb_01',
-    title: "Lab 01: Coulomb's Inverse Square Law",
-    subtitle: 'Fixed Charge Magnitude, Varying Distance Verification',
-    topic: 'Electrostatics & Field Calculus',
-    course: 'em',
-    description:
-      'Investigate the electrostatic interaction force between point charges. Measure how the pairwise force decays with separation distance r in 3D, calculate percent error against theoretical Coulomb formulations, and inspect field streamlines and Gaussian surfaces.',
-    objectives: [
-      'Measure the electrostatic Coulomb force between two charges at varying separation distances.',
-      'Verify that electrostatic force obeys an inverse-square relationship: F ∝ 1/r².',
-      'Compare numerical simulated forces with the analytical Coulomb equation F = k·|q₁·q₂|/r².',
-      'Calculate percent error and explain sources of divergence in finite numerical integration.',
-    ],
-    dueDate: '2026-12-31',
-    assignedByName: 'AP Physics C Curriculum',
-    fixedParameters: {
-      q1Micro: 5.0,
-      q2Micro: -5.0,
-      kConstant: 8.98755e9,
-    },
-    rubric: {
-      hypothesisMax: 20,
-      dataAccuracyMax: 40,
-      analysisMax: 25,
-      explanationMax: 15,
-      totalMax: 100,
-    },
-  },
-  {
-    id: 'lab_mechanics_01',
-    title: 'Lab 02: 2D Kinematics & Conservation of Mechanical Energy',
-    subtitle: 'Initial Velocity Angle, Ballistic Range & Conservation Laws',
-    topic: 'Kinematics & Work-Energy Theorem',
-    course: 'mechanics',
-    description:
-      'Design a projectile launch experiment with varied launch angles and initial speeds. Record the horizontal range, maximum vertex altitude, and time of flight. Confirm mechanical energy conservation E = K + U and evaluate drag dissipative losses.',
-    objectives: [
-      'Derive theoretical ballistic trajectory range R = (v₀² sin 2θ)/g using calculus kinematics.',
-      'Collect flight trials across differing launch angles θ and initial launch velocities v₀.',
-      'Verify mechanical energy conservation between launch point and vertex peak.',
-      'Discuss the effect of quadratic aerodynamic drag on optimal launch angle.',
-    ],
-    dueDate: '2026-12-31',
-    assignedByName: 'AP Physics C Curriculum',
-    fixedParameters: {
-      g: 9.8,
-      mass: 1.0,
-    },
-    rubric: {
-      hypothesisMax: 20,
-      dataAccuracyMax: 40,
-      analysisMax: 25,
-      explanationMax: 15,
-      totalMax: 100,
-    },
-  },
-];
+import { generateId, generateShareCode, hashPassword } from './crypto.mjs';
 
 const DEFAULT_CLASSES = [
   {
@@ -75,9 +15,20 @@ const DEFAULT_CLASSES = [
   },
 ];
 
+function readPragmaSingleValue(db, pragmaName) {
+  try {
+    const row = db.prepare(`PRAGMA ${pragmaName}`).get();
+    if (!row || typeof row !== 'object') return 0;
+    const vals = Object.values(row);
+    return Number(vals[0] ?? 0);
+  } catch {
+    return 0;
+  }
+}
+
 /**
- * Opens a persistent SQLite WAL database using `better-sqlite3` (Node 20 LTS on Ubuntu)
- * or Node's built-in `node:sqlite` (`DatabaseSync` on Node 22.5+ / Node 26).
+ * Opens a persistent SQLite WAL database with INCREMENTAL auto_vacuum enabled.
+ * Supports `better-sqlite3` (Node 20 LTS on Ubuntu) and Node's built-in `node:sqlite`.
  */
 export async function openDatabase(dbPath) {
   if (dbPath !== ':memory:') {
@@ -94,14 +45,37 @@ export async function openDatabase(dbPath) {
     db = new sqliteMod.DatabaseSync(dbPath);
   }
 
+  // Attach resolved dbPath metadata on the connection object for storage metrics
+  db.__physimDbPath = dbPath;
+
   db.exec(`
-    PRAGMA journal_mode = WAL;
-    PRAGMA synchronous = NORMAL;
     PRAGMA foreign_keys = ON;
     PRAGMA busy_timeout = 5000;
   `);
 
+  // Enable INCREMENTAL auto_vacuum so deleted rows release pages back to disk.
+  // SQLite requires a one-time VACUUM when transitioning an existing database from NONE (0) to INCREMENTAL (2).
+  const currentAutoVacuum = readPragmaSingleValue(db, 'auto_vacuum');
+  if (currentAutoVacuum !== 2) {
+    db.exec(`PRAGMA auto_vacuum = INCREMENTAL;`);
+    if (dbPath !== ':memory:') {
+      try {
+        db.exec(`VACUUM;`);
+      } catch (err) {
+        console.warn('[physim-api] One-time VACUUM for auto_vacuum activation failed:', err);
+      }
+    }
+  }
+
+  db.exec(`
+    PRAGMA journal_mode = WAL;
+    PRAGMA synchronous = NORMAL;
+    PRAGMA foreign_keys = ON;
+  `);
+
   initializeSchema(db);
+  runMigrations(db);
+  purgeExpiredRecords(db);
   return db;
 }
 
@@ -126,6 +100,11 @@ export function runInTransaction(db, fn) {
     }
     throw err;
   }
+}
+
+function hasColumn(db, tableName, columnName) {
+  const rows = db.prepare(`PRAGMA table_info(${tableName})`).all();
+  return rows.some(r => r.name === columnName);
 }
 
 function initializeSchema(db) {
@@ -189,6 +168,7 @@ function initializeSchema(db) {
 
     CREATE TABLE IF NOT EXISTS saved_scenes (
       id TEXT PRIMARY KEY,
+      share_code TEXT UNIQUE,
       user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
       title TEXT NOT NULL,
       description TEXT NOT NULL DEFAULT '',
@@ -216,7 +196,8 @@ function initializeSchema(db) {
       topic TEXT NOT NULL DEFAULT '',
       description TEXT NOT NULL DEFAULT '',
       course TEXT NOT NULL DEFAULT 'em' CHECK (course IN ('mechanics', 'em')),
-      class_id TEXT REFERENCES classes(id) ON DELETE SET NULL,
+      class_id TEXT REFERENCES classes(id) ON DELETE CASCADE,
+      target_scope TEXT NOT NULL DEFAULT 'class' CHECK (target_scope IN ('class', 'users')),
       due_date TEXT NOT NULL DEFAULT '',
       assigned_by_id TEXT REFERENCES users(id) ON DELETE SET NULL,
       assigned_by_name TEXT NOT NULL,
@@ -226,6 +207,29 @@ function initializeSchema(db) {
       created_at TEXT NOT NULL,
       updated_at TEXT NOT NULL
     );
+
+    CREATE TABLE IF NOT EXISTS assignment_targets (
+      assignment_id TEXT NOT NULL REFERENCES assignments(id) ON DELETE CASCADE,
+      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      created_at TEXT NOT NULL,
+      PRIMARY KEY (assignment_id, user_id)
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_assignment_targets_user ON assignment_targets(user_id);
+
+    CREATE TABLE IF NOT EXISTS class_invite_codes (
+      id TEXT PRIMARY KEY,
+      class_id TEXT NOT NULL REFERENCES classes(id) ON DELETE CASCADE,
+      code_normalized TEXT NOT NULL UNIQUE,
+      code_formatted TEXT NOT NULL UNIQUE,
+      created_by_id TEXT REFERENCES users(id) ON DELETE SET NULL,
+      created_by_name TEXT NOT NULL,
+      expires_at TEXT NOT NULL,
+      created_at TEXT NOT NULL
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_invite_codes_class ON class_invite_codes(class_id, expires_at);
+    CREATE INDEX IF NOT EXISTS idx_invite_codes_expires ON class_invite_codes(expires_at);
 
     CREATE TABLE IF NOT EXISTS submissions (
       id TEXT PRIMARY KEY,
@@ -263,12 +267,13 @@ function initializeSchema(db) {
     CREATE INDEX IF NOT EXISTS idx_comments_submission ON submission_comments(submission_id, created_at ASC);
   `);
 
-  seedCurriculumDefaults(db);
+  seedDefaultClasses(db);
 }
 
-function seedCurriculumDefaults(db) {
-  const alreadySeeded = db.prepare(`SELECT value FROM meta WHERE key = 'curriculum_seeded_v1'`).get();
-  if (alreadySeeded) return;
+function seedDefaultClasses(db) {
+  const alreadySeeded = db.prepare(`SELECT value FROM meta WHERE key = 'classes_seeded_v1'`).get();
+  const legacySeeded = db.prepare(`SELECT value FROM meta WHERE key = 'curriculum_seeded_v1'`).get();
+  if (alreadySeeded || legacySeeded) return;
 
   const now = new Date().toISOString();
   runInTransaction(db, () => {
@@ -279,34 +284,220 @@ function seedCurriculumDefaults(db) {
     for (const c of DEFAULT_CLASSES) {
       insertClass.run(c.id, c.name, c.name.toLowerCase(), c.course, now);
     }
-
-    const insertAssn = db.prepare(`
-      INSERT OR IGNORE INTO assignments (
-        id, title, subtitle, topic, description, course, class_id, due_date,
-        assigned_by_id, assigned_by_name, objectives_json, fixed_params_json, rubric_json,
-        created_at, updated_at
-      ) VALUES (?, ?, ?, ?, ?, ?, NULL, ?, NULL, ?, ?, ?, ?, ?, ?)
-    `);
-    for (const a of DEFAULT_ASSIGNMENTS) {
-      insertAssn.run(
-        a.id,
-        a.title,
-        a.subtitle,
-        a.topic,
-        a.description,
-        a.course,
-        a.dueDate,
-        a.assignedByName,
-        JSON.stringify(a.objectives),
-        JSON.stringify(a.fixedParameters),
-        JSON.stringify(a.rubric),
-        now,
-        now
-      );
-    }
-
-    db.prepare(`INSERT OR REPLACE INTO meta (key, value) VALUES ('curriculum_seeded_v1', ?)`).run(now);
+    db.prepare(`INSERT OR REPLACE INTO meta (key, value) VALUES ('classes_seeded_v1', ?)`).run(now);
   });
+}
+
+function generateUniqueShareCodeForDb(db) {
+  const check = db.prepare(`SELECT 1 FROM saved_scenes WHERE share_code = ? LIMIT 1`);
+  for (let attempt = 0; attempt < 20; attempt++) {
+    const candidate = generateShareCode();
+    if (!check.get(candidate)) return candidate;
+  }
+  throw new Error('Failed to generate unique share code.');
+}
+
+function runMigrations(db) {
+  let reclaimedNeeded = false;
+
+  // 1. Add share_code to saved_scenes and backfill any existing rows
+  if (!hasColumn(db, 'saved_scenes', 'share_code')) {
+    db.exec(`ALTER TABLE saved_scenes ADD COLUMN share_code TEXT;`);
+  }
+  db.exec(`CREATE UNIQUE INDEX IF NOT EXISTS idx_saved_scenes_share_code ON saved_scenes(share_code);`);
+
+  const missingShareRows = db
+    .prepare(`SELECT id FROM saved_scenes WHERE share_code IS NULL OR share_code = ''`)
+    .all();
+  if (missingShareRows.length > 0) {
+    runInTransaction(db, () => {
+      const upd = db.prepare(`UPDATE saved_scenes SET share_code = ? WHERE id = ?`);
+      for (const r of missingShareRows) {
+        upd.run(generateUniqueShareCodeForDb(db), r.id);
+      }
+    });
+  }
+
+  // 2. Add target_scope to assignments
+  if (!hasColumn(db, 'assignments', 'target_scope')) {
+    db.exec(`ALTER TABLE assignments ADD COLUMN target_scope TEXT NOT NULL DEFAULT 'class';`);
+  }
+
+  // 3. One-time cleanup: purge legacy unassigned default/fallback assignments (e.g. lab_coulomb_01, lab_mechanics_01)
+  const cleanedDefaults = db
+    .prepare(`SELECT value FROM meta WHERE key = 'unassigned_defaults_purged_v2'`)
+    .get();
+  if (!cleanedDefaults) {
+    const now = new Date().toISOString();
+    runInTransaction(db, () => {
+      db.prepare(
+        `DELETE FROM assignments
+         WHERE (id IN ('lab_coulomb_01', 'lab_mechanics_01') AND assigned_by_id IS NULL)
+            OR (class_id IS NULL AND id NOT IN (SELECT DISTINCT assignment_id FROM assignment_targets))`
+      ).run();
+      db.prepare(
+        `INSERT OR REPLACE INTO meta (key, value) VALUES ('unassigned_defaults_purged_v2', ?)`
+      ).run(now);
+    });
+    reclaimedNeeded = true;
+  }
+
+  // 4. Hard-delete any legacy approved/rejected pending_admin_requests so zero stale password hashes linger
+  const cleanedReqs = db
+    .prepare(`SELECT COUNT(*) AS cnt FROM pending_admin_requests WHERE status != 'pending'`)
+    .get();
+  if (Number(cleanedReqs?.cnt || 0) > 0) {
+    db.prepare(`DELETE FROM pending_admin_requests WHERE status != 'pending'`).run();
+    reclaimedNeeded = true;
+  }
+
+  // 5. Clear any dangling classes.instructor_id pointers to deleted users
+  db.prepare(
+    `UPDATE classes SET instructor_id = NULL
+     WHERE instructor_id IS NOT NULL
+       AND instructor_id NOT IN (SELECT id FROM users)`
+  ).run();
+
+  if (reclaimedNeeded) {
+    reclaimDiskSpace(db);
+  }
+}
+
+/**
+ * Reclaims freed SQLite pages back to the OS and truncates the WAL journal immediately.
+ */
+export function reclaimDiskSpace(db) {
+  try {
+    db.exec(`PRAGMA incremental_vacuum;`);
+  } catch {
+    // Ignore if unavailable
+  }
+  try {
+    db.exec(`PRAGMA wal_checkpoint(TRUNCATE);`);
+  } catch {
+    // Ignore on :memory: or transient busy state
+  }
+}
+
+/**
+ * Hard-deletes expired sessions and expired class join codes, reclaiming space if any were purged.
+ */
+export function purgeExpiredRecords(db) {
+  const nowIso = new Date().toISOString();
+  const expiredSessions = db
+    .prepare(`DELETE FROM sessions WHERE expires_at <= ?`)
+    .run(nowIso);
+  const expiredCodes = db
+    .prepare(`DELETE FROM class_invite_codes WHERE expires_at <= ?`)
+    .run(nowIso);
+
+  const sessionsRemoved = Number(expiredSessions?.changes || 0);
+  const codesRemoved = Number(expiredCodes?.changes || 0);
+  if (sessionsRemoved > 0 || codesRemoved > 0) {
+    reclaimDiskSpace(db);
+  }
+  return { sessionsRemoved, codesRemoved };
+}
+
+/**
+ * Completely wipes a user and every dependent row from SQLite, then reclaims freed pages on disk.
+ */
+export function hardDeleteUser(db, userId) {
+  runInTransaction(db, () => {
+    db.prepare(`UPDATE classes SET instructor_id = NULL WHERE instructor_id = ?`).run(userId);
+    db.prepare(`DELETE FROM users WHERE id = ?`).run(userId);
+  });
+  reclaimDiskSpace(db);
+}
+
+/**
+ * Completely wipes a class, its invite codes, and its class-scoped assignments (cascading to
+ * assignment_targets, submissions, and submission_comments), while unassigning enrolled users'
+ * class_id, then reclaims freed pages on disk.
+ */
+export function hardDeleteClass(db, classId) {
+  runInTransaction(db, () => {
+    db.prepare(`UPDATE users SET class_id = NULL WHERE class_id = ?`).run(classId);
+    db.prepare(`DELETE FROM class_invite_codes WHERE class_id = ?`).run(classId);
+    db.prepare(`DELETE FROM assignments WHERE class_id = ?`).run(classId);
+    db.prepare(`DELETE FROM classes WHERE id = ?`).run(classId);
+  });
+  reclaimDiskSpace(db);
+}
+
+/**
+ * Returns real-time SQLite file sizes, page/freelist telemetry, and live table row counts.
+ * Respects Admin Isolation when `isSuperAdmin === false` so non-super-admins never observe
+ * hidden admin/super_admin row counts.
+ */
+export function getStorageMetrics(db, dbPathOverride = null, isSuperAdmin = true) {
+  const resolvedPath = dbPathOverride || db.__physimDbPath || ':memory:';
+  let dbBytes = 0;
+  let walBytes = 0;
+  let shmBytes = 0;
+
+  if (resolvedPath && resolvedPath !== ':memory:') {
+    const safeStat = p => {
+      try {
+        return fs.statSync(p).size;
+      } catch {
+        return 0;
+      }
+    };
+    dbBytes = safeStat(resolvedPath);
+    walBytes = safeStat(`${resolvedPath}-wal`);
+    shmBytes = safeStat(`${resolvedPath}-shm`);
+  }
+
+  const pageSize = readPragmaSingleValue(db, 'page_size');
+  const pageCount = readPragmaSingleValue(db, 'page_count');
+  const freelistPages = readPragmaSingleValue(db, 'freelist_count');
+  const autoVacuumCode = readPragmaSingleValue(db, 'auto_vacuum');
+  const autoVacuumMode =
+    autoVacuumCode === 2 ? 'INCREMENTAL' : autoVacuumCode === 1 ? 'FULL' : 'NONE';
+
+  const count = (sql, ...args) => Number(db.prepare(sql).get(...args)?.cnt || 0);
+  const roleFilter = isSuperAdmin
+    ? `('student', 'instructor', 'admin', 'super_admin')`
+    : `('student', 'instructor')`;
+
+  return {
+    dbBytes,
+    walBytes,
+    shmBytes,
+    totalBytes: dbBytes + walBytes + shmBytes,
+    pageSize,
+    pageCount,
+    freelistPages,
+    autoVacuumMode,
+    counts: {
+      users: count(`SELECT COUNT(*) AS cnt FROM users WHERE role IN ${roleFilter}`),
+      sessions: count(
+        `SELECT COUNT(*) AS cnt FROM sessions s JOIN users u ON u.id = s.user_id WHERE u.role IN ${roleFilter}`
+      ),
+      pendingAdminRequests: isSuperAdmin
+        ? count(`SELECT COUNT(*) AS cnt FROM pending_admin_requests WHERE status = 'pending'`)
+        : 0,
+      classes: count(`SELECT COUNT(*) AS cnt FROM classes`),
+      classInviteCodes: count(`SELECT COUNT(*) AS cnt FROM class_invite_codes`),
+      savedScenes: count(
+        `SELECT COUNT(*) AS cnt FROM saved_scenes sc JOIN users u ON u.id = sc.user_id WHERE u.role IN ${roleFilter}`
+      ),
+      autoSaves: count(
+        `SELECT COUNT(*) AS cnt FROM auto_saves a JOIN users u ON u.id = a.user_id WHERE u.role IN ${roleFilter}`
+      ),
+      assignments: count(`SELECT COUNT(*) AS cnt FROM assignments`),
+      submissions: count(
+        `SELECT COUNT(*) AS cnt FROM submissions sub JOIN users u ON u.id = sub.student_id WHERE u.role IN ${roleFilter}`
+      ),
+      comments: count(
+        `SELECT COUNT(*) AS cnt FROM submission_comments sc
+         JOIN submissions sub ON sub.id = sc.submission_id
+         JOIN users u ON u.id = sub.student_id
+         WHERE u.role IN ${roleFilter}`
+      ),
+    },
+  };
 }
 
 /**
@@ -335,7 +526,6 @@ export async function ensureSuperAdmin(db, { username, email, initialPassword })
   const id = generateId('usr_sa');
 
   runInTransaction(db, () => {
-    // Clean any conflicting pending request with the super_admin's reserved username/email
     db.prepare(
       `DELETE FROM pending_admin_requests WHERE username_lower = ? OR email_lower = ?`
     ).run(usernameLower, emailLower);

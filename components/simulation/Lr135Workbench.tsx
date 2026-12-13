@@ -1,4 +1,5 @@
 'use client';
+import { useSceneSnapshotBridge } from '@/lib/services/sceneBridge';
 
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
@@ -35,6 +36,16 @@ export function Lr135Workbench({
   onViewModeChange,
 }: Lr135WorkbenchProps) {
   const [params, setParams] = useState<Lr135Params>(DEFAULT_LR135_PARAMS);
+
+  useSceneSnapshotBridge(
+    'lr135',
+    () => ({ params }),
+    saved => {
+      if (saved.params && typeof saved.params === 'object') {
+        setParams(prev => ({ ...prev, ...(saved.params as typeof prev) }));
+      }
+    }
+  );
   const [showCedModal, setShowCedModal] = useState<boolean>(false);
   const [resetSimNonce, setResetSimNonce] = useState<number>(0);
 

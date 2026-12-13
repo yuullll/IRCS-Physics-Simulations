@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useCallback, useMemo, useSyncExternalStore } from 'react';
+import React, { useState, useEffect, useCallback, useMemo, useRef, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import {
@@ -30,6 +30,8 @@ import {
   Activity,
   Gauge,
   Shield,
+  BookmarkPlus,
+  Share2,
 } from 'lucide-react';
 import dynamic from 'next/dynamic';
 import type { FieldSandboxControls } from '@/components/simulation/FieldSandbox';
@@ -398,7 +400,16 @@ import { SourceCharge, COULOMB_K } from '@/lib/physics/coulomb';
 import { CircuitComponentData } from '@/lib/physics/mna-solver';
 import { labStorage, GUEST_USER_PROFILE } from '@/lib/services/labStorage';
 import {
+  captureRegisteredSceneState,
+  consumeFullNavigationRestore,
+  queueFullNavigationRestore,
+  queueOrApplySceneRestore,
+} from '@/lib/services/sceneBridge';
+import { getSimulationBadgeInfo } from '@/lib/catalog/simulation-meta';
+import {
+  ClassInviteCode,
   ClassSection,
+  PublicSharedScene,
   UserProfile,
   SceneSnapshot,
   LabSubmission,
@@ -418,6 +429,7 @@ type LayerRoute =
   | { layer: 'slot-detail'; slot: PhysicsModelSlot };
 
 const STATIC_EMPTY_CLASSES: ClassSection[] = [];
+const STATIC_EMPTY_INVITE_CODES: ClassInviteCode[] = [];
 
 interface NavHistorySnapshot {
   canGoBack: boolean;
@@ -566,10 +578,12 @@ function syncDocumentFavicons(course: PhysicsCourseId) {
 
 export interface SimulationCockpitProps {
   initialRoute?: PhysicsRouteDescriptor;
+  sharedScene?: PublicSharedScene | null;
 }
 
 export default function SimulationCockpit({
   initialRoute = { kind: 'home' },
+  sharedScene = null,
 }: SimulationCockpitProps) {
   const router = useRouter();
   const pathname = usePathname();
@@ -579,8 +593,9 @@ export default function SimulationCockpit({
   } | null>(null);
 
   const currentDescriptor: PhysicsRouteDescriptor = useMemo(() => {
+    if (sharedScene) return initialRoute;
     return resolveRouteFromPathname(pathname) ?? initialRoute;
-  }, [pathname, initialRoute]);
+  }, [pathname, initialRoute, sharedScene]);
 
   const canonicalPath = getPathForRoute(currentDescriptor);
   const slotDetailOverride =
@@ -717,10 +732,14 @@ export default function SimulationCockpit({
 
   // Sync browser document title, per-course favicon, and in-app Back/Forward cursor
   useEffect(() => {
+    if (sharedScene) {
+      document.title = `${sharedScene.title} · Shared Scene | AP Physics C 3D Simulation Platform`;
+      return;
+    }
     syncNavHistoryPath(canonicalPath);
     const meta = getMetadataForRoute(currentDescriptor);
     document.title = meta.title;
-  }, [canonicalPath, currentDescriptor]);
+  }, [canonicalPath, currentDescriptor, sharedScene]);
 
   useEffect(() => {
     syncDocumentFavicons(activeCourse);
@@ -797,6 +816,11 @@ export default function SimulationCockpit({
     () => labStorage.getClasses(),
     () => STATIC_EMPTY_CLASSES
   );
+  const classInviteCodes = useSyncExternalStore(
+    labStorage.subscribe,
+    () => labStorage.getClassInviteCodes(),
+    () => STATIC_EMPTY_INVITE_CODES
+  );
   const pendingAdminRequestCount = useSyncExternalStore(
     labStorage.subscribe,
     () => labStorage.getPendingAdminRequestCount(),
@@ -810,6 +834,9 @@ export default function SimulationCockpit({
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [isStudentAccountModalOpen, setIsStudentAccountModalOpen] = useState(false);
   const [isAdminPanelOpen, setIsAdminPanelOpen] = useState(false);
+  const [isSavingSharedCopy, setIsSavingSharedCopy] = useState(false);
+  const [pendingSaveSharedAfterAuth, setPendingSaveSharedAfterAuth] = useState(false);
+  const appliedSharedCodeRef = useRef<string | null>(null);
 
   // Workflow Dialogs State
   const [isSavedScenesOpen, setIsSavedScenesOpen] = useState(false);
@@ -821,10 +848,10 @@ export default function SimulationCockpit({
   } | null>(null);
 
   // Lab Assignment, Roster & Submissions State directly derived from reactive cloud labStorage
-  const courseAssignments = labStorage.getAssignmentsForCourse(activeCourse);
-  const assignment = courseAssignments[0] || labStorage.getAssignment(undefined, activeCourse);
-  const allAssignments = labStorage.getAllAssignments();
-  const currentSubmission = labStorage.getSubmissionForStudent(assignment.id);
+  const assignedLabReports = labStorage.getAssignedLabReports();
+  const managedAssignments = labStorage.getManagedAssignments();
+  const mySubmissions = labStorage.getMySubmissions();
+  const currentSubmission = mySubmissions[0] || null;
   const teacherSubmissions = labStorage.getAllSubmissionsForTeacher();
   const classStudents = labStorage.getClassStudents();
   const allSavedExperiments = labStorage.getInstructorVisibleScenes();
@@ -901,599 +928,248 @@ export default function SimulationCockpit({
     }, 3200);
   }, []);
 
-  // Capture current 3D Scene Snapshot
+  const getViewModeForMode = useCallback(
+    (mode: PhysicsSimulationMode): '3d' | '2d' => {
+      switch (mode) {
+        case 'field': return fieldControls.viewMode === '3d' ? '3d' : '2d';
+        case 'circuit': return circuitControls.viewMode === '3d' ? '3d' : '2d';
+        case 'coulomb': return '2d';
+        case 'projectile': return projectileViewMode;
+        case 'vectors': return vectorsViewMode;
+        case 'kinematics12': return kinematics12ViewMode;
+        case 'relative14': return relative14ViewMode;
+        case 'motion15': return motion15ViewMode;
+        case 'systems21': return systems21ViewMode;
+        case 'forces22': return forces22ViewMode;
+        case 'newton23': return newton23ViewMode;
+        case 'newton24': return newton24ViewMode;
+        case 'newton25': return newton25ViewMode;
+        case 'gravity26': return gravity26ViewMode;
+        case 'friction27': return friction27ViewMode;
+        case 'springs28': return springs28ViewMode;
+        case 'resistive29': return resistive29ViewMode;
+        case 'circular210': return circular210ViewMode;
+        case 'kinetic31': return kinetic31ViewMode;
+        case 'work32': return work32ViewMode;
+        case 'potential33': return potential33ViewMode;
+        case 'conservation34': return conservation34ViewMode;
+        case 'power35': return power35ViewMode;
+        case 'momentum41': return momentum41ViewMode;
+        case 'impulse42': return impulse42ViewMode;
+        case 'conservation43': return conservation43ViewMode;
+        case 'collisions44': return collisions44ViewMode;
+        case 'rotkin51': return rotkin51ViewMode;
+        case 'linrot52': return linrot52ViewMode;
+        case 'torque53': return torque53ViewMode;
+        case 'inertia54': return inertia54ViewMode;
+        case 'roteq55': return roteq55ViewMode;
+        case 'rotdyn56': return rotdyn56ViewMode;
+        case 'rotke61': return rotke61ViewMode;
+        case 'torquework62': return torquework62ViewMode;
+        case 'angmom63': return angmom63ViewMode;
+        case 'angcons64': return angcons64ViewMode;
+        case 'rolling65': return rolling65ViewMode;
+        case 'orbits66': return orbits66ViewMode;
+        case 'shm71': return shm71ViewMode;
+        case 'shm72': return shm72ViewMode;
+        case 'shm73': return shm73ViewMode;
+        case 'shm74': return shm74ViewMode;
+        case 'shm75': return shm75ViewMode;
+        case 'charging82': return charging82ViewMode;
+        case 'distributions84': return distributions84ViewMode;
+        case 'flux85': return flux85ViewMode;
+        case 'gauss86': return gauss86ViewMode;
+        case 'potential91': return potential91ViewMode;
+        case 'potential92': return potential92ViewMode;
+        case 'energy93': return energy93ViewMode;
+        case 'conductors101': return conductors101ViewMode;
+        case 'redistribution102': return redistribution102ViewMode;
+        case 'capacitors103': return capacitors103ViewMode;
+        case 'dielectrics104': return dielectrics104ViewMode;
+        case 'current111': return current111ViewMode;
+        case 'circuits112': return circuits112ViewMode;
+        case 'resistance113': return resistance113ViewMode;
+        case 'power114': return power114ViewMode;
+        case 'compound115': return compound115ViewMode;
+        case 'loop116': return loop116ViewMode;
+        case 'junction117': return junction117ViewMode;
+        case 'rc118': return rc118ViewMode;
+        case 'mag121': return mag121ViewMode;
+        case 'mag122': return mag122ViewMode;
+        case 'mag123': return mag123ViewMode;
+        case 'mag124': return mag124ViewMode;
+        case 'flux131': return flux131ViewMode;
+        case 'induct132': return induct132ViewMode;
+        case 'force133': return force133ViewMode;
+        case 'induct134': return induct134ViewMode;
+        case 'lr135': return lr135ViewMode;
+        case 'lc136': return lc136ViewMode;
+        default: return '3d';
+      }
+    },
+    [fieldControls.viewMode, circuitControls.viewMode, projectileViewMode, vectorsViewMode, kinematics12ViewMode, relative14ViewMode, motion15ViewMode, systems21ViewMode, forces22ViewMode, newton23ViewMode, newton24ViewMode, newton25ViewMode, gravity26ViewMode, friction27ViewMode, springs28ViewMode, resistive29ViewMode, circular210ViewMode, kinetic31ViewMode, work32ViewMode, potential33ViewMode, conservation34ViewMode, power35ViewMode, momentum41ViewMode, impulse42ViewMode, conservation43ViewMode, collisions44ViewMode, rotkin51ViewMode, linrot52ViewMode, torque53ViewMode, inertia54ViewMode, roteq55ViewMode, rotdyn56ViewMode, rotke61ViewMode, torquework62ViewMode, angmom63ViewMode, angcons64ViewMode, rolling65ViewMode, orbits66ViewMode, shm71ViewMode, shm72ViewMode, shm73ViewMode, shm74ViewMode, shm75ViewMode, charging82ViewMode, distributions84ViewMode, flux85ViewMode, gauss86ViewMode, potential91ViewMode, potential92ViewMode, energy93ViewMode, conductors101ViewMode, redistribution102ViewMode, capacitors103ViewMode, dielectrics104ViewMode, current111ViewMode, circuits112ViewMode, resistance113ViewMode, power114ViewMode, compound115ViewMode, loop116ViewMode, junction117ViewMode, rc118ViewMode, mag121ViewMode, mag122ViewMode, mag123ViewMode, mag124ViewMode, flux131ViewMode, induct132ViewMode, force133ViewMode, induct134ViewMode, lr135ViewMode, lc136ViewMode]
+  );
+
+  const setViewModeForMode = useCallback((mode: PhysicsSimulationMode, vm: '3d' | '2d') => {
+    switch (mode) {
+      case 'field':
+        setFieldControls(prev => ({ ...prev, viewMode: vm === '2d' ? 'top' : '3d' }));
+        break;
+      case 'circuit':
+        setCircuitControls(prev => ({ ...prev, viewMode: vm === '2d' ? 'top' : '3d' }));
+        break;
+      case 'coulomb':
+        break;
+        case 'projectile': setProjectileViewMode(vm); break;
+        case 'vectors': setVectorsViewMode(vm); break;
+        case 'kinematics12': setKinematics12ViewMode(vm); break;
+        case 'relative14': setRelative14ViewMode(vm); break;
+        case 'motion15': setMotion15ViewMode(vm); break;
+        case 'systems21': setSystems21ViewMode(vm); break;
+        case 'forces22': setForces22ViewMode(vm); break;
+        case 'newton23': setNewton23ViewMode(vm); break;
+        case 'newton24': setNewton24ViewMode(vm); break;
+        case 'newton25': setNewton25ViewMode(vm); break;
+        case 'gravity26': setGravity26ViewMode(vm); break;
+        case 'friction27': setFriction27ViewMode(vm); break;
+        case 'springs28': setSprings28ViewMode(vm); break;
+        case 'resistive29': setResistive29ViewMode(vm); break;
+        case 'circular210': setCircular210ViewMode(vm); break;
+        case 'kinetic31': setKinetic31ViewMode(vm); break;
+        case 'work32': setWork32ViewMode(vm); break;
+        case 'potential33': setPotential33ViewMode(vm); break;
+        case 'conservation34': setConservation34ViewMode(vm); break;
+        case 'power35': setPower35ViewMode(vm); break;
+        case 'momentum41': setMomentum41ViewMode(vm); break;
+        case 'impulse42': setImpulse42ViewMode(vm); break;
+        case 'conservation43': setConservation43ViewMode(vm); break;
+        case 'collisions44': setCollisions44ViewMode(vm); break;
+        case 'rotkin51': setRotkin51ViewMode(vm); break;
+        case 'linrot52': setLinrot52ViewMode(vm); break;
+        case 'torque53': setTorque53ViewMode(vm); break;
+        case 'inertia54': setInertia54ViewMode(vm); break;
+        case 'roteq55': setRoteq55ViewMode(vm); break;
+        case 'rotdyn56': setRotdyn56ViewMode(vm); break;
+        case 'rotke61': setRotke61ViewMode(vm); break;
+        case 'torquework62': setTorquework62ViewMode(vm); break;
+        case 'angmom63': setAngmom63ViewMode(vm); break;
+        case 'angcons64': setAngcons64ViewMode(vm); break;
+        case 'rolling65': setRolling65ViewMode(vm); break;
+        case 'orbits66': setOrbits66ViewMode(vm); break;
+        case 'shm71': setShm71ViewMode(vm); break;
+        case 'shm72': setShm72ViewMode(vm); break;
+        case 'shm73': setShm73ViewMode(vm); break;
+        case 'shm74': setShm74ViewMode(vm); break;
+        case 'shm75': setShm75ViewMode(vm); break;
+        case 'charging82': setCharging82ViewMode(vm); break;
+        case 'distributions84': setDistributions84ViewMode(vm); break;
+        case 'flux85': setFlux85ViewMode(vm); break;
+        case 'gauss86': setGauss86ViewMode(vm); break;
+        case 'potential91': setPotential91ViewMode(vm); break;
+        case 'potential92': setPotential92ViewMode(vm); break;
+        case 'energy93': setEnergy93ViewMode(vm); break;
+        case 'conductors101': setConductors101ViewMode(vm); break;
+        case 'redistribution102': setRedistribution102ViewMode(vm); break;
+        case 'capacitors103': setCapacitors103ViewMode(vm); break;
+        case 'dielectrics104': setDielectrics104ViewMode(vm); break;
+        case 'current111': setCurrent111ViewMode(vm); break;
+        case 'circuits112': setCircuits112ViewMode(vm); break;
+        case 'resistance113': setResistance113ViewMode(vm); break;
+        case 'power114': setPower114ViewMode(vm); break;
+        case 'compound115': setCompound115ViewMode(vm); break;
+        case 'loop116': setLoop116ViewMode(vm); break;
+        case 'junction117': setJunction117ViewMode(vm); break;
+        case 'rc118': setRc118ViewMode(vm); break;
+        case 'mag121': setMag121ViewMode(vm); break;
+        case 'mag122': setMag122ViewMode(vm); break;
+        case 'mag123': setMag123ViewMode(vm); break;
+        case 'mag124': setMag124ViewMode(vm); break;
+        case 'flux131': setFlux131ViewMode(vm); break;
+        case 'induct132': setInduct132ViewMode(vm); break;
+        case 'force133': setForce133ViewMode(vm); break;
+        case 'induct134': setInduct134ViewMode(vm); break;
+        case 'lr135': setLr135ViewMode(vm); break;
+        case 'lc136': setLc136ViewMode(vm); break;
+      default:
+        break;
+    }
+  }, []);
+
+  const applyLegacyFieldOrCircuitSnapshot = useCallback((snapshot: SceneSnapshot) => {
+    if (typeof window === 'undefined') return;
+    if (snapshot.mode === 'field') {
+      if (snapshot.fieldData?.controlsState) {
+        setFieldControls(snapshot.fieldData.controlsState);
+      }
+      if (snapshot.fieldData?.tracerSettings) {
+        const ts = snapshot.fieldData.tracerSettings;
+        setTracerSettings(prev => ({
+          ...prev,
+          ...ts,
+          vx: 0,
+          vz: 0,
+          damping: ts.damping ?? prev.damping,
+          simSpeed: ts.simSpeed ?? prev.simSpeed,
+          lockToPlane: ts.lockToPlane ?? prev.lockToPlane,
+        }));
+      }
+      let attempts = 0;
+      const tryRestoreField = () => {
+        const api = (window as unknown as { __fieldSandbox?: { restoreSnapshot?: (d: unknown, c: unknown) => void } }).__fieldSandbox;
+        if (api?.restoreSnapshot) {
+          api.restoreSnapshot(snapshot.fieldData, snapshot.camera);
+        } else if (attempts < 60) {
+          attempts++;
+          window.setTimeout(tryRestoreField, 50);
+        }
+      };
+      window.setTimeout(tryRestoreField, 40);
+    } else if (snapshot.mode === 'circuit') {
+      if (snapshot.circuitData?.controlsState) {
+        setCircuitControls(snapshot.circuitData.controlsState);
+      }
+      let attempts = 0;
+      const tryRestoreCircuit = () => {
+        const api = (window as unknown as { __circuitWorkbench?: { restoreSnapshot?: (d: unknown, c: unknown) => void } }).__circuitWorkbench;
+        if (api?.restoreSnapshot) {
+          api.restoreSnapshot(snapshot.circuitData, snapshot.camera);
+        } else if (attempts < 60) {
+          attempts++;
+          window.setTimeout(tryRestoreCircuit, 50);
+        }
+      };
+      window.setTimeout(tryRestoreCircuit, 40);
+    }
+  }, []);
+
+  // Capture current Simulation Snapshot across ALL 73 simulations (params, controls, viewMode & camera)
   const captureCurrentSnapshot = useCallback(
     (title = 'Active Simulation Snapshot'): SceneSnapshot => {
       const now = new Date().toISOString();
       const id = 'snap_' + Math.random().toString(36).substring(2, 9);
+      const currentViewMode = getViewModeForMode(activeMode);
 
       if (typeof window === 'undefined') {
         return {
           id,
-          version: '1.0',
+          version: '2.0',
           timestamp: now,
           title,
           mode: activeMode,
+          viewMode: currentViewMode,
         };
       }
 
-      if (activeMode === 'coulomb') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'coulomb',
-        };
-      } else if (activeMode === 'charging82') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'charging82',
-        };
-      } else if (activeMode === 'distributions84') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'distributions84',
-        };
-      } else if (activeMode === 'flux85') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'flux85',
-        };
-      } else if (activeMode === 'gauss86') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'gauss86',
-        };
-      } else if (activeMode === 'potential91') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'potential91',
-        };
-      } else if (activeMode === 'potential92') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'potential92',
-        };
-      } else if (activeMode === 'energy93') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'energy93',
-        };
-      } else if (activeMode === 'conductors101') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'conductors101',
-        };
-      } else if (activeMode === 'redistribution102') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'redistribution102',
-        };
-      } else if (activeMode === 'capacitors103') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'capacitors103',
-        };
-      } else if (activeMode === 'dielectrics104') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'dielectrics104',
-        };
-      } else if (activeMode === 'current111') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'current111',
-        };
-      } else if (activeMode === 'circuits112') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'circuits112',
-        };
-      } else if (activeMode === 'resistance113') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'resistance113',
-        };
-      } else if (activeMode === 'power114') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'power114',
-        };
-      } else if (activeMode === 'compound115') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'compound115',
-        };
-      } else if (activeMode === 'loop116') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'loop116',
-        };
-      } else if (activeMode === 'junction117') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'junction117',
-        };
-      } else if (activeMode === 'rc118') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'rc118',
-        };
-      } else if (activeMode === 'mag121') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'mag121',
-        };
-      } else if (activeMode === 'mag122') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'mag122',
-        };
-      } else if (activeMode === 'mag123') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'mag123',
-        };
-      } else if (activeMode === 'mag124') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'mag124',
-        };
-      } else if (activeMode === 'flux131') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'flux131',
-        };
-      } else if (activeMode === 'induct132') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'induct132',
-        };
-      } else if (activeMode === 'force133') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'force133',
-        };
-      } else if (activeMode === 'induct134') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'induct134',
-        };
-      } else if (activeMode === 'lr135') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'lr135',
-        };
-      } else if (activeMode === 'lc136') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'lc136',
-        };
-      } else if (activeMode === 'vectors') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'vectors',
-        };
-      } else if (activeMode === 'kinematics12') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'kinematics12',
-        };
-      } else if (activeMode === 'relative14') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'relative14',
-        };
-      } else if (activeMode === 'motion15') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'motion15',
-        };
-      } else if (activeMode === 'systems21') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'systems21',
-        };
-      } else if (activeMode === 'forces22') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'forces22',
-        };
-      } else if (activeMode === 'newton23') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'newton23',
-        };
-      } else if (activeMode === 'newton24') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'newton24',
-        };
-      } else if (activeMode === 'newton25') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'newton25',
-        };
-      } else if (activeMode === 'gravity26') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'gravity26',
-        };
-      } else if (activeMode === 'friction27') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'friction27',
-        };
-      } else if (activeMode === 'springs28') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'springs28',
-        };
-      } else if (activeMode === 'resistive29') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'resistive29',
-        };
-      } else if (activeMode === 'circular210') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'circular210',
-        };
-      } else if (activeMode === 'kinetic31') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'kinetic31',
-        };
-      } else if (activeMode === 'work32') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'work32',
-        };
-      } else if (activeMode === 'potential33') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'potential33',
-        };
-      } else if (activeMode === 'conservation34') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'conservation34',
-        };
-      } else if (activeMode === 'power35') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'power35',
-        };
-      } else if (activeMode === 'momentum41') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'momentum41',
-        };
-      } else if (activeMode === 'impulse42') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'impulse42',
-        };
-      } else if (activeMode === 'conservation43') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'conservation43',
-        };
-      } else if (activeMode === 'collisions44') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'collisions44',
-        };
-      } else if (activeMode === 'rotkin51') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'rotkin51',
-        };
-      } else if (activeMode === 'linrot52') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'linrot52',
-        };
-      } else if (activeMode === 'torque53') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'torque53',
-        };
-      } else if (activeMode === 'inertia54') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'inertia54',
-        };
-      } else if (activeMode === 'roteq55') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'roteq55',
-        };
-      } else if (activeMode === 'rotdyn56') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'rotdyn56',
-        };
-      } else if (activeMode === 'rotke61') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'rotke61',
-        };
-      } else if (activeMode === 'torquework62') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'torquework62',
-        };
-      } else if (activeMode === 'angmom63') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'angmom63',
-        };
-      } else if (activeMode === 'angcons64') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'angcons64',
-        };
-      } else if (activeMode === 'rolling65') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'rolling65',
-        };
-      } else if (activeMode === 'orbits66') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'orbits66',
-        };
-      } else if (activeMode === 'shm71') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'shm71',
-        };
-      } else if (activeMode === 'shm72') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'shm72',
-        };
-      } else if (activeMode === 'shm73') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'shm73',
-        };
-      } else if (activeMode === 'shm74') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'shm74',
-        };
-      } else if (activeMode === 'shm75') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'shm75',
-        };
-      } else if (activeMode === 'projectile') {
-        return {
-          id,
-          version: '1.0',
-          timestamp: now,
-          title,
-          mode: 'projectile',
-        };
-      } else if (activeMode === 'field') {
+      if (activeMode === 'field') {
         const fieldSnap = (window as any).__fieldSandbox?.getSnapshot?.();
         const cam = (window as any).__fieldSandbox?.getCameraState?.();
         return {
           id,
-          version: '1.0',
+          version: '2.0',
           timestamp: now,
           title,
           mode: 'field',
+          viewMode: currentViewMode,
           fieldData: {
             charges: fieldSnap?.charges || [],
             controlsState: fieldControls,
@@ -1501,15 +1177,18 @@ export default function SimulationCockpit({
           },
           camera: cam,
         };
-      } else {
+      }
+
+      if (activeMode === 'circuit') {
         const circuitSnap = (window as any).__circuitWorkbench?.getSnapshot?.();
         const cam = (window as any).__circuitWorkbench?.getCameraState?.();
         return {
           id,
-          version: '1.0',
+          version: '2.0',
           timestamp: now,
           title,
           mode: 'circuit',
+          viewMode: currentViewMode,
           circuitData: {
             components: circuitSnap?.components || [],
             wires: circuitSnap?.wires || [],
@@ -1518,62 +1197,150 @@ export default function SimulationCockpit({
           camera: cam,
         };
       }
+
+      const { workbenchState, camera } = captureRegisteredSceneState(activeMode);
+      return {
+        id,
+        version: '2.0',
+        timestamp: now,
+        title,
+        mode: activeMode,
+        viewMode: currentViewMode,
+        ...(workbenchState ? { workbenchState } : {}),
+        ...(camera ? { camera } : {}),
+      };
     },
-    [activeMode, fieldControls, circuitControls, tracerSettings]
+    [activeMode, fieldControls, circuitControls, tracerSettings, getViewModeForMode]
   );
 
-  // Restore Snapshot into Active Viewport
+  // Apply snapshot state in-place without forcing a route navigation
+  const applySnapshotInPlace = useCallback(
+    (snapshot: SceneSnapshot) => {
+      if (snapshot.viewMode === '2d' || snapshot.viewMode === '3d') {
+        setViewModeForMode(snapshot.mode, snapshot.viewMode);
+      }
+      if (snapshot.mode === 'field' || snapshot.mode === 'circuit') {
+        applyLegacyFieldOrCircuitSnapshot(snapshot);
+      } else {
+        queueOrApplySceneRestore(snapshot);
+      }
+    },
+    [setViewModeForMode, applyLegacyFieldOrCircuitSnapshot]
+  );
+
+  // Restore ANY of the 73 Simulation Snapshots to its exact topic URL and configuration
   const restoreSnapshotIntoViewport = useCallback(
     (snapshot: SceneSnapshot) => {
       if (typeof window === 'undefined') return;
-
-      if (snapshot.mode === 'field') {
-        navigateTo({
-          layer: 'workspace',
-          mode: 'field',
-          modelTitle: 'Electrostatic Field & Lorentz Dynamics',
-        });
-        if (snapshot.fieldData?.controlsState) {
-          setFieldControls(snapshot.fieldData.controlsState);
-        }
-        if (snapshot.fieldData?.tracerSettings) {
-          const ts = snapshot.fieldData.tracerSettings;
-          setTracerSettings(prev => ({
-            ...prev,
-            ...ts,
-            vx: 0,
-            vz: 0,
-            damping: ts.damping ?? prev.damping,
-            simSpeed: ts.simSpeed ?? prev.simSpeed,
-            lockToPlane: ts.lockToPlane ?? prev.lockToPlane,
-          }));
-        }
-        setTimeout(() => {
-          (window as any).__fieldSandbox?.restoreSnapshot?.(snapshot.fieldData, snapshot.camera);
-        }, 80);
-      } else {
-        navigateTo({
-          layer: 'workspace',
-          mode: 'circuit',
-          modelTitle: '3D Circuit Workbench & MNA Solver',
-        });
-        if (snapshot.circuitData?.controlsState) {
-          setCircuitControls(snapshot.circuitData.controlsState);
-        }
-        setTimeout(() => {
-          (window as any).__circuitWorkbench?.restoreSnapshot?.(
-            snapshot.circuitData,
-            snapshot.camera
-          );
-        }, 80);
+      const simRoute = getSimulationRouteByMode(snapshot.mode);
+      if (!simRoute) {
+        showToast(`Unrecognized simulation mode: ${String(snapshot.mode)}`);
+        return;
       }
+
+      const normalizedSnap: SceneSnapshot = {
+        ...snapshot,
+        mode: simRoute.mode,
+      };
+
+      const isAlreadyOnTargetWorkspace =
+        !sharedScene &&
+        currentRoute.layer === 'workspace' &&
+        activeMode === simRoute.mode;
+
+      if (isAlreadyOnTargetWorkspace) {
+        applySnapshotInPlace(normalizedSnap);
+        return;
+      }
+
+      // Queue full state across route transition so viewMode, workbenchState, field/circuit data, and camera survive remount
+      queueFullNavigationRestore(normalizedSnap);
+      if (normalizedSnap.viewMode === '2d' || normalizedSnap.viewMode === '3d') {
+        setViewModeForMode(simRoute.mode, normalizedSnap.viewMode);
+      }
+      navigateTo({
+        layer: 'workspace',
+        mode: simRoute.mode,
+        modelTitle: simRoute.slot.title,
+        unit: simRoute.unit,
+      });
     },
-    [navigateTo]
+    [
+      sharedScene,
+      currentRoute.layer,
+      activeMode,
+      applySnapshotInPlace,
+      setViewModeForMode,
+      navigateTo,
+      showToast,
+    ]
   );
 
-  // Periodic Cloud Auto-Save when signed in inside workspace (disabled for Guests)
+  // Restore Shared Scene state once when landing on /SavedScenes/<shareCode>
   useEffect(() => {
-    if (typeof window === 'undefined' || currentRoute.layer !== 'workspace' || isGuest) return;
+    if (!sharedScene) return;
+    if (appliedSharedCodeRef.current === sharedScene.shareCode) return;
+    appliedSharedCodeRef.current = sharedScene.shareCode;
+    const snapToApply: SceneSnapshot = {
+      ...sharedScene.snapshot,
+      mode: sharedScene.mode,
+      title: sharedScene.title,
+    };
+    const id = window.requestAnimationFrame(() => applySnapshotInPlace(snapToApply));
+    return () => window.cancelAnimationFrame(id);
+  }, [sharedScene, applySnapshotInPlace]);
+
+  // Consume any queued full snapshot after navigating into a simulation workspace URL
+  useEffect(() => {
+    if (sharedScene || currentRoute.layer !== 'workspace') return;
+    const queued = consumeFullNavigationRestore(activeMode);
+    if (!queued) return;
+    const id = window.requestAnimationFrame(() => applySnapshotInPlace(queued));
+    return () => window.cancelAnimationFrame(id);
+  }, [sharedScene, currentRoute.layer, activeMode, applySnapshotInPlace]);
+
+  // Receiver "Save This Scene" flow: save a personal cloud copy (brand-new share_code) and redirect to normal topic URL
+  const executeSaveSharedScene = useCallback(async () => {
+    if (!sharedScene || isSavingSharedCopy) return;
+    setIsSavingSharedCopy(true);
+    try {
+      const liveSnapshot = captureCurrentSnapshot(sharedScene.title);
+      const snapshotToSave: SceneSnapshot = {
+        ...sharedScene.snapshot,
+        ...liveSnapshot,
+        mode: sharedScene.mode,
+        title: sharedScene.title,
+      };
+      await labStorage.saveExperiment(
+        sharedScene.title,
+        sharedScene.description || '',
+        snapshotToSave
+      );
+      queueFullNavigationRestore(snapshotToSave);
+      setPendingSaveSharedAfterAuth(false);
+      showToast(`Saved "${sharedScene.title}" to your Saved Scenes! Opening normal simulation URL…`);
+      router.push(getSimulationPathByMode(sharedScene.mode));
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : 'Failed to save a copy of this shared scene.');
+    } finally {
+      setIsSavingSharedCopy(false);
+    }
+  }, [sharedScene, isSavingSharedCopy, captureCurrentSnapshot, router, showToast]);
+
+  const handleSaveSharedScene = useCallback(() => {
+    if (!sharedScene) return;
+    if (isGuest) {
+      setPendingSaveSharedAfterAuth(true);
+      setIsAuthModalOpen(true);
+      showToast('Sign in or sign up to save a copy of this scene to your cloud account.');
+      return;
+    }
+    void executeSaveSharedScene();
+  }, [sharedScene, isGuest, executeSaveSharedScene, showToast]);
+
+  // Periodic Cloud Auto-Save when signed in inside workspace (disabled for Guests & Shared Scene previews)
+  useEffect(() => {
+    if (typeof window === 'undefined' || currentRoute.layer !== 'workspace' || isGuest || sharedScene) return;
     const timer = setInterval(() => {
       if (reviewingStudentSnapshot) return;
       setIsAutoSaving(true);
@@ -1583,7 +1350,7 @@ export default function SimulationCockpit({
     }, 12000);
 
     return () => clearInterval(timer);
-  }, [captureCurrentSnapshot, isGuest, activeMode, reviewingStudentSnapshot, currentRoute.layer]);
+  }, [captureCurrentSnapshot, isGuest, sharedScene, activeMode, reviewingStudentSnapshot, currentRoute.layer]);
 
   // Auth Modal handlers
   const handleLogin = async (identifier: string, password: string) => {
@@ -1593,6 +1360,9 @@ export default function SimulationCockpit({
       showToast(
         `Welcome back, ${res.user.name}! Signed in as ${formatRoleLabel(res.user.role)}.`
       );
+      if (pendingSaveSharedAfterAuth && sharedScene) {
+        void executeSaveSharedScene();
+      }
     }
     return res;
   };
@@ -1613,6 +1383,9 @@ export default function SimulationCockpit({
       showToast(
         `Account created! Welcome, ${res.user.name} (${formatRoleLabel(res.user.role)}).`
       );
+      if (pendingSaveSharedAfterAuth && sharedScene) {
+        void executeSaveSharedScene();
+      }
     } else if (res.status === 'pending_admin_approval') {
       showToast('Administrator registration submitted and awaiting Yul Jiang approval.');
     }
@@ -1698,7 +1471,7 @@ export default function SimulationCockpit({
   };
 
   // Guided Lab Submissions
-  const handleSaveDraft = (data: Partial<LabSubmission>) => {
+  const handleSaveDraft = (data: Partial<LabSubmission> & { assignmentId: string }) => {
     if (isGuest) {
       setIsAuthModalOpen(true);
       showToast('Sign in to save lab report drafts to the cloud.');
@@ -1708,8 +1481,7 @@ export default function SimulationCockpit({
       try {
         await labStorage.saveSubmissionDraft({
           ...data,
-          assignmentId: assignment.id,
-          sceneSnapshot: captureCurrentSnapshot('Lab Draft Snapshot'),
+          sceneSnapshot: data.sceneSnapshot || captureCurrentSnapshot('Lab Draft Snapshot'),
         });
         showToast('Lab draft and 3D scene snapshot saved to cloud');
       } catch (err) {
@@ -1726,10 +1498,7 @@ export default function SimulationCockpit({
     }
     void (async () => {
       try {
-        await labStorage.submitLabReport({
-          ...submission,
-          assignmentId: submission.assignmentId || assignment.id,
-        });
+        await labStorage.submitLabReport(submission);
         setIsGuidedLabOpen(false);
         showToast('Lab report submitted with 3D scene snapshot for instructor grading!');
       } catch (err) {
@@ -1859,6 +1628,52 @@ export default function SimulationCockpit({
         showToast(err instanceof Error ? err.message : 'Failed to create assignment.');
       }
     })();
+  };
+
+  const handleUpdateAssignment = (id: string, updates: Partial<LabAssignment>) => {
+    void (async () => {
+      try {
+        const updated = await labStorage.updateAssignment(id, updates);
+        showToast(`Updated lab assignment: "${updated.title}"`);
+      } catch (err) {
+        showToast(err instanceof Error ? err.message : 'Failed to update assignment.');
+      }
+    })();
+  };
+
+  const handleDeleteAssignment = (id: string, title: string) => {
+    void (async () => {
+      try {
+        await labStorage.deleteAssignment(id);
+        showToast(`Permanently deleted assignment "${title}"`);
+      } catch (err) {
+        showToast(err instanceof Error ? err.message : 'Failed to delete assignment.');
+      }
+    })();
+  };
+
+  const handleCreateInviteCode = async (classId: string, expiresAt: string) => {
+    try {
+      const created = await labStorage.createClassInviteCode(classId, expiresAt);
+      showToast(`Generated class join code ${created.code} for ${created.className}`);
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : 'Failed to generate class join code.');
+    }
+  };
+
+  const handleDeleteInviteCode = async (codeId: string) => {
+    try {
+      await labStorage.deleteClassInviteCode(codeId);
+      showToast('Revoked and permanently deleted class join code.');
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : 'Failed to revoke class join code.');
+    }
+  };
+
+  const handleJoinClassByCode = async (code: string): Promise<string> => {
+    const res = await labStorage.joinClassByCode(code);
+    showToast(`Enrolled in ${res.joinedClass.name}!`);
+    return res.joinedClass.name;
   };
 
   const handleAddSubmissionComment = (submissionId: string, text: string) => {
@@ -2830,21 +2645,30 @@ export default function SimulationCockpit({
                   </div>
                 );
               })()}
-
-              <button
-                onClick={() => setIsSavedScenesOpen(true)}
-                className="px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 transition flex items-center space-x-1.5 text-xs font-medium"
-                title="Saved Experiment Snapshots"
-              >
-                <FolderOpen
-                  className={`w-3.5 h-3.5 ${
-                    isCurrentMechanics ? 'text-emerald-400' : 'text-sky-400'
-                  }`}
-                />
-                <span className="hidden xl:inline">Scenes</span>
-              </button>
             </>
           )}
+
+          {/* Persistent Saved Scenes Button — Available Everywhere (Catalog, Courses, Units & Simulations) */}
+          <button
+            onClick={() => setIsSavedScenesOpen(true)}
+            className={`px-2.5 py-1.5 rounded-xl border transition flex items-center space-x-1.5 text-xs font-semibold ${
+              unitBarPalette
+                ? unitBarPalette.topBarButtonClass
+                : 'bg-white/5 hover:bg-white/10 text-slate-200 border-white/10'
+            }`}
+            title="Open Saved Scenes & Shareable Links"
+          >
+            <FolderOpen
+              className={`w-3.5 h-3.5 ${
+                unitBarPalette
+                  ? unitBarPalette.topBarIconClass
+                  : activeCourse === 'mechanics'
+                  ? 'text-emerald-400'
+                  : 'text-sky-400'
+              }`}
+            />
+            <span className="hidden lg:inline">Saved Scenes</span>
+          </button>
 
           <button
             onClick={() => setIsGuidedLabOpen(true)}
@@ -3096,6 +2920,41 @@ export default function SimulationCockpit({
       {/* ========================================================================= */}
       {currentRoute.layer === 'workspace' && (
         <main className="relative w-full h-full overflow-hidden">
+          {/* Shared Scene Banner + Receiver "Save This Scene" Flow */}
+          {sharedScene && !reviewingStudentSnapshot && (() => {
+            const sharedBadge = getSimulationBadgeInfo(sharedScene.mode);
+            return (
+              <div className="absolute top-20 left-1/2 -translate-x-1/2 bg-[#071122]/95 backdrop-blur-xl border border-sky-400/45 px-4 py-2 rounded-2xl flex flex-wrap items-center justify-center gap-3 text-xs text-slate-100 z-30 shadow-2xl max-w-[92vw]">
+                <div className="flex items-center gap-2 min-w-0">
+                  <Share2 className="w-4 h-4 text-sky-400 shrink-0" />
+                  <span className="text-slate-400 hidden sm:inline">Shared Scene:</span>
+                  <strong className="text-white truncate max-w-[180px] sm:max-w-[260px]">
+                    {sharedScene.title}
+                  </strong>
+                  <span
+                    className={`text-[10px] font-mono px-2 py-0.5 rounded-md font-semibold hidden md:inline ${sharedBadge.badgeClass}`}
+                  >
+                    {sharedBadge.fullLabel}
+                  </span>
+                </div>
+                <button
+                  onClick={handleSaveSharedScene}
+                  disabled={isSavingSharedCopy}
+                  className="px-3.5 py-1.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 disabled:opacity-50 text-slate-950 font-bold transition flex items-center gap-1.5 shadow-lg shadow-emerald-500/20 shrink-0"
+                >
+                  <BookmarkPlus className="w-3.5 h-3.5" />
+                  <span>
+                    {isSavingSharedCopy
+                      ? 'Saving Copy…'
+                      : isGuest
+                      ? 'Sign In & Save This Scene'
+                      : 'Save This Scene'}
+                  </span>
+                </button>
+              </div>
+            );
+          })()}
+
           {/* Review Mode Banner (if instructor restored a student submission) */}
           {reviewingStudentSnapshot && (
             <div className="absolute top-20 left-1/2 -translate-x-1/2 bg-amber-950/90 backdrop-blur-xl border border-amber-500/50 px-5 py-2.5 rounded-2xl flex items-center gap-4 text-xs text-amber-200 z-30 shadow-2xl">
@@ -4600,20 +4459,20 @@ export default function SimulationCockpit({
         </main>
       )}
 
-      {/* Guided Lab Report Card Modal */}
+      {/* Guided Lab Report Card Modal (Strictly Blank When Unassigned or Guest) */}
       {isGuidedLabOpen && (
         <GuidedLabModal
           isOpen={isGuidedLabOpen}
           onClose={() => setIsGuidedLabOpen(false)}
-          assignment={assignment}
+          assignments={assignedLabReports}
+          submissions={mySubmissions}
           currentUser={currentUser}
           course={activeCourse}
-          initialSubmission={currentSubmission}
           isGuest={isGuest}
           onRequireSignIn={() => setIsAuthModalOpen(true)}
           onSaveDraft={handleSaveDraft}
           onSubmitLab={handleSubmitLab}
-          onAddComment={(text: string) => {
+          onAddComment={(assignmentId: string, submissionId: string | null, text: string) => {
             if (isGuest) {
               setIsAuthModalOpen(true);
               showToast('Sign in to post lab report comments.');
@@ -4621,12 +4480,12 @@ export default function SimulationCockpit({
             }
             void (async () => {
               try {
-                if (currentSubmission) {
-                  await labStorage.addSubmissionComment(currentSubmission.id, text);
+                if (submissionId) {
+                  await labStorage.addSubmissionComment(submissionId, text);
                   showToast('Comment posted to submission');
                 } else {
                   const draft = await labStorage.saveSubmissionDraft({
-                    assignmentId: assignment.id,
+                    assignmentId,
                     sceneSnapshot: captureCurrentSnapshot('Lab Draft Snapshot'),
                   });
                   await labStorage.addSubmissionComment(draft.id, text);
@@ -4643,7 +4502,7 @@ export default function SimulationCockpit({
         />
       )}
 
-      {/* Saved Scenes & Version History Drawer */}
+      {/* Saved Scenes & Shareable Links Drawer */}
       {isSavedScenesOpen && (
         <SavedScenesDrawer
           isOpen={isSavedScenesOpen}
@@ -4657,7 +4516,9 @@ export default function SimulationCockpit({
           lastAutoSave={lastAutoSaveSnapshot}
           onRestoreAutoSave={handleRestoreAutoSave}
           isGuest={isGuest}
+          isInSimulation={currentRoute.layer === 'workspace'}
           onRequireSignIn={() => setIsAuthModalOpen(true)}
+          onShareCopied={url => showToast(`Copied shareable link: ${url}`)}
         />
       )}
 
@@ -4668,8 +4529,10 @@ export default function SimulationCockpit({
           onClose={() => setIsTeacherDashboardOpen(false)}
           submissions={teacherSubmissions}
           students={classStudents}
+          classes={classes}
+          inviteCodes={classInviteCodes}
           savedExperiments={allSavedExperiments}
-          assignments={allAssignments}
+          assignments={managedAssignments}
           currentUser={currentUser}
           course={activeCourse}
           onGradeSubmission={handleGradeSubmission}
@@ -4679,6 +4542,10 @@ export default function SimulationCockpit({
           onUpdateStudent={handleUpdateStudent}
           onResetStudentSubmission={handleResetStudentSubmission}
           onCreateAssignment={handleCreateAssignment}
+          onUpdateAssignment={handleUpdateAssignment}
+          onDeleteAssignment={handleDeleteAssignment}
+          onCreateInviteCode={handleCreateInviteCode}
+          onDeleteInviteCode={handleDeleteInviteCode}
           onAddComment={handleAddSubmissionComment}
           onExportCSV={() => {
             labStorage.exportSubmissionsCSV();
@@ -4712,6 +4579,7 @@ export default function SimulationCockpit({
           onResetProgress={handleResetMyProgress}
           onUpdateProfile={handleUpdateMyProfile}
           onChangePassword={handleChangeMyPassword}
+          onJoinClassByCode={handleJoinClassByCode}
         />
       )}
 

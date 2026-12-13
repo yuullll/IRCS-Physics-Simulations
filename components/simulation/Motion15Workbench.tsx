@@ -1,4 +1,5 @@
 'use client';
+import { useSceneSnapshotBridge } from '@/lib/services/sceneBridge';
 
 import React, { useMemo, useState } from 'react';
 import {
@@ -71,6 +72,38 @@ export const Motion15Workbench: React.FC<Motion15WorkbenchProps> = ({
 
   // Experimental Data Trials (Skill 3.A)
   const [trials, setTrials] = useState<ExperimentalTrialRow[]>([]);
+
+  useSceneSnapshotBridge(
+    'motion15',
+    () => ({
+      scenario,
+      paramsByScenario,
+      simTime,
+      isPlaying,
+      playbackSpeed,
+      showTotalVel,
+      showComponentVel,
+      showAccel,
+      showProjections,
+      showTrails,
+      trials,
+    }),
+    saved => {
+      if (typeof saved.scenario === 'string') setScenario(() => saved.scenario as Motion15ScenarioId);
+      if (saved.paramsByScenario && typeof saved.paramsByScenario === 'object') {
+        setParamsByScenario(prev => ({ ...prev, ...(saved.paramsByScenario as typeof prev) }));
+      }
+      if (typeof saved.simTime === 'number' && Number.isFinite(saved.simTime)) setSimTime(saved.simTime);
+      if (typeof saved.isPlaying === 'boolean') setIsPlaying(saved.isPlaying);
+      if (typeof saved.playbackSpeed === 'number' && Number.isFinite(saved.playbackSpeed)) setPlaybackSpeed(saved.playbackSpeed);
+      if (typeof saved.showTotalVel === 'boolean') setShowTotalVel(saved.showTotalVel);
+      if (typeof saved.showComponentVel === 'boolean') setShowComponentVel(saved.showComponentVel);
+      if (typeof saved.showAccel === 'boolean') setShowAccel(saved.showAccel);
+      if (typeof saved.showProjections === 'boolean') setShowProjections(saved.showProjections);
+      if (typeof saved.showTrails === 'boolean') setShowTrails(saved.showTrails);
+      if (Array.isArray(saved.trials)) setTrials(() => saved.trials as ExperimentalTrialRow[]);
+    }
+  );
 
   // Panels & CED Curriculum Modal
   const [isLeftCollapsed, setIsLeftCollapsed] = useState<boolean>(false);

@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { registerOrbitControlsCamera } from '@/lib/services/sceneBridge';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {
   Flux85Evaluation,
@@ -307,6 +308,7 @@ export const Flux85Viewport: React.FC<Flux85ViewportProps> = (props) => {
     let activeCam: THREE.Camera = propsRef.current.viewMode === '2d' ? orthoCam : perspCam;
 
     const controls = new OrbitControls(perspCam, renderer.domElement);
+    const unregisterSceneCamera = registerOrbitControlsCamera(controls);
     controls.enableDamping = !isSoftwareGl;
     controls.dampingFactor = 0.07;
     controls.minDistance = 5.5;
@@ -1287,6 +1289,7 @@ export const Flux85Viewport: React.FC<Flux85ViewportProps> = (props) => {
       window.clearTimeout(frameId);
       resizeObserver.disconnect();
       controls.removeEventListener('change', requestRender);
+      unregisterSceneCamera();
       controls.dispose();
       disposeObjectTree(dynamicGroup);
       disposeObjectTree(stageGroup);

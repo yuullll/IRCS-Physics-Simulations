@@ -1,4 +1,5 @@
 'use client';
+import { useSceneSnapshotBridge } from '@/lib/services/sceneBridge';
 
 import React, { useEffect, useMemo, useState } from 'react';
 import {
@@ -45,6 +46,19 @@ export const Potential33Workbench: React.FC<Potential33WorkbenchProps> = ({
   const [activeTab, setActiveTab] = useState<Potential33Tab>('1C');
   const [showCedModal, setShowCedModal] = useState<boolean>(false);
   const [trials, setTrials] = useState<PotentialTrialPoint33[]>(INITIAL_POTENTIAL_TRIALS_33);
+
+  useSceneSnapshotBridge(
+    'potential33',
+    () => ({ params, isPlaying, activeTab, trials }),
+    saved => {
+      if (saved.params && typeof saved.params === 'object') {
+        setParams(prev => ({ ...prev, ...(saved.params as typeof prev) }));
+      }
+      if (typeof saved.isPlaying === 'boolean') setIsPlaying(saved.isPlaying);
+      if (typeof saved.activeTab === 'string') setActiveTab(() => saved.activeTab as typeof activeTab);
+      if (Array.isArray(saved.trials)) setTrials(() => saved.trials as typeof trials);
+    }
+  );
 
   const evaluation = useMemo(() => evaluatePotential33(params), [params]);
 

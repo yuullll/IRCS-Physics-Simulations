@@ -1,4 +1,5 @@
 'use client';
+import { useSceneSnapshotBridge } from '@/lib/services/sceneBridge';
 
 import React, { useState, useRef, useCallback, useMemo } from 'react';
 import {
@@ -211,6 +212,56 @@ export const CoulombForceWorkbench: React.FC<CoulombForceWorkbenchProps> = ({ on
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [draggingChargeId, setDraggingChargeId] = useState<string | null>(null);
   const didDragRef = useRef<boolean>(false);
+
+  useSceneSnapshotBridge(
+    'coulomb',
+    () => ({
+      charges,
+      selectedChargeId,
+      selectedMediumId,
+      customKappa,
+      scaleMode,
+      showCanvasLabels,
+      showChargeLabels,
+      showForceLabels,
+      showDistanceLabels,
+      showSelectedChargeForces,
+      showNetForceArrow,
+      showIndividualForces,
+      isFreeformMode,
+      zoomLevel,
+      panOffset,
+      scaleMultQ1,
+      scaleMultQ2,
+      scaleMultR,
+      probePoints,
+      selectedProbeId,
+      nextProbeCounter,
+    }),
+    saved => {
+      if (Array.isArray(saved.charges)) setCharges(() => saved.charges as CoulombCharge[]);
+      if (typeof saved.selectedChargeId === 'string') setSelectedChargeId(saved.selectedChargeId);
+      if (typeof saved.selectedMediumId === 'string') setSelectedMediumId(saved.selectedMediumId);
+      if (typeof saved.customKappa === 'number' && Number.isFinite(saved.customKappa)) setCustomKappa(saved.customKappa);
+      if (typeof saved.scaleMode === 'string') setScaleMode(() => saved.scaleMode as 'macro' | 'atomic');
+      if (typeof saved.showCanvasLabels === 'boolean') setShowCanvasLabels(saved.showCanvasLabels);
+      if (typeof saved.showChargeLabels === 'boolean') setShowChargeLabels(saved.showChargeLabels);
+      if (typeof saved.showForceLabels === 'boolean') setShowForceLabels(saved.showForceLabels);
+      if (typeof saved.showDistanceLabels === 'boolean') setShowDistanceLabels(saved.showDistanceLabels);
+      if (typeof saved.showSelectedChargeForces === 'boolean') setShowSelectedChargeForces(saved.showSelectedChargeForces);
+      if (typeof saved.showNetForceArrow === 'boolean') setShowNetForceArrow(saved.showNetForceArrow);
+      if (typeof saved.showIndividualForces === 'boolean') setShowIndividualForces(saved.showIndividualForces);
+      if (typeof saved.isFreeformMode === 'boolean') setIsFreeformMode(saved.isFreeformMode);
+      if (typeof saved.zoomLevel === 'number' && Number.isFinite(saved.zoomLevel)) setZoomLevel(saved.zoomLevel);
+      if (saved.panOffset && typeof saved.panOffset === 'object') setPanOffset(prev => ({ ...prev, ...(saved.panOffset as { x: number; y: number }) }));
+      if (typeof saved.scaleMultQ1 === 'number' && Number.isFinite(saved.scaleMultQ1)) setScaleMultQ1(saved.scaleMultQ1);
+      if (typeof saved.scaleMultQ2 === 'number' && Number.isFinite(saved.scaleMultQ2)) setScaleMultQ2(saved.scaleMultQ2);
+      if (typeof saved.scaleMultR === 'number' && Number.isFinite(saved.scaleMultR)) setScaleMultR(saved.scaleMultR);
+      if (Array.isArray(saved.probePoints)) setProbePoints(() => saved.probePoints as StoredForcePoint[]);
+      if (saved.selectedProbeId === null || typeof saved.selectedProbeId === 'string') setSelectedProbeId(saved.selectedProbeId);
+      if (typeof saved.nextProbeCounter === 'number' && Number.isFinite(saved.nextProbeCounter)) setNextProbeCounter(saved.nextProbeCounter);
+    }
+  );
 
   // Active medium permittivity kappa
   const activeMedium = DIELECTRIC_PRESETS.find(m => m.id === selectedMediumId) || DIELECTRIC_PRESETS[0];

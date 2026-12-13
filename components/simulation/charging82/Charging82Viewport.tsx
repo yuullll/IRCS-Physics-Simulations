@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { registerOrbitControlsCamera } from '@/lib/services/sceneBridge';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {
   Charging82Params,
@@ -305,6 +306,7 @@ export const Charging82Viewport: React.FC<Charging82ViewportProps> = ({
     orthoCam.lookAt(0, 2.05, 0);
 
     const controls = new OrbitControls(perspCam, renderer.domElement);
+    const unregisterSceneCamera = registerOrbitControlsCamera(controls);
     controls.enableDamping = true;
     controls.dampingFactor = 0.08;
     controls.target.set(0, 1.95, 0);
@@ -1367,6 +1369,7 @@ export const Charging82Viewport: React.FC<Charging82ViewportProps> = ({
       window.clearTimeout(timerId);
       window.removeEventListener('resize', onResize);
       controls.removeEventListener('change', requestRender);
+      unregisterSceneCamera();
       controls.dispose();
       envTex.dispose();
       pmrem.dispose();

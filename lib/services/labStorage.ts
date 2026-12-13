@@ -2,11 +2,13 @@
 
 import {
   AdminOverviewData,
+  ClassInviteCode,
   ClassSection,
   LabAssignment,
   LabSubmission,
   SavedExperiment,
   SceneSnapshot,
+  StorageMetrics,
   UserProfile,
 } from '@/lib/types/lab';
 
@@ -21,69 +23,6 @@ export const GUEST_USER_PROFILE: UserProfile = {
   className: 'Guest Session (Read-Only)',
 };
 
-export const DEFAULT_LAB_ASSIGNMENT_EM: LabAssignment = {
-  id: 'lab_coulomb_01',
-  title: "Lab 01: Coulomb's Inverse Square Law",
-  subtitle: 'Fixed Charge Magnitude, Varying Distance Verification',
-  topic: 'Electrostatics & Field Calculus',
-  course: 'em',
-  description:
-    'Investigate the electrostatic interaction force between point charges. Measure how the pairwise force decays with separation distance r in 3D, calculate percent error against theoretical Coulomb formulations, and inspect field streamlines and Gaussian surfaces.',
-  objectives: [
-    'Measure the electrostatic Coulomb force between two charges at varying separation distances.',
-    'Verify that electrostatic force obeys an inverse-square relationship: F ∝ 1/r².',
-    'Compare numerical simulated forces with the analytical Coulomb equation F = k·|q₁·q₂|/r².',
-    'Calculate percent error and explain sources of divergence in finite numerical integration.',
-  ],
-  dueDate: '2026-12-31',
-  assignedBy: 'AP Physics C Curriculum',
-  createdAt: '2026-10-01T08:00:00Z',
-  fixedParameters: {
-    q1Micro: 5.0,
-    q2Micro: -5.0,
-    kConstant: 8.98755e9,
-  },
-  rubric: {
-    hypothesisMax: 20,
-    dataAccuracyMax: 40,
-    analysisMax: 25,
-    explanationMax: 15,
-    totalMax: 100,
-  },
-};
-
-export const DEFAULT_LAB_ASSIGNMENT_MECH: LabAssignment = {
-  id: 'lab_mechanics_01',
-  title: 'Lab 02: 2D Kinematics & Conservation of Mechanical Energy',
-  subtitle: 'Initial Velocity Angle, Ballistic Range & Conservation Laws',
-  topic: 'Kinematics & Work-Energy Theorem',
-  course: 'mechanics',
-  description:
-    'Design a projectile launch experiment with varied launch angles and initial speeds. Record the horizontal range, maximum vertex altitude, and time of flight. Confirm mechanical energy conservation E = K + U and evaluate drag dissipative losses.',
-  objectives: [
-    'Derive theoretical ballistic trajectory range R = (v₀² sin 2θ)/g using calculus kinematics.',
-    'Collect flight trials across differing launch angles θ and initial launch velocities v₀.',
-    'Verify mechanical energy conservation between launch point and vertex peak.',
-    'Discuss the effect of quadratic aerodynamic drag on optimal launch angle.',
-  ],
-  dueDate: '2026-12-31',
-  assignedBy: 'AP Physics C Curriculum',
-  createdAt: '2026-10-05T08:00:00Z',
-  fixedParameters: {
-    g: 9.8,
-    mass: 1.0,
-  },
-  rubric: {
-    hypothesisMax: 20,
-    dataAccuracyMax: 40,
-    analysisMax: 25,
-    explanationMax: 15,
-    totalMax: 100,
-  },
-};
-
-export const DEFAULT_LAB_ASSIGNMENT = DEFAULT_LAB_ASSIGNMENT_EM;
-
 // Legacy browser localStorage keys purged on startup so zero user/demo data persists in the browser
 const LEGACY_LOCAL_STORAGE_KEYS = [
   'app_ap_physics_current_user_id',
@@ -96,13 +35,11 @@ const LEGACY_LOCAL_STORAGE_KEYS = [
 ];
 
 const EMPTY_CLASSES: ClassSection[] = [];
+const EMPTY_ASSIGNMENTS: LabAssignment[] = [];
+const EMPTY_INVITE_CODES: ClassInviteCode[] = [];
 const EMPTY_EXPERIMENTS: SavedExperiment[] = [];
 const EMPTY_SUBMISSIONS: LabSubmission[] = [];
 const EMPTY_USERS: UserProfile[] = [];
-const FALLBACK_ASSIGNMENTS: LabAssignment[] = [
-  DEFAULT_LAB_ASSIGNMENT_EM,
-  DEFAULT_LAB_ASSIGNMENT_MECH,
-];
 
 export class ApiClientError extends Error {
   status: number;
@@ -122,7 +59,9 @@ class CloudLabService {
   private bootstrapPromise: Promise<void> | null = null;
 
   private classes: ClassSection[] = EMPTY_CLASSES;
-  private assignments: LabAssignment[] = FALLBACK_ASSIGNMENTS;
+  private assignments: LabAssignment[] = EMPTY_ASSIGNMENTS;
+  private managedAssignments: LabAssignment[] = EMPTY_ASSIGNMENTS;
+  private classInviteCodes: ClassInviteCode[] = EMPTY_INVITE_CODES;
   private savedScenes: SavedExperiment[] = EMPTY_EXPERIMENTS;
   private studentScenes: SavedExperiment[] = EMPTY_EXPERIMENTS;
   private autoSaves: Record<string, SceneSnapshot> = {};
@@ -165,6 +104,9 @@ class CloudLabService {
   private resetSessionToGuest(): void {
     this.currentUser = GUEST_USER_PROFILE;
     this.isLoggedIn = false;
+    this.assignments = EMPTY_ASSIGNMENTS;
+    this.managedAssignments = EMPTY_ASSIGNMENTS;
+    this.classInviteCodes = EMPTY_INVITE_CODES;
     this.savedScenes = EMPTY_EXPERIMENTS;
     this.studentScenes = EMPTY_EXPERIMENTS;
     this.autoSaves = {};
@@ -195,8 +137,12 @@ class CloudLabService {
 
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
-      // If an authenticated session was invalidated on another device, transition cleanly to Guest
-      if (res.status === 401 && this.isLoggedIn && !path.startsWith('/api/auth/') && path !== '/api/account/password') {
+      if (
+        res.status === 401 &&
+        this.isLoggedIn &&
+        !path.startsWith('/api/auth/') &&
+        path !== '/api/account/password'
+      ) {
         this.resetSessionToGuest();
         this.notify();
       }
@@ -223,6 +169,8 @@ class CloudLabService {
           user: UserProfile | null;
           classes: ClassSection[];
           assignments: LabAssignment[];
+          managedAssignments?: LabAssignment[];
+          classInviteCodes?: ClassInviteCode[];
           savedScenes: SavedExperiment[];
           studentScenes: SavedExperiment[];
           autoSaves: Record<string, SceneSnapshot>;
@@ -233,14 +181,19 @@ class CloudLabService {
         }>('GET', '/api/bootstrap');
 
         this.classes = Array.isArray(payload.classes) ? payload.classes : EMPTY_CLASSES;
-        this.assignments =
-          Array.isArray(payload.assignments) && payload.assignments.length > 0
-            ? payload.assignments
-            : FALLBACK_ASSIGNMENTS;
 
         if (payload.authenticated && payload.user) {
           this.currentUser = payload.user;
           this.isLoggedIn = true;
+          this.assignments = Array.isArray(payload.assignments)
+            ? payload.assignments
+            : EMPTY_ASSIGNMENTS;
+          this.managedAssignments = Array.isArray(payload.managedAssignments)
+            ? payload.managedAssignments
+            : EMPTY_ASSIGNMENTS;
+          this.classInviteCodes = Array.isArray(payload.classInviteCodes)
+            ? payload.classInviteCodes
+            : EMPTY_INVITE_CODES;
           this.savedScenes = Array.isArray(payload.savedScenes)
             ? payload.savedScenes
             : EMPTY_EXPERIMENTS;
@@ -262,7 +215,6 @@ class CloudLabService {
           this.resetSessionToGuest();
         }
       } catch {
-        // Keep read-only Guest simulation mode working even if offline during local preview
         this.resetSessionToGuest();
       } finally {
         this.initialized = true;
@@ -294,29 +246,31 @@ class CloudLabService {
     return this.classes;
   }
 
+  public getClassInviteCodes(): ClassInviteCode[] {
+    return this.classInviteCodes;
+  }
+
   public getPendingAdminRequestCount(): number {
     return this.pendingAdminRequestCount;
   }
 
-  public getAllAssignments(): LabAssignment[] {
+  /**
+   * Returns strictly the lab reports explicitly assigned to the current user
+   * (always empty [] for Guests and any user with zero assigned lab reports).
+   */
+  public getAssignedLabReports(): LabAssignment[] {
     return this.assignments;
   }
 
-  public getAssignmentsForCourse(course?: 'mechanics' | 'em'): LabAssignment[] {
-    if (!course) return this.assignments;
-    return this.assignments.filter(a => !a.course || a.course === course);
+  /**
+   * Returns assignments managed by the signed-in teacher/admin (for Class Panel).
+   */
+  public getManagedAssignments(): LabAssignment[] {
+    return this.managedAssignments;
   }
 
-  public getAssignment(id?: string, course?: 'mechanics' | 'em'): LabAssignment {
-    if (id) {
-      const found = this.assignments.find(a => a.id === id);
-      if (found) return found;
-    }
-    if (course) {
-      const foundCourse = this.assignments.find(a => a.course === course);
-      if (foundCourse) return foundCourse;
-    }
-    return this.assignments[0] || DEFAULT_LAB_ASSIGNMENT;
+  public getMySubmissions(): LabSubmission[] {
+    return this.mySubmissions;
   }
 
   public getSubmissionForStudent(assignmentId: string): LabSubmission | null {
@@ -477,12 +431,41 @@ class CloudLabService {
   }
 
   // =========================================================================
-  // CLASSES, INSTRUCTOR ROSTER, ASSIGNMENTS & LAB SUBMISSIONS
+  // CLASSES, EXPIRING JOIN CODES, ROSTER, ASSIGNMENTS & LAB SUBMISSIONS
   // =========================================================================
 
   public async createClass(name: string, course: 'mechanics' | 'em'): Promise<void> {
     await this.apiRequest('POST', '/api/classes', { name, course });
     await this.refreshBootstrap();
+  }
+
+  public async createClassInviteCode(
+    classId: string,
+    expiresAt: string
+  ): Promise<ClassInviteCode> {
+    const res = await this.apiRequest<{ inviteCode: ClassInviteCode }>(
+      'POST',
+      `/api/classes/${encodeURIComponent(classId)}/invite-codes`,
+      { expiresAt }
+    );
+    await this.refreshBootstrap();
+    return res.inviteCode;
+  }
+
+  public async deleteClassInviteCode(codeId: string): Promise<void> {
+    await this.apiRequest('DELETE', `/api/classes/invite-codes/${encodeURIComponent(codeId)}`);
+    await this.refreshBootstrap();
+  }
+
+  public async joinClassByCode(
+    code: string
+  ): Promise<{ user: UserProfile; joinedClass: { id: string; name: string; course: string } }> {
+    const res = await this.apiRequest<{
+      user: UserProfile;
+      joinedClass: { id: string; name: string; course: string };
+    }>('POST', '/api/classes/join-by-code', { code });
+    await this.refreshBootstrap();
+    return res;
   }
 
   public async enrollStudentInClass(data: {
@@ -529,6 +512,8 @@ class CloudLabService {
       description: data.description,
       course: data.course,
       classId: data.classId,
+      targetScope: data.targetScope || 'class',
+      targetUserIds: data.targetUserIds || [],
       dueDate: data.dueDate,
       objectives: data.objectives,
       fixedParameters: data.fixedParameters,
@@ -631,6 +616,25 @@ class CloudLabService {
 
   public async fetchAdminOverview(): Promise<AdminOverviewData> {
     return this.apiRequest<AdminOverviewData>('GET', '/api/admin/overview');
+  }
+
+  public async adminReclaimStorage(): Promise<StorageMetrics> {
+    const res = await this.apiRequest<{ storageMetrics: StorageMetrics }>(
+      'POST',
+      '/api/admin/maintenance/reclaim',
+      {}
+    );
+    return res.storageMetrics;
+  }
+
+  public async adminRevokeSession(userId: string): Promise<void> {
+    await this.apiRequest('DELETE', `/api/admin/sessions/${encodeURIComponent(userId)}`);
+    await this.refreshBootstrap();
+  }
+
+  public async adminDeleteInviteCode(codeId: string): Promise<void> {
+    await this.apiRequest('DELETE', `/api/admin/invite-codes/${encodeURIComponent(codeId)}`);
+    await this.refreshBootstrap();
   }
 
   public async approveAdminRequest(requestId: string): Promise<void> {

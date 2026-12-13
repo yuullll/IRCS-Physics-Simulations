@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { registerOrbitControlsCamera } from '@/lib/services/sceneBridge';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {
   Power35Evaluation,
@@ -392,6 +393,7 @@ export const Power35Viewport: React.FC<Power35ViewportProps> = ({
     }
 
     const controls = new OrbitControls(perspCam, renderer.domElement);
+    const unregisterSceneCamera = registerOrbitControlsCamera(controls);
     controls.enableDamping = !isSoftwareGl;
     controls.dampingFactor = 0.08;
     controls.target.set(-0.05, 1.45, 0);
@@ -1504,6 +1506,7 @@ export const Power35Viewport: React.FC<Power35ViewportProps> = ({
       clearTimeout(timerId);
       window.removeEventListener('resize', handleResize);
       controls.removeEventListener('change', onControlChange);
+      unregisterSceneCamera();
       controls.dispose();
       floorTex.dispose();
       envTex?.dispose();

@@ -1,4 +1,5 @@
 'use client';
+import { useSceneSnapshotBridge } from '@/lib/services/sceneBridge';
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -83,6 +84,20 @@ export const ChargeConservation82Workbench: React.FC<ChargeConservation82Workben
   const [showFieldLines, setShowFieldLines] = useState(true);
   const [isCedOpen, setIsCedOpen] = useState(false);
   const [trials, setTrials] = useState<ComparisonTrialRecord[]>([]);
+
+  useSceneSnapshotBridge(
+    'charging82',
+    () => ({ params, showCarriers, showFlowArrows, showFieldLines, trials }),
+    saved => {
+      if (saved.params && typeof saved.params === 'object') {
+        setParams(prev => ({ ...prev, ...(saved.params as typeof prev) }));
+      }
+      if (typeof saved.showCarriers === 'boolean') setShowCarriers(saved.showCarriers);
+      if (typeof saved.showFlowArrows === 'boolean') setShowFlowArrows(saved.showFlowArrows);
+      if (typeof saved.showFieldLines === 'boolean') setShowFieldLines(saved.showFieldLines);
+      if (Array.isArray(saved.trials)) setTrials(() => saved.trials as typeof trials);
+    }
+  );
 
   // Smooth interactive animation states (rubbing stroke & conduction equilibration)
   const [rubAnimPhase, setRubAnimPhase] = useState(0);

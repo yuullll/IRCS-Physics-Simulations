@@ -1,4 +1,5 @@
 'use client';
+import { useSceneSnapshotBridge } from '@/lib/services/sceneBridge';
 
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
@@ -85,6 +86,17 @@ export const Gravity26Workbench: React.FC<Gravity26WorkbenchProps> = ({
   );
   const [isLeftCollapsed, setIsLeftCollapsed] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
+
+  useSceneSnapshotBridge(
+    'gravity26',
+    () => ({ params, isPlaying }),
+    saved => {
+      if (saved.params && typeof saved.params === 'object') {
+        setParams(prev => ({ ...prev, ...(saved.params as typeof prev) }));
+      }
+      if (typeof saved.isPlaying === 'boolean') setIsPlaying(saved.isPlaying);
+    }
+  );
   const [isCedOpen, setIsCedOpen] = useState(false);
 
   const evaluation = useMemo(() => evaluateGravity26(params), [params]);

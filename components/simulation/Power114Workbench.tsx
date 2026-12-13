@@ -1,4 +1,5 @@
 'use client';
+import { useSceneSnapshotBridge } from '@/lib/services/sceneBridge';
 
 import React, { useCallback, useMemo, useState } from 'react';
 import {
@@ -43,6 +44,16 @@ export function Power114Workbench({
   externalViewMode = '3d',
 }: Power114WorkbenchProps) {
   const [params, setParams] = useState<Power114Params>(DEFAULT_POWER114_PARAMS);
+
+  useSceneSnapshotBridge(
+    'power114',
+    () => ({ params }),
+    saved => {
+      if (saved.params && typeof saved.params === 'object') {
+        setParams(prev => ({ ...prev, ...(saved.params as typeof prev) }));
+      }
+    }
+  );
   const [showCedModal, setShowCedModal] = useState<boolean>(false);
   const [resetNonce, setResetNonce] = useState<number>(0);
 

@@ -1,4 +1,5 @@
 'use client';
+import { useSceneSnapshotBridge } from '@/lib/services/sceneBridge';
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -43,6 +44,18 @@ export const Momentum41Workbench: React.FC<Momentum41WorkbenchProps> = ({
   const [isPlaying, setIsPlaying] = useState<boolean>(true);
   const [showCedModal, setShowCedModal] = useState<boolean>(false);
   const [trials, setTrials] = useState<Momentum41Trial[]>([]);
+
+  useSceneSnapshotBridge(
+    'momentum41',
+    () => ({ params, isPlaying, trials }),
+    saved => {
+      if (saved.params && typeof saved.params === 'object') {
+        setParams(prev => ({ ...prev, ...(saved.params as typeof prev) }));
+      }
+      if (typeof saved.isPlaying === 'boolean') setIsPlaying(saved.isPlaying);
+      if (Array.isArray(saved.trials)) setTrials(() => saved.trials as typeof trials);
+    }
+  );
   const nextTrialIdRef = useRef<number>(1);
   const lastFrameTimeRef = useRef<number | null>(null);
 

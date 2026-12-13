@@ -9,6 +9,7 @@ import {
   formatRoleLabel,
 } from '@/lib/types/lab';
 import { labStorage } from '@/lib/services/labStorage';
+import { getSceneSnapshotSummary, getSimulationBadgeInfo } from '@/lib/catalog/simulation-meta';
 import {
   Shield,
   ShieldAlert,
@@ -30,7 +31,23 @@ import {
   Send,
   Clock,
   AlertCircle,
+  HardDrive,
+  KeyRound,
+  Copy,
+  Share2,
+  LogOut,
 } from 'lucide-react';
+
+function formatBytes(bytes: number): string {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
+
+function toLocalDateTime(date: Date): string {
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
 
 interface AdminControlPanelModalProps {
   isOpen: boolean;
@@ -61,7 +78,8 @@ export const AdminControlPanelModal: React.FC<AdminControlPanelModalProps> = ({
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
 
-  // User Editing State
+  // User & Sessions Sub-view State
+  const [usersSubView, setUsersSubView] = useState<'accounts' | 'sessions'>('accounts');
   const [editingUserId, setEditingUserId] = useState<string | null>(null);
   const [editUsername, setEditUsername] = useState('');
   const [editEmail, setEditEmail] = useState('');
@@ -70,13 +88,19 @@ export const AdminControlPanelModal: React.FC<AdminControlPanelModalProps> = ({
   const [editNewPassword, setEditNewPassword] = useState('');
   const [confirmDeleteUserId, setConfirmDeleteUserId] = useState<string | null>(null);
 
-  // Classes State
+  // Classes & Join Codes State
   const [newClassName, setNewClassName] = useState('');
   const [newClassCourse, setNewClassCourse] = useState<'mechanics' | 'em'>(course);
   const [editingClassId, setEditingClassId] = useState<string | null>(null);
   const [editClassNameVal, setEditClassNameVal] = useState('');
   const [editClassCourseVal, setEditClassCourseVal] = useState<'mechanics' | 'em'>('em');
   const [editClassInstructorId, setEditClassInstructorId] = useState<string>('');
+  const [inviteClassId, setInviteClassId] = useState<string>('');
+  const [inviteExpiresLocal, setInviteExpiresLocal] = useState<string>(() =>
+    toLocalDateTime(new Date(Date.now() + 7 * 24 * 60 * 60 * 1000))
+  );
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [reclaiming, setReclaiming] = useState(false);
 
   // Scenes Sub-view
   const [sceneFilter, setSceneFilter] = useState<'saved' | 'autosaves'>('saved');
@@ -89,13 +113,18 @@ export const AdminControlPanelModal: React.FC<AdminControlPanelModalProps> = ({
   const [feedbackVal, setFeedbackVal] = useState('');
   const [adminCommentText, setAdminCommentText] = useState('');
 
-  // Assignment Create/Edit State
+  // Assignment Create/Edit State (with Class-Wide vs Specific User Targeting)
   const [editingAssnId, setEditingAssnId] = useState<string | null>(null);
   const [assnTitle, setAssnTitle] = useState('');
+  const [assnSubtitle, setAssnSubtitle] = useState('');
   const [assnTopic, setAssnTopic] = useState('');
   const [assnCourse, setAssnCourse] = useState<'mechanics' | 'em'>(course);
   const [assnDueDate, setAssnDueDate] = useState('2026-12-31');
   const [assnDesc, setAssnDesc] = useState('');
+  const [assnObjectives, setAssnObjectives] = useState('');
+  const [assnClassId, setAssnClassId] = useState('');
+  const [assnTargetScope, setAssnTargetScope] = useState<'class' | 'users'>('class');
+  const [assnTargetUserIds, setAssnTargetUserIds] = useState<string[]>([]);
 
   const reloadOverview = useCallback(async () => {
     if (!isAuthorized) return;
@@ -158,13 +187,17 @@ export const AdminControlPanelModal: React.FC<AdminControlPanelModalProps> = ({
   }
 
   const users = data?.users || [];
+  const sessions = data?.sessions || [];
   const pendingRequests = (data?.pendingAdminRequests || []).filter(r => r.status === 'pending');
-  const reviewedRequests = (data?.pendingAdminRequests || []).filter(r => r.status !== 'pending');
   const classes = data?.classes || [];
+  const classInviteCodes = data?.classInviteCodes || [];
   const savedScenes = data?.savedScenes || [];
   const autoSaves = data?.autoSaves || [];
   const assignments = data?.assignments || [];
   const submissions = data?.submissions || [];
+  const storageMetrics = data?.storageMetrics || null;
+  const effectiveInviteClassId = inviteClassId || classes[0]?.id || '';
+  const effectiveAssnClassId = assnClassId || classes[0]?.id || '';
 
   const q = searchQuery.trim().toLowerCase();
   const filteredUsers = users.filter(
@@ -271,33 +304,85 @@ export const AdminControlPanelModal: React.FC<AdminControlPanelModalProps> = ({
     }
   };
 
+  const handleCopyText = async (id: string, text: string, toastText: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedId(id);
+      onToast(toastText);
+      setTimeout(() => setCopiedId(prev => (prev === id ? null : prev)), 2000);
+    } catch {
+      onToast(text);
+    }
+  };
+
+  const handleReclaimStorage = async () => {
+    setReclaiming(true);
+    try {
+      await labStorage.adminReclaimStorage();
+      onToast('Purged expired records and reclaimed SQLite disk space.');
+      await reloadOverview();
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : 'Storage reclamation failed.');
+    } finally {
+      setReclaiming(false);
+    }
+  };
+
+  const handleGenerateAdminInviteCode = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!effectiveInviteClassId) return;
+    const dt = new Date(inviteExpiresLocal);
+    if (Number.isNaN(dt.getTime())) {
+      setErrorMsg('Please select a valid future expiration date/time.');
+      return;
+    }
+    try {
+      const created = await labStorage.createClassInviteCode(
+        effectiveInviteClassId,
+        dt.toISOString()
+      );
+      onToast(`Generated join code ${created.code} for ${created.className}.`);
+      await reloadOverview();
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : 'Failed to generate class join code.');
+    }
+  };
+
   const handleSaveAssignmentForm = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!assnTitle.trim()) return;
+    const objectivesList = assnObjectives
+      .split('\n')
+      .map(s => s.trim())
+      .filter(Boolean);
+    const payload: Partial<LabAssignment> = {
+      title: assnTitle.trim(),
+      subtitle: assnSubtitle.trim(),
+      topic: assnTopic.trim() || 'AP Physics C Investigation',
+      course: assnCourse,
+      dueDate: assnDueDate,
+      description: assnDesc.trim(),
+      objectives: objectivesList,
+      classId: effectiveAssnClassId || null,
+      targetScope: assnTargetScope,
+      targetUserIds: assnTargetScope === 'users' ? assnTargetUserIds : [],
+    };
     try {
       if (editingAssnId) {
-        await labStorage.updateAssignment(editingAssnId, {
-          title: assnTitle.trim(),
-          topic: assnTopic.trim(),
-          course: assnCourse,
-          dueDate: assnDueDate,
-          description: assnDesc.trim(),
-        });
+        await labStorage.updateAssignment(editingAssnId, payload);
         onToast('Updated lab assignment.');
       } else {
-        await labStorage.createAssignment({
-          title: assnTitle.trim(),
-          topic: assnTopic.trim() || 'AP Physics C Investigation',
-          course: assnCourse,
-          dueDate: assnDueDate,
-          description: assnDesc.trim(),
-        });
+        await labStorage.createAssignment(payload);
         onToast('Created new lab assignment.');
       }
       setEditingAssnId(null);
       setAssnTitle('');
+      setAssnSubtitle('');
       setAssnTopic('');
       setAssnDesc('');
+      setAssnObjectives('');
+      setAssnTargetScope('class');
+      setAssnTargetUserIds([]);
       await reloadOverview();
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : 'Failed to save assignment.');
@@ -307,10 +392,15 @@ export const AdminControlPanelModal: React.FC<AdminControlPanelModalProps> = ({
   const startEditAssignment = (a: LabAssignment) => {
     setEditingAssnId(a.id);
     setAssnTitle(a.title);
+    setAssnSubtitle(a.subtitle || '');
     setAssnTopic(a.topic || '');
     setAssnCourse(a.course === 'mechanics' ? 'mechanics' : 'em');
     setAssnDueDate(a.dueDate || '2026-12-31');
     setAssnDesc(a.description || '');
+    setAssnObjectives((a.objectives || []).join('\n'));
+    setAssnClassId(a.classId || classes[0]?.id || '');
+    setAssnTargetScope(a.targetScope === 'users' ? 'users' : 'class');
+    setAssnTargetUserIds(a.targetUserIds || []);
   };
 
   return (
@@ -447,6 +537,41 @@ export const AdminControlPanelModal: React.FC<AdminControlPanelModalProps> = ({
           </div>
         </div>
 
+        {/* Real-Time Server Storage & Auto-Vacuum Telemetry Strip */}
+        {storageMetrics && (
+          <div className="px-6 py-2.5 border-b border-white/10 bg-black/40 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono shrink-0">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-slate-300">
+              <span className="flex items-center gap-1.5 text-emerald-300 font-bold">
+                <HardDrive className="w-3.5 h-3.5" />
+                <span>Disk: {formatBytes(storageMetrics.totalBytes)}</span>
+              </span>
+              <span className="text-slate-500">
+                (DB {formatBytes(storageMetrics.dbBytes)} · WAL {formatBytes(storageMetrics.walBytes)})
+              </span>
+              <span className="text-slate-400">
+                Vacuum: <strong className="text-cyan-300">{storageMetrics.autoVacuumMode}</strong>
+              </span>
+              <span className="text-slate-400">
+                Free Pages: <strong className="text-white">{storageMetrics.freelistPages}</strong>
+              </span>
+              <span className="text-slate-500 hidden xl:inline">
+                · Users {storageMetrics.counts.users} · Sessions {storageMetrics.counts.sessions} ·
+                Codes {storageMetrics.counts.classInviteCodes} · Scenes{' '}
+                {storageMetrics.counts.savedScenes} · Labs {storageMetrics.counts.assignments} ·
+                Subs {storageMetrics.counts.submissions} · Cmts {storageMetrics.counts.comments}
+              </span>
+            </div>
+            <button
+              onClick={handleReclaimStorage}
+              disabled={reclaiming}
+              className="px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 text-[10px] font-bold transition disabled:opacity-50"
+              title="Purge expired sessions/codes and run incremental SQLite disk reclamation"
+            >
+              {reclaiming ? 'Reclaiming…' : 'Reclaim Disk Space'}
+            </button>
+          </div>
+        )}
+
         {errorMsg && (
           <div className="mx-6 mt-4 p-3 rounded-xl bg-rose-950/60 border border-rose-500/40 text-rose-200 text-xs flex items-center justify-between">
             <span className="flex items-center gap-2">
@@ -463,10 +588,91 @@ export const AdminControlPanelModal: React.FC<AdminControlPanelModalProps> = ({
         )}
 
         {/* ================================================================= */}
-        {/* TAB 1: USERS & ROLES                                              */}
+        {/* TAB 1: USERS, ROLES & ACTIVE SESSIONS                             */}
         {/* ================================================================= */}
         {activeTab === 'users' && (
           <div className="flex-1 overflow-y-auto p-6 space-y-4 text-xs">
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => setUsersSubView('accounts')}
+                className={`px-3 py-1.5 rounded-xl font-semibold ${
+                  usersSubView === 'accounts'
+                    ? 'bg-violet-500 text-slate-950 font-bold'
+                    : 'bg-white/5 text-slate-300'
+                }`}
+              >
+                User Accounts ({filteredUsers.length})
+              </button>
+              <button
+                onClick={() => setUsersSubView('sessions')}
+                className={`px-3 py-1.5 rounded-xl font-semibold ${
+                  usersSubView === 'sessions'
+                    ? 'bg-emerald-400 text-slate-950 font-bold'
+                    : 'bg-white/5 text-slate-300'
+                }`}
+              >
+                Active Sessions ({sessions.length})
+              </button>
+            </div>
+
+            {usersSubView === 'sessions' ? (
+              <div className="rounded-2xl border border-white/10 overflow-hidden bg-black/30">
+                <table className="w-full text-left text-xs">
+                  <thead className="uppercase text-[10px] tracking-wider bg-black/50 text-slate-400 border-b border-white/10">
+                    <tr>
+                      <th className="py-3 px-4">User</th>
+                      <th className="py-3 px-4">Role</th>
+                      <th className="py-3 px-4">IP / Device</th>
+                      <th className="py-3 px-4">Expires</th>
+                      <th className="py-3 px-4 text-right">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-white/5">
+                    {sessions.length === 0 ? (
+                      <tr>
+                        <td colSpan={5} className="py-10 text-center text-slate-500">
+                          No active sessions for managed accounts.
+                        </td>
+                      </tr>
+                    ) : (
+                      sessions.map(s => (
+                        <tr key={s.userId} className="hover:bg-white/[0.02]">
+                          <td className="py-3 px-4">
+                            <div className="font-semibold text-white">{s.userName}</div>
+                            <div className="text-[11px] text-slate-400 font-mono">{s.userEmail}</div>
+                          </td>
+                          <td className="py-3 px-4 font-mono text-[10px] uppercase text-slate-300">
+                            {formatRoleLabel(s.userRole)}
+                          </td>
+                          <td className="py-3 px-4">
+                            <div className="font-mono text-[11px] text-slate-300">{s.ipAddress || '—'}</div>
+                            <div className="text-[10px] text-slate-500 truncate max-w-xs">
+                              {s.userAgent || '—'}
+                            </div>
+                          </td>
+                          <td className="py-3 px-4 font-mono text-[11px] text-slate-400">
+                            {new Date(s.expiresAt).toLocaleString()}
+                          </td>
+                          <td className="py-3 px-4 text-right">
+                            <button
+                              onClick={async () => {
+                                await labStorage.adminRevokeSession(s.userId);
+                                onToast(`Revoked active session for ${s.userName}.`);
+                                await reloadOverview();
+                              }}
+                              className="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/35 text-[11px] font-semibold inline-flex items-center gap-1"
+                            >
+                              <LogOut className="w-3 h-3" />
+                              <span>Revoke</span>
+                            </button>
+                          </td>
+                        </tr>
+                      ))
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
             <div className="rounded-2xl border border-white/10 overflow-hidden bg-black/30">
               <table className="w-full text-left text-xs">
                 <thead className="uppercase text-[10px] tracking-wider bg-black/50 text-slate-400 border-b border-white/10">
@@ -643,6 +849,7 @@ export const AdminControlPanelModal: React.FC<AdminControlPanelModalProps> = ({
                 </tbody>
               </table>
             </div>
+            )}
           </div>
         )}
 
@@ -719,46 +926,9 @@ export const AdminControlPanelModal: React.FC<AdminControlPanelModalProps> = ({
               )}
             </div>
 
-            {reviewedRequests.length > 0 && (
-              <div className="space-y-3 pt-4 border-t border-white/10">
-                <h4 className="text-xs font-mono uppercase tracking-wider text-slate-400">
-                  Reviewed Request Audit Log ({reviewedRequests.length})
-                </h4>
-                <div className="space-y-2">
-                  {reviewedRequests.map(req => (
-                    <div
-                      key={req.id}
-                      className="p-3 rounded-xl bg-black/30 border border-white/10 flex items-center justify-between text-xs"
-                    >
-                      <div className="flex items-center gap-3">
-                        <span>{req.avatar}</span>
-                        <span className="font-semibold text-white">{req.username}</span>
-                        <span className="text-slate-400 font-mono">{req.email}</span>
-                        <span
-                          className={`px-2 py-0.5 rounded font-mono text-[10px] uppercase font-bold ${
-                            req.status === 'approved'
-                              ? 'bg-emerald-950 text-emerald-300'
-                              : 'bg-rose-950 text-rose-300'
-                          }`}
-                        >
-                          {req.status}
-                        </span>
-                      </div>
-                      <button
-                        onClick={async () => {
-                          await labStorage.deleteAdminRequest(req.id);
-                          await reloadOverview();
-                        }}
-                        className="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 transition"
-                        title="Delete request record"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
+            <p className="text-[11px] text-slate-500">
+              Approved or rejected requests are immediately hard-deleted from server storage so no stale password hashes remain.
+            </p>
           </div>
         )}
 
@@ -803,6 +973,112 @@ export const AdminControlPanelModal: React.FC<AdminControlPanelModalProps> = ({
                 <span>Create Class</span>
               </button>
             </form>
+
+            {/* Expiring High-Entropy Class Join Codes Management */}
+            <div className="p-4 rounded-2xl bg-black/35 border border-emerald-500/25 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="font-bold text-white flex items-center gap-2">
+                  <KeyRound className="w-4 h-4 text-emerald-400" />
+                  <span>Active Class Join Codes ({classInviteCodes.length})</span>
+                </div>
+                <div className="flex items-center gap-1.5 text-[10px]">
+                  <span className="text-slate-400">Preset Expiry:</span>
+                  {[
+                    { label: '+24h', ms: 24 * 3600_000 },
+                    { label: '+7d', ms: 7 * 24 * 3600_000 },
+                    { label: '+30d', ms: 30 * 24 * 3600_000 },
+                  ].map(p => (
+                    <button
+                      key={p.label}
+                      type="button"
+                      onClick={() =>
+                        setInviteExpiresLocal(toLocalDateTime(new Date(Date.now() + p.ms)))
+                      }
+                      className="px-2 py-0.5 rounded bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 font-mono"
+                    >
+                      {p.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <form onSubmit={handleGenerateAdminInviteCode} className="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                <select
+                  value={effectiveInviteClassId}
+                  onChange={e => setInviteClassId(e.target.value)}
+                  className="sm:col-span-5 px-3 py-2 rounded-xl bg-black/60 border border-white/15 text-white"
+                >
+                  {classes.map(c => (
+                    <option key={c.id} value={c.id}>
+                      {c.name}
+                    </option>
+                  ))}
+                </select>
+                <input
+                  type="datetime-local"
+                  required
+                  value={inviteExpiresLocal}
+                  onChange={e => setInviteExpiresLocal(e.target.value)}
+                  className="sm:col-span-4 px-3 py-2 rounded-xl bg-black/60 border border-white/15 text-white font-mono"
+                />
+                <button
+                  type="submit"
+                  disabled={!effectiveInviteClassId}
+                  className="sm:col-span-3 px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 disabled:opacity-40 text-slate-950 font-bold flex items-center justify-center gap-1.5"
+                >
+                  <KeyRound className="w-3.5 h-3.5" />
+                  <span>Generate Code</span>
+                </button>
+              </form>
+
+              {classInviteCodes.length > 0 && (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                  {classInviteCodes.map(ic => (
+                    <div
+                      key={ic.id}
+                      className="px-3 py-2 rounded-xl bg-black/45 border border-white/10 flex items-center justify-between gap-2"
+                    >
+                      <div className="min-w-0">
+                        <div className="font-mono font-bold text-emerald-300 tracking-wider">
+                          {ic.code}
+                        </div>
+                        <div className="text-[10px] text-slate-400 truncate">
+                          {ic.className} · Expires {new Date(ic.expiresAt).toLocaleString()}
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-1 shrink-0">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            void handleCopyText(ic.id, ic.code, `Copied join code ${ic.code}`)
+                          }
+                          className="px-2 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 text-[10px] font-semibold flex items-center gap-1"
+                        >
+                          {copiedId === ic.id ? (
+                            <Check className="w-3 h-3 text-emerald-400" />
+                          ) : (
+                            <Copy className="w-3 h-3" />
+                          )}
+                          <span>{copiedId === ic.id ? 'Copied' : 'Copy'}</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={async () => {
+                            await labStorage.adminDeleteInviteCode(ic.id);
+                            onToast(`Revoked join code ${ic.code}.`);
+                            await reloadOverview();
+                          }}
+                          className="p-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400"
+                          title="Revoke and permanently delete join code"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {classes.map(cls => {
@@ -962,52 +1238,82 @@ export const AdminControlPanelModal: React.FC<AdminControlPanelModalProps> = ({
                 </div>
               ) : (
                 <div className="space-y-2.5">
-                  {filteredScenes.map(scene => (
-                    <div
-                      key={scene.id}
-                      className="p-3.5 rounded-xl bg-black/35 border border-white/10 flex items-center justify-between gap-4"
-                    >
-                      <div className="space-y-0.5 min-w-0">
-                        <div className="font-bold text-white text-sm flex items-center gap-2">
-                          <span>{scene.title}</span>
-                          <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-cyan-950 text-cyan-300 border border-cyan-500/30">
-                            {scene.snapshot?.mode || scene.mode}
-                          </span>
+                  {filteredScenes.map(scene => {
+                    const badge = getSimulationBadgeInfo(scene.snapshot?.mode || scene.mode);
+                    const summary = getSceneSnapshotSummary(scene.snapshot);
+                    const shareUrl =
+                      typeof window !== 'undefined' && scene.shareCode
+                        ? `${window.location.origin}/SavedScenes/${scene.shareCode}`
+                        : '';
+                    return (
+                      <div
+                        key={scene.id}
+                        className="p-3.5 rounded-xl bg-black/35 border border-white/10 flex flex-wrap sm:flex-nowrap items-center justify-between gap-4"
+                      >
+                        <div className="space-y-1 min-w-0">
+                          <div className="font-bold text-white text-sm flex items-center flex-wrap gap-2">
+                            <span>{scene.title}</span>
+                            <span
+                              className={`text-[10px] font-mono px-2 py-0.5 rounded-md font-semibold ${badge.badgeClass}`}
+                            >
+                              {badge.fullLabel}
+                            </span>
+                          </div>
+                          <div className="text-[11px] text-slate-400 font-mono">
+                            Owner: {scene.userName} ({scene.userEmail}) · {summary} · Updated{' '}
+                            {new Date(scene.updatedAt).toLocaleString()}
+                          </div>
+                          {scene.description && (
+                            <p className="text-[11px] text-slate-300">{scene.description}</p>
+                          )}
                         </div>
-                        <div className="text-[11px] text-slate-400 font-mono">
-                          Owner: {scene.userName} ({scene.userEmail}) · Updated{' '}
-                          {new Date(scene.updatedAt).toLocaleString()}
-                        </div>
-                        {scene.description && (
-                          <p className="text-[11px] text-slate-300">{scene.description}</p>
-                        )}
-                      </div>
 
-                      <div className="flex items-center gap-2 shrink-0">
-                        <button
-                          onClick={() => {
-                            onRestoreSceneSnapshot(scene.snapshot, scene.userName);
-                            onClose();
-                          }}
-                          className="px-3 py-1.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/40 font-semibold flex items-center gap-1"
-                        >
-                          <Play className="w-3 h-3 fill-current" />
-                          <span>Load Scene</span>
-                        </button>
-                        <button
-                          onClick={async () => {
-                            await labStorage.adminDeleteScene(scene.id);
-                            onToast(`Deleted scene "${scene.title}".`);
-                            await reloadOverview();
-                          }}
-                          className="p-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400"
-                          title="Delete saved scene"
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </button>
+                        <div className="flex items-center gap-2 shrink-0">
+                          {shareUrl && (
+                            <button
+                              onClick={() =>
+                                void handleCopyText(
+                                  `share_${scene.id}`,
+                                  shareUrl,
+                                  `Copied shareable scene link: ${shareUrl}`
+                                )
+                              }
+                              className="px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 border border-white/15 font-semibold flex items-center gap-1"
+                              title="Copy shareable scene link"
+                            >
+                              {copiedId === `share_${scene.id}` ? (
+                                <Check className="w-3 h-3 text-emerald-400" />
+                              ) : (
+                                <Share2 className="w-3 h-3 text-sky-400" />
+                              )}
+                              <span>{copiedId === `share_${scene.id}` ? 'Copied' : 'Share'}</span>
+                            </button>
+                          )}
+                          <button
+                            onClick={() => {
+                              onRestoreSceneSnapshot(scene.snapshot, scene.userName);
+                              onClose();
+                            }}
+                            className="px-3 py-1.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/40 font-semibold flex items-center gap-1"
+                          >
+                            <Play className="w-3 h-3 fill-current" />
+                            <span>Load Scene</span>
+                          </button>
+                          <button
+                            onClick={async () => {
+                              await labStorage.adminDeleteScene(scene.id);
+                              onToast(`Deleted scene "${scene.title}" and retired its share link.`);
+                              await reloadOverview();
+                            }}
+                            className="p-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400"
+                            title="Delete saved scene"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        </div>
                       </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               )
             ) : filteredAutoSaves.length === 0 ? (
@@ -1016,47 +1322,52 @@ export const AdminControlPanelModal: React.FC<AdminControlPanelModalProps> = ({
               </div>
             ) : (
               <div className="space-y-2.5">
-                {filteredAutoSaves.map(auto => (
-                  <div
-                    key={auto.id}
-                    className="p-3.5 rounded-xl bg-black/35 border border-white/10 flex items-center justify-between gap-4"
-                  >
-                    <div>
-                      <div className="font-bold text-white text-sm flex items-center gap-2">
-                        <span>{auto.userName}</span>
-                        <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-amber-950 text-amber-300 border border-amber-500/30">
-                          Mode: {auto.mode}
-                        </span>
+                {filteredAutoSaves.map(auto => {
+                  const badge = getSimulationBadgeInfo(auto.mode);
+                  return (
+                    <div
+                      key={auto.id}
+                      className="p-3.5 rounded-xl bg-black/35 border border-white/10 flex items-center justify-between gap-4"
+                    >
+                      <div>
+                        <div className="font-bold text-white text-sm flex items-center flex-wrap gap-2">
+                          <span>{auto.userName}</span>
+                          <span
+                            className={`text-[10px] font-mono px-2 py-0.5 rounded-md font-semibold ${badge.badgeClass}`}
+                          >
+                            {badge.fullLabel}
+                          </span>
+                        </div>
+                        <div className="text-[11px] text-slate-400 font-mono mt-0.5">
+                          {auto.userEmail} · Last auto-saved {new Date(auto.updatedAt).toLocaleString()}
+                        </div>
                       </div>
-                      <div className="text-[11px] text-slate-400 font-mono mt-0.5">
-                        {auto.userEmail} · Last auto-saved {new Date(auto.updatedAt).toLocaleString()}
+                      <div className="flex items-center gap-2">
+                        <button
+                          onClick={() => {
+                            onRestoreSceneSnapshot(auto.snapshot, auto.userName);
+                            onClose();
+                          }}
+                          className="px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 font-semibold flex items-center gap-1"
+                        >
+                          <Play className="w-3 h-3 fill-current" />
+                          <span>Inspect 3D</span>
+                        </button>
+                        <button
+                          onClick={async () => {
+                            await labStorage.adminDeleteAutoSave(auto.id);
+                            onToast('Deleted auto-save record.');
+                            await reloadOverview();
+                          }}
+                          className="p-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400"
+                          title="Delete auto-save"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
                       </div>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <button
-                        onClick={() => {
-                          onRestoreSceneSnapshot(auto.snapshot, auto.userName);
-                          onClose();
-                        }}
-                        className="px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 font-semibold flex items-center gap-1"
-                      >
-                        <Play className="w-3 h-3 fill-current" />
-                        <span>Inspect 3D</span>
-                      </button>
-                      <button
-                        onClick={async () => {
-                          await labStorage.adminDeleteAutoSave(auto.id);
-                          onToast('Deleted auto-save record.');
-                          await reloadOverview();
-                        }}
-                        className="p-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400"
-                        title="Delete auto-save"
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </button>
-                    </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             )}
           </div>
@@ -1107,6 +1418,13 @@ export const AdminControlPanelModal: React.FC<AdminControlPanelModalProps> = ({
                     placeholder="Assignment Title *"
                     className="w-full px-3 py-2 rounded-xl bg-black/60 border border-white/15 text-white"
                   />
+                  <input
+                    type="text"
+                    value={assnSubtitle}
+                    onChange={e => setAssnSubtitle(e.target.value)}
+                    placeholder="Subtitle (optional)"
+                    className="w-full px-3 py-2 rounded-xl bg-black/60 border border-white/15 text-white"
+                  />
                   <div className="grid grid-cols-2 gap-2">
                     <select
                       value={assnCourse}
@@ -1130,12 +1448,86 @@ export const AdminControlPanelModal: React.FC<AdminControlPanelModalProps> = ({
                     placeholder="Topic / Unit Reference"
                     className="w-full px-3 py-2 rounded-xl bg-black/60 border border-white/15 text-white"
                   />
+
+                  {/* Targeting: Class-Wide vs Specific Users */}
+                  <div className="p-3 rounded-xl bg-black/45 border border-white/10 space-y-2">
+                    <select
+                      value={effectiveAssnClassId}
+                      onChange={e => setAssnClassId(e.target.value)}
+                      className="w-full px-2.5 py-1.5 rounded-lg bg-black/60 border border-white/15 text-white"
+                    >
+                      {classes.map(c => (
+                        <option key={c.id} value={c.id}>
+                          Target Class: {c.name}
+                        </option>
+                      ))}
+                    </select>
+                    <div className="grid grid-cols-2 gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => setAssnTargetScope('class')}
+                        className={`py-1.5 rounded-lg border text-[11px] font-semibold ${
+                          assnTargetScope === 'class'
+                            ? 'bg-emerald-500/20 border-emerald-400 text-emerald-200'
+                            : 'bg-white/5 border-white/10 text-slate-400'
+                        }`}
+                      >
+                        All in Class
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setAssnTargetScope('users')}
+                        className={`py-1.5 rounded-lg border text-[11px] font-semibold ${
+                          assnTargetScope === 'users'
+                            ? 'bg-sky-500/20 border-sky-400 text-sky-200'
+                            : 'bg-white/5 border-white/10 text-slate-400'
+                        }`}
+                      >
+                        Specific Users ({assnTargetUserIds.length})
+                      </button>
+                    </div>
+                    {assnTargetScope === 'users' && (
+                      <div className="max-h-28 overflow-y-auto space-y-1 p-2 rounded-lg bg-black/60 border border-white/10">
+                        {users.map(u => (
+                          <label
+                            key={u.id}
+                            className="flex items-center gap-2 px-1.5 py-0.5 rounded hover:bg-white/5 cursor-pointer text-[11px]"
+                          >
+                            <input
+                              type="checkbox"
+                              checked={assnTargetUserIds.includes(u.id)}
+                              onChange={() =>
+                                setAssnTargetUserIds(prev =>
+                                  prev.includes(u.id)
+                                    ? prev.filter(x => x !== u.id)
+                                    : [...prev, u.id]
+                                )
+                              }
+                              className="accent-sky-400"
+                            />
+                            <span className="text-white">{u.name}</span>
+                            <span className="text-slate-500 font-mono text-[10px]">
+                              ({formatRoleLabel(u.role)})
+                            </span>
+                          </label>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
                   <textarea
                     rows={3}
                     value={assnDesc}
                     onChange={e => setAssnDesc(e.target.value)}
                     placeholder="Assignment directives and calculus rubric notes…"
                     className="w-full p-2.5 rounded-xl bg-black/60 border border-white/15 text-white"
+                  />
+                  <textarea
+                    rows={2}
+                    value={assnObjectives}
+                    onChange={e => setAssnObjectives(e.target.value)}
+                    placeholder="Objectives (one per line)"
+                    className="w-full p-2 rounded-xl bg-black/60 border border-white/15 text-white font-mono text-[11px]"
                   />
                   <div className="flex justify-end gap-2">
                     {editingAssnId && (
@@ -1144,8 +1536,12 @@ export const AdminControlPanelModal: React.FC<AdminControlPanelModalProps> = ({
                         onClick={() => {
                           setEditingAssnId(null);
                           setAssnTitle('');
+                          setAssnSubtitle('');
                           setAssnTopic('');
                           setAssnDesc('');
+                          setAssnObjectives('');
+                          setAssnTargetScope('class');
+                          setAssnTargetUserIds([]);
                         }}
                         className="px-3 py-1.5 rounded-xl bg-white/10 text-slate-300"
                       >
@@ -1154,7 +1550,8 @@ export const AdminControlPanelModal: React.FC<AdminControlPanelModalProps> = ({
                     )}
                     <button
                       type="submit"
-                      className="px-4 py-2 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-bold"
+                      disabled={assnTargetScope === 'users' && assnTargetUserIds.length === 0}
+                      className="px-4 py-2 rounded-xl bg-sky-400 hover:bg-sky-300 disabled:opacity-40 text-slate-950 font-bold"
                     >
                       {editingAssnId ? 'Update Assignment' : 'Publish Assignment'}
                     </button>
@@ -1162,49 +1559,60 @@ export const AdminControlPanelModal: React.FC<AdminControlPanelModalProps> = ({
                 </form>
 
                 <div className="lg:col-span-7 space-y-3">
-                  {assignments.map(a => (
-                    <div
-                      key={a.id}
-                      className="p-4 rounded-2xl bg-black/30 border border-white/10 flex items-start justify-between gap-4"
-                    >
-                      <div className="space-y-1">
-                        <div className="font-bold text-white text-sm flex items-center gap-2">
-                          <span>{a.title}</span>
-                          <span className="text-[10px] font-mono px-2 py-0.2 rounded bg-white/10 text-slate-300">
-                            {a.course === 'mechanics' ? 'Mechanics' : 'E&M'}
-                          </span>
-                        </div>
-                        <div className="text-[11px] text-slate-400 font-mono">
-                          {a.topic} · Due {a.dueDate || '—'} · By {a.assignedBy || 'Curriculum'}
-                        </div>
-                        {a.description && (
-                          <p className="text-xs text-slate-300 pt-1 leading-relaxed">
-                            {a.description}
-                          </p>
-                        )}
-                      </div>
-                      <div className="flex items-center gap-1.5 shrink-0">
-                        <button
-                          onClick={() => startEditAssignment(a)}
-                          className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300"
-                          title="Edit assignment"
-                        >
-                          <Edit3 className="w-3.5 h-3.5" />
-                        </button>
-                        <button
-                          onClick={async () => {
-                            await labStorage.deleteAssignment(a.id);
-                            onToast(`Deleted assignment "${a.title}".`);
-                            await reloadOverview();
-                          }}
-                          className="p-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400"
-                          title="Delete assignment"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
+                  {assignments.length === 0 ? (
+                    <div className="p-8 rounded-2xl bg-black/30 border border-white/10 text-center text-slate-500">
+                      No targeted lab assignments created yet.
                     </div>
-                  ))}
+                  ) : (
+                    assignments.map(a => (
+                      <div
+                        key={a.id}
+                        className="p-4 rounded-2xl bg-black/30 border border-white/10 flex items-start justify-between gap-4"
+                      >
+                        <div className="space-y-1">
+                          <div className="font-bold text-white text-sm flex items-center flex-wrap gap-2">
+                            <span>{a.title}</span>
+                            <span className="text-[10px] font-mono px-2 py-0.2 rounded bg-white/10 text-slate-300">
+                              {a.course === 'mechanics' ? 'Mechanics' : 'E&M'}
+                            </span>
+                            <span className="text-[10px] font-mono px-2 py-0.2 rounded bg-violet-500/15 text-violet-200 border border-violet-500/30">
+                              {a.targetScope === 'users'
+                                ? `Specific: ${a.targetUsers?.length || a.targetUserIds?.length || 0} user(s)`
+                                : `Class-Wide: ${a.className || 'Class'}`}
+                            </span>
+                          </div>
+                          <div className="text-[11px] text-slate-400 font-mono">
+                            {a.topic} · Due {a.dueDate || '—'} · By {a.assignedBy || 'Instructor'}
+                          </div>
+                          {a.description && (
+                            <p className="text-xs text-slate-300 pt-1 leading-relaxed">
+                              {a.description}
+                            </p>
+                          )}
+                        </div>
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          <button
+                            onClick={() => startEditAssignment(a)}
+                            className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300"
+                            title="Edit assignment"
+                          >
+                            <Edit3 className="w-3.5 h-3.5" />
+                          </button>
+                          <button
+                            onClick={async () => {
+                              await labStorage.deleteAssignment(a.id);
+                              onToast(`Deleted assignment "${a.title}".`);
+                              await reloadOverview();
+                            }}
+                            className="p-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400"
+                            title="Permanently delete assignment and cascade submissions/comments"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      </div>
+                    ))
+                  )}
                 </div>
               </div>
             ) : filteredSubmissions.length === 0 ? (

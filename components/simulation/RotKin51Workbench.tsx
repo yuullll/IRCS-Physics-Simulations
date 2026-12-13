@@ -1,4 +1,5 @@
 'use client';
+import { useSceneSnapshotBridge } from '@/lib/services/sceneBridge';
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -40,6 +41,18 @@ export function RotKin51Workbench({
   const [params, setParams] = useState<RotKin51Params>(DEFAULT_ROTKIN_51_PARAMS);
   const [isPlaying, setIsPlaying] = useState<boolean>(true);
   const [trials, setTrials] = useState<RotKin51TrialPoint[]>(INITIAL_TRIALS_51);
+
+  useSceneSnapshotBridge(
+    'rotkin51',
+    () => ({ params, isPlaying, trials }),
+    saved => {
+      if (saved.params && typeof saved.params === 'object') {
+        setParams(prev => ({ ...prev, ...(saved.params as typeof prev) }));
+      }
+      if (typeof saved.isPlaying === 'boolean') setIsPlaying(saved.isPlaying);
+      if (Array.isArray(saved.trials)) setTrials(() => saved.trials as typeof trials);
+    }
+  );
   const [showCedModal, setShowCedModal] = useState<boolean>(false);
 
   const evaluation = useMemo(() => evaluateRotKin51(params), [params]);

@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { registerOrbitControlsCamera } from '@/lib/services/sceneBridge';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import {
   Springs28Evaluation,
@@ -517,6 +518,7 @@ export const Springs28Viewport: React.FC<Springs28ViewportProps> = ({
     scene.add(rimLight);
 
     const controls = new OrbitControls(camera, renderer.domElement);
+    const unregisterSceneCamera = registerOrbitControlsCamera(controls);
     controls.enableDamping = false;
     controls.maxDistance = 24;
     controls.minDistance = 4.5;
@@ -1336,6 +1338,7 @@ export const Springs28Viewport: React.FC<Springs28ViewportProps> = ({
       disposed = true;
       window.removeEventListener('resize', handleResize);
       controls.removeEventListener('change', requestRender);
+      unregisterSceneCamera();
       controls.dispose();
       disposeObject3D(dynamicRoot);
       railTex.dispose();

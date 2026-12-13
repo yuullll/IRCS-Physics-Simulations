@@ -1,4 +1,5 @@
 'use client';
+import { useSceneSnapshotBridge } from '@/lib/services/sceneBridge';
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -78,6 +79,20 @@ export default function Shm73Workbench({
   const [playbackSpeed, setPlaybackSpeed] = useState(1.0);
   const [simTime, setSimTime] = useState(0);
   const [activeSkillTab, setActiveSkillTab] = useState<Shm73SkillTab>('1.C');
+
+  useSceneSnapshotBridge(
+    'shm73',
+    () => ({ params, isPlaying, playbackSpeed, simTime, activeSkillTab }),
+    saved => {
+      if (saved.params && typeof saved.params === 'object') {
+        setParams(prev => ({ ...prev, ...(saved.params as typeof prev) }));
+      }
+      if (typeof saved.isPlaying === 'boolean') setIsPlaying(saved.isPlaying);
+      if (typeof saved.playbackSpeed === 'number' && Number.isFinite(saved.playbackSpeed)) setPlaybackSpeed(saved.playbackSpeed);
+      if (typeof saved.simTime === 'number' && Number.isFinite(saved.simTime)) setSimTime(saved.simTime);
+      if (typeof saved.activeSkillTab === 'string') setActiveSkillTab(() => saved.activeSkillTab as typeof activeSkillTab);
+    }
+  );
   const [showCedModal, setShowCedModal] = useState(false);
 
   useEffect(() => {

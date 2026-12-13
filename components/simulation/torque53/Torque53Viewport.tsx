@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { registerOrbitControlsCamera } from '@/lib/services/sceneBridge';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {
   BEAM_LENGTH_M,
@@ -373,6 +374,7 @@ export function Torque53Viewport({
     orthoCamera.lookAt(1.45, 0.18, 0);
 
     const controls = new OrbitControls(perspCamera, renderer.domElement);
+    const unregisterSceneCamera = registerOrbitControlsCamera(controls);
     controls.enableDamping = true;
     controls.dampingFactor = 0.08;
     controls.minDistance = 3.5;
@@ -1478,6 +1480,7 @@ export function Torque53Viewport({
       requestRedrawRef.current = null;
       ro.disconnect();
       controls.removeEventListener('change', onControlChange);
+      unregisterSceneCamera();
       controls.dispose();
       if (rafId !== null) window.cancelAnimationFrame(rafId);
       if (timeoutId !== null) window.clearTimeout(timeoutId);

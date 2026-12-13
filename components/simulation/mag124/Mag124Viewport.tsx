@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { registerOrbitControlsCamera } from '@/lib/services/sceneBridge';
 import type { Mag124Params, Mag124State } from '@/lib/physics/mag-12-4';
 
 export interface Mag124ViewportProps {
@@ -147,6 +148,7 @@ export function Mag124Viewport({
     rendererRef.current = renderer;
 
     const controls = new OrbitControls(camera, renderer.domElement);
+    const unregisterSceneCamera = registerOrbitControlsCamera(controls);
     controls.enableDamping = true;
     controls.dampingFactor = 0.08;
     controls.minDistance = 4.2;
@@ -257,6 +259,7 @@ export function Mag124Viewport({
       cancelAnimationFrame(rafId);
       resizeObserver.disconnect();
       if (contentGroupRef.current) disposeGroup(contentGroupRef.current);
+      unregisterSceneCamera();
       controls.dispose();
       renderer.dispose();
       if (renderer.domElement.parentNode === container) {

@@ -1,4 +1,5 @@
 'use client';
+import { useSceneSnapshotBridge } from '@/lib/services/sceneBridge';
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -38,6 +39,18 @@ export function Torque53Workbench({
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const [showCedModal, setShowCedModal] = useState<boolean>(false);
   const [selectedForceIdx, setSelectedForceIdx] = useState<0 | 1 | 2>(1);
+
+  useSceneSnapshotBridge(
+    'torque53',
+    () => ({ params, isPlaying, selectedForceIdx }),
+    saved => {
+      if (saved.params && typeof saved.params === 'object') {
+        setParams(prev => ({ ...prev, ...(saved.params as typeof prev) }));
+      }
+      if (typeof saved.isPlaying === 'boolean') setIsPlaying(saved.isPlaying);
+      if (typeof saved.selectedForceIdx === 'number' && Number.isFinite(saved.selectedForceIdx)) setSelectedForceIdx(Math.max(0, Math.min(2, Math.round(saved.selectedForceIdx))) as 0 | 1 | 2);
+    }
+  );
 
   const evaluation = useMemo(() => evaluateTorque53(params), [params]);
 

@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { registerOrbitControlsCamera } from '@/lib/services/sceneBridge';
 import {
   type LinRot52Evaluation,
   type LinRot52Params,
@@ -607,6 +608,7 @@ export function LinRot52Viewport({
     const isSoftwareGl = /swiftshader|llvmpipe|software|mesa/i.test(glRenderer);
 
     const controls = new OrbitControls(perspCam, renderer.domElement);
+    const unregisterSceneCamera = registerOrbitControlsCamera(controls);
     controls.target.set(0.0, -0.1, 0);
     controls.enableDamping = !isSoftwareGl;
     controls.dampingFactor = 0.08;
@@ -1587,6 +1589,7 @@ export function LinRot52Viewport({
       if (timerId !== null) window.clearTimeout(timerId);
       resizeObs.disconnect();
       controls.removeEventListener('change', scheduleRender);
+      unregisterSceneCamera();
       controls.dispose();
 
       for (const lb of allLabels) lb.dispose();

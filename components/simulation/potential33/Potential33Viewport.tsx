@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { registerOrbitControlsCamera } from '@/lib/services/sceneBridge';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {
   Potential33Evaluation,
@@ -625,6 +626,7 @@ export const Potential33Viewport: React.FC<Potential33ViewportProps> = ({
 
     // OrbitControls for 3D camera
     const controls = new OrbitControls(perspCam, renderer.domElement);
+    const unregisterSceneCamera = registerOrbitControlsCamera(controls);
     controls.enableDamping = !isSw;
     controls.dampingFactor = 0.07;
     controls.target.set(0, 1.9, 0);
@@ -1821,6 +1823,7 @@ export const Potential33Viewport: React.FC<Potential33ViewportProps> = ({
       if (timerId !== null) clearTimeout(timerId);
       window.removeEventListener('resize', handleResize);
       controls.removeEventListener('change', requestRender);
+      unregisterSceneCamera();
       controls.dispose();
       envTex.dispose();
       pmrem.dispose();

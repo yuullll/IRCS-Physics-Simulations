@@ -1,4 +1,5 @@
 'use client';
+import { registerOrbitControlsCamera, useSceneSnapshotBridge } from '@/lib/services/sceneBridge';
 
 import React, { useEffect, useRef, useState, useCallback, useMemo } from 'react';
 import * as THREE from 'three';
@@ -227,6 +228,41 @@ export const ProjectileSandbox: React.FC<ProjectileSandboxProps> = ({
     active: TrajectorySummary;
     vacuum: TrajectorySummary;
   } | null>(null);
+
+  useSceneSnapshotBridge(
+    'projectile',
+    () => ({
+      controls,
+      isPlaying,
+      simTime,
+      selectedFormulaIndex,
+      repAxis,
+      repTab,
+      savedShots,
+      activeShotId,
+      auditShotId,
+      nextShotNumber,
+    }),
+    saved => {
+      if (saved.controls && typeof saved.controls === 'object') {
+        setControls(prev => ({ ...prev, ...(saved.controls as Partial<ProjectileSandboxControls>) }));
+      }
+      if (typeof saved.isPlaying === 'boolean') setIsPlaying(saved.isPlaying);
+      if (typeof saved.simTime === 'number' && Number.isFinite(saved.simTime)) setSimTime(saved.simTime);
+      if (typeof saved.selectedFormulaIndex === 'number' && Number.isFinite(saved.selectedFormulaIndex)) {
+        setSelectedFormulaIndex(saved.selectedFormulaIndex);
+      }
+      if (saved.repAxis === 'x' || saved.repAxis === 'y') setRepAxis(saved.repAxis);
+      if (typeof saved.repTab === 'string') setRepTab(() => saved.repTab as 'pos' | 'vel' | 'acc' | 'diagram');
+      if (Array.isArray(saved.savedShots)) setSavedShots(() => saved.savedShots as SavedProjectileShot[]);
+      if (saved.activeShotId === null || typeof saved.activeShotId === 'string') setActiveShotId(saved.activeShotId);
+      if (typeof saved.auditShotId === 'string') setAuditShotId(saved.auditShotId);
+      if (typeof saved.nextShotNumber === 'number' && Number.isFinite(saved.nextShotNumber)) {
+        setNextShotNumber(saved.nextShotNumber);
+        nextShotCounterRef.current = saved.nextShotNumber;
+      }
+    }
+  );
 
   // Three.js runtime references
   const threeRef = useRef<{
@@ -603,6 +639,7 @@ export const ProjectileSandbox: React.FC<ProjectileSandboxProps> = ({
 
     // 4. OrbitControls centered near the origin
     const controlsObj = new OrbitControls(camera, canvas);
+    const unregisterSceneCamera = registerOrbitControlsCamera(controlsObj);
     controlsObj.enableDamping = true;
     controlsObj.dampingFactor = 0.05;
     controlsObj.maxPolarAngle = Math.PI / 2 - 0.015;
@@ -935,6 +972,8 @@ export const ProjectileSandbox: React.FC<ProjectileSandboxProps> = ({
       clearTimeout(timer);
       cancelAnimationFrame(animId);
       window.removeEventListener('resize', handleResize);
+      unregisterSceneCamera();
+      controlsObj.dispose();
       renderer.dispose();
       groundGeo.dispose();
       groundMat.dispose();

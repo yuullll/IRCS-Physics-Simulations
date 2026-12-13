@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { registerOrbitControlsCamera } from '@/lib/services/sceneBridge';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {
   type BarMagnetPiece,
@@ -1091,6 +1092,7 @@ export function Mag121Viewport({
     scene.environment = envTex;
 
     const controls = new OrbitControls(camera, renderer.domElement);
+    const unregisterSceneCamera = registerOrbitControlsCamera(controls);
     controls.enableDamping = true;
     controls.dampingFactor = 0.08;
     controls.maxDistance = 16;
@@ -1294,6 +1296,7 @@ export function Mag121Viewport({
       window.cancelAnimationFrame(rafId);
       window.clearTimeout(timerId);
       window.removeEventListener('resize', handleResize);
+      unregisterSceneCamera();
       controls.dispose();
       disposeGroup(dynamicGroup);
       benchGeo.dispose();

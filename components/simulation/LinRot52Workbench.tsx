@@ -1,4 +1,5 @@
 'use client';
+import { useSceneSnapshotBridge } from '@/lib/services/sceneBridge';
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -37,6 +38,17 @@ export function LinRot52Workbench({
 }: LinRot52WorkbenchProps) {
   const [params, setParams] = useState<LinRot52Params>(DEFAULT_LINROT_52_PARAMS);
   const [isPlaying, setIsPlaying] = useState<boolean>(true);
+
+  useSceneSnapshotBridge(
+    'linrot52',
+    () => ({ params, isPlaying }),
+    saved => {
+      if (saved.params && typeof saved.params === 'object') {
+        setParams(prev => ({ ...prev, ...(saved.params as typeof prev) }));
+      }
+      if (typeof saved.isPlaying === 'boolean') setIsPlaying(saved.isPlaying);
+    }
+  );
   const [showCedModal, setShowCedModal] = useState<boolean>(false);
 
   const evaluation = useMemo(() => evaluateLinRot52(params), [params]);

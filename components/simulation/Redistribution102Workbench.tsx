@@ -1,4 +1,5 @@
 'use client';
+import { useSceneSnapshotBridge } from '@/lib/services/sceneBridge';
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -54,6 +55,18 @@ export const Redistribution102Workbench: React.FC<Redistribution102WorkbenchProp
   const [params, setParams] = useState<Redistribution102Params>(DEFAULT_REDISTRIBUTION_102_PARAMS);
   const [activeTab, setActiveTab] = useState<AnalysisTab102>('charts');
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
+
+  useSceneSnapshotBridge(
+    'redistribution102',
+    () => ({ params, activeTab, isPlaying }),
+    saved => {
+      if (saved.params && typeof saved.params === 'object') {
+        setParams(prev => ({ ...prev, ...(saved.params as typeof prev) }));
+      }
+      if (typeof saved.activeTab === 'string') setActiveTab(() => saved.activeTab as typeof activeTab);
+      if (typeof saved.isPlaying === 'boolean') setIsPlaying(saved.isPlaying);
+    }
+  );
   const [flowPhase, setFlowPhase] = useState<number>(0);
   const [showCedModal, setShowCedModal] = useState<boolean>(false);
 

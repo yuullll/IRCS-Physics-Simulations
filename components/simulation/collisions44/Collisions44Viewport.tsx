@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { registerOrbitControlsCamera } from '@/lib/services/sceneBridge';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {
   Collisions44Evaluation,
@@ -635,6 +636,7 @@ export const Collisions44Viewport: React.FC<Collisions44ViewportProps> = ({
 
     // Controls
     const controls = new OrbitControls(perspCamera, renderer.domElement);
+    const unregisterSceneCamera = registerOrbitControlsCamera(controls);
     controls.enableDamping = !isSoftwareGl;
     controls.dampingFactor = 0.08;
     controls.minDistance = 4.5;
@@ -1271,6 +1273,7 @@ export const Collisions44Viewport: React.FC<Collisions44ViewportProps> = ({
       if (pendingTimer !== null) clearTimeout(pendingTimer);
       window.removeEventListener('resize', onResize);
       controls.removeEventListener('change', requestRender);
+      unregisterSceneCamera();
       controls.dispose();
       envTex.dispose();
       pmrem.dispose();

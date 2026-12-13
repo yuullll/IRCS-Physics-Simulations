@@ -1,4 +1,5 @@
 'use client';
+import { useSceneSnapshotBridge } from '@/lib/services/sceneBridge';
 
 import React, { useMemo, useState } from 'react';
 import {
@@ -57,6 +58,38 @@ export const RelativeMotion14Workbench: React.FC<RelativeMotion14WorkbenchProps>
   const [showVME, setShowVME] = useState<boolean>(true);
   const [showAccel, setShowAccel] = useState<boolean>(true);
   const [showTrails, setShowTrails] = useState<boolean>(true);
+
+  useSceneSnapshotBridge(
+    'relative14',
+    () => ({
+      scenario,
+      observerFrame,
+      paramsByScenario,
+      simTime,
+      isPlaying,
+      playbackSpeed,
+      showVPE,
+      showVPM,
+      showVME,
+      showAccel,
+      showTrails,
+    }),
+    saved => {
+      if (typeof saved.scenario === 'string') setScenario(() => saved.scenario as RelativeScenarioId);
+      if (typeof saved.observerFrame === 'string') setObserverFrame(() => saved.observerFrame as ObserverFrameId);
+      if (saved.paramsByScenario && typeof saved.paramsByScenario === 'object') {
+        setParamsByScenario(prev => ({ ...prev, ...(saved.paramsByScenario as typeof prev) }));
+      }
+      if (typeof saved.simTime === 'number' && Number.isFinite(saved.simTime)) setSimTime(saved.simTime);
+      if (typeof saved.isPlaying === 'boolean') setIsPlaying(saved.isPlaying);
+      if (typeof saved.playbackSpeed === 'number' && Number.isFinite(saved.playbackSpeed)) setPlaybackSpeed(saved.playbackSpeed);
+      if (typeof saved.showVPE === 'boolean') setShowVPE(saved.showVPE);
+      if (typeof saved.showVPM === 'boolean') setShowVPM(saved.showVPM);
+      if (typeof saved.showVME === 'boolean') setShowVME(saved.showVME);
+      if (typeof saved.showAccel === 'boolean') setShowAccel(saved.showAccel);
+      if (typeof saved.showTrails === 'boolean') setShowTrails(saved.showTrails);
+    }
+  );
 
   // Panels & Curriculum Modal
   const [isLeftCollapsed, setIsLeftCollapsed] = useState<boolean>(false);

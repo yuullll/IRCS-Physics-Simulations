@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { registerOrbitControlsCamera } from '@/lib/services/sceneBridge';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {
   Newton23Evaluation,
@@ -516,6 +517,7 @@ export const Newton23Viewport: React.FC<Newton23ViewportProps> = ({
     scene.add(dynamicGroup);
 
     const controls = new OrbitControls(perspCamera as THREE.Camera, renderer.domElement);
+    const unregisterSceneCamera = registerOrbitControlsCamera(controls);
     controls.enableDamping = !isSoftwareGl;
     controls.dampingFactor = 0.08;
     controls.minDistance = 4;
@@ -1442,6 +1444,7 @@ export const Newton23Viewport: React.FC<Newton23ViewportProps> = ({
       clearTimeout(frameId);
       window.removeEventListener('resize', handleResize);
       controls.removeEventListener('change', onControlsChange);
+      unregisterSceneCamera();
       controls.dispose();
       disposeObject3D(dynamicGroup);
       disposeObject3D(floorGroup);

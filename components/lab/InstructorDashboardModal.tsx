@@ -2,6 +2,8 @@
 
 import React, { useState } from 'react';
 import {
+  ClassInviteCode,
+  ClassSection,
   LabSubmission,
   SceneSnapshot,
   UserProfile,
@@ -34,9 +36,9 @@ import {
   Send,
   Calendar,
   Layers,
-  FileText,
   Clock,
-  Sparkles,
+  KeyRound,
+  Copy,
 } from 'lucide-react';
 
 interface InstructorDashboardModalProps {
@@ -44,6 +46,8 @@ interface InstructorDashboardModalProps {
   onClose: () => void;
   submissions: LabSubmission[];
   students?: UserProfile[];
+  classes?: ClassSection[];
+  inviteCodes?: ClassInviteCode[];
   savedExperiments?: SavedExperiment[];
   assignments?: LabAssignment[];
   currentUser: UserProfile;
@@ -61,8 +65,17 @@ interface InstructorDashboardModalProps {
   onUpdateStudent?: (studentId: string, updates: { name?: string; email?: string; className?: string }) => void;
   onResetStudentSubmission?: (submissionId: string, studentName: string) => void;
   onCreateAssignment?: (data: Partial<LabAssignment>) => void;
+  onUpdateAssignment?: (id: string, updates: Partial<LabAssignment>) => void;
+  onDeleteAssignment?: (id: string, title: string) => void;
+  onCreateInviteCode?: (classId: string, expiresAt: string) => Promise<void>;
+  onDeleteInviteCode?: (codeId: string) => Promise<void>;
   onAddComment?: (submissionId: string, text: string) => void;
   initialTab?: 'submissions' | 'roster' | 'assignments';
+}
+
+function toLocalDateTimeInput(date: Date): string {
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
 }
 
 export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> = ({
@@ -70,6 +83,8 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
   onClose,
   submissions,
   students = [],
+  classes = [],
+  inviteCodes = [],
   savedExperiments = [],
   assignments = [],
   currentUser,
@@ -82,6 +97,10 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
   onUpdateStudent,
   onResetStudentSubmission,
   onCreateAssignment,
+  onUpdateAssignment,
+  onDeleteAssignment,
+  onCreateInviteCode,
+  onDeleteInviteCode,
   onAddComment,
   initialTab = 'roster',
 }) => {
@@ -105,25 +124,42 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
   const [editNameVal, setEditNameVal] = useState('');
   const [editEmailVal, setEditEmailVal] = useState('');
 
-  // Assignment Creation Form State
-  const [newAssignTitle, setNewAssignTitle] = useState(
-    isMech
-      ? 'Rotational Dynamics & Moment of Inertia'
-      : "Verification of Coulomb's Law & Gauss's Surface"
+  const myClasses = classes.filter(
+    c =>
+      currentUser.role === 'admin' ||
+      currentUser.role === 'super_admin' ||
+      c.instructorId === currentUser.id ||
+      c.id === currentUser.classId
   );
+  const defaultClassId = currentUser.classId || myClasses[0]?.id || classes[0]?.id || '';
+
+  // Expiring Class Join Code Generator State
+  const [inviteClassId, setInviteClassId] = useState<string>(defaultClassId);
+  const [inviteExpiresLocal, setInviteExpiresLocal] = useState<string>(() =>
+    toLocalDateTimeInput(new Date(Date.now() + 7 * 24 * 60 * 60 * 1000))
+  );
+  const [inviteBusy, setInviteBusy] = useState(false);
+  const [copiedCodeId, setCopiedCodeId] = useState<string | null>(null);
+
+  // Assignment Create & Edit Form State
+  const [editingAssignmentId, setEditingAssignmentId] = useState<string | null>(null);
+  const [confirmDeleteAssnId, setConfirmDeleteAssnId] = useState<string | null>(null);
+  const [newAssignTitle, setNewAssignTitle] = useState('');
+  const [newAssignSubtitle, setNewAssignSubtitle] = useState('');
   const [newAssignCourse, setNewAssignCourse] = useState<'mechanics' | 'em'>(course);
-  const [newAssignTopic, setNewAssignTopic] = useState(
-    isMech ? 'Unit 5: Torque & Rotational Dynamics' : 'Unit 1: Electrostatics & Coulomb Force'
-  );
-  const [newAssignDueDate, setNewAssignDueDate] = useState('2026-11-15');
-  const [newAssignDesc, setNewAssignDesc] = useState(
-    isMech
-      ? 'Design and execute a quantitative experiment measuring the rotational acceleration alpha under variable torque tau. Derive the empirical moment of inertia I and verify tau = I * alpha using calculus-based integration.'
-      : 'Verify the inverse-square dependence of electrostatic force between point charges. Plot measured force versus 1/r^2 and derive permittivity epsilon_0.'
-  );
+  const [newAssignTopic, setNewAssignTopic] = useState('');
+  const [newAssignDueDate, setNewAssignDueDate] = useState('2026-12-31');
+  const [newAssignDesc, setNewAssignDesc] = useState('');
   const [newAssignObjectives, setNewAssignObjectives] = useState(
-    '1. Formulate testable hypothesis\n2. Collect at least 5 empirical distance data trials\n3. Calculate theoretical calculus model and % error'
+    'Formulate testable hypothesis\nCollect empirical data trials\nCompare numerical simulation with calculus derivation'
   );
+  const [assignClassId, setAssignClassId] = useState<string>(defaultClassId);
+  const [assignTargetScope, setAssignTargetScope] = useState<'class' | 'users'>('class');
+  const [assignTargetUserIds, setAssignTargetUserIds] = useState<string[]>([]);
+  const [rubricHyp, setRubricHyp] = useState<number>(20);
+  const [rubricData, setRubricData] = useState<number>(40);
+  const [rubricAnalysis, setRubricAnalysis] = useState<number>(25);
+  const [rubricExplain, setRubricExplain] = useState<number>(15);
 
   // Submission Dialogue Comment State
   const [instructorReplyText, setInstructorReplyText] = useState('');
@@ -243,24 +279,109 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
     setNewStudentPassword('');
   };
 
+  const resetAssignmentForm = () => {
+    setEditingAssignmentId(null);
+    setNewAssignTitle('');
+    setNewAssignSubtitle('');
+    setNewAssignTopic('');
+    setNewAssignCourse(course);
+    setNewAssignDueDate('2026-12-31');
+    setNewAssignDesc('');
+    setNewAssignObjectives(
+      'Formulate testable hypothesis\nCollect empirical data trials\nCompare numerical simulation with calculus derivation'
+    );
+    setAssignClassId(defaultClassId);
+    setAssignTargetScope('class');
+    setAssignTargetUserIds([]);
+    setRubricHyp(20);
+    setRubricData(40);
+    setRubricAnalysis(25);
+    setRubricExplain(15);
+  };
+
+  const startEditAssignment = (a: LabAssignment) => {
+    setEditingAssignmentId(a.id);
+    setNewAssignTitle(a.title);
+    setNewAssignSubtitle(a.subtitle || '');
+    setNewAssignTopic(a.topic || '');
+    setNewAssignCourse(a.course === 'mechanics' ? 'mechanics' : 'em');
+    setNewAssignDueDate(a.dueDate || '2026-12-31');
+    setNewAssignDesc(a.description || '');
+    setNewAssignObjectives((a.objectives || []).join('\n'));
+    setAssignClassId(a.classId || defaultClassId);
+    setAssignTargetScope(a.targetScope === 'users' ? 'users' : 'class');
+    setAssignTargetUserIds(a.targetUserIds || []);
+    setRubricHyp(a.rubric?.hypothesisMax ?? 20);
+    setRubricData(a.rubric?.dataAccuracyMax ?? 40);
+    setRubricAnalysis(a.rubric?.analysisMax ?? 25);
+    setRubricExplain(a.rubric?.explanationMax ?? 15);
+  };
+
+  const toggleTargetStudent = (studentId: string) => {
+    setAssignTargetUserIds(prev =>
+      prev.includes(studentId) ? prev.filter(id => id !== studentId) : [...prev, studentId]
+    );
+  };
+
+  const handleGenerateInviteCode = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const targetCls = inviteClassId || defaultClassId;
+    if (!targetCls || !onCreateInviteCode) return;
+    const dt = new Date(inviteExpiresLocal);
+    if (Number.isNaN(dt.getTime())) return;
+    setInviteBusy(true);
+    try {
+      await onCreateInviteCode(targetCls, dt.toISOString());
+    } finally {
+      setInviteBusy(false);
+    }
+  };
+
+  const handleCopyInviteCode = async (id: string, code: string) => {
+    try {
+      await navigator.clipboard.writeText(code);
+      setCopiedCodeId(id);
+      setTimeout(() => setCopiedCodeId(prev => (prev === id ? null : prev)), 2000);
+    } catch {
+      // Ignore clipboard failures in restricted frames
+    }
+  };
+
   const handleCreateAssignmentSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!newAssignTitle.trim() || !onCreateAssignment) return;
+    if (!newAssignTitle.trim()) return;
     const objectivesArray = newAssignObjectives
       .split('\n')
       .map(o => o.trim())
       .filter(Boolean);
-
-    onCreateAssignment({
+    const totalMax = rubricHyp + rubricData + rubricAnalysis + rubricExplain;
+    const payload: Partial<LabAssignment> = {
       title: newAssignTitle.trim(),
-      topic: newAssignTopic.trim(),
+      subtitle: newAssignSubtitle.trim(),
+      topic: newAssignTopic.trim() || 'AP Physics C Investigation',
       course: newAssignCourse,
       dueDate: newAssignDueDate,
       description: newAssignDesc.trim(),
-      assignedBy: currentUser.name,
+      classId: assignClassId || defaultClassId || null,
+      targetScope: assignTargetScope,
+      targetUserIds: assignTargetScope === 'users' ? assignTargetUserIds : [],
       objectives: objectivesArray.length > 0 ? objectivesArray : ['Complete experimental trials'],
-    });
+      rubric: {
+        hypothesisMax: rubricHyp,
+        dataAccuracyMax: rubricData,
+        analysisMax: rubricAnalysis,
+        explanationMax: rubricExplain,
+        totalMax: totalMax > 0 ? totalMax : 100,
+      },
+    };
 
+    if (editingAssignmentId && onUpdateAssignment) {
+      onUpdateAssignment(editingAssignmentId, payload);
+    } else if (onCreateAssignment) {
+      onCreateAssignment(payload);
+    }
+
+    resetAssignmentForm();
     setActiveTab('assignments');
   };
 
@@ -523,6 +644,128 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
               </form>
             </div>
 
+            {/* Expiring Class Join Codes Panel */}
+            {onCreateInviteCode && (
+              <div
+                className={`p-4 rounded-xl border space-y-3 ${
+                  isMech ? 'bg-[#081711] border-emerald-500/25' : 'bg-[#0c1326] border-sky-500/25'
+                }`}
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <KeyRound className={`w-4 h-4 ${isMech ? 'text-emerald-400' : 'text-sky-400'}`} />
+                    <span className="text-xs font-bold text-white">
+                      Expiring Class Join Codes ({inviteCodes.length} Active)
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-1.5 text-[10px]">
+                    <span className="text-slate-400">Quick Expiry:</span>
+                    {[
+                      { label: '+24h', ms: 24 * 3600_000 },
+                      { label: '+7d', ms: 7 * 24 * 3600_000 },
+                      { label: '+30d', ms: 30 * 24 * 3600_000 },
+                    ].map(preset => (
+                      <button
+                        key={preset.label}
+                        type="button"
+                        onClick={() =>
+                          setInviteExpiresLocal(
+                            toLocalDateTimeInput(new Date(Date.now() + preset.ms))
+                          )
+                        }
+                        className="px-2 py-0.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 font-mono"
+                      >
+                        {preset.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <form onSubmit={handleGenerateInviteCode} className="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+                  <select
+                    value={inviteClassId || defaultClassId}
+                    onChange={e => setInviteClassId(e.target.value)}
+                    className="sm:col-span-4 rounded-lg px-2.5 py-2 text-xs text-white bg-black/50 border border-white/10 focus:outline-none focus:border-sky-400"
+                  >
+                    {(myClasses.length > 0 ? myClasses : classes).map(c => (
+                      <option key={c.id} value={c.id}>
+                        {c.name}
+                      </option>
+                    ))}
+                  </select>
+                  <input
+                    type="datetime-local"
+                    required
+                    value={inviteExpiresLocal}
+                    onChange={e => setInviteExpiresLocal(e.target.value)}
+                    className="sm:col-span-5 rounded-lg px-2.5 py-2 text-xs text-white bg-black/50 border border-white/10 focus:outline-none focus:border-sky-400 font-mono"
+                  />
+                  <button
+                    type="submit"
+                    disabled={inviteBusy || !(inviteClassId || defaultClassId)}
+                    className={`sm:col-span-3 px-3 py-2 rounded-lg font-bold text-xs transition flex items-center justify-center gap-1.5 disabled:opacity-50 ${
+                      isMech
+                        ? 'bg-emerald-500 hover:bg-emerald-400 text-slate-950'
+                        : 'bg-sky-500 hover:bg-sky-400 text-slate-950'
+                    }`}
+                  >
+                    <KeyRound className="w-3.5 h-3.5" />
+                    <span>{inviteBusy ? 'Generating…' : 'Generate Code'}</span>
+                  </button>
+                </form>
+
+                {inviteCodes.length > 0 && (
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-2 pt-1">
+                    {inviteCodes.map(ic => (
+                      <div
+                        key={ic.id}
+                        className="px-3 py-2 rounded-xl bg-black/40 border border-white/10 flex items-center justify-between gap-2 text-xs"
+                      >
+                        <div className="min-w-0">
+                          <div className="font-mono font-bold text-emerald-300 tracking-wider">
+                            {ic.code}
+                          </div>
+                          <div className="text-[10px] text-slate-400 truncate">
+                            {ic.className} · Expires {new Date(ic.expiresAt).toLocaleString()}
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-1 shrink-0">
+                          <button
+                            type="button"
+                            onClick={() => void handleCopyInviteCode(ic.id, ic.code)}
+                            className="px-2 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 text-[10px] font-semibold flex items-center gap-1"
+                            title="Copy join code"
+                          >
+                            {copiedCodeId === ic.id ? (
+                              <>
+                                <Check className="w-3 h-3 text-emerald-400" />
+                                <span>Copied</span>
+                              </>
+                            ) : (
+                              <>
+                                <Copy className="w-3 h-3" />
+                                <span>Copy</span>
+                              </>
+                            )}
+                          </button>
+                          {onDeleteInviteCode && (
+                            <button
+                              type="button"
+                              onClick={() => void onDeleteInviteCode(ic.id)}
+                              className="p-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400"
+                              title="Revoke and permanently delete join code"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+
             {/* Search Filter */}
             <div className="flex items-center justify-between gap-4">
               <div className="relative w-80">
@@ -749,24 +992,37 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
         {activeTab === 'assignments' && (
           <div className="flex-1 overflow-y-auto p-6 space-y-6">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-              {/* Left Column: Form to Assign New Lab */}
+              {/* Left Column: Form to Assign or Update Lab */}
               <div className="lg:col-span-5 space-y-4">
                 <div
                   className={`p-5 rounded-2xl border ${
                     isMech ? 'bg-[#081711] border-emerald-500/30' : 'bg-[#0c1326] border-sky-500/30'
                   }`}
                 >
-                  <div className="flex items-center space-x-2.5 mb-3">
-                    <PlusCircle className={`w-5 h-5 ${isMech ? 'text-emerald-400' : 'text-sky-400'}`} />
-                    <h3 className="text-sm font-bold text-white tracking-tight">
-                      Assign New Laboratory Investigation
-                    </h3>
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <div className="flex items-center space-x-2.5">
+                      <PlusCircle className={`w-5 h-5 ${isMech ? 'text-emerald-400' : 'text-sky-400'}`} />
+                      <h3 className="text-sm font-bold text-white tracking-tight">
+                        {editingAssignmentId
+                          ? 'Edit Assigned Lab Report'
+                          : 'Assign New Laboratory Investigation'}
+                      </h3>
+                    </div>
+                    {editingAssignmentId && (
+                      <button
+                        type="button"
+                        onClick={resetAssignmentForm}
+                        className="text-[11px] px-2 py-1 rounded-lg bg-white/10 text-slate-300 hover:text-white"
+                      >
+                        Cancel Edit
+                      </button>
+                    )}
                   </div>
                   <p className="text-xs text-slate-400 mb-4">
-                    Create a customized simulation lab assignment with targeted descriptions, calculus criteria, and submission deadlines.
+                    Target an entire class section or specific selected students. Only assigned recipients see the report.
                   </p>
 
-                  <form onSubmit={handleCreateAssignmentSubmit} className="space-y-3.5 text-xs">
+                  <form onSubmit={handleCreateAssignmentSubmit} className="space-y-3 text-xs">
                     <div>
                       <label className="block text-slate-300 font-semibold mb-1">
                         Lab Title *
@@ -775,7 +1031,7 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
                         type="text"
                         value={newAssignTitle}
                         onChange={e => setNewAssignTitle(e.target.value)}
-                        placeholder="e.g. Rotational Inertia & Moment of Inertia"
+                        placeholder="e.g. Lab 01: Rotational Inertia & Torque"
                         className={`w-full rounded-xl px-3 py-2 text-white border focus:outline-none ${
                           isMech
                             ? 'bg-[#030a07] border-emerald-500/30 focus:border-emerald-400'
@@ -785,7 +1041,30 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
                       />
                     </div>
 
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-2 gap-2.5">
+                      <div>
+                        <label className="block text-slate-300 font-semibold mb-1">Subtitle</label>
+                        <input
+                          type="text"
+                          value={newAssignSubtitle}
+                          onChange={e => setNewAssignSubtitle(e.target.value)}
+                          placeholder="Optional subtitle"
+                          className="w-full rounded-xl px-3 py-2 text-white bg-black/50 border border-white/10 focus:outline-none focus:border-sky-400"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-slate-300 font-semibold mb-1">Topic</label>
+                        <input
+                          type="text"
+                          value={newAssignTopic}
+                          onChange={e => setNewAssignTopic(e.target.value)}
+                          placeholder="e.g. Unit 9 Electric Potential"
+                          className="w-full rounded-xl px-3 py-2 text-white bg-black/50 border border-white/10 focus:outline-none focus:border-sky-400"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-2.5">
                       <div>
                         <label className="block text-slate-300 font-semibold mb-1">
                           Curriculum Course *
@@ -793,11 +1072,7 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
                         <select
                           value={newAssignCourse}
                           onChange={e => setNewAssignCourse(e.target.value as 'mechanics' | 'em')}
-                          className={`w-full rounded-xl px-3 py-2 text-white border focus:outline-none ${
-                            isMech
-                              ? 'bg-[#030a07] border-emerald-500/30 focus:border-emerald-400'
-                              : 'bg-[#050811] border-white/10 focus:border-sky-400'
-                          }`}
+                          className="w-full rounded-xl px-3 py-2 text-white bg-black/50 border border-white/10 focus:outline-none focus:border-sky-400"
                         >
                           <option value="mechanics">Mechanics (AP C)</option>
                           <option value="em">Electricity &amp; Magnetism (AP C)</option>
@@ -812,32 +1087,85 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
                           type="date"
                           value={newAssignDueDate}
                           onChange={e => setNewAssignDueDate(e.target.value)}
-                          className={`w-full rounded-xl px-3 py-2 text-white border focus:outline-none ${
-                            isMech
-                              ? 'bg-[#030a07] border-emerald-500/30 focus:border-emerald-400'
-                              : 'bg-[#050811] border-white/10 focus:border-sky-400'
-                          }`}
+                          className="w-full rounded-xl px-3 py-2 text-white bg-black/50 border border-white/10 focus:outline-none focus:border-sky-400"
                           required
                         />
                       </div>
                     </div>
 
-                    <div>
-                      <label className="block text-slate-300 font-semibold mb-1">
-                        Topic / Unit Reference *
-                      </label>
-                      <input
-                        type="text"
-                        value={newAssignTopic}
-                        onChange={e => setNewAssignTopic(e.target.value)}
-                        placeholder="e.g. Unit 5: Torque & Rotational Dynamics"
-                        className={`w-full rounded-xl px-3 py-2 text-white border focus:outline-none ${
-                          isMech
-                            ? 'bg-[#030a07] border-emerald-500/30 focus:border-emerald-400'
-                            : 'bg-[#050811] border-white/10 focus:border-sky-400'
-                        }`}
-                        required
-                      />
+                    {/* Target Class & Recipients */}
+                    <div className="p-3 rounded-xl bg-black/40 border border-white/10 space-y-2.5">
+                      <div>
+                        <label className="block text-slate-300 font-semibold mb-1">
+                          Target Class Section *
+                        </label>
+                        <select
+                          value={assignClassId || defaultClassId}
+                          onChange={e => setAssignClassId(e.target.value)}
+                          className="w-full rounded-lg px-2.5 py-1.5 text-white bg-black/60 border border-white/15 focus:outline-none focus:border-sky-400"
+                        >
+                          {(myClasses.length > 0 ? myClasses : classes).map(c => (
+                            <option key={c.id} value={c.id}>
+                              {c.name}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => setAssignTargetScope('class')}
+                          className={`py-1.5 px-2.5 rounded-lg border text-[11px] font-semibold transition ${
+                            assignTargetScope === 'class'
+                              ? 'bg-emerald-500/20 border-emerald-400 text-emerald-200'
+                              : 'bg-white/5 border-white/10 text-slate-400'
+                          }`}
+                        >
+                          All Students in Class
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setAssignTargetScope('users')}
+                          className={`py-1.5 px-2.5 rounded-lg border text-[11px] font-semibold transition ${
+                            assignTargetScope === 'users'
+                              ? 'bg-sky-500/20 border-sky-400 text-sky-200'
+                              : 'bg-white/5 border-white/10 text-slate-400'
+                          }`}
+                        >
+                          Specific Students ({assignTargetUserIds.length})
+                        </button>
+                      </div>
+
+                      {assignTargetScope === 'users' && (
+                        <div className="max-h-32 overflow-y-auto space-y-1 p-2 rounded-lg bg-black/50 border border-white/10">
+                          {students.length === 0 ? (
+                            <div className="text-[11px] text-slate-500 text-center py-2">
+                              No enrolled students in your class roster yet.
+                            </div>
+                          ) : (
+                            students
+                              .filter(s => !assignClassId || s.classId === assignClassId)
+                              .map(s => (
+                                <label
+                                  key={s.id}
+                                  className="flex items-center gap-2 px-2 py-1 rounded hover:bg-white/5 cursor-pointer text-[11px]"
+                                >
+                                  <input
+                                    type="checkbox"
+                                    checked={assignTargetUserIds.includes(s.id)}
+                                    onChange={() => toggleTargetStudent(s.id)}
+                                    className="accent-sky-400"
+                                  />
+                                  <span className="text-white font-medium">{s.name}</span>
+                                  <span className="text-slate-500 font-mono text-[10px]">
+                                    ({s.email})
+                                  </span>
+                                </label>
+                              ))
+                          )}
+                        </div>
+                      )}
                     </div>
 
                     <div>
@@ -849,11 +1177,7 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
                         value={newAssignDesc}
                         onChange={e => setNewAssignDesc(e.target.value)}
                         placeholder="State experimental instructions, calculus requirements, and deliverables..."
-                        className={`w-full rounded-xl p-2.5 text-white border focus:outline-none ${
-                          isMech
-                            ? 'bg-[#030a07] border-emerald-500/30 focus:border-emerald-400'
-                            : 'bg-[#050811] border-white/10 focus:border-sky-400'
-                        }`}
+                        className="w-full rounded-xl p-2.5 text-white bg-black/50 border border-white/10 focus:outline-none focus:border-sky-400"
                         required
                       />
                     </div>
@@ -863,28 +1187,79 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
                         Core Objectives (one per line)
                       </label>
                       <textarea
-                        rows={3}
+                        rows={2}
                         value={newAssignObjectives}
                         onChange={e => setNewAssignObjectives(e.target.value)}
-                        placeholder="Enter key objectives for students..."
-                        className={`w-full rounded-xl p-2.5 text-white font-mono text-[11px] border focus:outline-none ${
-                          isMech
-                            ? 'bg-[#030a07] border-emerald-500/30 focus:border-emerald-400'
-                            : 'bg-[#050811] border-white/10 focus:border-sky-400'
-                        }`}
+                        className="w-full rounded-xl p-2.5 text-white font-mono text-[11px] bg-black/50 border border-white/10 focus:outline-none focus:border-sky-400"
                       />
+                    </div>
+
+                    <div className="grid grid-cols-4 gap-2 text-[10px]">
+                      <div>
+                        <label className="text-slate-400 block mb-0.5">Hyp. Pts</label>
+                        <input
+                          type="number"
+                          min={0}
+                          max={100}
+                          value={rubricHyp}
+                          onChange={e => setRubricHyp(Number(e.target.value) || 0)}
+                          className="w-full px-2 py-1 rounded-lg bg-black/50 border border-white/10 text-white font-mono"
+                        />
+                      </div>
+                      <div>
+                        <label className="text-slate-400 block mb-0.5">Data Pts</label>
+                        <input
+                          type="number"
+                          min={0}
+                          max={100}
+                          value={rubricData}
+                          onChange={e => setRubricData(Number(e.target.value) || 0)}
+                          className="w-full px-2 py-1 rounded-lg bg-black/50 border border-white/10 text-white font-mono"
+                        />
+                      </div>
+                      <div>
+                        <label className="text-slate-400 block mb-0.5">Analysis</label>
+                        <input
+                          type="number"
+                          min={0}
+                          max={100}
+                          value={rubricAnalysis}
+                          onChange={e => setRubricAnalysis(Number(e.target.value) || 0)}
+                          className="w-full px-2 py-1 rounded-lg bg-black/50 border border-white/10 text-white font-mono"
+                        />
+                      </div>
+                      <div>
+                        <label className="text-slate-400 block mb-0.5">Explain</label>
+                        <input
+                          type="number"
+                          min={0}
+                          max={100}
+                          value={rubricExplain}
+                          onChange={e => setRubricExplain(Number(e.target.value) || 0)}
+                          className="w-full px-2 py-1 rounded-lg bg-black/50 border border-white/10 text-white font-mono"
+                        />
+                      </div>
                     </div>
 
                     <button
                       type="submit"
-                      className={`w-full py-2.5 rounded-xl font-bold transition flex items-center justify-center space-x-2 shadow-lg ${
+                      disabled={
+                        assignTargetScope === 'users' && assignTargetUserIds.length === 0
+                      }
+                      className={`w-full py-2.5 rounded-xl font-bold transition flex items-center justify-center space-x-2 shadow-lg disabled:opacity-45 ${
                         isMech
                           ? 'bg-emerald-500 hover:bg-emerald-400 text-slate-950'
                           : 'bg-sky-500 hover:bg-sky-400 text-slate-950'
                       }`}
                     >
                       <PlusCircle className="w-4 h-4" />
-                      <span>Publish &amp; Assign Lab to Class</span>
+                      <span>
+                        {editingAssignmentId
+                          ? 'Save Lab Assignment Changes'
+                          : assignTargetScope === 'users'
+                          ? `Assign Lab to ${assignTargetUserIds.length} Selected Student(s)`
+                          : 'Publish & Assign Lab to Class'}
+                      </span>
                     </button>
                   </form>
                 </div>
@@ -898,83 +1273,145 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
                     <span>Active Assigned Investigations ({assignments.length})</span>
                   </h3>
                   <span className="text-xs text-slate-400">
-                    Students will see the assigned lab description on their Lab Report card
+                    Edit recipients/details or permanently delete any assignment
                   </span>
                 </div>
 
-                <div className="space-y-3.5">
-                  {assignments.map(a => {
-                    const isForCurrent = a.course === course;
-                    return (
-                      <div
-                        key={a.id}
-                        className={`p-4 rounded-2xl border transition ${
-                          isForCurrent
-                            ? isMech
+                {assignments.length === 0 ? (
+                  <div className="p-10 rounded-2xl bg-black/30 border border-white/10 text-center text-slate-500 text-xs">
+                    No lab reports assigned yet. Use the form on the left to assign a lab to your class or selected students.
+                  </div>
+                ) : (
+                  <div className="space-y-3.5">
+                    {assignments.map(a => {
+                      const isConfirmDel = confirmDeleteAssnId === a.id;
+                      return (
+                        <div
+                          key={a.id}
+                          className={`p-4 rounded-2xl border transition ${
+                            editingAssignmentId === a.id
+                              ? 'bg-amber-950/20 border-amber-400/50'
+                              : isMech
                               ? 'bg-[#081711] border-emerald-500/30'
                               : 'bg-[#0c1326] border-sky-500/30'
-                            : 'bg-white/[0.02] border-white/10 opacity-75'
-                        }`}
-                      >
-                        <div className="flex flex-wrap items-start justify-between gap-2 mb-2">
-                          <div>
-                            <div className="flex items-center space-x-2">
-                              <h4 className="text-sm font-bold text-white">{a.title}</h4>
-                              <span
-                                className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
-                                  a.course === 'mechanics'
-                                    ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
-                                    : 'bg-sky-500/20 text-sky-300 border border-sky-500/30'
-                                }`}
-                              >
-                                {a.course === 'mechanics' ? 'Mechanics' : 'E&M'}
-                              </span>
+                          }`}
+                        >
+                          <div className="flex flex-wrap items-start justify-between gap-2 mb-2">
+                            <div className="min-w-0 flex-1">
+                              <div className="flex items-center flex-wrap gap-2">
+                                <h4 className="text-sm font-bold text-white">{a.title}</h4>
+                                <span
+                                  className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
+                                    a.course === 'mechanics'
+                                      ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
+                                      : 'bg-sky-500/20 text-sky-300 border border-sky-500/30'
+                                  }`}
+                                >
+                                  {a.course === 'mechanics' ? 'Mechanics' : 'E&M'}
+                                </span>
+                                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-violet-500/15 text-violet-200 border border-violet-500/30">
+                                  {a.targetScope === 'users'
+                                    ? `Specific: ${a.targetUsers?.length || a.targetUserIds?.length || 0} student(s)`
+                                    : `Class-Wide: ${a.className || 'Class'}`}
+                                </span>
+                              </div>
+                              <div className="text-[11px] text-slate-400 flex items-center flex-wrap gap-x-2 mt-1">
+                                <span>{a.topic}</span>
+                                <span>·</span>
+                                <span className="flex items-center gap-1">
+                                  <Calendar className="w-3 h-3 text-slate-500" />
+                                  Due {a.dueDate || '—'}
+                                </span>
+                                {a.assignedBy && (
+                                  <>
+                                    <span>·</span>
+                                    <span>By {a.assignedBy}</span>
+                                  </>
+                                )}
+                              </div>
+                              {a.targetScope === 'users' && a.targetUsers && a.targetUsers.length > 0 && (
+                                <div className="mt-1.5 flex flex-wrap gap-1">
+                                  {a.targetUsers.map(tu => (
+                                    <span
+                                      key={tu.id}
+                                      className="text-[10px] px-2 py-0.5 rounded bg-sky-500/10 text-sky-200 border border-sky-500/20"
+                                    >
+                                      {tu.name}
+                                    </span>
+                                  ))}
+                                </div>
+                              )}
                             </div>
-                            <div className="text-[11px] text-slate-400 flex items-center space-x-2 mt-0.5">
-                              <span>{a.topic}</span>
-                              <span>·</span>
-                              <span className="flex items-center gap-1">
-                                <Calendar className="w-3 h-3 text-slate-500" />
-                                Due {a.dueDate || '2026-11-15'}
-                              </span>
-                              {a.assignedBy && (
+
+                            <div className="flex items-center gap-1.5 shrink-0">
+                              {isConfirmDel ? (
                                 <>
-                                  <span>·</span>
-                                  <span>Assigned by {a.assignedBy}</span>
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      onDeleteAssignment?.(a.id, a.title);
+                                      if (editingAssignmentId === a.id) resetAssignmentForm();
+                                      setConfirmDeleteAssnId(null);
+                                    }}
+                                    className="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-[11px] font-bold"
+                                  >
+                                    Confirm Delete
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => setConfirmDeleteAssnId(null)}
+                                    className="px-2 py-1 rounded-lg bg-white/10 text-slate-300 text-[11px]"
+                                  >
+                                    Cancel
+                                  </button>
+                                </>
+                              ) : (
+                                <>
+                                  <button
+                                    type="button"
+                                    onClick={() => startEditAssignment(a)}
+                                    className="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 text-[11px] font-semibold flex items-center gap-1"
+                                    title="Edit assignment details and recipients"
+                                  >
+                                    <Edit3 className="w-3 h-3" />
+                                    <span>Edit</span>
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => setConfirmDeleteAssnId(a.id)}
+                                    className="p-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400"
+                                    title="Permanently delete assignment, targets, submissions, and comments"
+                                  >
+                                    <Trash2 className="w-3.5 h-3.5" />
+                                  </button>
                                 </>
                               )}
                             </div>
                           </div>
-                          <span className="text-[11px] font-mono text-emerald-400 font-semibold bg-emerald-500/10 px-2 py-0.5 rounded-lg border border-emerald-500/20">
-                            Active Assignment
-                          </span>
+
+                          {a.description && (
+                            <div className="mt-2.5 p-3 rounded-xl bg-black/40 border border-white/5 text-xs text-slate-300 leading-relaxed">
+                              {a.description}
+                            </div>
+                          )}
+
+                          {a.objectives && a.objectives.length > 0 && (
+                            <div className="mt-2.5 flex flex-wrap gap-1.5">
+                              {a.objectives.map((obj, i) => (
+                                <span
+                                  key={i}
+                                  className="text-[10px] px-2 py-0.5 rounded-lg bg-white/5 text-slate-300 border border-white/5"
+                                >
+                                  ✓ {obj}
+                                </span>
+                              ))}
+                            </div>
+                          )}
                         </div>
-
-                        {a.description && (
-                          <div className="mt-2.5 p-3 rounded-xl bg-black/40 border border-white/5 text-xs text-slate-300 leading-relaxed">
-                            <span className="font-semibold text-white block mb-1 text-[11px]">
-                              Instructor Description:
-                            </span>
-                            {a.description}
-                          </div>
-                        )}
-
-                        {a.objectives && a.objectives.length > 0 && (
-                          <div className="mt-2.5 flex flex-wrap gap-1.5">
-                            {a.objectives.map((obj, i) => (
-                              <span
-                                key={i}
-                                className="text-[10px] px-2 py-0.5 rounded-lg bg-white/5 text-slate-300 border border-white/5"
-                              >
-                                ✓ {obj}
-                              </span>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
             </div>
           </div>

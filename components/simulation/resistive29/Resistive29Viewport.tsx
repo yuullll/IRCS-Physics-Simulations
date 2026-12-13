@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { registerOrbitControlsCamera } from '@/lib/services/sceneBridge';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {
   Resistive29Params,
@@ -289,6 +290,7 @@ export const Resistive29Viewport: React.FC<Resistive29ViewportProps> = ({
     scene.environment = envTex;
 
     const controls = new OrbitControls(camera, renderer.domElement);
+    const unregisterSceneCamera = registerOrbitControlsCamera(controls);
     controls.enableDamping = true;
     controls.dampingFactor = 0.08;
     controls.minDistance = 4.5;
@@ -1088,6 +1090,7 @@ export const Resistive29Viewport: React.FC<Resistive29ViewportProps> = ({
       if (gl2 && activeSync) gl2.deleteSync(activeSync);
       resizeObserver.disconnect();
       controls.removeEventListener('change', requestRender);
+      unregisterSceneCamera();
       controls.dispose();
       envTex.dispose();
       pmrem.dispose();

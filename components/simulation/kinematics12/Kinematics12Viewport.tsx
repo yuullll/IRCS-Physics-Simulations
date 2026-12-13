@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { registerOrbitControlsCamera } from '@/lib/services/sceneBridge';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import {
   MotionScenarioId,
@@ -418,6 +419,7 @@ export const Kinematics12Viewport: React.FC<Kinematics12ViewportProps> = props =
     }
 
     const controls = new OrbitControls(camera, renderer.domElement);
+    const unregisterSceneCamera = registerOrbitControlsCamera(controls);
     controls.enableDamping = !isSoftwareGl;
     controls.dampingFactor = 0.08;
     controls.maxPolarAngle = Math.PI * 0.485;
@@ -957,6 +959,7 @@ export const Kinematics12Viewport: React.FC<Kinematics12ViewportProps> = props =
       window.removeEventListener('resize', handleResize);
       controls.removeEventListener('change', handleControlsChange);
       controls.removeEventListener('start', handleControlsStart);
+      unregisterSceneCamera();
       controls.dispose();
       clearGroupMeshes(trajectoryGroup);
       scene.traverse(obj => {

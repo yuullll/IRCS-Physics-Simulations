@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { registerOrbitControlsCamera } from '@/lib/services/sceneBridge';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {
   PathChoice32,
@@ -450,6 +451,7 @@ export const Work32Viewport: React.FC<Work32ViewportProps> = ({
     scene.environment = envTex;
 
     const controls = new OrbitControls(camera, renderer.domElement);
+    const unregisterSceneCamera = registerOrbitControlsCamera(controls);
     controls.enableDamping = !isSoftwareGl;
     controls.dampingFactor = 0.08;
     controls.minDistance = 4.2;
@@ -1552,6 +1554,7 @@ export const Work32Viewport: React.FC<Work32ViewportProps> = ({
       cancelAnimationFrame(rafId);
       window.removeEventListener('resize', handleResize);
       controls.removeEventListener('change', handleControlChange);
+      unregisterSceneCamera();
       controls.dispose();
       envTex.dispose();
       pmrem.dispose();

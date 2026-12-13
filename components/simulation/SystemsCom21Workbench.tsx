@@ -1,4 +1,5 @@
 'use client';
+import { useSceneSnapshotBridge } from '@/lib/services/sceneBridge';
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -86,6 +87,22 @@ export const SystemsCom21Workbench: React.FC<SystemsCom21WorkbenchProps> = ({
   const [isPlaying, setIsPlaying] = useState(false);
   const [isCedOpen, setIsCedOpen] = useState(false);
   const [records, setRecords] = useState<Systems21Record[]>([]);
+
+  useSceneSnapshotBridge(
+    'systems21',
+    () => ({ params, selectedMassIdx, showSymmetryGuides, showSingleObjectModel, showTrailsAndVectors, isPlaying, records }),
+    saved => {
+      if (saved.params && typeof saved.params === 'object') {
+        setParams(prev => ({ ...prev, ...(saved.params as typeof prev) }));
+      }
+      if (typeof saved.selectedMassIdx === 'number' && Number.isFinite(saved.selectedMassIdx)) setSelectedMassIdx(saved.selectedMassIdx);
+      if (typeof saved.showSymmetryGuides === 'boolean') setShowSymmetryGuides(saved.showSymmetryGuides);
+      if (typeof saved.showSingleObjectModel === 'boolean') setShowSingleObjectModel(saved.showSingleObjectModel);
+      if (typeof saved.showTrailsAndVectors === 'boolean') setShowTrailsAndVectors(saved.showTrailsAndVectors);
+      if (typeof saved.isPlaying === 'boolean') setIsPlaying(saved.isPlaying);
+      if (Array.isArray(saved.records)) setRecords(() => saved.records as typeof records);
+    }
+  );
 
   const animTimerRef = useRef<number | null>(null);
 

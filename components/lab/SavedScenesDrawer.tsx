@@ -3,6 +3,11 @@
 import React, { useState, useRef } from 'react';
 import { SavedExperiment, SceneSnapshot } from '@/lib/types/lab';
 import {
+  getSceneSnapshotSummary,
+  getSimulationBadgeInfo,
+  isValidSimulationMode,
+} from '@/lib/catalog/simulation-meta';
+import {
   FolderOpen,
   X,
   Plus,
@@ -15,6 +20,8 @@ import {
   Layers,
   LogIn,
   Lock,
+  Share2,
+  Check,
 } from 'lucide-react';
 
 interface SavedScenesDrawerProps {
@@ -29,7 +36,9 @@ interface SavedScenesDrawerProps {
   lastAutoSave?: SceneSnapshot | null;
   onRestoreAutoSave?: () => void;
   isGuest?: boolean;
+  isInSimulation?: boolean;
   onRequireSignIn?: () => void;
+  onShareCopied?: (url: string) => void;
 }
 
 export const SavedScenesDrawer: React.FC<SavedScenesDrawerProps> = ({
@@ -44,22 +53,51 @@ export const SavedScenesDrawer: React.FC<SavedScenesDrawerProps> = ({
   lastAutoSave,
   onRestoreAutoSave,
   isGuest = false,
+  isInSimulation = true,
   onRequireSignIn,
+  onShareCopied,
 }) => {
   const [newTitle, setNewTitle] = useState('');
   const [newDescription, setNewDescription] = useState('');
   const [isSavingNew, setIsSavingNew] = useState(false);
+  const [copiedSceneId, setCopiedSceneId] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   if (!isOpen) return null;
 
   const handleCreateSave = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!newTitle.trim()) return;
+    if (!newTitle.trim() || !isInSimulation) return;
     onSaveCurrentScene(newTitle, newDescription);
     setNewTitle('');
     setNewDescription('');
     setIsSavingNew(false);
+  };
+
+  const handleShareScene = async (exp: SavedExperiment) => {
+    if (!exp.shareCode || typeof window === 'undefined') return;
+    const url = `${window.location.origin}/SavedScenes/${exp.shareCode}`;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(url);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = url;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+      setCopiedSceneId(exp.id);
+      onShareCopied?.(url);
+      setTimeout(() => {
+        setCopiedSceneId(prev => (prev === exp.id ? null : prev));
+      }, 2200);
+    } catch {
+      onShareCopied?.(url);
+    }
   };
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -71,12 +109,13 @@ export const SavedScenesDrawer: React.FC<SavedScenesDrawerProps> = ({
       try {
         const text = event.target?.result as string;
         const parsed = JSON.parse(text) as SceneSnapshot;
-        if (parsed && (parsed.mode === 'field' || parsed.mode === 'circuit')) {
+        if (parsed && isValidSimulationMode(parsed.mode)) {
           onImportSceneJSON(parsed);
+          onClose();
         } else {
-          alert('Invalid experiment snapshot file format.');
+          alert('Invalid experiment snapshot file format: unrecognized simulation mode.');
         }
-      } catch (err) {
+      } catch {
         alert('Failed to parse JSON file.');
       }
     };
@@ -86,17 +125,17 @@ export const SavedScenesDrawer: React.FC<SavedScenesDrawerProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
-      <div className="bg-slate-900 border border-slate-700/80 max-w-2xl w-full rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+      <div className="bg-slate-900 border border-slate-700/80 max-w-3xl w-full rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
         {/* Header */}
         <div className="px-6 py-4 border-b border-slate-800 flex items-center justify-between bg-slate-950/70">
           <div className="flex items-center space-x-2.5">
             <FolderOpen className="w-5 h-5 text-cyan-400" />
             <div>
               <h2 className="text-base font-bold text-white tracking-tight">
-                Experiment Scene Snapshots &amp; State Persistence
+                Saved Scenes &amp; Shareable Links
               </h2>
               <p className="text-xs text-slate-400">
-                Auto-save recovery, experiment versioning, and JSON serialization
+                Cloud scene persistence across all 73 simulations, shareable URLs, and JSON portability
               </p>
             </div>
           </div>
@@ -119,8 +158,8 @@ export const SavedScenesDrawer: React.FC<SavedScenesDrawerProps> = ({
                     Guest Session — Cloud Saving Disabled
                   </div>
                   <p className="text-[11px] text-slate-300 mt-0.5 leading-relaxed">
-                    Sign in to save 3D experiments and auto-saves to your server account across
-                    devices. Guests can still export or preview local JSON files.
+                    Sign in to save 3D experiments, generate shareable links, and sync auto-saves
+                    across devices. Guests can still import or export local JSON files.
                   </p>
                 </div>
               </div>
@@ -142,41 +181,54 @@ export const SavedScenesDrawer: React.FC<SavedScenesDrawerProps> = ({
           {/* Top Actions: Save New, Export, Import */}
           <div className="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-slate-950 border border-slate-800">
             <div className="flex items-center space-x-2">
-              <button
-                disabled={isGuest}
-                onClick={() => {
-                  if (isGuest) {
-                    onRequireSignIn?.();
-                    return;
-                  }
-                  setIsSavingNew(prev => !prev);
-                }}
-                className="px-3 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 disabled:opacity-40 disabled:cursor-not-allowed text-slate-950 font-semibold transition flex items-center space-x-1.5"
-              >
-                <Plus className="w-4 h-4" />
-                <span>Save Current 3D Scene</span>
-              </button>
-              {!isGuest && lastAutoSave && onRestoreAutoSave && (
-                <button
-                  onClick={onRestoreAutoSave}
-                  className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center space-x-1.5"
-                  title="Reload state automatically cached from last session"
-                >
-                  <RotateCcw className="w-3.5 h-3.5 text-amber-400" />
-                  <span>Restore Auto-Save</span>
-                </button>
+              {isInSimulation ? (
+                <>
+                  <button
+                    disabled={isGuest}
+                    onClick={() => {
+                      if (isGuest) {
+                        onRequireSignIn?.();
+                        return;
+                      }
+                      setIsSavingNew(prev => !prev);
+                    }}
+                    className="px-3 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 disabled:opacity-40 disabled:cursor-not-allowed text-slate-950 font-semibold transition flex items-center space-x-1.5"
+                  >
+                    <Plus className="w-4 h-4" />
+                    <span>Save Current 3D Scene</span>
+                  </button>
+                  {!isGuest && lastAutoSave && onRestoreAutoSave && (
+                    <button
+                      onClick={() => {
+                        onRestoreAutoSave();
+                        onClose();
+                      }}
+                      className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center space-x-1.5"
+                      title="Reload state automatically cached from last session"
+                    >
+                      <RotateCcw className="w-3.5 h-3.5 text-amber-400" />
+                      <span>Restore Auto-Save</span>
+                    </button>
+                  )}
+                </>
+              ) : (
+                <span className="text-[11px] text-slate-400 px-1">
+                  Open any simulation to save a new snapshot, or load any saved scene below.
+                </span>
               )}
             </div>
 
             <div className="flex items-center space-x-2">
-              <button
-                onClick={onExportCurrentScene}
-                className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 transition flex items-center space-x-1"
-                title="Download scene snapshot as a JSON file"
-              >
-                <Download className="w-3.5 h-3.5 text-cyan-400" />
-                <span>Export JSON</span>
-              </button>
+              {isInSimulation && (
+                <button
+                  onClick={onExportCurrentScene}
+                  className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 transition flex items-center space-x-1"
+                  title="Download scene snapshot as a JSON file"
+                >
+                  <Download className="w-3.5 h-3.5 text-cyan-400" />
+                  <span>Export JSON</span>
+                </button>
+              )}
               <button
                 onClick={() => fileInputRef.current?.click()}
                 className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 transition flex items-center space-x-1"
@@ -196,7 +248,7 @@ export const SavedScenesDrawer: React.FC<SavedScenesDrawerProps> = ({
           </div>
 
           {/* New Save Form */}
-          {isSavingNew && (
+          {isInSimulation && isSavingNew && (
             <form
               onSubmit={handleCreateSave}
               className="p-4 rounded-xl bg-slate-950 border border-cyan-500/30 space-y-3"
@@ -209,7 +261,7 @@ export const SavedScenesDrawer: React.FC<SavedScenesDrawerProps> = ({
                 <label className="block text-slate-400 mb-1">Experiment Title *</label>
                 <input
                   type="text"
-                  placeholder="e.g. Asymmetric Dipole with 2D Slice Plane"
+                  placeholder="e.g. Custom Sliders & 2D View Configuration"
                   value={newTitle}
                   onChange={e => setNewTitle(e.target.value)}
                   className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-slate-200 focus:outline-none focus:border-cyan-500"
@@ -219,7 +271,7 @@ export const SavedScenesDrawer: React.FC<SavedScenesDrawerProps> = ({
               <div>
                 <label className="block text-slate-400 mb-1">Notes / Description (Optional)</label>
                 <textarea
-                  placeholder="e.g. Verified zero field point at x = 3.2m using RK4 streamlines."
+                  placeholder="e.g. Verified equilibrium condition with custom parameters."
                   value={newDescription}
                   onChange={e => setNewDescription(e.target.value)}
                   rows={2}
@@ -254,32 +306,32 @@ export const SavedScenesDrawer: React.FC<SavedScenesDrawerProps> = ({
             {savedExperiments.length === 0 ? (
               <div className="p-8 text-center bg-slate-950/60 rounded-xl border border-slate-800 text-slate-500 space-y-2">
                 <Layers className="w-8 h-8 mx-auto text-slate-600" />
-                <p>No saved snapshots yet. Click &quot;Save Current 3D Scene&quot; to bookmark your experiment state!</p>
+                <p>
+                  {isInSimulation
+                    ? 'No saved snapshots yet. Click "Save Current 3D Scene" to bookmark your simulation state!'
+                    : 'No saved scenes yet. Open any simulation and save a snapshot to access it from anywhere.'}
+                </p>
               </div>
             ) : (
               <div className="space-y-2.5">
                 {savedExperiments.map(exp => {
                   const snap = exp.snapshot;
-                  const isField = snap.mode === 'field';
-                  const chargeCount = snap.fieldData?.charges?.length || 0;
-                  const compCount = snap.circuitData?.components?.length || 0;
+                  const badge = getSimulationBadgeInfo(snap?.mode || exp.mode);
+                  const summaryText = getSceneSnapshotSummary(snap);
+                  const isCopied = copiedSceneId === exp.id;
 
                   return (
                     <div
                       key={exp.id}
-                      className="p-3.5 rounded-xl bg-slate-950 border border-slate-800/90 hover:border-slate-700 transition flex items-center justify-between group"
+                      className="p-3.5 rounded-xl bg-slate-950 border border-slate-800/90 hover:border-slate-700 transition flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 group"
                     >
-                      <div className="space-y-1 max-w-[65%]">
-                        <div className="flex items-center space-x-2">
-                          <span className="font-bold text-white text-sm">{exp.title}</span>
+                      <div className="space-y-1.5 min-w-0 flex-1">
+                        <div className="flex items-center flex-wrap gap-2">
+                          <span className="font-bold text-white text-sm truncate">{exp.title}</span>
                           <span
-                            className={`text-[9px] px-1.5 py-0.2 rounded font-mono ${
-                              isField
-                                ? 'bg-cyan-950 text-cyan-400 border border-cyan-800/50'
-                                : 'bg-amber-950 text-amber-400 border border-amber-800/50'
-                            }`}
+                            className={`text-[10px] px-2 py-0.5 rounded-md font-mono font-semibold ${badge.badgeClass}`}
                           >
-                            {isField ? 'Electric Field' : 'Circuit Workbench'}
+                            {badge.fullLabel}
                           </span>
                         </div>
                         {exp.description && (
@@ -287,26 +339,47 @@ export const SavedScenesDrawer: React.FC<SavedScenesDrawerProps> = ({
                             {exp.description}
                           </p>
                         )}
-                        <div className="flex items-center space-x-3 text-[10px] text-slate-500 font-mono">
+                        <div className="flex items-center flex-wrap gap-x-2.5 gap-y-1 text-[10px] text-slate-500 font-mono">
                           <span className="flex items-center space-x-1">
                             <Clock className="w-3 h-3" />
                             <span>{new Date(exp.updatedAt).toLocaleDateString()}</span>
                           </span>
                           <span>·</span>
-                          <span>
-                            {isField ? `${chargeCount} charges` : `${compCount} components`}
-                          </span>
+                          <span>{summaryText}</span>
                         </div>
                       </div>
 
-                      <div className="flex items-center space-x-2">
+                      <div className="flex items-center space-x-2 shrink-0">
+                        {exp.shareCode && (
+                          <button
+                            onClick={() => void handleShareScene(exp)}
+                            className={`px-2.5 py-1.5 rounded-lg border font-semibold transition flex items-center space-x-1 ${
+                              isCopied
+                                ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+                                : 'bg-white/5 hover:bg-white/10 text-slate-200 border-white/15'
+                            }`}
+                            title="Copy shareable scene link to clipboard"
+                          >
+                            {isCopied ? (
+                              <>
+                                <Check className="w-3 h-3" />
+                                <span>Copied!</span>
+                              </>
+                            ) : (
+                              <>
+                                <Share2 className="w-3 h-3 text-sky-400" />
+                                <span>Share</span>
+                              </>
+                            )}
+                          </button>
+                        )}
                         <button
                           onClick={() => {
                             onLoadExperiment(snap);
                             onClose();
                           }}
                           className="px-3 py-1.5 rounded-lg bg-cyan-600/20 hover:bg-cyan-600/30 text-cyan-300 border border-cyan-500/40 font-semibold transition flex items-center space-x-1"
-                          title="Restore this state in 3D viewport"
+                          title="Jump to this simulation and restore its exact configuration"
                         >
                           <Play className="w-3 h-3 fill-current" />
                           <span>Load Scene</span>
@@ -314,7 +387,7 @@ export const SavedScenesDrawer: React.FC<SavedScenesDrawerProps> = ({
                         <button
                           onClick={() => onDeleteExperiment(exp.id)}
                           className="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-slate-900 transition"
-                          title="Delete snapshot"
+                          title="Permanently delete snapshot and retire its share link"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
@@ -329,7 +402,9 @@ export const SavedScenesDrawer: React.FC<SavedScenesDrawerProps> = ({
 
         {/* Footer */}
         <div className="px-6 py-3 border-t border-slate-800 bg-slate-950/80 flex items-center justify-between text-[11px] text-slate-400">
-          <span>State parameters serialize coordinates (x,y,z), values (q, R, C), and camera matrix.</span>
+          <span>
+            Preserves simulation parameters, sub-modes, 2D/3D view mode, and 3D camera framing.
+          </span>
           <button
             onClick={onClose}
             className="px-4 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition"

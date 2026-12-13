@@ -1,4 +1,5 @@
 'use client';
+import { useSceneSnapshotBridge } from '@/lib/services/sceneBridge';
 
 import React, { useEffect, useMemo, useState } from 'react';
 import {
@@ -57,6 +58,18 @@ export default function Rc118Workbench({
   const [isTimerRunning, setIsTimerRunning] = useState(false);
   const [trials, setTrials] = useState<RecordedRcTrial[]>(() =>
     generateDefaultDischargeTrials(12.0, 4.0, 500).slice(0, 3),
+  );
+
+  useSceneSnapshotBridge(
+    'rc118',
+    () => ({ params, activeSkillTab, trials }),
+    saved => {
+      if (saved.params && typeof saved.params === 'object') {
+        setParams(prev => ({ ...prev, ...(saved.params as typeof prev) }));
+      }
+      if (typeof saved.activeSkillTab === 'string') setActiveSkillTab(() => saved.activeSkillTab as typeof activeSkillTab);
+      if (Array.isArray(saved.trials)) setTrials(() => saved.trials as typeof trials);
+    }
   );
 
   const result = useMemo(() => computeRc118(params), [params]);

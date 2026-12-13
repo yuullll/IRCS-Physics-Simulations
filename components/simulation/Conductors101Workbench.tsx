@@ -1,4 +1,5 @@
 'use client';
+import { useSceneSnapshotBridge } from '@/lib/services/sceneBridge';
 
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
@@ -53,6 +54,18 @@ export const Conductors101Workbench: React.FC<Conductors101WorkbenchProps> = ({
   const [params, setParams] = useState<Conductors101Params>(DEFAULT_CONDUCTORS101_PARAMS);
   const [activeTab, setActiveTab] = useState<AnalysisTab101>('charts');
   const [isPlaying, setIsPlaying] = useState(false);
+
+  useSceneSnapshotBridge(
+    'conductors101',
+    () => ({ params, activeTab, isPlaying }),
+    saved => {
+      if (saved.params && typeof saved.params === 'object') {
+        setParams(prev => ({ ...prev, ...(saved.params as typeof prev) }));
+      }
+      if (typeof saved.activeTab === 'string') setActiveTab(() => saved.activeTab as typeof activeTab);
+      if (typeof saved.isPlaying === 'boolean') setIsPlaying(saved.isPlaying);
+    }
+  );
   const [showCedModal, setShowCedModal] = useState(false);
 
   const viewMode: '3d' | '2d' = externalViewMode ?? '3d';

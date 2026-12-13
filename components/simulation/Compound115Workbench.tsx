@@ -1,4 +1,5 @@
 'use client';
+import { useSceneSnapshotBridge } from '@/lib/services/sceneBridge';
 
 import React, { useCallback, useMemo, useState } from 'react';
 import {
@@ -43,6 +44,16 @@ export function Compound115Workbench({
   externalViewMode = '3d',
 }: Compound115WorkbenchProps) {
   const [params, setParams] = useState<Compound115Params>(DEFAULT_COMPOUND115_PARAMS);
+
+  useSceneSnapshotBridge(
+    'compound115',
+    () => ({ params }),
+    saved => {
+      if (saved.params && typeof saved.params === 'object') {
+        setParams(prev => ({ ...prev, ...(saved.params as typeof prev) }));
+      }
+    }
+  );
   const [showCedModal, setShowCedModal] = useState<boolean>(false);
   const [resetNonce, setResetNonce] = useState<number>(0);
 

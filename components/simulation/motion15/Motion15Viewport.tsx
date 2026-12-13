@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { registerOrbitControlsCamera } from '@/lib/services/sceneBridge';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import {
   Motion15Params,
@@ -241,6 +242,7 @@ export const Motion15Viewport: React.FC<Motion15ViewportProps> = (props) => {
     camera.position.set(16, 12, 28);
 
     const controls = new OrbitControls(camera, renderer.domElement);
+    const unregisterSceneCamera = registerOrbitControlsCamera(controls);
     controls.enableDamping = !isSoftwareGl;
     controls.dampingFactor = 0.08;
     controls.maxPolarAngle = Math.PI / 2 - 0.02;
@@ -823,6 +825,7 @@ export const Motion15Viewport: React.FC<Motion15ViewportProps> = (props) => {
       cancelAnimationFrame(frameId);
       clearTimeout(frameId);
       window.removeEventListener('resize', handleResize);
+      unregisterSceneCamera();
       controls.dispose();
       clearGroupMeshes(scenarioPropsGroup);
       clearGroupMeshes(trailGroup);

@@ -1,4 +1,5 @@
 'use client';
+import { useSceneSnapshotBridge } from '@/lib/services/sceneBridge';
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -37,6 +38,16 @@ export function Flux131Workbench({
   onViewModeChange,
 }: Flux131WorkbenchProps) {
   const [params, setParams] = useState<Flux131Params>(DEFAULT_FLUX131_PARAMS);
+
+  useSceneSnapshotBridge(
+    'flux131',
+    () => ({ params }),
+    saved => {
+      if (saved.params && typeof saved.params === 'object') {
+        setParams(prev => ({ ...prev, ...(saved.params as typeof prev) }));
+      }
+    }
+  );
   const [showCedModal, setShowCedModal] = useState<boolean>(false);
   const [resetSimNonce, setResetSimNonce] = useState<number>(0);
   const tiltAngleRef = useRef<number>(params.tiltAngleDeg);

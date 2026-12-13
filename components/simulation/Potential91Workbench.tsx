@@ -1,4 +1,5 @@
 'use client';
+import { useSceneSnapshotBridge } from '@/lib/services/sceneBridge';
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -57,6 +58,18 @@ export const Potential91Workbench: React.FC<Potential91WorkbenchProps> = ({
   const [isRightCollapsed, setIsRightCollapsed] = useState(false);
   const [showCedModal, setShowCedModal] = useState(false);
   const [trials, setTrials] = useState<PotentialEnergy91Trial[]>([]);
+
+  useSceneSnapshotBridge(
+    'potential91',
+    () => ({ params, isPlaying, trials }),
+    saved => {
+      if (saved.params && typeof saved.params === 'object') {
+        setParams(prev => ({ ...prev, ...(saved.params as typeof prev) }));
+      }
+      if (typeof saved.isPlaying === 'boolean') setIsPlaying(saved.isPlaying);
+      if (Array.isArray(saved.trials)) setTrials(() => saved.trials as typeof trials);
+    }
+  );
 
   const nextTrialIdRef = useRef(1);
   const animStateRef = useRef({

@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { registerOrbitControlsCamera } from '@/lib/services/sceneBridge';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {
   type Mag123ComputedState,
@@ -178,6 +179,7 @@ export function Mag123Viewport({
     scene.environmentIntensity = 0.48;
 
     const controls = new OrbitControls(camera, renderer.domElement);
+    const unregisterSceneCamera = registerOrbitControlsCamera(controls);
     controls.enableDamping = true;
     controls.dampingFactor = 0.07;
     controls.target.set(0, 0.35, 0);
@@ -251,6 +253,7 @@ export function Mag123Viewport({
       cancelAnimationFrame(rafId);
       window.removeEventListener('resize', handleResize);
       disposeGroup(dynamicGroup);
+      unregisterSceneCamera();
       controls.dispose();
       envRT.dispose();
       pmrem.dispose();

@@ -1,4 +1,5 @@
 'use client';
+import { useSceneSnapshotBridge } from '@/lib/services/sceneBridge';
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -82,6 +83,20 @@ export const ElectricFlux85Workbench: React.FC<ElectricFlux85WorkbenchProps> = (
   const [isAnimating, setIsAnimating] = useState(false);
   const [isCedOpen, setIsCedOpen] = useState(false);
   const [records, setRecords] = useState<FluxComparisonRecord[]>([]);
+
+  useSceneSnapshotBridge(
+    'flux85',
+    () => ({ params, showNormals, showProjection, showFieldLines, records }),
+    saved => {
+      if (saved.params && typeof saved.params === 'object') {
+        setParams(prev => ({ ...prev, ...(saved.params as typeof prev) }));
+      }
+      if (typeof saved.showNormals === 'boolean') setShowNormals(saved.showNormals);
+      if (typeof saved.showProjection === 'boolean') setShowProjection(saved.showProjection);
+      if (typeof saved.showFieldLines === 'boolean') setShowFieldLines(saved.showFieldLines);
+      if (Array.isArray(saved.records)) setRecords(() => saved.records as typeof records);
+    }
+  );
 
   const animTimerRef = useRef<number | null>(null);
 

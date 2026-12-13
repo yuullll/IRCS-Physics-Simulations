@@ -1,4 +1,5 @@
 'use client';
+import { useSceneSnapshotBridge } from '@/lib/services/sceneBridge';
 
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
@@ -34,6 +35,16 @@ export function Force133Workbench({
   onViewModeChange,
 }: Force133WorkbenchProps) {
   const [params, setParams] = useState<Force133Params>(DEFAULT_FORCE133_PARAMS);
+
+  useSceneSnapshotBridge(
+    'force133',
+    () => ({ params }),
+    saved => {
+      if (saved.params && typeof saved.params === 'object') {
+        setParams(prev => ({ ...prev, ...(saved.params as typeof prev) }));
+      }
+    }
+  );
   const [showCedModal, setShowCedModal] = useState<boolean>(false);
   const [resetSimNonce, setResetSimNonce] = useState<number>(0);
 

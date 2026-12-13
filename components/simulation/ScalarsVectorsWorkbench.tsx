@@ -1,4 +1,5 @@
 'use client';
+import { useSceneSnapshotBridge } from '@/lib/services/sceneBridge';
 
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import {
@@ -85,6 +86,57 @@ export const ScalarsVectorsWorkbench: React.FC<ScalarsVectorsWorkbenchProps> = (
   // Dragging handles in 2D mode
   const svgContainerRef = useRef<HTMLDivElement | null>(null);
   const [draggingTarget, setDraggingTarget] = useState<string | null>(null);
+
+  useSceneSnapshotBridge(
+    'vectors',
+    () => ({
+      labMode,
+      showCanvasEquations,
+      camYawDeg,
+      camPitchDeg,
+      vecA,
+      vecB,
+      additionPlacement,
+      showComponents,
+      notationStyle,
+      posR,
+      waypoints,
+      pathProgress,
+      isPathPlaying,
+      axisPositiveRight,
+      pos1DPhysical,
+      vel1DPhysical,
+      acc1DPhysical,
+      isSimulating1D,
+      simTime1D,
+      simSpeed1D,
+    }),
+    saved => {
+      if (typeof saved.labMode === 'string') {
+        setLabMode(() => saved.labMode as VectorLabSubMode);
+        onSubModeChange?.(saved.labMode as VectorLabSubMode);
+      }
+      if (typeof saved.showCanvasEquations === 'boolean') setShowCanvasEquations(saved.showCanvasEquations);
+      if (typeof saved.camYawDeg === 'number' && Number.isFinite(saved.camYawDeg)) setCamYawDeg(saved.camYawDeg);
+      if (typeof saved.camPitchDeg === 'number' && Number.isFinite(saved.camPitchDeg)) setCamPitchDeg(saved.camPitchDeg);
+      if (saved.vecA && typeof saved.vecA === 'object') setVecA(prev => ({ ...prev, ...(saved.vecA as Vector3D) }));
+      if (saved.vecB && typeof saved.vecB === 'object') setVecB(prev => ({ ...prev, ...(saved.vecB as Vector3D) }));
+      if (typeof saved.additionPlacement === 'string') setAdditionPlacement(() => saved.additionPlacement as 'tip_to_tail' | 'origin');
+      if (typeof saved.showComponents === 'boolean') setShowComponents(saved.showComponents);
+      if (typeof saved.notationStyle === 'string') setNotationStyle(() => saved.notationStyle as 'unit_vector' | 'mag_dir');
+      if (saved.posR && typeof saved.posR === 'object') setPosR(prev => ({ ...prev, ...(saved.posR as Vector3D) }));
+      if (Array.isArray(saved.waypoints)) setWaypoints(() => saved.waypoints as Vector3D[]);
+      if (typeof saved.pathProgress === 'number' && Number.isFinite(saved.pathProgress)) setPathProgress(saved.pathProgress);
+      if (typeof saved.isPathPlaying === 'boolean') setIsPathPlaying(saved.isPathPlaying);
+      if (typeof saved.axisPositiveRight === 'boolean') setAxisPositiveRight(saved.axisPositiveRight);
+      if (typeof saved.pos1DPhysical === 'number' && Number.isFinite(saved.pos1DPhysical)) setPos1DPhysical(saved.pos1DPhysical);
+      if (typeof saved.vel1DPhysical === 'number' && Number.isFinite(saved.vel1DPhysical)) setVel1DPhysical(saved.vel1DPhysical);
+      if (typeof saved.acc1DPhysical === 'number' && Number.isFinite(saved.acc1DPhysical)) setAcc1DPhysical(saved.acc1DPhysical);
+      if (typeof saved.isSimulating1D === 'boolean') setIsSimulating1D(saved.isSimulating1D);
+      if (typeof saved.simTime1D === 'number' && Number.isFinite(saved.simTime1D)) setSimTime1D(saved.simTime1D);
+      if (typeof saved.simSpeed1D === 'number' && Number.isFinite(saved.simSpeed1D)) setSimSpeed1D(saved.simSpeed1D);
+    }
+  );
 
   // Animation loop for Scalar vs Vector Path Lab
   useEffect(() => {

@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { registerOrbitControlsCamera } from '@/lib/services/sceneBridge';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {
   Conductors101Evaluation,
@@ -444,6 +445,7 @@ export const Conductors101Viewport: React.FC<Conductors101ViewportProps> = ({
     scene.add(rimLight);
 
     const controls = new OrbitControls(camera, renderer.domElement);
+    const unregisterSceneCamera = registerOrbitControlsCamera(controls);
     controls.enableDamping = !isSoftwareGl;
     controls.dampingFactor = 0.08;
     controls.minDistance = 4.2;
@@ -1333,6 +1335,7 @@ export const Conductors101Viewport: React.FC<Conductors101ViewportProps> = ({
       window.removeEventListener('resize', handleResize);
       controls.removeEventListener('change', requestRender);
       if (rafId) window.cancelAnimationFrame(rafId);
+      unregisterSceneCamera();
       controls.dispose();
       disposeObjectTree(dynamicRoot);
       disposeObjectTree(deckGroup);

@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { registerOrbitControlsCamera } from '@/lib/services/sceneBridge';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import {
   BlockOrientation,
@@ -493,6 +494,7 @@ export const Friction27Viewport: React.FC<Friction27ViewportProps> = ({
       stateRef.current.viewMode === '2d' ? orthoCamera : perspCamera;
 
     const controls = new OrbitControls(perspCamera, renderer.domElement);
+    const unregisterSceneCamera = registerOrbitControlsCamera(controls);
     controls.enableDamping = !isSoftwareGl;
     controls.dampingFactor = 0.08;
     controls.minDistance = 4.5;
@@ -1197,6 +1199,7 @@ export const Friction27Viewport: React.FC<Friction27ViewportProps> = ({
       window.cancelAnimationFrame(frameId);
       window.clearTimeout(frameId);
       controls.removeEventListener('change', requestRender);
+      unregisterSceneCamera();
       controls.dispose();
       disposeObjectTree(dynamicGroup);
       envTarget.dispose();

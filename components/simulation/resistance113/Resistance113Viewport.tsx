@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { registerOrbitControlsCamera } from '@/lib/services/sceneBridge';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {
   evalRhoProfileFactor,
@@ -354,6 +355,7 @@ export function Resistance113Viewport({
     };
 
     const controls = new OrbitControls(perspCam, renderer.domElement);
+    const unregisterSceneCamera = registerOrbitControlsCamera(controls);
     controls.enableDamping = true;
     controls.dampingFactor = 0.07;
     controls.maxPolarAngle = Math.PI * 0.49;
@@ -1008,6 +1010,7 @@ export function Resistance113Viewport({
       disposed = true;
       cancelAnimationFrame(rafId);
       controls.removeEventListener('change', onControlsChange);
+      unregisterSceneCamera();
       controls.dispose();
       resizeObserver.disconnect();
       disposeGroup(apparatusGroup);

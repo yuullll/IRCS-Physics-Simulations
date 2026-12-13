@@ -1,4 +1,5 @@
 'use client';
+import { useSceneSnapshotBridge } from '@/lib/services/sceneBridge';
 
 import React, { useCallback, useMemo, useState } from 'react';
 import {
@@ -66,6 +67,17 @@ export function RotDyn56Workbench({
 }: RotDyn56WorkbenchProps) {
   const [params, setParams] = useState<RotDyn56Params>(DEFAULT_ROTDYN56_PARAMS);
   const [recordedTrials, setRecordedTrials] = useState<RecordedTrialPoint[]>([]);
+
+  useSceneSnapshotBridge(
+    'rotdyn56',
+    () => ({ params, recordedTrials }),
+    saved => {
+      if (saved.params && typeof saved.params === 'object') {
+        setParams(prev => ({ ...prev, ...(saved.params as typeof prev) }));
+      }
+      if (Array.isArray(saved.recordedTrials)) setRecordedTrials(() => saved.recordedTrials as typeof recordedTrials);
+    }
+  );
   const [showCedModal, setShowCedModal] = useState<boolean>(false);
   const [resetSimNonce, setResetSimNonce] = useState<number>(0);
 

@@ -1,4 +1,5 @@
 'use client';
+import { useSceneSnapshotBridge } from '@/lib/services/sceneBridge';
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -83,6 +84,20 @@ export const ElectricGauss86Workbench: React.FC<ElectricGauss86WorkbenchProps> =
   const [isAnimating, setIsAnimating] = useState(false);
   const [isCedOpen, setIsCedOpen] = useState(false);
   const [records, setRecords] = useState<GaussCalculationRecord[]>([]);
+
+  useSceneSnapshotBridge(
+    'gauss86',
+    () => ({ params, showNormals, showFieldVectors, showChargeBody, records }),
+    saved => {
+      if (saved.params && typeof saved.params === 'object') {
+        setParams(prev => ({ ...prev, ...(saved.params as typeof prev) }));
+      }
+      if (typeof saved.showNormals === 'boolean') setShowNormals(saved.showNormals);
+      if (typeof saved.showFieldVectors === 'boolean') setShowFieldVectors(saved.showFieldVectors);
+      if (typeof saved.showChargeBody === 'boolean') setShowChargeBody(saved.showChargeBody);
+      if (Array.isArray(saved.records)) setRecords(() => saved.records as typeof records);
+    }
+  );
 
   const animTimerRef = useRef<number | null>(null);
   const animDirRef = useRef<number>(1);
