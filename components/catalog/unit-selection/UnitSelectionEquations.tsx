@@ -46,7 +46,7 @@ export const UnitHeroLawFormula: React.FC<{
   fallbackEquation: string;
 }> = ({ unitId, fallbackEquation }) => {
   const wrap = (content: React.ReactNode) => (
-    <span className="inline-flex items-center flex-wrap gap-x-2.5 font-serif text-[1.06rem] sm:text-[1.12rem] text-slate-100 leading-none">
+    <span className="inline-flex items-center flex-wrap gap-x-2.5 font-serif text-[1.06rem] sm:text-[1.12rem] text-[color:var(--eq-ink,#f1f5f9)] leading-none">
       {content}
     </span>
   );
@@ -301,7 +301,9 @@ export const UnitSubtopicEquation: React.FC<{
   course: UnitThemeVariant;
   fallbackEquation: string;
 }> = ({ subtopicId, course, fallbackEquation }) => {
-  const secondaryTone = course === 'mechanics' ? 'text-emerald-200/85' : 'text-sky-200/85';
+  // Shared per-page equation ink tokens (CSS vars set by the unit page root)
+  void course;
+  const secondaryTone = 'text-[color:var(--eq-soft,rgba(203,213,225,0.85))]';
 
   if (subtopicId.startsWith('sub-1-')) {
     return <Unit1SubtopicEquation subtopicId={subtopicId} />;
@@ -311,7 +313,7 @@ export const UnitSubtopicEquation: React.FC<{
     // ── Unit 2: Force & Translational Dynamics ──────────────────────────
     case 'sub-2-1':
       return (
-        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-slate-100 leading-tight">
+        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-tight">
           <div className="whitespace-nowrap">
             <Var>x</Var>
             <Sub>cm</Sub> <TightOp>=</TightOp>{' '}
@@ -353,13 +355,13 @@ export const UnitSubtopicEquation: React.FC<{
 
     case 'sub-2-2':
       return (
-        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.92rem] text-slate-100 leading-snug">
+        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-snug">
           <div className="whitespace-nowrap">
             <BigSum /> <Vec>F</Vec>
             <Sub>ext</Sub> <TightOp>=</TightOp> <Var>m</Var>
             <Vec>a</Vec>
           </div>
-          <div className={`text-[0.8rem] ${secondaryTone} whitespace-nowrap`}>
+          <div className={`text-[0.78rem] ${secondaryTone} whitespace-nowrap`}>
             <Var>F</Var>
             <Sub>N</Sub> <TightOp>=</TightOp> <Var>mg</Var> cos<Var>θ</Var>
           </div>
@@ -368,14 +370,14 @@ export const UnitSubtopicEquation: React.FC<{
 
     case 'sub-2-3':
       return (
-        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.9rem] text-slate-100 leading-snug">
+        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-snug">
           <div className="whitespace-nowrap">
             <Vec>F</Vec>
             <Sub>A on B</Sub> <TightOp>=</TightOp> <TightOp>−</TightOp>
             <Vec>F</Vec>
             <Sub>B on A</Sub>
           </div>
-          <div className={`text-[0.8rem] ${secondaryTone} whitespace-nowrap`}>
+          <div className={`text-[0.78rem] ${secondaryTone} whitespace-nowrap`}>
             <BigSum /> <Vec>F</Vec>
             <Sub>int</Sub> <TightOp>=</TightOp> 0
           </div>
@@ -384,12 +386,12 @@ export const UnitSubtopicEquation: React.FC<{
 
     case 'sub-2-4':
       return (
-        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.94rem] text-slate-100 leading-snug">
+        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-snug">
           <div className="whitespace-nowrap">
             <BigSum /> <Vec>F</Vec>
             <Sub>i</Sub> <TightOp>=</TightOp> 0
           </div>
-          <div className={`text-[0.82rem] ${secondaryTone} whitespace-nowrap`}>
+          <div className={`text-[0.78rem] ${secondaryTone} whitespace-nowrap`}>
             <Vec>v</Vec> <TightOp>=</TightOp> <span className="font-sans not-italic text-[0.9em]">const</span>
           </div>
         </div>
@@ -397,7 +399,7 @@ export const UnitSubtopicEquation: React.FC<{
 
     case 'sub-2-5':
       return (
-        <div className="flex items-center justify-center font-serif text-[0.98rem] text-slate-100 leading-none">
+        <div className="flex items-center justify-center font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-none">
           <span className="whitespace-nowrap">
             <Vec>a</Vec>
             <Sub>sys</Sub> <TightOp>=</TightOp>{' '}
@@ -421,7 +423,7 @@ export const UnitSubtopicEquation: React.FC<{
 
     case 'sub-2-6':
       return (
-        <div className="flex flex-col items-center gap-1 font-serif text-[0.92rem] text-slate-100 leading-tight">
+        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-tight">
           <div className="whitespace-nowrap">
             <Var>F</Var>
             <Sub>g</Sub> <TightOp>=</TightOp> <Var>G</Var>
@@ -442,7 +444,7 @@ export const UnitSubtopicEquation: React.FC<{
               }
             />
           </div>
-          <div className={`text-[0.8rem] ${secondaryTone} whitespace-nowrap`}>
+          <div className={`text-[0.78rem] ${secondaryTone} whitespace-nowrap`}>
             <Var>g</Var> <TightOp>=</TightOp> <Var>G</Var>
             <Frac
               num={<Var>M</Var>}
@@ -459,7 +461,7 @@ export const UnitSubtopicEquation: React.FC<{
 
     case 'sub-2-7':
       return (
-        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.91rem] text-slate-100 leading-snug">
+        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-snug">
           <div className="whitespace-nowrap">
             <Var>F</Var>
             <Sub>f,s</Sub> <TightOp>≤</TightOp> <Var>μ</Var>
@@ -467,7 +469,7 @@ export const UnitSubtopicEquation: React.FC<{
             <Var>F</Var>
             <Sub>N</Sub>
           </div>
-          <div className={`text-[0.82rem] ${secondaryTone} whitespace-nowrap`}>
+          <div className={`text-[0.78rem] ${secondaryTone} whitespace-nowrap`}>
             <Var>F</Var>
             <Sub>f,k</Sub> <TightOp>=</TightOp> <Var>μ</Var>
             <Sub>k</Sub>
@@ -479,7 +481,7 @@ export const UnitSubtopicEquation: React.FC<{
 
     case 'sub-2-8':
       return (
-        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.93rem] text-slate-100 leading-snug">
+        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-snug">
           <div className="whitespace-nowrap">
             <Vec>F</Vec>
             <Sub>s</Sub> <TightOp>=</TightOp> <TightOp>−</TightOp>
@@ -487,7 +489,7 @@ export const UnitSubtopicEquation: React.FC<{
             <Var>Δ</Var>
             <Vec>x</Vec>
           </div>
-          <div className={`text-[0.8rem] ${secondaryTone} whitespace-nowrap`}>
+          <div className={`text-[0.78rem] ${secondaryTone} whitespace-nowrap`}>
             <Var>k</Var>
             <Sub>par</Sub> <TightOp>=</TightOp> ∑ <Var>k</Var>
             <Sub>i</Sub>
@@ -497,14 +499,14 @@ export const UnitSubtopicEquation: React.FC<{
 
     case 'sub-2-9':
       return (
-        <div className="flex flex-col items-center gap-1 font-serif text-[0.92rem] text-slate-100 leading-tight">
+        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-tight">
           <div className="whitespace-nowrap">
             <Vec>F</Vec>
             <Sub>r</Sub> <TightOp>=</TightOp> <TightOp>−</TightOp>
             <Var>k</Var>
             <Vec>v</Vec>
           </div>
-          <div className={`text-[0.82rem] ${secondaryTone} whitespace-nowrap`}>
+          <div className={`text-[0.78rem] ${secondaryTone} whitespace-nowrap`}>
             <Var>v</Var>
             <Sub>T</Sub> <TightOp>=</TightOp> <Frac num={<Var>mg</Var>} den={<Var>k</Var>} />
           </div>
@@ -513,7 +515,7 @@ export const UnitSubtopicEquation: React.FC<{
 
     case 'sub-2-10':
       return (
-        <div className="flex flex-col items-center gap-1 font-serif text-[0.91rem] text-slate-100 leading-tight">
+        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-tight">
           <div className="whitespace-nowrap">
             <Var>a</Var>
             <Sub>c</Sub> <TightOp>=</TightOp>{' '}
@@ -547,14 +549,14 @@ export const UnitSubtopicEquation: React.FC<{
     // ── Unit 3: Work, Energy, and Power ─────────────────────────────────
     case 'sub-3-1':
       return (
-        <div className="flex flex-col items-center gap-1 font-serif text-[0.94rem] text-slate-100 leading-tight">
+        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-tight">
           <div className="whitespace-nowrap">
             <Var>K</Var> <TightOp>=</TightOp> <Frac num="1" den="2" />
             <Var>m</Var>
             <Var>v</Var>
             <Sup>2</Sup>
           </div>
-          <div className={`text-[0.79rem] ${secondaryTone} whitespace-nowrap`}>
+          <div className={`text-[0.78rem] ${secondaryTone} whitespace-nowrap`}>
             <Var>K</Var>
             <Sub>obs</Sub> <TightOp>=</TightOp> <Frac num="1" den="2" />
             <Var>m</Var>|<Vec>v</Vec>
@@ -565,12 +567,12 @@ export const UnitSubtopicEquation: React.FC<{
 
     case 'sub-3-2':
       return (
-        <div className="flex flex-col items-center gap-1 font-serif text-[0.92rem] text-slate-100 leading-tight">
+        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-tight">
           <div className="whitespace-nowrap">
             <Var>W</Var> <TightOp>=</TightOp> <BigInt sub="a" sup="b" />
             <Vec>F</Vec> <TightOp>·</TightOp> d<Vec>r</Vec>
           </div>
-          <div className={`text-[0.79rem] ${secondaryTone} whitespace-nowrap`}>
+          <div className={`text-[0.78rem] ${secondaryTone} whitespace-nowrap`}>
             Δ<Var>K</Var> <TightOp>=</TightOp> Σ<Var>W</Var>
             <Sub>i</Sub> <TightOp>=</TightOp> <Var>F</Var>
             <Var>d</Var> cos<Var>θ</Var>
@@ -580,14 +582,14 @@ export const UnitSubtopicEquation: React.FC<{
 
     case 'sub-3-3':
       return (
-        <div className="flex flex-col items-center gap-1 font-serif text-[0.88rem] text-slate-100 leading-tight">
+        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-tight">
           <div className="whitespace-nowrap">
             Δ<Var>U</Var> <TightOp>=</TightOp> <TightOp>−</TightOp>
             <BigInt sub="a" sup="b" />
             <Vec>F</Vec>
             <Sub>cf</Sub> <TightOp>·</TightOp> d<Vec>r</Vec>
           </div>
-          <div className={`text-[0.76rem] ${secondaryTone} whitespace-nowrap`}>
+          <div className={`text-[0.78rem] ${secondaryTone} whitespace-nowrap`}>
             <Var>F</Var>
             <Sub>x</Sub> <TightOp>=</TightOp> <TightOp>−</TightOp>
             <Frac num={<>d<Var>U</Var></>} den={<>d<Var>x</Var></>} />
@@ -601,7 +603,7 @@ export const UnitSubtopicEquation: React.FC<{
 
     case 'sub-3-4':
       return (
-        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-slate-100 leading-tight">
+        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-tight">
           <div className="whitespace-nowrap">
             <Var>E</Var>
             <Sub>mech</Sub> <TightOp>=</TightOp> <Var>K</Var> <TightOp>+</TightOp> <Var>U</Var>
@@ -618,7 +620,7 @@ export const UnitSubtopicEquation: React.FC<{
 
     case 'sub-3-5':
       return (
-        <div className="flex flex-col items-center gap-1 font-serif text-[0.88rem] text-slate-100 leading-tight">
+        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-tight">
           <div className="whitespace-nowrap">
             <Var>P</Var>
             <Sub>avg</Sub> <TightOp>=</TightOp>{' '}
@@ -639,12 +641,12 @@ export const UnitSubtopicEquation: React.FC<{
     // ── Unit 4: Linear Momentum ─────────────────────────────────────────
     case 'sub-4-1':
       return (
-        <div className="flex flex-col items-center gap-1 font-serif text-[0.92rem] text-slate-100 leading-tight">
+        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-tight">
           <div className="whitespace-nowrap">
             <Vec>p</Vec> <TightOp>=</TightOp> <Var>m</Var>
             <Vec>v</Vec>
           </div>
-          <div className={`text-[0.79rem] ${secondaryTone} whitespace-nowrap`}>
+          <div className={`text-[0.78rem] ${secondaryTone} whitespace-nowrap`}>
             <Vec>p</Vec>
             <Sub>sys</Sub> <TightOp>=</TightOp> <BigSum />
             <Var>m</Var>
@@ -657,7 +659,7 @@ export const UnitSubtopicEquation: React.FC<{
 
     case 'sub-4-2':
       return (
-        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-slate-100 leading-tight">
+        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-tight">
           <div className="whitespace-nowrap">
             <Vec>J</Vec> <TightOp>=</TightOp> <BigInt /> <Vec>F</Vec>
             <Sub>net</Sub> <Var>dt</Var> <TightOp>=</TightOp> Δ<Vec>p</Vec>
@@ -674,7 +676,7 @@ export const UnitSubtopicEquation: React.FC<{
 
     case 'sub-4-3':
       return (
-        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-slate-100 leading-tight">
+        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-tight">
           <div className="whitespace-nowrap">
             <Vec>v</Vec>
             <Sub>cm</Sub> <TightOp>=</TightOp>{' '}
@@ -690,12 +692,12 @@ export const UnitSubtopicEquation: React.FC<{
 
     case 'sub-4-4':
       return (
-        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-slate-100 leading-tight">
+        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-tight">
           <div className="whitespace-nowrap">
             <Var>K</Var>
             <Sub>sys,i</Sub> <TightOp>=</TightOp> <Var>K</Var>
             <Sub>sys,f</Sub>
-            <span className="font-sans text-[0.7rem] text-emerald-300/80 ml-1.5">(elastic)</span>
+            <span className="font-sans text-[0.78rem] text-[color:var(--eq-sep,rgba(148,163,184,0.7))] ml-1.5">(elastic)</span>
           </div>
           <div className={`text-[0.78rem] ${secondaryTone} whitespace-nowrap`}>
             <Var>K</Var>
@@ -710,7 +712,7 @@ export const UnitSubtopicEquation: React.FC<{
     // ── Unit 5: Torque and Rotational Dynamics ──────────────────────────
     case 'sub-5-1':
       return (
-        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-slate-100 leading-tight">
+        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-tight">
           <div className="whitespace-nowrap">
             <Var>ω</Var> <TightOp>=</TightOp> <Frac num={<>d<Var>θ</Var></>} den={<>d<Var>t</Var></>} />
             <span className="mx-1.5 text-slate-500">·</span>
@@ -729,7 +731,7 @@ export const UnitSubtopicEquation: React.FC<{
 
     case 'sub-5-2':
       return (
-        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-slate-100 leading-tight">
+        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-tight">
           <div className="whitespace-nowrap">
             Δ<Var>s</Var> <TightOp>=</TightOp> <Var>r</Var>Δ<Var>θ</Var>
             <span className="mx-1.5 text-slate-500">·</span>
@@ -745,7 +747,7 @@ export const UnitSubtopicEquation: React.FC<{
 
     case 'sub-5-3':
       return (
-        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-slate-100 leading-tight">
+        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-tight">
           <div className="whitespace-nowrap">
             <Vec>τ</Vec> <TightOp>=</TightOp> <Vec>r</Vec> <TightOp>×</TightOp> <Vec>F</Vec>
           </div>
@@ -759,7 +761,7 @@ export const UnitSubtopicEquation: React.FC<{
 
     case 'sub-5-4':
       return (
-        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-slate-100 leading-tight">
+        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-tight">
           <div className="whitespace-nowrap">
             <Var>I</Var> <TightOp>=</TightOp> ∫ <Var>r</Var><Sup>2</Sup> <Var>dm</Var>
             <span className="mx-1.5 text-slate-500">·</span>
@@ -773,7 +775,7 @@ export const UnitSubtopicEquation: React.FC<{
 
     case 'sub-5-5':
       return (
-        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-slate-100 leading-tight">
+        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-tight">
           <div className="whitespace-nowrap">
             ∑<Var>τ</Var><Sub>i</Sub> <TightOp>=</TightOp> 0
           </div>
@@ -785,7 +787,7 @@ export const UnitSubtopicEquation: React.FC<{
 
     case 'sub-5-6':
       return (
-        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-slate-100 leading-tight">
+        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-tight">
           <div className="whitespace-nowrap">
             <Var>α</Var><Sub>sys</Sub> <TightOp>=</TightOp>{' '}
             <Frac
@@ -820,11 +822,11 @@ export const UnitSubtopicEquation: React.FC<{
     // ── Unit 6: Energy and Momentum of Rotating Systems ─────────────────
     case 'sub-6-1':
       return (
-        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-slate-100 leading-tight">
+        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-tight">
           <div className="whitespace-nowrap">
             <Var>K</Var><Sub>rot</Sub> <TightOp>=</TightOp> <Frac num="1" den="2" /><Var>I</Var><Var>ω</Var><Sup>2</Sup>
           </div>
-          <div className={`text-[0.76rem] ${secondaryTone} whitespace-nowrap`}>
+          <div className={`text-[0.78rem] ${secondaryTone} whitespace-nowrap`}>
             <Var>K</Var><Sub>tot</Sub> <TightOp>=</TightOp> <Frac num="1" den="2" /><Var>M</Var><Var>v</Var><Sub>cm</Sub><Sup>2</Sup> <TightOp>+</TightOp> <Frac num="1" den="2" /><Var>I</Var><Sub>cm</Sub><Var>ω</Var><Sup>2</Sup>
           </div>
         </div>
@@ -832,7 +834,7 @@ export const UnitSubtopicEquation: React.FC<{
 
     case 'sub-6-2':
       return (
-        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-slate-100 leading-tight">
+        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-tight">
           <div className="whitespace-nowrap inline-flex items-center">
             <Var>W</Var> <TightOp>=</TightOp>{' '}
             <BigInt
@@ -849,7 +851,7 @@ export const UnitSubtopicEquation: React.FC<{
             />
             <Var>τ</Var> <Var>d</Var><Var>θ</Var>
           </div>
-          <div className={`text-[0.76rem] ${secondaryTone} whitespace-nowrap`}>
+          <div className={`text-[0.78rem] ${secondaryTone} whitespace-nowrap`}>
             <Var>W</Var><Sub>net</Sub> <TightOp>=</TightOp> <Var>Δ</Var><Var>K</Var><Sub>rot</Sub> <TightOp>=</TightOp> <Var>τ</Var><Var>Δ</Var><Var>θ</Var>
           </div>
         </div>
@@ -857,7 +859,7 @@ export const UnitSubtopicEquation: React.FC<{
 
     case 'sub-6-3':
       return (
-        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-slate-100 leading-tight">
+        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-tight">
           <div className="whitespace-nowrap inline-flex items-center">
             <Var>Δ</Var><Var>L</Var> <TightOp>=</TightOp>{' '}
             <BigInt
@@ -874,7 +876,7 @@ export const UnitSubtopicEquation: React.FC<{
             />
             <Var>τ</Var> <Var>d</Var><Var>t</Var>
           </div>
-          <div className={`text-[0.76rem] ${secondaryTone} whitespace-nowrap`}>
+          <div className={`text-[0.78rem] ${secondaryTone} whitespace-nowrap`}>
             <Var>L</Var> <TightOp>=</TightOp> <Var>I</Var><Var>ω</Var> <TightOp>=</TightOp> <Var>r</Var> <TightOp>×</TightOp> <Var>p</Var>
           </div>
         </div>
@@ -882,13 +884,13 @@ export const UnitSubtopicEquation: React.FC<{
 
     case 'sub-6-4':
       return (
-        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-slate-100 leading-tight">
+        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-tight">
           <div className="whitespace-nowrap inline-flex items-center">
             <BigSum /> <Var>L</Var><Sub>i</Sub> <TightOp>=</TightOp> <BigSum /> <Var>L</Var><Sub>f</Sub>
           </div>
-          <div className={`text-[0.76rem] ${secondaryTone} whitespace-nowrap`}>
+          <div className={`text-[0.78rem] ${secondaryTone} whitespace-nowrap`}>
             <Var>I</Var><Sub>0</Sub><Var>ω</Var><Sub>0</Sub> <TightOp>=</TightOp> <Var>I</Var><Sub>f</Sub><Var>ω</Var><Sub>f</Sub>
-            <span className="font-sans text-emerald-400/70 mx-1">·</span>
+            <span className="font-sans text-[color:var(--eq-sep,rgba(148,163,184,0.7))] mx-1">·</span>
             <BigSum /><Var>τ</Var><Sub>ext</Sub> <TightOp>=</TightOp> 0
           </div>
         </div>
@@ -896,13 +898,13 @@ export const UnitSubtopicEquation: React.FC<{
 
     case 'sub-6-5':
       return (
-        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-slate-100 leading-tight">
+        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-tight">
           <div className="whitespace-nowrap inline-flex items-center">
             <Var>K</Var><Sub>tot</Sub> <TightOp>=</TightOp> <Var>K</Var><Sub>trans</Sub> <TightOp>+</TightOp> <Var>K</Var><Sub>rot</Sub>
           </div>
-          <div className={`text-[0.76rem] ${secondaryTone} whitespace-nowrap`}>
+          <div className={`text-[0.78rem] ${secondaryTone} whitespace-nowrap`}>
             <Var>v</Var><Sub>cm</Sub> <TightOp>=</TightOp> <Var>r</Var><Var>ω</Var>
-            <span className="font-sans text-emerald-400/70 mx-1">·</span>
+            <span className="font-sans text-[color:var(--eq-sep,rgba(148,163,184,0.7))] mx-1">·</span>
             <Var>a</Var><Sub>cm</Sub> <TightOp>=</TightOp> <Var>r</Var><Var>α</Var>
           </div>
         </div>
@@ -910,14 +912,14 @@ export const UnitSubtopicEquation: React.FC<{
 
     case 'sub-6-6':
       return (
-        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-slate-100 leading-tight">
+        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-tight">
           <div className="whitespace-nowrap inline-flex items-center">
             <Var>E</Var><Sub>tot</Sub> <TightOp>=</TightOp> <TightOp>−</TightOp>
             <Frac num={<><Var>G</Var><Var>M</Var><Var>m</Var></>} den={<>2<Var>r</Var></>} />
           </div>
-          <div className={`text-[0.76rem] ${secondaryTone} whitespace-nowrap`}>
+          <div className={`text-[0.78rem] ${secondaryTone} whitespace-nowrap`}>
             <Var>v</Var><Sub>esc</Sub> <TightOp>=</TightOp> √(2<Var>G</Var><Var>M</Var>/<Var>r</Var>)
-            <span className="font-sans text-emerald-400/70 mx-1">·</span>
+            <span className="font-sans text-[color:var(--eq-sep,rgba(148,163,184,0.7))] mx-1">·</span>
             <Var>K</Var> <TightOp>=</TightOp> <TightOp>−</TightOp>½<Var>U</Var>
           </div>
         </div>
@@ -926,13 +928,13 @@ export const UnitSubtopicEquation: React.FC<{
     // ── Unit 7: Oscillations ────────────────────────────────────────────
     case 'sub-7-1':
       return (
-        <div className="flex flex-col items-center gap-1 font-serif text-[0.92rem] text-slate-100 leading-tight">
+        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-tight">
           <div className="whitespace-nowrap inline-flex items-center">
             <Var>F</Var><Sub>x</Sub> <TightOp>=</TightOp> <TightOp>−</TightOp><Var>k</Var>Δ<Var>x</Var>
           </div>
-          <div className={`text-[0.77rem] ${secondaryTone} whitespace-nowrap`}>
+          <div className={`text-[0.78rem] ${secondaryTone} whitespace-nowrap`}>
             <BigSum /><Var>F</Var> <TightOp>=</TightOp> 0 at <Var>x</Var><Sub>eq</Sub>
-            <span className="font-sans text-emerald-400/70 mx-1">·</span>
+            <span className="font-sans text-[color:var(--eq-sep,rgba(148,163,184,0.7))] mx-1">·</span>
             <Var>F</Var><Sub>x</Sub> ∥ −Δ<Var>x</Var>
           </div>
         </div>
@@ -940,15 +942,15 @@ export const UnitSubtopicEquation: React.FC<{
 
     case 'sub-7-2':
       return (
-        <div className="flex flex-col items-center gap-1 font-serif text-[0.88rem] text-slate-100 leading-tight">
+        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-tight">
           <div className="whitespace-nowrap inline-flex items-center">
             <Var>T</Var> <TightOp>=</TightOp>{' '}
             <Frac num={<>2π</>} den={<Var>ω</Var>} /> <TightOp>=</TightOp>{' '}
             <Frac num="1" den={<Var>f</Var>} />
           </div>
-          <div className={`text-[0.74rem] ${secondaryTone} whitespace-nowrap`}>
+          <div className={`text-[0.78rem] ${secondaryTone} whitespace-nowrap`}>
             <Var>T</Var><Sub>s</Sub> <TightOp>=</TightOp> 2π√(<Var>m</Var>/<Var>k</Var>)
-            <span className="font-sans text-emerald-400/70 mx-1">·</span>
+            <span className="font-sans text-[color:var(--eq-sep,rgba(148,163,184,0.7))] mx-1">·</span>
             <Var>T</Var><Sub>p</Sub> <TightOp>=</TightOp> 2π√(<Var>l</Var>/<Var>g</Var>)
           </div>
         </div>
@@ -956,15 +958,15 @@ export const UnitSubtopicEquation: React.FC<{
 
     case 'sub-7-3':
       return (
-        <div className="flex flex-col items-center gap-1 font-serif text-[0.88rem] text-slate-100 leading-tight">
+        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-tight">
           <div className="whitespace-nowrap inline-flex items-center">
             <Var>x</Var> <TightOp>=</TightOp> <Var>A</Var>cos(<Var>ω</Var><Var>t</Var> <TightOp>+</TightOp> <Var>φ</Var>)
           </div>
-          <div className={`text-[0.74rem] ${secondaryTone} whitespace-nowrap`}>
+          <div className={`text-[0.78rem] ${secondaryTone} whitespace-nowrap`}>
             <Var>a</Var> <TightOp>=</TightOp> <TightOp>−</TightOp><Var>ω</Var><Sup>2</Sup><Var>x</Var>
-            <span className="font-sans text-emerald-400/70 mx-1">·</span>
+            <span className="font-sans text-[color:var(--eq-sep,rgba(148,163,184,0.7))] mx-1">·</span>
             <Var>v</Var><Sub>max</Sub> <TightOp>=</TightOp> <Var>A</Var><Var>ω</Var>
-            <span className="font-sans text-emerald-400/70 mx-1">·</span>
+            <span className="font-sans text-[color:var(--eq-sep,rgba(148,163,184,0.7))] mx-1">·</span>
             <Var>a</Var><Sub>max</Sub> <TightOp>=</TightOp> <Var>A</Var><Var>ω</Var><Sup>2</Sup>
           </div>
         </div>
@@ -972,14 +974,14 @@ export const UnitSubtopicEquation: React.FC<{
 
     case 'sub-7-4':
       return (
-        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-slate-100 leading-tight">
+        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-tight">
           <div className="whitespace-nowrap inline-flex items-center">
             <Var>E</Var><Sub>total</Sub> <TightOp>=</TightOp> <Var>U</Var> <TightOp>+</TightOp> <Var>K</Var> <TightOp>=</TightOp>{' '}
             <Frac num="1" den="2" /><Var>k</Var><Var>A</Var><Sup>2</Sup>
           </div>
-          <div className={`text-[0.75rem] ${secondaryTone} whitespace-nowrap`}>
+          <div className={`text-[0.78rem] ${secondaryTone} whitespace-nowrap`}>
             <Var>K</Var><Sub>min</Sub> <TightOp>=</TightOp> 0 at ±<Var>A</Var>
-            <span className="font-sans text-emerald-400/70 mx-1">·</span>
+            <span className="font-sans text-[color:var(--eq-sep,rgba(148,163,184,0.7))] mx-1">·</span>
             <Var>K</Var><Sub>max</Sub> at <Var>U</Var><Sub>min</Sub>
           </div>
         </div>
@@ -987,13 +989,13 @@ export const UnitSubtopicEquation: React.FC<{
 
     case 'sub-7-5':
       return (
-        <div className="flex flex-col items-center gap-1 font-serif text-[0.88rem] text-slate-100 leading-tight">
+        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-tight">
           <div className="whitespace-nowrap inline-flex items-center">
             <Var>T</Var><Sub>phys</Sub> <TightOp>=</TightOp> 2π√(<Var>I</Var>/(<Var>m</Var><Var>g</Var><Var>d</Var>))
           </div>
-          <div className={`text-[0.75rem] ${secondaryTone} whitespace-nowrap`}>
+          <div className={`text-[0.78rem] ${secondaryTone} whitespace-nowrap`}>
             <Var>T</Var><Sub>p</Sub> <TightOp>=</TightOp> 2π√(<Var>ℓ</Var>/<Var>g</Var>)
-            <span className="font-sans text-emerald-400/70 mx-1">·</span>
+            <span className="font-sans text-[color:var(--eq-sep,rgba(148,163,184,0.7))] mx-1">·</span>
             <Var>I</Var><Var>α</Var> <TightOp>=</TightOp> <TightOp>−</TightOp><Var>k</Var>Δ<Var>θ</Var>
           </div>
         </div>
@@ -1002,7 +1004,7 @@ export const UnitSubtopicEquation: React.FC<{
     // ── Unit 8: Electric Charges, Fields, and Gauss's Law ───────────────
     case 'sub-8-1':
       return (
-        <div className="flex items-center justify-center font-serif text-[0.9rem] text-slate-100 leading-tight">
+        <div className="flex items-center justify-center font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-tight">
           <span className="whitespace-nowrap">
             |<Vec>F</Vec>
             <Sub>E</Sub>| <TightOp>=</TightOp>{' '}
@@ -1036,13 +1038,13 @@ export const UnitSubtopicEquation: React.FC<{
 
     case 'sub-8-2':
       return (
-        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.9rem] text-slate-100 leading-snug">
+        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-snug">
           <div className="whitespace-nowrap">
             <BigSum /> <Var>Q</Var>
             <Sub>i</Sub> <TightOp>=</TightOp> <BigSum /> <Var>Q</Var>
             <Sub>f</Sub>
           </div>
-          <div className={`text-[0.79rem] ${secondaryTone} whitespace-nowrap`}>
+          <div className={`text-[0.78rem] ${secondaryTone} whitespace-nowrap`}>
             <Var>Q</Var> <TightOp>=</TightOp> (<Var>N</Var>
             <Sub>p</Sub> <TightOp>−</TightOp> <Var>N</Var>
             <Sub>e</Sub>)<Var>e</Var>
@@ -1052,12 +1054,12 @@ export const UnitSubtopicEquation: React.FC<{
 
     case 'sub-8-3':
       return (
-        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.92rem] text-slate-100 leading-snug">
+        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-snug">
           <div className="whitespace-nowrap">
             <Vec>F</Vec> <TightOp>=</TightOp> <Var>q</Var>(<Vec>E</Vec> <TightOp>+</TightOp>{' '}
             <Vec>v</Vec> <Cross /> <Vec>B</Vec>)
           </div>
-          <div className={`text-[0.8rem] ${secondaryTone} whitespace-nowrap`}>
+          <div className={`text-[0.78rem] ${secondaryTone} whitespace-nowrap`}>
             <Vec>E</Vec> <TightOp>=</TightOp> <Frac num={<Vec>F</Vec>} den={<Var>q</Var>} />
           </div>
         </div>
@@ -1065,7 +1067,7 @@ export const UnitSubtopicEquation: React.FC<{
 
     case 'sub-8-4':
       return (
-        <div className="flex items-center justify-center font-serif text-[0.89rem] text-slate-100 leading-tight">
+        <div className="flex items-center justify-center font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-tight">
           <span className="whitespace-nowrap">
             <Vec>E</Vec> <TightOp>=</TightOp>{' '}
             <Frac
@@ -1094,13 +1096,13 @@ export const UnitSubtopicEquation: React.FC<{
 
     case 'sub-8-5':
       return (
-        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.94rem] text-slate-100 leading-snug">
+        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-snug">
           <div className="whitespace-nowrap">
             <Var>Φ</Var>
             <Sub>E</Sub> <TightOp>=</TightOp> <BigInt /> <Vec>E</Vec> <Dot /> <Var>d</Var>
             <Vec>A</Vec>
           </div>
-          <div className={`text-[0.8rem] ${secondaryTone} whitespace-nowrap`}>
+          <div className={`text-[0.78rem] ${secondaryTone} whitespace-nowrap`}>
             <Var>Φ</Var>
             <Sub>E</Sub> <TightOp>=</TightOp> <Var>EA</Var> cos<Var>θ</Var>
           </div>
@@ -1109,7 +1111,7 @@ export const UnitSubtopicEquation: React.FC<{
 
     case 'sub-8-6':
       return (
-        <div className="flex items-center justify-center font-serif text-[0.95rem] text-slate-100 leading-tight">
+        <div className="flex items-center justify-center font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-tight">
           <span className="whitespace-nowrap">
             <BigContourInt /> <Vec>E</Vec> <Dot /> <Var>d</Var>
             <Vec>A</Vec> <TightOp>=</TightOp>{' '}
@@ -1134,7 +1136,7 @@ export const UnitSubtopicEquation: React.FC<{
     // ── Unit 9: Electric Potential ──────────────────────────────────────
     case 'sub-9-1':
       return (
-        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.9rem] text-slate-100 leading-snug">
+        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-snug">
           <div className="whitespace-nowrap">
             <Var>U</Var>
             <Sub>E</Sub> <TightOp>=</TightOp>{' '}
@@ -1159,7 +1161,7 @@ export const UnitSubtopicEquation: React.FC<{
               den={<Var>r</Var>}
             />
           </div>
-          <div className={`text-[0.8rem] ${secondaryTone} whitespace-nowrap`}>
+          <div className={`text-[0.78rem] ${secondaryTone} whitespace-nowrap`}>
             <Var>U</Var>
             <Sub>sys</Sub> <TightOp>=</TightOp> <BigSum />
             <Sub>i&lt;j</Sub> <Var>k</Var>
@@ -1185,7 +1187,7 @@ export const UnitSubtopicEquation: React.FC<{
 
     case 'sub-9-2':
       return (
-        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.9rem] text-slate-100 leading-snug">
+        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-snug">
           <div className="whitespace-nowrap">
             <Var>V</Var> <TightOp>=</TightOp>{' '}
             <Frac
@@ -1208,7 +1210,7 @@ export const UnitSubtopicEquation: React.FC<{
               den={<Var>r</Var>}
             />
           </div>
-          <div className={`text-[0.8rem] ${secondaryTone} whitespace-nowrap`}>
+          <div className={`text-[0.78rem] ${secondaryTone} whitespace-nowrap`}>
             <Var>E</Var>
             <Sub>x</Sub> <TightOp>=</TightOp> <TightOp>−</TightOp>
             <Frac
@@ -1231,7 +1233,7 @@ export const UnitSubtopicEquation: React.FC<{
 
     case 'sub-9-3':
       return (
-        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.91rem] text-slate-100 leading-snug">
+        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-snug">
           <div className="whitespace-nowrap">
             <Var>Δ</Var>
             <Var>U</Var>
@@ -1239,7 +1241,7 @@ export const UnitSubtopicEquation: React.FC<{
             <Var>Δ</Var>
             <Var>V</Var>
           </div>
-          <div className={`text-[0.8rem] ${secondaryTone} whitespace-nowrap`}>
+          <div className={`text-[0.78rem] ${secondaryTone} whitespace-nowrap`}>
             <Var>Δ</Var>
             <Var>K</Var> <TightOp>+</TightOp> <Var>Δ</Var>
             <Var>U</Var>
@@ -1251,7 +1253,7 @@ export const UnitSubtopicEquation: React.FC<{
     // ── Unit 10: Conductors and Capacitors ─────────────────────────────
     case 'sub-10-1':
       return (
-        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.91rem] text-slate-100 leading-snug">
+        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-snug">
           <div className="whitespace-nowrap">
             <Vec>E</Vec>
             <Sub>in</Sub> <TightOp>=</TightOp> 0<span className="text-slate-500 font-sans mx-1.5">,</span>
@@ -1267,7 +1269,7 @@ export const UnitSubtopicEquation: React.FC<{
               }
             />
           </div>
-          <div className={`text-[0.8rem] ${secondaryTone} whitespace-nowrap`}>
+          <div className={`text-[0.78rem] ${secondaryTone} whitespace-nowrap`}>
             <Var>V</Var>
             <Sub>surf</Sub> <TightOp>=</TightOp> const
           </div>
@@ -1276,7 +1278,7 @@ export const UnitSubtopicEquation: React.FC<{
 
     case 'sub-10-2':
       return (
-        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.91rem] text-slate-100 leading-snug">
+        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-snug">
           <div className="whitespace-nowrap">
             <Var>V</Var>
             <Sub>1</Sub> <TightOp>=</TightOp> <Var>V</Var>
@@ -1312,7 +1314,7 @@ export const UnitSubtopicEquation: React.FC<{
               }
             />
           </div>
-          <div className={`text-[0.8rem] ${secondaryTone} whitespace-nowrap`}>
+          <div className={`text-[0.78rem] ${secondaryTone} whitespace-nowrap`}>
             <Var>V</Var>
             <Sub>ground</Sub> <TightOp>=</TightOp> 0
           </div>
@@ -1321,7 +1323,7 @@ export const UnitSubtopicEquation: React.FC<{
 
     case 'sub-10-3':
       return (
-        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.91rem] text-slate-100 leading-snug">
+        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-snug">
           <div className="whitespace-nowrap">
             <Var>C</Var> <TightOp>=</TightOp>{' '}
             <Frac
@@ -1346,7 +1348,7 @@ export const UnitSubtopicEquation: React.FC<{
               den={<Var>d</Var>}
             />
           </div>
-          <div className={`text-[0.8rem] ${secondaryTone} whitespace-nowrap`}>
+          <div className={`text-[0.78rem] ${secondaryTone} whitespace-nowrap`}>
             <Var>U</Var>
             <Sub>C</Sub> <TightOp>=</TightOp> <Frac num="1" den="2" />
             <Var>Q</Var>
@@ -1370,7 +1372,7 @@ export const UnitSubtopicEquation: React.FC<{
 
     case 'sub-10-4':
       return (
-        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.91rem] text-slate-100 leading-snug">
+        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-snug">
           <div className="whitespace-nowrap">
             <Var>κ</Var> <TightOp>=</TightOp>{' '}
             <Frac
@@ -1393,7 +1395,7 @@ export const UnitSubtopicEquation: React.FC<{
               den={<Var>E</Var>}
             />
           </div>
-          <div className={`text-[0.8rem] ${secondaryTone} whitespace-nowrap`}>
+          <div className={`text-[0.78rem] ${secondaryTone} whitespace-nowrap`}>
             <Var>C</Var> <TightOp>=</TightOp> <Var>κ</Var>
             <Var>C</Var>
             <Sub>0</Sub>
@@ -1409,7 +1411,7 @@ export const UnitSubtopicEquation: React.FC<{
     // ── Unit 11: Electric Circuits ──────────────────────────────────────
     case 'sub-11-1':
       return (
-        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.91rem] text-slate-100 leading-snug">
+        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-snug">
           <div className="whitespace-nowrap">
             <Var>I</Var> <TightOp>=</TightOp>{' '}
             <Frac
@@ -1432,7 +1434,7 @@ export const UnitSubtopicEquation: React.FC<{
             <Sub>d</Sub>
             <Var>A</Var>
           </div>
-          <div className={`text-[0.8rem] ${secondaryTone} whitespace-nowrap`}>
+          <div className={`text-[0.78rem] ${secondaryTone} whitespace-nowrap`}>
             <Vec>E</Vec> <TightOp>=</TightOp> <Var>ρ</Var>
             <Vec>J</Vec>
             <span className="text-slate-500 font-sans mx-1.5">,</span>
@@ -1446,16 +1448,16 @@ export const UnitSubtopicEquation: React.FC<{
 
     case 'sub-11-2':
       return (
-        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.91rem] text-slate-100 leading-snug">
+        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-snug">
           <div className="whitespace-nowrap">
             <Var>I</Var>
             <Sub>open</Sub> <TightOp>=</TightOp> 0{' '}
-            <span className="font-sans text-sky-400/70 mx-1">·</span>{' '}
+            <span className="font-sans text-[color:var(--eq-sep,rgba(148,163,184,0.7))] mx-1">·</span>{' '}
             <TightOp>Δ</TightOp>
             <Var>V</Var>
             <Sub>short</Sub> <TightOp>=</TightOp> 0
           </div>
-          <div className={`text-[0.8rem] ${secondaryTone} whitespace-nowrap`}>
+          <div className={`text-[0.78rem] ${secondaryTone} whitespace-nowrap`}>
             Conventional <Var>I</Var> (+ <TightOp>→</TightOp> −)
           </div>
         </div>
@@ -1463,7 +1465,7 @@ export const UnitSubtopicEquation: React.FC<{
 
     case 'sub-11-3':
       return (
-        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.91rem] text-slate-100 leading-snug">
+        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-snug">
           <div className="whitespace-nowrap">
             <Var>R</Var> <TightOp>=</TightOp>{' '}
             <Frac
@@ -1475,7 +1477,7 @@ export const UnitSubtopicEquation: React.FC<{
               }
               den={<Var>A</Var>}
             />
-            <span className="font-sans text-sky-400/70 mx-1.5">·</span>
+            <span className="font-sans text-[color:var(--eq-sep,rgba(148,163,184,0.7))] mx-1.5">·</span>
             <Var>I</Var> <TightOp>=</TightOp>{' '}
             <Frac
               num={
@@ -1487,7 +1489,7 @@ export const UnitSubtopicEquation: React.FC<{
               den={<Var>R</Var>}
             />
           </div>
-          <div className={`text-[0.8rem] ${secondaryTone} whitespace-nowrap`}>
+          <div className={`text-[0.78rem] ${secondaryTone} whitespace-nowrap`}>
             <Var>R</Var> <TightOp>=</TightOp> <BigInt />{' '}
             <Frac
               num={
@@ -1504,13 +1506,13 @@ export const UnitSubtopicEquation: React.FC<{
 
     case 'sub-11-4':
       return (
-        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.91rem] text-slate-100 leading-snug">
+        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-snug">
           <div className="whitespace-nowrap">
             <Var>P</Var> <TightOp>=</TightOp> <Var>I</Var>
             <TightOp>Δ</TightOp>
             <Var>V</Var>
           </div>
-          <div className={`text-[0.8rem] ${secondaryTone} whitespace-nowrap`}>
+          <div className={`text-[0.78rem] ${secondaryTone} whitespace-nowrap`}>
             <Var>P</Var> <TightOp>=</TightOp> <Var>I</Var>
             <Sup>2</Sup>
             <Var>R</Var> <TightOp>=</TightOp>{' '}
@@ -1530,16 +1532,16 @@ export const UnitSubtopicEquation: React.FC<{
 
     case 'sub-11-5':
       return (
-        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.91rem] text-slate-100 leading-snug">
+        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-snug">
           <div className="whitespace-nowrap">
             <Var>R</Var>
             <Sub>eq,s</Sub> <TightOp>=</TightOp> <BigSum /> <Var>R</Var>
             <Sub>i</Sub>
-            <span className="font-sans text-sky-400/70 mx-1.5">·</span>
+            <span className="font-sans text-[color:var(--eq-sep,rgba(148,163,184,0.7))] mx-1.5">·</span>
             <Frac num="1" den={<><Var>R</Var><Sub>eq,p</Sub></>} /> <TightOp>=</TightOp>{' '}
             <BigSum /> <Frac num="1" den={<><Var>R</Var><Sub>i</Sub></>} />
           </div>
-          <div className={`text-[0.8rem] ${secondaryTone} whitespace-nowrap`}>
+          <div className={`text-[0.78rem] ${secondaryTone} whitespace-nowrap`}>
             <TightOp>Δ</TightOp>
             <Var>V</Var>
             <Sub>term</Sub> <TightOp>=</TightOp> <Var>ℰ</Var> <TightOp>−</TightOp>{' '}
@@ -1551,12 +1553,12 @@ export const UnitSubtopicEquation: React.FC<{
 
     case 'sub-11-6':
       return (
-        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.91rem] text-slate-100 leading-snug">
+        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-snug">
           <div className="whitespace-nowrap">
             <BigSum /> <TightOp>Δ</TightOp>
             <Var>V</Var> <TightOp>=</TightOp> 0
           </div>
-          <div className={`text-[0.82rem] ${secondaryTone} whitespace-nowrap`}>
+          <div className={`text-[0.78rem] ${secondaryTone} whitespace-nowrap`}>
             <TightOp>Δ</TightOp>
             <Var>U</Var>
             <Sub>E</Sub> <TightOp>=</TightOp> <Var>q</Var>
@@ -1568,13 +1570,13 @@ export const UnitSubtopicEquation: React.FC<{
 
     case 'sub-11-7':
       return (
-        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.91rem] text-slate-100 leading-snug">
+        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-snug">
           <div className="whitespace-nowrap">
             <BigSum /> <Var>I</Var>
             <Sub>in</Sub> <TightOp>=</TightOp> <BigSum /> <Var>I</Var>
             <Sub>out</Sub>
           </div>
-          <div className={`text-[0.82rem] ${secondaryTone} whitespace-nowrap`}>
+          <div className={`text-[0.78rem] ${secondaryTone} whitespace-nowrap`}>
             <TightOp>Δ</TightOp>
             <Var>Q</Var>
             <Sub>in</Sub> <TightOp>=</TightOp> <TightOp>Δ</TightOp>
@@ -1586,7 +1588,7 @@ export const UnitSubtopicEquation: React.FC<{
 
     case 'sub-11-8':
       return (
-        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.9rem] text-slate-100 leading-snug">
+        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-snug">
           <div className="whitespace-nowrap">
             <Var>τ</Var> <TightOp>=</TightOp> <Var>R</Var>
             <Sub>eq</Sub>
@@ -1604,13 +1606,13 @@ export const UnitSubtopicEquation: React.FC<{
     // ── Unit 11 Summary: 3D Circuit Workbench & MNA Solver ──────────────
     case 'sub-11-summary':
       return (
-        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.91rem] text-slate-100 leading-snug">
+        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-snug">
           <div className="whitespace-nowrap">
             <BigSum /> <Var>I</Var>
             <Sub>in</Sub> <TightOp>=</TightOp> <BigSum /> <Var>I</Var>
             <Sub>out</Sub>
           </div>
-          <div className={`text-[0.82rem] ${secondaryTone} whitespace-nowrap`}>
+          <div className={`text-[0.78rem] ${secondaryTone} whitespace-nowrap`}>
             <BigSum /> <Var>Δ</Var>
             <Var>V</Var> <TightOp>=</TightOp> 0
           </div>
@@ -1620,7 +1622,7 @@ export const UnitSubtopicEquation: React.FC<{
     // ── Unit 12: Magnetic Fields and Electromagnetism ───────────────────
     case 'sub-12-1':
       return (
-        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.9rem] text-slate-100 leading-snug">
+        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-snug">
           <div className="whitespace-nowrap inline-flex items-center">
             <BigContourInt /> <Vec>B</Vec> <Dot /> <Var>d</Var>
             <Vec>A</Vec> <TightOp>=</TightOp> 0
@@ -1634,13 +1636,13 @@ export const UnitSubtopicEquation: React.FC<{
 
     case 'sub-12-2':
       return (
-        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-slate-100 leading-tight">
+        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-tight">
           <div className="whitespace-nowrap inline-flex items-center">
             <Vec>F</Vec><Sub>B</Sub> <TightOp>=</TightOp> <Var>q</Var>(<Vec>v</Vec> <Cross /> <Vec>B</Vec>)
           </div>
-          <div className={`text-[0.75rem] ${secondaryTone} whitespace-nowrap`}>
+          <div className={`text-[0.78rem] ${secondaryTone} whitespace-nowrap`}>
             <Var>v</Var> <TightOp>=</TightOp> <Var>E</Var>/<Var>B</Var>
-            <span className="font-sans text-sky-400/70 mx-1">·</span>
+            <span className="font-sans text-[color:var(--eq-sep,rgba(148,163,184,0.7))] mx-1">·</span>
             Δ<Var>V</Var><Sub>H</Sub> <TightOp>=</TightOp> <Var>I</Var><Var>B</Var><Sub>⊥</Sub>/(<Var>n</Var><Var>q</Var><Var>t</Var>)
           </div>
         </div>
@@ -1648,7 +1650,7 @@ export const UnitSubtopicEquation: React.FC<{
 
     case 'sub-12-3':
       return (
-        <div className="flex flex-col items-center gap-1 font-serif text-[0.86rem] text-slate-100 leading-tight">
+        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-tight">
           <div className="whitespace-nowrap inline-flex items-center">
             d<Vec>B</Vec> <TightOp>=</TightOp>{' '}
             <Frac num={<><Var>μ</Var><Sub>0</Sub></>} den={<>4π</>} />
@@ -1657,9 +1659,9 @@ export const UnitSubtopicEquation: React.FC<{
               den={<><Var>r</Var><Sup>2</Sup></>}
             />
           </div>
-          <div className={`text-[0.74rem] ${secondaryTone} whitespace-nowrap inline-flex items-center`}>
+          <div className={`text-[0.78rem] ${secondaryTone} whitespace-nowrap inline-flex items-center`}>
             <Var>B</Var><Sub>loop</Sub> <TightOp>=</TightOp> <Var>μ</Var><Sub>0</Sub><Var>I</Var>/(2<Var>R</Var>)
-            <span className="font-sans text-sky-400/70 mx-1">·</span>
+            <span className="font-sans text-[color:var(--eq-sep,rgba(148,163,184,0.7))] mx-1">·</span>
             <Vec>F</Vec><Sub>B</Sub> <TightOp>=</TightOp> <BigInt /><Var>I</Var>(d<Vec>ℓ</Vec> <Cross /> <Vec>B</Vec>)
           </div>
         </div>
@@ -1667,13 +1669,13 @@ export const UnitSubtopicEquation: React.FC<{
 
     case 'sub-12-4':
       return (
-        <div className="flex flex-col items-center gap-1 font-serif text-[0.88rem] text-slate-100 leading-tight">
+        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-tight">
           <div className="whitespace-nowrap inline-flex items-center">
             <BigContourInt /> <Vec>B</Vec> <Dot /> d<Vec>ℓ</Vec> <TightOp>=</TightOp> <Var>μ</Var><Sub>0</Sub><Var>I</Var><Sub>enc</Sub>
           </div>
-          <div className={`text-[0.74rem] ${secondaryTone} whitespace-nowrap inline-flex items-center`}>
+          <div className={`text-[0.78rem] ${secondaryTone} whitespace-nowrap inline-flex items-center`}>
             <Var>B</Var><Sub>wire</Sub> <TightOp>=</TightOp> <Var>μ</Var><Sub>0</Sub><Var>I</Var>/(2π<Var>r</Var>)
-            <span className="font-sans text-sky-400/70 mx-1">·</span>
+            <span className="font-sans text-[color:var(--eq-sep,rgba(148,163,184,0.7))] mx-1">·</span>
             <Var>B</Var><Sub>sol</Sub> <TightOp>=</TightOp> <Var>μ</Var><Sub>0</Sub><Var>n</Var><Var>I</Var>
           </div>
         </div>
@@ -1682,11 +1684,11 @@ export const UnitSubtopicEquation: React.FC<{
     // ── Unit 13: Electromagnetic Induction ───────────────────────────────
     case 'sub-13-1':
       return (
-        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-slate-100 leading-tight">
+        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-tight">
           <div className="whitespace-nowrap inline-flex items-center">
             <Var>Φ</Var><Sub>B</Sub> <TightOp>=</TightOp> <BigInt /> <Vec>B</Vec> <Dot /> d<Vec>A</Vec>
           </div>
-          <div className={`text-[0.76rem] ${secondaryTone} whitespace-nowrap inline-flex items-center`}>
+          <div className={`text-[0.78rem] ${secondaryTone} whitespace-nowrap inline-flex items-center`}>
             <Var>Φ</Var><Sub>B</Sub> <TightOp>=</TightOp> <Vec>B</Vec> <Dot /> <Vec>A</Vec> <TightOp>=</TightOp> <Var>B</Var><Var>A</Var> cos<Var>θ</Var>
           </div>
         </div>
@@ -1694,14 +1696,14 @@ export const UnitSubtopicEquation: React.FC<{
 
     case 'sub-13-2':
       return (
-        <div className="flex flex-col items-center gap-1 font-serif text-[0.86rem] text-slate-100 leading-tight">
+        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-tight">
           <div className="whitespace-nowrap inline-flex items-center">
             <Var>ℰ</Var> <TightOp>=</TightOp> <BigContourInt /> <Vec>E</Vec> <Dot /> d<Vec>ℓ</Vec> <TightOp>=</TightOp> <TightOp>−</TightOp>
             <Frac num={<>d<Var>Φ</Var><Sub>B</Sub></>} den={<>d<Var>t</Var></>} />
           </div>
-          <div className={`text-[0.73rem] ${secondaryTone} whitespace-nowrap inline-flex items-center`}>
+          <div className={`text-[0.78rem] ${secondaryTone} whitespace-nowrap inline-flex items-center`}>
             |<Var>ℰ</Var><Sub>sol</Sub>| <TightOp>=</TightOp> <Var>N</Var>|d<Var>Φ</Var><Sub>B</Sub>/d<Var>t</Var>|
-            <span className="font-sans text-sky-400/70 mx-1">·</span>
+            <span className="font-sans text-[color:var(--eq-sep,rgba(148,163,184,0.7))] mx-1">·</span>
             <Var>c</Var> <TightOp>=</TightOp> 1/√(<Var>ε</Var><Sub>0</Sub><Var>μ</Var><Sub>0</Sub>)
           </div>
         </div>
@@ -1709,13 +1711,13 @@ export const UnitSubtopicEquation: React.FC<{
 
     case 'sub-13-3':
       return (
-        <div className="flex flex-col items-center gap-1 font-serif text-[0.88rem] text-slate-100 leading-tight">
+        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-tight">
           <div className="whitespace-nowrap inline-flex items-center">
             <Vec>F</Vec><Sub>B</Sub> <TightOp>=</TightOp> <BigInt /><Var>I</Var>(d<Vec>ℓ</Vec> <Cross /> <Vec>B</Vec>)
           </div>
-          <div className={`text-[0.73rem] ${secondaryTone} whitespace-nowrap inline-flex items-center`}>
+          <div className={`text-[0.78rem] ${secondaryTone} whitespace-nowrap inline-flex items-center`}>
             <Var>F</Var><Sub>B</Sub> <TightOp>=</TightOp> <Var>B</Var><Sup>2</Sup><Var>w</Var><Sup>2</Sup><Var>v</Var>/<Var>R</Var>
-            <span className="font-sans text-sky-400/70 mx-1">·</span>
+            <span className="font-sans text-[color:var(--eq-sep,rgba(148,163,184,0.7))] mx-1">·</span>
             <Var>v</Var><Sub>T</Sub> <TightOp>=</TightOp> <Var>mgR</Var>/(<Var>B</Var><Sup>2</Sup><Var>w</Var><Sup>2</Sup>)
           </div>
         </div>
@@ -1723,14 +1725,14 @@ export const UnitSubtopicEquation: React.FC<{
 
     case 'sub-13-4':
       return (
-        <div className="flex flex-col items-center gap-1 font-serif text-[0.86rem] text-slate-100 leading-tight">
+        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-tight">
           <div className="whitespace-nowrap inline-flex items-center">
             <Var>L</Var><Sub>sol</Sub> <TightOp>=</TightOp>{' '}
             <Frac num={<><Var>μ</Var><Sub>core</Sub><Var>N</Var><Sup>2</Sup><Var>A</Var></>} den={<Var>ℓ</Var>} />
-            <span className="font-sans text-sky-400/70 mx-1">·</span>
+            <span className="font-sans text-[color:var(--eq-sep,rgba(148,163,184,0.7))] mx-1">·</span>
             <Var>U</Var><Sub>L</Sub> <TightOp>=</TightOp> <Frac num="1" den="2" /><Var>L</Var><Var>I</Var><Sup>2</Sup>
           </div>
-          <div className={`text-[0.76rem] ${secondaryTone} whitespace-nowrap inline-flex items-center`}>
+          <div className={`text-[0.78rem] ${secondaryTone} whitespace-nowrap inline-flex items-center`}>
             <Var>ℰ</Var><Sub>i</Sub> <TightOp>=</TightOp> <TightOp>−</TightOp><Var>L</Var>{' '}
             <Frac num={<>d<Var>I</Var></>} den={<>d<Var>t</Var></>} />
           </div>
@@ -1739,14 +1741,14 @@ export const UnitSubtopicEquation: React.FC<{
 
     case 'sub-13-5':
       return (
-        <div className="flex flex-col items-center gap-1 font-serif text-[0.86rem] text-slate-100 leading-tight">
+        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-tight">
           <div className="whitespace-nowrap inline-flex items-center">
             <Var>ℰ</Var> <TightOp>=</TightOp> <Var>I</Var><Var>R</Var> <TightOp>+</TightOp> <Var>L</Var>{' '}
             <Frac num={<>d<Var>I</Var></>} den={<>d<Var>t</Var></>} />
           </div>
-          <div className={`text-[0.76rem] ${secondaryTone} whitespace-nowrap inline-flex items-center`}>
+          <div className={`text-[0.78rem] ${secondaryTone} whitespace-nowrap inline-flex items-center`}>
             <Var>τ</Var> <TightOp>=</TightOp> <Frac num={<Var>L</Var>} den={<><Var>R</Var><Sub>eq</Sub></>} />
-            <span className="font-sans text-sky-400/70 mx-1">·</span>
+            <span className="font-sans text-[color:var(--eq-sep,rgba(148,163,184,0.7))] mx-1">·</span>
             <Var>I</Var>(<Var>τ</Var>) <TightOp>=</TightOp> 63% / 37%
           </div>
         </div>
@@ -1754,15 +1756,15 @@ export const UnitSubtopicEquation: React.FC<{
 
     case 'sub-13-6':
       return (
-        <div className="flex flex-col items-center gap-1 font-serif text-[0.86rem] text-slate-100 leading-tight">
+        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-tight">
           <div className="whitespace-nowrap inline-flex items-center">
             <Frac num={<>d<Sup>2</Sup><Var>q</Var></>} den={<>d<Var>t</Var><Sup>2</Sup></>} />{' '}
             <TightOp>=</TightOp> <TightOp>−</TightOp>
             <Frac num="1" den={<><Var>L</Var><Var>C</Var></>} /><Var>q</Var>
           </div>
-          <div className={`text-[0.75rem] ${secondaryTone} whitespace-nowrap inline-flex items-center`}>
+          <div className={`text-[0.78rem] ${secondaryTone} whitespace-nowrap inline-flex items-center`}>
             <Var>ω</Var> <TightOp>=</TightOp> <Frac num="1" den={<>√(<Var>LC</Var>)</>} />
-            <span className="font-sans text-sky-400/70 mx-1">·</span>
+            <span className="font-sans text-[color:var(--eq-sep,rgba(148,163,184,0.7))] mx-1">·</span>
             <Frac num={<><Var>Q</Var><Sub>0</Sub><Sup>2</Sup></>} den={<>2<Var>C</Var></>} /> <TightOp>=</TightOp>{' '}
             <Frac num="1" den="2" /><Var>L</Var><Var>I</Var><Sub>max</Sub><Sup>2</Sup>
           </div>
@@ -1771,7 +1773,7 @@ export const UnitSubtopicEquation: React.FC<{
 
     default:
       return (
-        <div className="text-xs font-serif text-slate-100">
+        <div className="text-xs font-serif text-[color:var(--eq-ink,#f1f5f9)]">
           <MathFormula rawLatex={fallbackEquation} fallbackText={fallbackEquation} />
         </div>
       );

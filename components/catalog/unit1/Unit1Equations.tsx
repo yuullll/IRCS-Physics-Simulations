@@ -25,7 +25,7 @@ const TightOp: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 );
 
 export const Unit1HeroLawFormula: React.FC = () => (
-  <span className="inline-flex items-center flex-wrap gap-x-2.5 font-serif text-[1.06rem] sm:text-[1.12rem] text-slate-100 leading-none">
+  <span className="inline-flex items-center flex-wrap gap-x-2.5 font-serif text-[1.06rem] sm:text-[1.12rem] text-[color:var(--eq-ink,#f1f5f9)] leading-none">
     <span className="inline-flex items-center">
       <Vec>v</Vec>(<Var>t</Var>) <Op>=</Op>{' '}
       <Frac
@@ -68,14 +68,14 @@ export const Unit1SubtopicEquation: React.FC<{ subtopicId: string }> = ({ subtop
   switch (subtopicId) {
     case 'sub-1-1':
       return (
-        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.94rem] text-slate-100 leading-snug">
+        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-snug">
           <div className="whitespace-nowrap">
             <Vec>r</Vec> <TightOp>=</TightOp> <Var>A</Var>
             <UnitHat>i</UnitHat> <TightOp>+</TightOp> <Var>B</Var>
             <UnitHat>j</UnitHat> <TightOp>+</TightOp> <Var>C</Var>
             <UnitHat>k</UnitHat>
           </div>
-          <div className="text-[0.84rem] text-teal-200/90 whitespace-nowrap">
+          <div className="text-[0.78rem] text-[color:var(--eq-soft,rgba(203,213,225,0.85))] whitespace-nowrap">
             <UnitHat>r</UnitHat> <TightOp>=</TightOp>{' '}
             <Frac
               num={<Vec>r</Vec>}
@@ -91,7 +91,7 @@ export const Unit1SubtopicEquation: React.FC<{ subtopicId: string }> = ({ subtop
 
     case 'sub-1-2':
       return (
-        <div className="flex items-center justify-center flex-wrap gap-x-2 gap-y-1 font-serif text-[0.98rem] text-slate-100 leading-none">
+        <div className="flex items-center justify-center flex-wrap gap-x-2 gap-y-1 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-none">
           <span className="whitespace-nowrap">
             <Vec>v</Vec> <TightOp>=</TightOp>{' '}
             <Frac
@@ -132,7 +132,7 @@ export const Unit1SubtopicEquation: React.FC<{ subtopicId: string }> = ({ subtop
 
     case 'sub-1-3':
       return (
-        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-slate-100 leading-tight">
+        <div className="flex flex-col items-center gap-1 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-tight">
           <div className="whitespace-nowrap">
             <Var>m</Var>
             <Frac
@@ -156,7 +156,7 @@ export const Unit1SubtopicEquation: React.FC<{ subtopicId: string }> = ({ subtop
             <Vec>F</Vec>
             <Sub>d</Sub>
           </div>
-          <div className="text-[0.78rem] text-teal-200/85 whitespace-nowrap">
+          <div className="text-[0.78rem] text-[color:var(--eq-soft,rgba(203,213,225,0.85))] whitespace-nowrap">
             <Vec>F</Vec>
             <Sub>d</Sub> <TightOp>=</TightOp> <Var>b</Var>
             <Vec>v</Vec> <TightOp>+</TightOp> <Var>c</Var>|<Vec>v</Vec>|<Vec>v</Vec>
@@ -166,14 +166,14 @@ export const Unit1SubtopicEquation: React.FC<{ subtopicId: string }> = ({ subtop
 
     case 'sub-1-4':
       return (
-        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.94rem] text-slate-100 leading-snug">
+        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-snug">
           <div className="whitespace-nowrap">
             <Vec>v</Vec>
             <Sub>P/E</Sub> <TightOp>=</TightOp> <Vec>v</Vec>
             <Sub>P/M</Sub> <TightOp>+</TightOp> <Vec>v</Vec>
             <Sub>M/E</Sub>
           </div>
-          <div className="text-[0.82rem] text-teal-200/85 whitespace-nowrap">
+          <div className="text-[0.78rem] text-[color:var(--eq-soft,rgba(203,213,225,0.85))] whitespace-nowrap">
             <Vec>a</Vec>
             <Sub>P/E</Sub> <TightOp>=</TightOp> <Vec>a</Vec>
             <Sub>P/M</Sub>
@@ -183,13 +183,13 @@ export const Unit1SubtopicEquation: React.FC<{ subtopicId: string }> = ({ subtop
 
     case 'sub-1-5':
       return (
-        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.93rem] text-slate-100 leading-snug">
+        <div className="flex flex-col items-center gap-1.5 font-serif text-[0.9rem] text-[color:var(--eq-ink,#f1f5f9)] leading-snug">
           <div className="whitespace-nowrap">
             <Vec>r</Vec>(<Var>t</Var>) <TightOp>=</TightOp> <Var>x</Var>(<Var>t</Var>)
             <UnitHat>i</UnitHat> <TightOp>+</TightOp> <Var>y</Var>(<Var>t</Var>)
             <UnitHat>j</UnitHat>
           </div>
-          <div className="text-[0.82rem] text-teal-200/85 whitespace-nowrap">
+          <div className="text-[0.78rem] text-[color:var(--eq-soft,rgba(203,213,225,0.85))] whitespace-nowrap">
             <Var>v</Var>
             <Sub>x</Sub> <TightOp>⊥</TightOp> <Var>v</Var>
             <Sub>y</Sub>

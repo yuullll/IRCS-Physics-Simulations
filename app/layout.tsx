@@ -11,6 +11,16 @@ const plusJakartaSans = localFont({
   display: 'swap',
 });
 
+// Editorial display serif (self-hosted; never switch back to next/font/google — it breaks CI builds)
+const newsreader = localFont({
+  src: './fonts/Newsreader-Variable-Latin.woff2',
+  weight: '200 800',
+  style: 'normal',
+  variable: '--font-newsreader',
+  display: 'swap',
+  fallback: ['Georgia', 'Times New Roman', 'serif'],
+});
+
 const jetBrainsMono = localFont({
   src: './fonts/JetBrainsMono-Variable-Latin.woff2',
   weight: '400 600',
@@ -37,7 +47,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({children}: {children: React.ReactNode}) {
   return (
-    <html lang="en" className={`${plusJakartaSans.variable} ${jetBrainsMono.variable}`}>
+    <html lang="en" className={`${plusJakartaSans.variable} ${jetBrainsMono.variable} ${newsreader.variable}`}>
       <body suppressHydrationWarning>{children}</body>
     </html>
   );

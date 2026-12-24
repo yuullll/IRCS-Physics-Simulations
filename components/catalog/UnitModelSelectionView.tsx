@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import type { PhysicsModelSlot, PhysicsUnitModule } from '@/components/catalog/ModelCatalogPortal';
 import { getCoursePath, getSimulationPathBySubtopicId } from '@/lib/routes';
 import {
@@ -24,6 +24,70 @@ interface UnitModelSelectionViewProps {
   onSelectModel: (sim: PhysicsModelSlot) => void;
 }
 
+const TECH = 'font-tech';
+
+/** Shared editorial card body: code, title, equation + diagram plate, one-line note. */
+const SubtopicCardBody: React.FC<{
+  code: string;
+  title: string;
+  description: string;
+  subtopicId: string;
+  course: UnitThemeVariant;
+  equation: string;
+  diagramLabel: string;
+  eqBoxClass: string;
+  accentTextClass: string;
+  showArrow: boolean;
+}> = ({
+  code,
+  title,
+  description,
+  subtopicId,
+  course,
+  equation,
+  diagramLabel,
+  eqBoxClass,
+  accentTextClass,
+  showArrow,
+}) => (
+  <>
+    <div className="space-y-4">
+      <div className="flex items-start justify-between gap-3">
+        <div className="space-y-1.5 min-w-0">
+          <span className={`${TECH} block text-[11px] tracking-[0.14em] ${accentTextClass}`}>
+            {code}
+          </span>
+          <h2 className="font-display text-[1.32rem] leading-[1.2] font-medium tracking-[-0.01em] text-[#efece6]">
+            {title}
+          </h2>
+        </div>
+        {showArrow && (
+          <ArrowUpRight
+            className={`mt-1 w-4 h-4 shrink-0 opacity-0 -translate-x-1 translate-y-1 transition-all duration-300 ease-out group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 group-focus-visible:opacity-100 motion-reduce:transition-none ${accentTextClass}`}
+            aria-hidden="true"
+          />
+        )}
+      </div>
+
+      <div
+        className={`flex items-center justify-between gap-2 rounded-xl border px-2.5 py-3 transition-colors duration-300 ${eqBoxClass}`}
+      >
+        {/* Safe centering: auto margins collapse when content overflows, so nothing clips on the left */}
+        <div className="min-w-0 flex-1 flex items-center overflow-x-auto min-h-[72px] [scrollbar-width:none]">
+          <div className="m-auto">
+            <UnitSubtopicEquation subtopicId={subtopicId} course={course} fallbackEquation={equation} />
+          </div>
+        </div>
+        <UnitPhysicsDiagram subtopicId={subtopicId} course={course} label={diagramLabel} />
+      </div>
+    </div>
+
+    <p className="pt-4 text-[13px] leading-[1.5] text-[#a9aeb0] line-clamp-2">
+      {description}
+    </p>
+  </>
+);
+
 export const UnitModelSelectionView: React.FC<UnitModelSelectionViewProps> = ({
   unit,
   onSelectModel,
@@ -34,99 +98,93 @@ export const UnitModelSelectionView: React.FC<UnitModelSelectionViewProps> = ({
   const regularSubtopics = unit.subtopics.filter(s => !s.isSummaryBlock);
   const summaryBlocks = unit.subtopics.filter(s => s.isSummaryBlock);
   const heroSummary = getUnitHeroSummary(unit.id, unit.intro);
-
-  const subtopicCountLabel =
-    summaryBlocks.length > 0
-      ? `${regularSubtopics.length} Subtopics · ${summaryBlocks.length} Summary`
-      : `${regularSubtopics.length} Subtopics Available`;
+  const liveCount = unit.subtopics.filter(s => s.simulation?.status === 'live').length;
 
   return (
     <div
       data-testid={`unit-model-selection-${unit.unitNumber}`}
       data-unit-course={course}
-      className="relative min-h-full font-[family-name:var(--font-jakarta),system-ui,sans-serif] text-slate-100"
+      style={palette.cssVars as React.CSSProperties}
+      className="relative min-h-full font-ui text-[#e8e6e1]"
     >
-      {/* Subtle ambient course-matched atmospheric lighting */}
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 z-0"
         style={{ background: palette.canvasGlow }}
       />
 
-      <div className="relative z-10 max-w-[1260px] mx-auto space-y-7">
+      <div className="relative z-10 max-w-[1260px] mx-auto">
         {/* ================================================================= */}
-        {/* UNIT HERO OVERVIEW CARD                                           */}
+        {/* EDITORIAL UNIT HEADER                                              */}
         {/* ================================================================= */}
-        <Unit1SpotlightCard
-          as="section"
-          theme={course}
+        <header
           aria-label={`${unit.title} overview`}
           data-testid={`unit-hero-card-${unit.unitNumber}`}
-          spotlightRadius={560}
-          className="px-6 py-6 sm:px-9 sm:py-7"
+          className="pt-6 sm:pt-10 pb-10 sm:pb-12"
         >
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-5 border-b border-slate-700/40">
-            <div className="space-y-2 max-w-2xl">
-              <div className="font-[family-name:var(--font-jetbrains),ui-monospace,monospace] text-[11px] font-medium uppercase tracking-[0.15em] text-slate-400">
-                {palette.eyebrow}
+          <Link
+            href={getCoursePath(unit.course)}
+            className={`group/back inline-flex items-center gap-1.5 text-[12.5px] text-[#9aa09f] hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 rounded-md ${palette.cardFocusRingClass}`}
+          >
+            <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover/back:-translate-x-0.5" />
+            <span>{palette.shortName}</span>
+          </Link>
+
+          <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+            <div className="lg:col-span-8 space-y-4">
+              <div className={`${TECH} text-[11px] tracking-[0.18em] uppercase ${palette.accentTextClass}`}>
+                {unit.code}
               </div>
-              <h1 className="text-3xl sm:text-[2.15rem] font-bold tracking-[-0.015em] text-white leading-[1.18]">
-                {unit.title}
+              <h1 className="font-display text-[2.4rem] sm:text-[3.4rem] leading-[1.04] font-normal tracking-[-0.02em] text-[#f2efe9]">
+                {unit.title.replace(/^Unit\s+\d+:\s*/, '')}
               </h1>
-              <p className="text-[14px] sm:text-[14.5px] text-slate-300/85 leading-[1.6] tracking-[0.005em] max-w-[62ch]">
+              <p className="text-[15px] sm:text-base leading-relaxed text-[#a9aeb0] max-w-[60ch]">
                 {heroSummary}
               </p>
             </div>
 
-            <div className="shrink-0">
-              <Link
-                href={getCoursePath(unit.course)}
-                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900/75 hover:bg-slate-800/90 border border-slate-700/60 ${palette.cardBorderHoverClass} text-slate-200 hover:text-white text-xs font-medium tracking-[0.01em] transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 ${palette.cardFocusRingClass}`}
-              >
-                <ArrowLeft className="w-3.5 h-3.5 text-slate-400" />
-                <span>Back to Unit Selection</span>
-              </Link>
-            </div>
-          </div>
-
-          {/* Bottom Fundamental Law + Subtopic Count Row */}
-          <div className="pt-4.5 flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center flex-wrap gap-3">
-              <span className="font-[family-name:var(--font-jetbrains),ui-monospace,monospace] text-[11px] uppercase tracking-[0.12em] text-slate-400">
-                FUNDAMENTAL UNIT LAW:
+            <div className="lg:col-span-4 lg:justify-self-end flex flex-col items-start lg:items-end gap-3">
+              <div className="[--eq-ink:#f2efe9]">
+                <UnitHeroLawFormula unitId={unit.id} fallbackEquation={unit.equation} />
+              </div>
+              <span className={`${TECH} text-[11px] tracking-[0.12em] uppercase text-[#7d8484]`}>
+                {liveCount} simulations
               </span>
-              <UnitHeroLawFormula unitId={unit.id} fallbackEquation={unit.equation} />
             </div>
-
-            <span
-              className={`inline-flex items-center px-3.5 py-1.5 rounded-full border text-xs font-medium tracking-[0.01em] ${palette.accentPillClass}`}
-            >
-              {subtopicCountLabel}
-            </span>
           </div>
-        </Unit1SpotlightCard>
+
+          <div className="mt-10 h-px bg-gradient-to-r from-white/[0.09] via-white/[0.05] to-transparent" />
+        </header>
 
         {/* ================================================================= */}
-        {/* SUBTOPIC CARD GRID (3-COLUMN RESPONSIVE)                          */}
+        {/* SUBTOPIC GRID                                                      */}
         {/* ================================================================= */}
         <section aria-label={`${unit.code} subtopics and simulations`}>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {regularSubtopics.map(sub => {
               const sim = sub.simulation;
-              const isUnnamedPlaceholder = sub.title === 'Under Development';
 
               if (sim) {
-                const display = getSubtopicDisplayMeta(
-                  sub.id,
-                  sub.code,
-                  sim.title,
-                  sim.description
-                );
-
+                const display = getSubtopicDisplayMeta(sub.id, sub.code, sim.title, sim.description);
                 const simHref =
                   sim.status === 'live' && sim.simulationMode
                     ? getSimulationPathBySubtopicId(sub.id)
                     : null;
+
+                const body = (
+                  <SubtopicCardBody
+                    code={sub.code}
+                    title={display.title}
+                    description={display.description}
+                    subtopicId={sub.id}
+                    course={course}
+                    equation={sim.equation}
+                    diagramLabel={display.diagramLabel}
+                    eqBoxClass={palette.eqBoxClass}
+                    accentTextClass={palette.accentTextClass}
+                    showArrow
+                  />
+                );
 
                 return simHref ? (
                   <Unit1SpotlightCard
@@ -135,71 +193,13 @@ export const UnitModelSelectionView: React.FC<UnitModelSelectionViewProps> = ({
                     href={simHref}
                     theme={course}
                     enableTilt
-                    maxTiltDeg={1.2}
-                    spotlightRadius={380}
+                    maxTiltDeg={0.8}
+                    spotlightRadius={360}
                     data-testid={`unit-card-${sub.code}`}
-                    aria-label={`Subtopic ${sub.code}: ${display.title} — Launch 3D Simulation`}
-                    className="p-6 min-h-[276px]"
+                    aria-label={`Subtopic ${sub.code}: ${display.title} — open simulation`}
+                    className="p-5"
                   >
-                    <div className="space-y-4">
-                      {/* Header Row: SUBTOPIC X.Y + LIVE 3D SIMULATION pill */}
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="font-[family-name:var(--font-jetbrains),ui-monospace,monospace] text-[11px] font-medium uppercase tracking-[0.12em] text-slate-400 group-hover:text-slate-300 transition-colors">
-                          SUBTOPIC {sub.code}
-                        </span>
-                        <span
-                          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border font-[family-name:var(--font-jetbrains),ui-monospace,monospace] text-[10px] font-semibold uppercase tracking-[0.06em] ${palette.accentPillClass}`}
-                        >
-                          <span
-                            className={`w-1.5 h-1.5 rounded-full ${palette.accentDotClass}`}
-                            aria-hidden="true"
-                          />
-                          LIVE 3D SIMULATION
-                        </span>
-                      </div>
-
-                      {/* Clean Scannable Title */}
-                      <h2 className="text-[1.14rem] font-semibold tracking-[-0.01em] text-white transition-colors leading-snug">
-                        {display.title}
-                      </h2>
-
-                      {/* Visual / Formula Split Row */}
-                      <div className="flex items-center justify-between gap-3 pt-0.5">
-                        <div
-                          className={`min-w-0 flex-1 rounded-xl border px-3 py-3 min-h-[76px] flex items-center justify-center transition-colors duration-200 overflow-x-auto ${palette.eqBoxClass}`}
-                        >
-                          <UnitSubtopicEquation
-                            subtopicId={sub.id}
-                            course={course}
-                            fallbackEquation={sim.equation}
-                          />
-                        </div>
-
-                        <UnitPhysicsDiagram
-                          subtopicId={sub.id}
-                          course={course}
-                          label={display.diagramLabel}
-                        />
-                      </div>
-
-                      {/* Strictly One Concise Sentence Description */}
-                      <p className="text-[13.5px] text-slate-300/80 leading-[1.58] tracking-[0.005em] pt-0.5">
-                        {display.description}
-                      </p>
-                    </div>
-
-                    {/* Clean Footer CTA */}
-                    <div className="pt-4 mt-5 border-t border-slate-700/40 flex items-center justify-between">
-                      <span
-                        className={`text-[13.5px] font-medium tracking-[0.005em] transition-colors ${palette.accentTextClass} ${palette.accentTextHoverClass}`}
-                      >
-                        Launch 3D Simulation
-                      </span>
-                      <ArrowRight
-                        className={`w-4 h-4 opacity-90 transition-transform duration-200 ease-out group-hover:translate-x-1 motion-reduce:transform-none ${palette.accentTextClass} ${palette.accentTextHoverClass}`}
-                        aria-hidden="true"
-                      />
-                    </div>
+                    {body}
                   </Unit1SpotlightCard>
                 ) : (
                   <Unit1SpotlightCard
@@ -207,66 +207,37 @@ export const UnitModelSelectionView: React.FC<UnitModelSelectionViewProps> = ({
                     as="button"
                     theme={course}
                     enableTilt
-                    maxTiltDeg={1.2}
-                    spotlightRadius={380}
+                    maxTiltDeg={0.8}
+                    spotlightRadius={360}
                     data-testid={`unit-card-${sub.code}`}
-                    aria-label={`Subtopic ${sub.code}: ${display.title} — Launch 3D Simulation`}
+                    aria-label={`Subtopic ${sub.code}: ${display.title} — open simulation`}
                     onClick={() => onSelectModel(sim)}
-                    className="p-6 min-h-[276px]"
+                    className="p-5"
                   >
-                    <div className="space-y-4">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="font-[family-name:var(--font-jetbrains),ui-monospace,monospace] text-[11px] font-medium uppercase tracking-[0.12em] text-slate-400">
-                          SUBTOPIC {sub.code}
-                        </span>
-                      </div>
-                      <h2 className="text-[1.14rem] font-semibold tracking-[-0.01em] text-white leading-snug">
-                        {display.title}
-                      </h2>
-                      <p className="text-[13.5px] text-slate-300/80 leading-[1.58] tracking-[0.005em] pt-0.5">
-                        {display.description}
-                      </p>
-                    </div>
+                    {body}
                   </Unit1SpotlightCard>
                 );
               }
 
-              // Under Development Block (kept clean & minimal without extra additions)
               return (
                 <div
                   key={sub.id}
                   data-testid={`unit-card-dev-${sub.code}`}
-                  className={`rounded-2xl p-6 min-h-[212px] flex flex-col justify-between border border-dashed border-slate-700/45 ${
-                    course === 'mechanics' ? 'bg-[#091316]/65' : 'bg-[#0a1222]/65'
-                  }`}
+                  className="rounded-2xl p-5 sm:p-6 min-h-[180px] flex flex-col justify-between border border-dashed border-white/[0.08] bg-white/[0.01]"
                 >
-                  <div className="space-y-3.5">
-                    <div className="flex items-center justify-between font-[family-name:var(--font-jetbrains),ui-monospace,monospace] text-[11px] uppercase tracking-[0.12em] text-slate-500">
-                      <span>
-                        {isUnnamedPlaceholder ? `BLOCK ${sub.code}` : `SUBTOPIC ${sub.code}`}
-                      </span>
-                      <span>UNDER DEVELOPMENT</span>
-                    </div>
-
-                    <h2 className="text-[1.05rem] font-semibold tracking-[-0.01em] text-slate-300 leading-snug">
+                  <div className="space-y-1.5">
+                    <span className={`${TECH} block text-[11px] tracking-[0.14em] text-[#6f7676]`}>
+                      {sub.code}
+                    </span>
+                    <h2 className="font-display text-[1.2rem] leading-snug text-[#8d9393]">
                       {sub.title}
                     </h2>
-
-                    <div
-                      className={`px-4 py-3.5 rounded-xl border border-slate-800/70 text-center ${
-                        course === 'mechanics' ? 'bg-[#060d10]/70' : 'bg-[#070d1a]/70'
-                      }`}
-                    >
-                      <span className="font-[family-name:var(--font-jetbrains),ui-monospace,monospace] text-xs text-slate-400">
-                        Under Development
-                      </span>
-                    </div>
                   </div>
-
-                  <div className="pt-4 mt-5 border-t border-slate-800/70 flex items-center justify-between font-[family-name:var(--font-jetbrains),ui-monospace,monospace] text-[11px] text-slate-500">
-                    <span>Simulation Slot</span>
-                    <span>Under Development</span>
-                  </div>
+                  {sub.title !== 'Under Development' && (
+                    <span className={`${TECH} text-[10.5px] tracking-[0.14em] uppercase text-[#5f6666]`}>
+                      Under Development
+                    </span>
+                  )}
                 </div>
               );
             })}
@@ -274,28 +245,19 @@ export const UnitModelSelectionView: React.FC<UnitModelSelectionViewProps> = ({
         </section>
 
         {/* ================================================================= */}
-        {/* UNIT SYNTHESIS WORKBENCH / SUMMARY BLOCK (E.G., UNIT 11 SUMMARY)  */}
+        {/* UNIT SUMMARY WORKBENCH (E.G., UNIT 11)                             */}
         {/* ================================================================= */}
         {summaryBlocks.length > 0 && (
-          <section aria-label={`${unit.code} synthesis workbench`} className="space-y-4 pt-2">
-            <div className="flex items-baseline justify-between border-b border-slate-700/40 pb-3">
-              <div>
-                <div
-                  className={`font-[family-name:var(--font-jetbrains),ui-monospace,monospace] text-[11px] uppercase tracking-[0.15em] ${palette.accentTextClass}`}
-                >
-                  UNIT SYNTHESIS WORKBENCH
-                </div>
-                <h2 className="text-xl font-semibold tracking-[-0.012em] text-white mt-0.5">
-                  {unit.code} Summary
-                </h2>
-              </div>
+          <section aria-label={`${unit.code} synthesis workbench`} className="pt-14 space-y-5">
+            <div className="flex items-baseline gap-4">
+              <h2 className="font-display text-2xl text-[#f2efe9]">Unit summary</h2>
+              <div className="flex-1 h-px bg-white/[0.06]" />
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
               {summaryBlocks.map(summaryItem => {
                 const sim = summaryItem.simulation;
                 if (!sim) return null;
-
                 const display = getSubtopicDisplayMeta(
                   summaryItem.id,
                   summaryItem.code,
@@ -310,66 +272,24 @@ export const UnitModelSelectionView: React.FC<UnitModelSelectionViewProps> = ({
                     href={getSimulationPathBySubtopicId(summaryItem.id)}
                     theme={course}
                     enableTilt
-                    maxTiltDeg={1.1}
-                    spotlightRadius={440}
+                    maxTiltDeg={0.7}
+                    spotlightRadius={420}
                     data-testid={`unit-summary-card-${unit.unitNumber}`}
-                    aria-label={`${summaryItem.title}: ${display.title} — Launch 3D Circuit Workbench`}
-                    className="p-6 min-h-[268px]"
+                    aria-label={`${summaryItem.title}: ${display.title} — open circuit workbench`}
+                    className="p-5"
                   >
-                    <div className="space-y-4">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="font-[family-name:var(--font-jetbrains),ui-monospace,monospace] text-[11px] font-medium uppercase tracking-[0.12em] text-slate-400 group-hover:text-slate-300 transition-colors">
-                          {summaryItem.title}
-                        </span>
-                        <span
-                          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border font-[family-name:var(--font-jetbrains),ui-monospace,monospace] text-[10px] font-semibold uppercase tracking-[0.06em] ${palette.accentPillClass}`}
-                        >
-                          <span
-                            className={`w-1.5 h-1.5 rounded-full ${palette.accentDotClass}`}
-                            aria-hidden="true"
-                          />
-                          LIVE 3D SIMULATION
-                        </span>
-                      </div>
-
-                      <h3 className="text-[1.18rem] font-semibold tracking-[-0.01em] text-white leading-snug">
-                        {display.title}
-                      </h3>
-
-                      <div className="flex items-center justify-between gap-4 pt-0.5">
-                        <div
-                          className={`min-w-0 flex-1 rounded-xl border px-3.5 py-3 min-h-[76px] flex items-center justify-center transition-colors duration-200 overflow-x-auto ${palette.eqBoxClass}`}
-                        >
-                          <UnitSubtopicEquation
-                            subtopicId={summaryItem.id}
-                            course={course}
-                            fallbackEquation={sim.equation}
-                          />
-                        </div>
-
-                        <UnitPhysicsDiagram
-                          subtopicId={summaryItem.id}
-                          course={course}
-                          label={display.diagramLabel}
-                        />
-                      </div>
-
-                      <p className="text-[13.5px] text-slate-300/80 leading-[1.58] tracking-[0.005em] pt-0.5">
-                        {display.description}
-                      </p>
-                    </div>
-
-                    <div className="pt-4 mt-5 border-t border-slate-700/40 flex items-center justify-between">
-                      <span
-                        className={`text-[13.5px] font-medium tracking-[0.005em] transition-colors ${palette.accentTextClass} ${palette.accentTextHoverClass}`}
-                      >
-                        Launch 3D Circuit Workbench
-                      </span>
-                      <ArrowRight
-                        className={`w-4 h-4 opacity-90 transition-transform duration-200 ease-out group-hover:translate-x-1 motion-reduce:transform-none ${palette.accentTextClass} ${palette.accentTextHoverClass}`}
-                        aria-hidden="true"
-                      />
-                    </div>
+                    <SubtopicCardBody
+                      code={summaryItem.title}
+                      title={display.title}
+                      description={display.description}
+                      subtopicId={summaryItem.id}
+                      course={course}
+                      equation={sim.equation}
+                      diagramLabel={display.diagramLabel}
+                      eqBoxClass={palette.eqBoxClass}
+                      accentTextClass={palette.accentTextClass}
+                      showArrow
+                    />
                   </Unit1SpotlightCard>
                 );
               })}

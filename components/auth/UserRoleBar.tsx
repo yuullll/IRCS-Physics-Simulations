@@ -79,8 +79,8 @@ export const UserRoleBar: React.FC<UserRoleBarProps> = ({
           className={`px-3 py-1.5 rounded-xl border transition flex items-center space-x-1.5 font-semibold text-xs shadow-sm cursor-pointer ${
             isUnitSelectionTheme
               ? isMechanics
-                ? 'bg-[#0f1f25]/90 hover:bg-[#142a32] border-emerald-400/40 text-emerald-300 hover:text-emerald-200'
-                : 'bg-[#101d35]/90 hover:bg-[#162746] border-sky-400/40 text-sky-300 hover:text-sky-200'
+                ? 'bg-transparent hover:bg-white/[0.05] border-[#7fd1b9]/30 text-[#b2e6d6] hover:text-white'
+                : 'bg-transparent hover:bg-white/[0.05] border-[#8db3f7]/30 text-[#bcd2fb] hover:text-white'
               : `bg-slate-900/90 hover:bg-slate-800 ${
                   isMechanics
                     ? 'border-emerald-500/50 text-emerald-400 hover:text-emerald-300'
@@ -90,7 +90,8 @@ export const UserRoleBar: React.FC<UserRoleBarProps> = ({
           title="Sign in or register an account to save scenes and lab reports"
         >
           <LogIn className="w-3.5 h-3.5" />
-          <span>Sign In / Sign Up</span>
+          <span className="hidden sm:inline">Sign In / Sign Up</span>
+          <span className="sm:hidden">Sign in</span>
         </button>
       </div>
     );
@@ -114,8 +115,8 @@ export const UserRoleBar: React.FC<UserRoleBarProps> = ({
         className={`flex items-center space-x-2 px-3 py-1.5 rounded-xl text-slate-200 transition shadow-sm border cursor-pointer ${
           isUnitSelectionTheme
             ? isMechanics
-              ? 'bg-[#0f1f25]/85 hover:bg-[#142a32] border-slate-700/60 hover:border-emerald-400/45'
-              : 'bg-[#101d35]/85 hover:bg-[#162746] border-slate-700/60 hover:border-sky-400/45'
+              ? 'bg-transparent hover:bg-white/[0.05] border-white/[0.07] hover:border-[#7fd1b9]/30'
+              : 'bg-transparent hover:bg-white/[0.05] border-white/[0.07] hover:border-[#8db3f7]/30'
             : `bg-slate-950/80 hover:bg-slate-800 border-slate-700/80 ${
                 isMechanics ? 'hover:border-emerald-500/60' : 'hover:border-cyan-500/60'
               }`
@@ -124,10 +125,10 @@ export const UserRoleBar: React.FC<UserRoleBarProps> = ({
       >
         <span className="text-base leading-none">{currentUser.avatar}</span>
         <div className="flex items-center space-x-1.5 text-left">
-          <span className="font-semibold text-white tracking-tight">{currentUser.name}</span>
-          <span className="text-slate-500">·</span>
+          <span className="font-semibold text-white tracking-tight max-w-[88px] sm:max-w-none truncate">{currentUser.name}</span>
+          <span className="hidden sm:inline text-slate-500">·</span>
           <span
-            className={`font-semibold uppercase text-[10px] px-1.5 py-0.5 rounded flex items-center gap-1 ${roleBadgeClass}`}
+            className={`hidden sm:flex font-semibold uppercase text-[10px] px-1.5 py-0.5 rounded items-center gap-1 ${roleBadgeClass}`}
           >
             {(currentUser.role === 'admin' || currentUser.role === 'super_admin') && (
               <Shield className="w-2.5 h-2.5" />
@@ -148,8 +149,8 @@ export const UserRoleBar: React.FC<UserRoleBarProps> = ({
           className={`absolute right-0 top-full mt-2 w-72 border rounded-2xl shadow-2xl py-2 z-50 animate-fadeIn text-slate-200 backdrop-blur-2xl ${
             isUnitSelectionTheme
               ? isMechanics
-                ? 'bg-[#0b171b]/95 border-slate-700/60'
-                : 'bg-[#0c1528]/95 border-slate-700/60'
+                ? 'bg-[#111715]/95 border-white/[0.08]'
+                : 'bg-[#111520]/95 border-white/[0.08]'
               : isMechanics
               ? 'bg-[#040e0b]/95 border-emerald-500/25'
               : 'bg-[#080e1e]/95 border-white/15'

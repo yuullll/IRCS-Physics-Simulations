@@ -1,1 +1,27 @@
 @import "tailwindcss";
+
+/* Catalog typography tokens (self-hosted via next/font/local in app/layout.tsx) */
+@theme inline {
+  --font-display: var(--font-newsreader), Georgia, 'Times New Roman', serif;
+  --font-ui: var(--font-jakarta), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-tech: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Calm, editorial catalog surfaces */
+.catalog-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.12) transparent;
+}
+
+.catalog-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-feature-settings: 'kern', 'liga', 'onum';
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .catalog-motion {
+    transition: none !important;
+    transform: none !important;
+  }
+}

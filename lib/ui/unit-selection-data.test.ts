@@ -15,11 +15,12 @@ test('Mechanics and E&M themes provide distinct cohesive palettes for pages and 
   assert.notEqual(mech.canvasBg, em.canvasBg);
   assert.notEqual(mech.svgPrimaryStroke, em.svgPrimaryStroke);
   assert.notEqual(mech.topBarContainerClass, em.topBarContainerClass);
+  assert.notEqual(mech.diagram.primary, em.diagram.primary);
   assert.match(mech.eyebrow, /MECHANICS/);
   assert.match(em.eyebrow, /ELECTRICITY & MAGNETISM/);
 });
 
-test('UNIT_HERO_SUMMARIES provides concise 2-line summaries for all 13 AP Physics C units', () => {
+test('UNIT_HERO_SUMMARIES provides concise one-line summaries for all 13 AP Physics C units', () => {
   const expectedUnitIds = [
     'unit-1-kinematics',
     'unit-2-dynamics',
@@ -40,8 +41,8 @@ test('UNIT_HERO_SUMMARIES provides concise 2-line summaries for all 13 AP Physic
     const summary = UNIT_HERO_SUMMARIES[id];
     assert.ok(summary, `Missing summary for ${id}`);
     assert.ok(
-      summary.length >= 90 && summary.length <= 185,
-      `Summary length out of 2-line range for ${id}: ${summary.length}`
+      summary.length >= 30 && summary.length <= 100,
+      `Summary length out of one-line range for ${id}: ${summary.length}`
     );
   }
 
@@ -131,6 +132,7 @@ test('ALL_SUBTOPIC_DISPLAY covers all 73 live simulations with concise single-se
     assert.ok(entry.title.length > 0 && entry.title.length <= 42, `Title too long for ${id}`);
     const sentences = entry.description.split('.').filter(s => s.trim().length > 0);
     assert.equal(sentences.length, 1, `Expected strictly 1 sentence for ${id}`);
+    assert.ok(entry.description.length <= 64, `Description too long for one line in ${id}`);
     assert.equal(/\d+\.\d+\.[A-Z]/.test(entry.description), false, `AP code leaked into ${id}`);
   }
 

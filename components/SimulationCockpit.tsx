@@ -1840,7 +1840,9 @@ export default function SimulationCockpit({
       : activeCourse === 'mechanics'
       ? 'mechanics'
       : 'em';
-  const unitBarPalette = isUnitSelectionLayer ? getUnitThemePalette(activeUnitCourse) : null;
+  // Catalog (course) pages and unit pages share the refined per-course top-bar theme
+  const isCatalogThemeLayer = isUnitSelectionLayer || currentRoute.layer === 'catalog';
+  const unitBarPalette = isCatalogThemeLayer ? getUnitThemePalette(activeUnitCourse) : null;
 
   return (
     <div
@@ -1893,17 +1895,17 @@ export default function SimulationCockpit({
             <ArrowRight className="w-4 h-4" />
           </button>
 
-          <div className="h-5 w-px bg-white/10 mx-1" />
+          <div className="hidden sm:block h-5 w-px bg-white/10 mx-1" />
 
-          {/* Interactive Hierarchy Breadcrumb Trail */}
-          <div className="flex items-center space-x-1.5 px-2 text-xs">
+          {/* Interactive Hierarchy Breadcrumb Trail (hidden on phones so it never collides with the right pod) */}
+          <div className="hidden sm:flex items-center space-x-1.5 px-2 text-xs">
             <Link
               href={getCoursePath(activeUnitCourse)}
               onClick={() => setSlotDetailState(null)}
               className={`font-semibold transition flex items-center gap-1.5 ${
                 currentRoute.layer === 'catalog'
-                  ? activeCourse === 'mechanics'
-                    ? 'text-emerald-400'
+                  ? unitBarPalette
+                    ? unitBarPalette.topBarBreadcrumbClass
                     : 'text-sky-400'
                   : 'text-slate-300 hover:text-white cursor-pointer'
               }`}
@@ -1924,12 +1926,12 @@ export default function SimulationCockpit({
               <>
                 <span className="text-slate-500 font-mono">/</span>
                 {/* Reversed order: Mechanics on the left, E&M on the right */}
-                <div className="flex items-center bg-[#050811] p-0.5 rounded-xl border border-white/10 text-[11px]">
+                <div className="flex items-center bg-black/30 p-0.5 rounded-xl border border-white/[0.07] text-[11px]">
                   <Link
                     href={getCoursePath('mechanics')}
                     className={`px-2 py-0.5 rounded-lg font-medium transition ${
                       activeCourse === 'mechanics'
-                        ? 'bg-emerald-400 text-slate-950 font-bold'
+                        ? `${getUnitThemePalette('mechanics').accentSolidClass} font-semibold`
                         : 'text-slate-400 hover:text-white'
                     }`}
                   >
@@ -1939,7 +1941,7 @@ export default function SimulationCockpit({
                     href={getCoursePath('em')}
                     className={`px-2 py-0.5 rounded-lg font-medium transition ${
                       activeCourse === 'em'
-                        ? 'bg-sky-400 text-slate-950 font-bold'
+                        ? `${getUnitThemePalette('em').accentSolidClass} font-semibold`
                         : 'text-slate-400 hover:text-white'
                     }`}
                   >
@@ -2794,7 +2796,7 @@ export default function SimulationCockpit({
             onOpenTeacherPanel={() => setIsTeacherDashboardOpen(true)}
             pendingAdminRequestCount={pendingAdminRequestCount}
             course={activeUnitCourse}
-            isUnitSelectionTheme={isUnitSelectionLayer}
+            isUnitSelectionTheme={isCatalogThemeLayer}
           />
         </div>
       </div>

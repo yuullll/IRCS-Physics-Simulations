@@ -30,42 +30,37 @@ export interface Unit1SubtopicDisplay {
 }
 
 export const UNIT1_HERO_SUMMARY =
-  'Analyze motion in one, two, and three dimensions using vector calculus, graphical rates of change, and inertial reference frames without invoking forces.';
+  'Motion in one, two, and three dimensions, described with vectors and calculus.';
 
 export const UNIT1_SUBTOPIC_DISPLAY: Record<string, Unit1SubtopicDisplay> = {
   'sub-1-1': {
     code: '1.1',
     title: 'Scalars & Vector Algebra',
-    description:
-      'Decompose 3D unit vectors, build resultant sums, and compare scalar paths with displacement.',
+    description: 'Components, unit vectors, and resultant sums',
     diagramLabel: 'Vector addition diagram showing coordinate axes, component vectors, and resultant arrow',
   },
   'sub-1-2': {
     code: '1.2',
     title: 'Displacement, Velocity & Acceleration',
-    description:
-      'Contrast average secant slopes with instantaneous derivatives and kinematic integrals.',
+    description: 'Average versus instantaneous rates of change',
     diagramLabel: 'Position versus time curve with secant line, tangent slope, and instantaneous velocity point',
   },
   'sub-1-3': {
     code: '1.3',
     title: 'Projectile & Drag Ballistics',
-    description:
-      'Simulate 3D launch trajectories across vacuum, linear Stokes, and quadratic drag regimes.',
+    description: 'Launch trajectories with and without air drag',
     diagramLabel: 'Projectile launch trajectory comparing ideal vacuum parabola against drag-damped arc',
   },
   'sub-1-4': {
     code: '1.4',
     title: 'Reference Frames & Relative Motion',
-    description:
-      'Switch inertial observers, build Galilean velocity triangles, and test acceleration invariance.',
+    description: 'Galilean velocity addition between observers',
     diagramLabel: 'Stationary and moving reference frames linked by a Galilean relative velocity triangle',
   },
   'sub-1-5': {
     code: '1.5',
     title: 'Motion in Two & Three Dimensions',
-    description:
-      'Separate perpendicular motion components, compare drop-vs-launch timing, and inspect 3D paths.',
+    description: 'Independent horizontal and vertical motion',
     diagramLabel: 'Two-dimensional trajectory showing independent horizontal and vertical motion components',
   },
 };

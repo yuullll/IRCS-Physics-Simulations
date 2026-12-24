@@ -1823,7 +1823,7 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
         <Frac num={<>1</>} den={<>4<Var>πε</Var><Sub>0</Sub></>} />{' '}
         <Frac num={<><Var>q</Var><Sub>1</Sub><Var>q</Var><Sub>2</Sub></>} den={<Var>r</Var>} />
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         <Var>U</Var><Sub>sys</Sub> <Op>=</Op> <BigSum /><Sub>i&lt;j</Sub>{' '}
         <Var>k</Var>
@@ -1887,7 +1887,7 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
         <BigInt />{' '}
         <Frac num={<><Var>d</Var><Var>q</Var></>} den={<Var>r</Var>} />
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         <Var>E</Var><Sub>x</Sub> <Op>=</Op> <Op>−</Op>
         <Frac num={<><Var>d</Var><Var>V</Var></>} den={<><Var>d</Var><Var>x</Var></>} />
@@ -1944,7 +1944,7 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
       <span>
         <Var>Δ</Var><Var>U</Var><Sub>E</Sub> <Op>=</Op> <Var>q</Var><Var>Δ</Var><Var>V</Var>
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         <Var>Δ</Var><Var>K</Var> <Op>+</Op> <Var>Δ</Var><Var>U</Var><Sub>E</Sub> <Op>=</Op> 0
       </span>
@@ -1994,12 +1994,12 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
       <span>
         <Var>E</Var><Sub>in</Sub> <Op>=</Op> 0
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         <Var>E</Var><Sub>⊥</Sub> <Op>=</Op>{' '}
         <Frac num={<Var>σ</Var>} den={<><Var>ε</Var><Sub>0</Sub></>} />
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         <Var>V</Var> <Op>=</Op> const
       </span>
@@ -2030,13 +2030,13 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
       <span>
         <Var>V</Var><Sub>1</Sub> <Op>=</Op> <Var>V</Var><Sub>2</Sub>
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         <Frac num={<><Var>Q</Var><Sub>1</Sub></>} den={<><Var>R</Var><Sub>1</Sub></>} />{' '}
         <Op>=</Op>{' '}
         <Frac num={<><Var>Q</Var><Sub>2</Sub></>} den={<><Var>R</Var><Sub>2</Sub></>} />
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         <Var>V</Var><Sub>ground</Sub> <Op>=</Op> 0
       </span>
@@ -2068,12 +2068,12 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
         <Var>C</Var> <Op>=</Op>{' '}
         <Frac num={<><Var>κ</Var><Var>ε</Var><Sub>0</Sub><Var>A</Var></>} den={<Var>d</Var>} />
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         <Var>E</Var> <Op>=</Op>{' '}
         <Frac num={<Var>Q</Var>} den={<><Var>ε</Var><Sub>0</Sub><Var>A</Var></>} />
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         <Var>U</Var><Sub>C</Sub> <Op>=</Op> <Frac num="1" den="2" /><Var>Q</Var><Var>Δ</Var><Var>V</Var>
       </span>
@@ -2098,11 +2098,11 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
       <span>
         <Var>κ</Var> <Op>=</Op> <Frac num={<Var>ε</Var>} den={<><Var>ε</Var><Sub>0</Sub></>} />
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         <Var>κ</Var> <Op>=</Op> <Frac num={<><Var>E</Var><Sub>0</Sub></>} den={<Var>E</Var>} />
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         <Var>C</Var> <Op>=</Op> <Var>κ</Var><Var>C</Var><Sub>0</Sub>
       </span>
@@ -2123,7 +2123,7 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
       <span>
         <Var>I</Var> <Op>=</Op> <Frac num={<><Var>d</Var><Var>q</Var></>} den={<><Var>d</Var><Var>t</Var></>} /> <Op>=</Op> <Var>n</Var><Var>q</Var><Var>v</Var><Sub>d</Sub><Var>A</Var>
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         <Vec>E</Vec> <Op>=</Op> <Var>ρ</Var><Vec>J</Vec>
       </span>
@@ -2136,11 +2136,11 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
       <span>
         <Var>I</Var><Sub>open</Sub> <Op>=</Op> 0
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         <Op>Δ</Op><Var>V</Var><Sub>short</Sub> <Op>=</Op> 0
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         <Var>I</Var> : + <Op>→</Op> −
       </span>
@@ -2152,11 +2152,11 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
       <span>
         <Var>I</Var><Sub>open</Sub> <Op>=</Op> 0
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         <Op>Δ</Op><Var>V</Var><Sub>short</Sub> <Op>=</Op> 0
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         Conventional <Var>I</Var> (+ <Op>→</Op> −)
       </span>
@@ -2169,7 +2169,7 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
       <span>
         <Var>R</Var> <Op>=</Op> <Frac num={<><Var>ρ</Var><Var>ℓ</Var></>} den={<Var>A</Var>} />
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         <Var>I</Var> <Op>=</Op> <Frac num={<><Op>Δ</Op><Var>V</Var></>} den={<Var>R</Var>} />
       </span>
@@ -2181,11 +2181,11 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
       <span>
         <Var>R</Var> <Op>=</Op> <Frac num={<><Var>ρ</Var><Var>ℓ</Var></>} den={<Var>A</Var>} />
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         <Var>R</Var> <Op>=</Op> <BigInt /> <Frac num={<><Var>ρ</Var>(<Var>ℓ</Var>)<Var>d</Var><Var>ℓ</Var></>} den={<Var>A</Var>} />
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         <Var>I</Var> <Op>=</Op> <Frac num={<><Op>Δ</Op><Var>V</Var></>} den={<Var>R</Var>} />
       </span>
@@ -2198,7 +2198,7 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
       <span>
         <Var>P</Var> <Op>=</Op> <Var>I</Var><Op>Δ</Op><Var>V</Var>
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         <Var>P</Var> <Op>=</Op> <Var>I</Var><Sup>2</Sup><Var>R</Var> <Op>=</Op> <Frac num={<><Op>Δ</Op><Var>V</Var><Sup>2</Sup></>} den={<Var>R</Var>} />
       </span>
@@ -2210,7 +2210,7 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
       <span>
         <Var>P</Var> <Op>=</Op> <Var>I</Var><Op>Δ</Op><Var>V</Var>
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         <Var>P</Var> <Op>=</Op> <Var>I</Var><Sup>2</Sup><Var>R</Var> <Op>=</Op> <Frac num={<><Op>Δ</Op><Var>V</Var><Sup>2</Sup></>} den={<Var>R</Var>} />
       </span>
@@ -2223,11 +2223,11 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
       <span>
         <Var>R</Var><Sub>eq,s</Sub> <Op>=</Op> <BigSum /> <Var>R</Var><Sub>i</Sub>
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         <Frac num="1" den={<><Var>R</Var><Sub>eq,p</Sub></>} /> <Op>=</Op> <BigSum /> <Frac num="1" den={<><Var>R</Var><Sub>i</Sub></>} />
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         <Op>Δ</Op><Var>V</Var><Sub>term</Sub> <Op>=</Op> <Var>ℰ</Var> <Op>−</Op> <Var>I</Var><Var>r</Var>
       </span>
@@ -2239,11 +2239,11 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
       <span>
         <Var>R</Var><Sub>eq,s</Sub> <Op>=</Op> <BigSum /> <Var>R</Var><Sub>i</Sub>
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         <Frac num="1" den={<><Var>R</Var><Sub>eq,p</Sub></>} /> <Op>=</Op> <BigSum /> <Frac num="1" den={<><Var>R</Var><Sub>i</Sub></>} />
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         <Op>Δ</Op><Var>V</Var><Sub>term</Sub> <Op>=</Op> <Var>ℰ</Var> <Op>−</Op> <Var>I</Var><Var>r</Var>
       </span>
@@ -2256,7 +2256,7 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
       <span>
         <BigSum /> <Op>Δ</Op><Var>V</Var> <Op>=</Op> 0
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         <Op>Δ</Op><Var>U</Var><Sub>E</Sub> <Op>=</Op> <Var>q</Var><Op>Δ</Op><Var>V</Var>
       </span>
@@ -2268,7 +2268,7 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
       <span>
         <BigSum /> <Op>Δ</Op><Var>V</Var> <Op>=</Op> 0
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         <Op>Δ</Op><Var>U</Var><Sub>E</Sub> <Op>=</Op> <Var>q</Var><Op>Δ</Op><Var>V</Var>
       </span>
@@ -2281,7 +2281,7 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
       <span>
         <BigSum /> <Var>I</Var><Sub>in</Sub> <Op>=</Op> <BigSum /> <Var>I</Var><Sub>out</Sub>
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         <Frac num={<span>d<Var>Q</Var><Sub>node</Sub></span>} den={<span>d<Var>t</Var></span>} /> <Op>=</Op> 0
       </span>
@@ -2293,7 +2293,7 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
       <span>
         <BigSum /> <Var>I</Var><Sub>in</Sub> <Op>=</Op> <BigSum /> <Var>I</Var><Sub>out</Sub>
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         <Op>Δ</Op><Var>Q</Var><Sub>in</Sub> <Op>=</Op> <Op>Δ</Op><Var>Q</Var><Sub>out</Sub>
       </span>
@@ -2306,7 +2306,7 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
       <span>
         <Var>ℰ</Var> <Op>=</Op> <Frac num={<span>d<Var>q</Var></span>} den={<span>d<Var>t</Var></span>} /><Var>R</Var> <Op>+</Op> <Frac num={<Var>q</Var>} den={<Var>C</Var>} />
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         <Var>τ</Var> <Op>=</Op> <Var>R</Var><Sub>eq</Sub><Var>C</Var><Sub>eq</Sub>
       </span>
@@ -2318,7 +2318,7 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
       <span>
         <Var>τ</Var> <Op>=</Op> <Var>R</Var><Sub>eq</Sub><Var>C</Var><Sub>eq</Sub>
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         <Var>ℰ</Var> <Op>=</Op> <Var>R</Var><Frac num={<span>d<Var>q</Var></span>} den={<span>d<Var>t</Var></span>} /> <Op>+</Op> <Frac num={<Var>q</Var>} den={<Var>C</Var>} />
       </span>
@@ -2331,7 +2331,7 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
       <span>
         <BigContourInt /> <Vec>B</Vec> <Dot /> <Var>d</Var><Vec>A</Vec> <Op>=</Op> 0
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         <Var>μ</Var><Sub>0</Sub> <Op>=</Op> 4π × 10<sup className="text-[0.72em] leading-none">−7</sup> T·m/A
       </span>
@@ -2343,7 +2343,7 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
       <span>
         <BigContourInt /> <Vec>B</Vec> <Dot /> <Var>d</Var><Vec>A</Vec> <Op>=</Op> 0
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         <Var>μ</Var><Sub>0</Sub> <Op>=</Op> 4π × 10<sup className="text-[0.72em] leading-none">−7</sup> T·m/A
       </span>
@@ -2356,11 +2356,11 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
       <span>
         <Vec>F</Vec><Sub>B</Sub> <Op>=</Op> <Var>q</Var>(<Vec>v</Vec> <Op>×</Op> <Vec>B</Vec>)
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         <Var>v</Var><Sub>sel</Sub> <Op>=</Op> <Var>E</Var>/<Var>B</Var>
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         Δ<Var>V</Var><Sub>H</Sub> <Op>=</Op> <Var>I</Var><Var>B</Var>/(<Var>n</Var><Var>q</Var><Var>t</Var>)
       </span>
@@ -2372,7 +2372,7 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
       <span>
         <Vec>F</Vec><Sub>B</Sub> <Op>=</Op> <Var>q</Var>(<Vec>v</Vec> <Op>×</Op> <Vec>B</Vec>)
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         Δ<Var>V</Var><Sub>H</Sub> <Op>=</Op> <Var>v</Var><Sub>d</Sub><Var>B</Var><Sub>⊥</Sub><Var>w</Var>
       </span>
@@ -2390,11 +2390,11 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
           den={<><Var>r</Var><Sup>2</Sup></>}
         />
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         <Var>B</Var><Sub>loop</Sub> <Op>=</Op> <Frac num={<><Var>μ</Var><Sub>0</Sub><Var>I</Var></>} den={<>2<Var>R</Var></>} />
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         <Vec>F</Vec><Sub>B</Sub> <Op>=</Op> <BigInt /><Var>I</Var>(<Var>d</Var><Vec>ℓ</Vec> <Cross /> <Vec>B</Vec>)
       </span>
@@ -2407,7 +2407,7 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
         <Var>d</Var><Vec>B</Vec> <Op>=</Op>{' '}
         <Frac num={<><Var>μ</Var><Sub>0</Sub><Var>I</Var>(<Var>d</Var><Vec>ℓ</Vec> <Cross /> <Var>r̂</Var>)</>} den={<>4π<Var>r</Var><Sup>2</Sup></>} />
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         <Vec>F</Vec><Sub>B</Sub> <Op>=</Op> <BigInt /><Var>I</Var>(<Var>d</Var><Vec>ℓ</Vec> <Cross /> <Vec>B</Vec>)
       </span>
@@ -2420,11 +2420,11 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
       <span>
         <BigContourInt /> <Vec>B</Vec> <Dot /> <Var>d</Var><Vec>ℓ</Vec> <Op>=</Op> <Var>μ</Var><Sub>0</Sub><Var>I</Var><Sub>enc</Sub>
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         <Var>B</Var><Sub>wire</Sub> <Op>=</Op> <Frac num={<><Var>μ</Var><Sub>0</Sub><Var>I</Var></>} den={<>2π<Var>r</Var></>} />
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         <Var>B</Var><Sub>sol</Sub> <Op>=</Op> <Var>μ</Var><Sub>0</Sub><Var>n</Var><Var>I</Var>
       </span>
@@ -2436,7 +2436,7 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
       <span>
         <BigContourInt /> <Vec>B</Vec> <Dot /> <Var>d</Var><Vec>ℓ</Vec> <Op>=</Op> <Var>μ</Var><Sub>0</Sub><Var>I</Var><Sub>enc</Sub>
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         <Var>B</Var><Sub>sol</Sub> <Op>=</Op> <Var>μ</Var><Sub>0</Sub><Var>n</Var><Var>I</Var>
       </span>
@@ -2449,7 +2449,7 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
       <span>
         <Var>Φ</Var><Sub>B</Sub> <Op>=</Op> <Vec>B</Vec> <Dot /> <Vec>A</Vec> <Op>=</Op> <Var>B</Var><Var>A</Var> cos<Var>θ</Var>
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         <Var>Φ</Var><Sub>B</Sub> <Op>=</Op> <BigInt /> <Vec>B</Vec> <Dot /> <Var>d</Var><Vec>A</Vec>
       </span>
@@ -2461,7 +2461,7 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
       <span>
         <Var>Φ</Var><Sub>B</Sub> <Op>=</Op> <Vec>B</Vec> <Dot /> <Vec>A</Vec>
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         <Var>Φ</Var><Sub>B</Sub> <Op>=</Op> <BigInt /> <Vec>B</Vec> <Dot /> <Var>d</Var><Vec>A</Vec>
       </span>
@@ -2475,11 +2475,11 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
         <Var>ℰ</Var> <Op>=</Op> <BigContourInt /> <Vec>E</Vec> <Dot /> <Var>d</Var><Vec>ℓ</Vec> <Op>=</Op> <Op>−</Op>
         <Frac num={<><Var>d</Var><Var>Φ</Var><Sub>B</Sub></>} den={<><Var>d</Var><Var>t</Var></>} />
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         |<Var>ℰ</Var><Sub>sol</Sub>| <Op>=</Op> <Var>N</Var>|<Var>d</Var><Var>Φ</Var><Sub>B</Sub>/<Var>d</Var><Var>t</Var>|
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         <Var>c</Var> <Op>=</Op> 1/√(<Var>ε</Var><Sub>0</Sub><Var>μ</Var><Sub>0</Sub>)
       </span>
@@ -2492,7 +2492,7 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
         <Var>ℰ</Var> <Op>=</Op> <BigContourInt /> <Vec>E</Vec> <Dot /> <Var>d</Var><Vec>ℓ</Vec> <Op>=</Op> <Op>−</Op>
         <Frac num={<><Var>d</Var><Var>Φ</Var><Sub>B</Sub></>} den={<><Var>d</Var><Var>t</Var></>} />
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         |<Var>ℰ</Var><Sub>sol</Sub>| <Op>=</Op> <Var>N</Var>|<Var>d</Var><Var>Φ</Var><Sub>B</Sub>/<Var>d</Var><Var>t</Var>|
       </span>
@@ -2505,11 +2505,11 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
       <span>
         <Vec>F</Vec><Sub>B</Sub> <Op>=</Op> <BigInt /><Var>I</Var>(<Var>d</Var><Vec>ℓ</Vec> <Cross /> <Vec>B</Vec>)
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         <Var>F</Var><Sub>B</Sub> <Op>=</Op> <Frac num={<><Var>B</Var><Sup>2</Sup><Var>w</Var><Sup>2</Sup><Var>v</Var></>} den={<Var>R</Var>} />
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         <Var>v</Var><Sub>T</Sub> <Op>=</Op> <Frac num={<><Var>m</Var><Var>g</Var><Var>R</Var></>} den={<><Var>B</Var><Sup>2</Sup><Var>w</Var><Sup>2</Sup></>} />
       </span>
@@ -2521,7 +2521,7 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
       <span>
         <Vec>F</Vec><Sub>B</Sub> <Op>=</Op> <BigInt /><Var>I</Var>(<Var>d</Var><Vec>ℓ</Vec> <Cross /> <Vec>B</Vec>)
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         <Var>F</Var><Sub>B</Sub> <Op>=</Op> <Frac num={<><Var>B</Var><Sup>2</Sup><Var>w</Var><Sup>2</Sup><Var>v</Var></>} den={<Var>R</Var>} />
       </span>
@@ -2534,11 +2534,11 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
       <span>
         <Var>L</Var><Sub>sol</Sub> <Op>=</Op> <Frac num={<><Var>μ</Var><Sub>core</Sub><Var>N</Var><Sup>2</Sup><Var>A</Var></>} den={<Var>ℓ</Var>} />
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         <Var>U</Var><Sub>L</Sub> <Op>=</Op> <Frac num="1" den="2" /><Var>L</Var><Var>I</Var><Sup>2</Sup>
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         <Var>ℰ</Var><Sub>i</Sub> <Op>=</Op> <Op>−</Op><Var>L</Var> <Frac num={<><Var>d</Var><Var>I</Var></>} den={<><Var>d</Var><Var>t</Var></>} />
       </span>
@@ -2550,11 +2550,11 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
       <span>
         <Var>L</Var><Sub>sol</Sub> <Op>=</Op> <Frac num={<><Var>μ</Var><Sub>core</Sub><Var>N</Var><Sup>2</Sup><Var>A</Var></>} den={<Var>ℓ</Var>} />
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         <Var>U</Var><Sub>L</Sub> <Op>=</Op> <Frac num="1" den="2" /><Var>L</Var><Var>I</Var><Sup>2</Sup>
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         <Var>ℰ</Var><Sub>i</Sub> <Op>=</Op> <Op>−</Op><Var>L</Var><Var>dI</Var>/<Var>dt</Var>
       </span>
@@ -2567,11 +2567,11 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
       <span>
         <Var>ℰ</Var> <Op>=</Op> <Var>I</Var><Var>R</Var> <Op>+</Op> <Var>L</Var> <Frac num={<><Var>d</Var><Var>I</Var></>} den={<><Var>d</Var><Var>t</Var></>} />
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         <Var>τ</Var> <Op>=</Op> <Frac num={<Var>L</Var>} den={<><Var>R</Var><Sub>eq</Sub></>} />
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         <Var>I</Var>(<Var>τ</Var>) <Op>=</Op> 63% / 37%
       </span>
@@ -2583,11 +2583,11 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
       <span>
         <Var>ℰ</Var> <Op>=</Op> <Var>I</Var><Var>R</Var> <Op>+</Op> <Var>L</Var><Var>dI</Var>/<Var>dt</Var>
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         <Var>τ</Var> <Op>=</Op> <Frac num={<Var>L</Var>} den={<><Var>R</Var><Sub>eq</Sub></>} />
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         <Var>U</Var><Sub>L</Sub> <Op>=</Op> <Frac num="1" den="2" /><Var>L</Var><Var>I</Var><Sup>2</Sup>
       </span>
@@ -2601,11 +2601,11 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
         <Frac num={<><Var>d</Var><Sup>2</Sup><Var>q</Var></>} den={<><Var>d</Var><Var>t</Var><Sup>2</Sup></>} />{' '}
         <Op>=</Op> <Op>−</Op><Frac num="1" den={<><Var>L</Var><Var>C</Var></>} /><Var>q</Var>
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         <Var>ω</Var> <Op>=</Op> <Frac num="1" den={<>√(<Var>LC</Var>)</>} />
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         <Frac num={<><Var>Q</Var><Sub>0</Sub><Sup>2</Sup></>} den={<>2<Var>C</Var></>} /> <Op>=</Op>{' '}
         <Frac num="1" den="2" /><Var>L</Var><Var>I</Var><Sub>max</Sub><Sup>2</Sup>
@@ -2619,11 +2619,11 @@ export const AP_MATH_FORMULAS: Record<string, React.ReactNode> = {
         <Frac num={<><Var>d</Var><Sup>2</Sup><Var>q</Var></>} den={<><Var>d</Var><Var>t</Var><Sup>2</Sup></>} />{' '}
         <Op>=</Op> <Op>−</Op><Frac num="1" den={<><Var>L</Var><Var>C</Var></>} /><Var>q</Var>
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         <Var>ω</Var> <Op>=</Op> <Frac num="1" den={<>√(<Var>LC</Var>)</>} />
       </span>
-      <span className="text-sky-400/60 font-sans mx-0.5">·</span>
+      <span className="text-[color:var(--eq-sep,rgba(56,189,248,0.6))] font-sans mx-0.5">·</span>
       <span>
         <Var>U</Var><Sub>C</Sub> <Op>+</Op> <Var>U</Var><Sub>L</Sub> <Op>=</Op> <Frac num="1" den="2" /><Var>L</Var><Var>I</Var><Sub>max</Sub><Sup>2</Sup>
       </span>
