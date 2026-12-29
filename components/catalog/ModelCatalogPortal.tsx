@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import {
+  ArrowDown,
   ArrowUpRight,
   BookOpen,
   ClipboardList,
@@ -18,6 +19,7 @@ import { UnitHeroLawFormula } from '@/components/catalog/unit-selection/UnitSele
 import { getCoursePath, getUnitPath } from '@/lib/routes';
 import { getUnitThemePalette } from '@/lib/ui/unit-selection-data';
 import { UnitCursorPreview } from '@/components/catalog/UnitCursorPreview';
+import { UnitShowcaseSection } from '@/components/catalog/showcase/UnitShowcaseSection';
 
 import {
   MECHANICS_UNITS,
@@ -89,6 +91,7 @@ export const ModelCatalogPortal: React.FC<ModelCatalogPortalProps> = ({
   studentCount,
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const scrollContainerRef = useRef<HTMLDivElement | null>(null);
   const lastScrollTopRef = useRef<number>(0);
 
   const [cursorPos, setCursorPos] = useState<{ x: number; y: number } | null>(null);
@@ -107,6 +110,15 @@ export const ModelCatalogPortal: React.FC<ModelCatalogPortalProps> = ({
     (sum, u) => sum + u.subtopics.filter(s => s.simulation?.status === 'live').length,
     0
   );
+
+  // Reset scroll to top cleanly when switching between Mechanics and E&M
+  useEffect(() => {
+    if (scrollContainerRef.current) {
+      scrollContainerRef.current.scrollTo({ top: 0, behavior: 'auto' });
+    }
+    lastScrollTopRef.current = 0;
+    onHeaderVisibilityChange?.(true);
+  }, [activeCourse, onHeaderVisibilityChange]);
 
   // Hide the floating top pods while scrolling down; reveal on scroll up.
   const handleScroll = (e: React.UIEvent<HTMLDivElement>) => {
@@ -354,9 +366,10 @@ export const ModelCatalogPortal: React.FC<ModelCatalogPortalProps> = ({
 
   return (
     <div
+      ref={scrollContainerRef}
       onScroll={handleScroll}
       style={{ backgroundColor: palette.canvasBg, ...(palette.cssVars as React.CSSProperties) }}
-      className="catalog-scroll relative w-full h-full overflow-y-auto overflow-x-hidden font-ui text-[#e8e6e1] scroll-smooth transition-colors duration-500"
+      className="catalog-scroll relative w-full h-full overflow-y-auto overflow-x-hidden font-ui text-[#e8e6e1] transition-colors duration-500"
     >
       <canvas ref={canvasRef} className="fixed inset-0 pointer-events-none z-0" />
       <div
@@ -365,7 +378,7 @@ export const ModelCatalogPortal: React.FC<ModelCatalogPortalProps> = ({
         style={{ background: palette.canvasGlow }}
       />
 
-      <div className="relative z-10 max-w-[1180px] mx-auto px-6 sm:px-10 pt-28 sm:pt-32 pb-24">
+      <div className="relative z-10 max-w-[1180px] mx-auto px-6 sm:px-10 pt-28 sm:pt-32 pb-6">
         {/* ================================================================= */}
         {/* EDITORIAL HERO — COURSE TITLES DOUBLE AS THE COURSE SWITCHER       */}
         {/* ================================================================= */}
@@ -491,8 +504,46 @@ export const ModelCatalogPortal: React.FC<ModelCatalogPortalProps> = ({
               );
             })}
           </div>
+
+          {/* Quiet scroll transition trigger to the interactive walkthrough */}
+          <div className="mt-12 flex justify-center">
+            <button
+              type="button"
+              onClick={() => {
+                const container = scrollContainerRef.current;
+                const target =
+                  document.getElementById('unit-showcase-track') ??
+                  document.getElementById('unit-showcase');
+                if (container && target) {
+                  const cRect = container.getBoundingClientRect();
+                  const eRect = target.getBoundingClientRect();
+                  const reduced =
+                    typeof window.matchMedia === 'function' &&
+                    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                  container.scrollTo({
+                    top: container.scrollTop + (eRect.top - cRect.top),
+                    behavior: reduced ? 'auto' : 'smooth',
+                  });
+                }
+              }}
+              className={`group inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/[0.07] bg-white/[0.02] hover:bg-white/[0.045] hover:border-white/15 text-[12.5px] text-[#a9aeb0] hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 ${palette.cardFocusRingClass}`}
+            >
+              <span>Scroll to explore each unit in motion</span>
+              <ArrowDown className={`w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-y-0.5 ${palette.accentTextClass}`} />
+            </button>
+          </div>
         </section>
       </div>
+
+      {/* ================================================================= */}
+      {/* APPLE-STYLE SCROLL-DRIVEN INTERACTIVE UNIT SHOWCASE                */}
+      {/* ================================================================= */}
+      <UnitShowcaseSection
+        key={activeCourse}
+        units={activeUnits}
+        palette={palette}
+        scrollContainerRef={scrollContainerRef}
+      />
     </div>
   );
 };
