@@ -386,7 +386,7 @@ export function Rolling65Viewport({
     if (!container) return;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color('#040c0a');
+    scene.background = new THREE.Color('#0b0f0e');
 
     const camera = new THREE.PerspectiveCamera(
       40,

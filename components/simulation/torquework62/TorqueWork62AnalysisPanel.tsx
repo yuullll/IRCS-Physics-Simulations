@@ -135,10 +135,10 @@ export function TorqueWork62AnalysisPanel({
   return (
     <aside
       data-testid="torquework62-analysis-panel"
-      className="fixed right-4 top-[68px] bottom-14 w-[356px] z-20 flex flex-col rounded-xl bg-[#04100d]/95 border border-emerald-500/25 shadow-2xl overflow-hidden text-emerald-50"
+      className="fixed right-4 top-[68px] bottom-14 w-[356px] z-20 flex flex-col rounded-xl bg-[var(--surface-elevated)]/95 border border-emerald-500/25 shadow-2xl overflow-hidden text-emerald-50"
     >
       {/* Header + 4 Exact AP CED Topic 6.2 Suggested Skill Tabs */}
-      <div className="px-3 pt-3 pb-2 border-b border-emerald-500/20 bg-[#030c09]">
+      <div className="px-3 pt-3 pb-2 border-b border-emerald-500/20 bg-[var(--surface-canvas)]">
         <div className="flex items-center justify-between mb-2">
           <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-emerald-300/85">
             AP CED 6.2 Suggested Skills
@@ -158,7 +158,7 @@ export function TorqueWork62AnalysisPanel({
                 className={`flex flex-col items-center justify-center py-1.5 px-1 rounded-lg border text-[10px] font-mono transition-colors cursor-pointer ${
                   active
                     ? 'bg-emerald-500/22 border-emerald-400 text-emerald-50 shadow-sm'
-                    : 'bg-[#040d0a] border-emerald-500/20 text-emerald-200/75 hover:border-emerald-400/45 hover:text-emerald-50'
+                    : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-200/75 hover:border-emerald-400/45 hover:text-emerald-50'
                 }`}
               >
                 <div className="flex items-center gap-1 font-bold">
@@ -188,7 +188,7 @@ export function TorqueWork62AnalysisPanel({
             </div>
 
             {/* Live τ(θ) vs. θ Signed-Area SVG Graph */}
-            <div className="p-2 rounded-lg bg-[#030b09] border border-emerald-500/20">
+            <div className="p-2 rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20">
               <svg
                 viewBox={`0 0 ${svgW} ${svgH}`}
                 className="w-full h-auto block"
@@ -373,8 +373,8 @@ export function TorqueWork62AnalysisPanel({
             </div>
 
             {/* Data Table (Skill 1.A Tabular Representation) */}
-            <div className="rounded-lg bg-[#051410] border border-emerald-500/20 overflow-hidden">
-              <div className="px-2.5 py-1.5 bg-[#030b09] border-b border-emerald-500/15 text-[10px] font-mono uppercase tracking-wider text-emerald-400">
+            <div className="rounded-lg bg-[var(--surface-elevated)] border border-emerald-500/20 overflow-hidden">
+              <div className="px-2.5 py-1.5 bg-[var(--surface-canvas)] border-b border-emerald-500/15 text-[10px] font-mono uppercase tracking-wider text-emerald-400">
                 Quantitative Data Table
               </div>
               <div className="divide-y divide-emerald-500/12">
@@ -393,7 +393,7 @@ export function TorqueWork62AnalysisPanel({
             </div>
 
             {/* Energy Transfer Bar Chart (K_i + W = K_f) */}
-            <div className="p-2.5 rounded-lg bg-[#030b09] border border-emerald-500/20 space-y-1.5">
+            <div className="p-2.5 rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20 space-y-1.5">
               <div className="text-[10px] font-mono uppercase tracking-wider text-emerald-400">
                 Rotational Work-Energy Bar Chart (K_i + W = K_f)
               </div>
@@ -456,7 +456,7 @@ export function TorqueWork62AnalysisPanel({
               {derivation.steps.map((st) => (
                 <div
                   key={st.stepNumber}
-                  className="p-2.5 rounded-lg bg-[#030b09] border border-emerald-500/20 space-y-1.5"
+                  className="p-2.5 rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20 space-y-1.5"
                 >
                   <div className="flex items-center gap-2">
                     <span className="w-5 h-5 rounded-full bg-emerald-500/20 border border-emerald-400/50 flex items-center justify-center text-[10px] font-mono font-bold text-emerald-200 shrink-0">
@@ -464,7 +464,7 @@ export function TorqueWork62AnalysisPanel({
                     </span>
                     <span className="text-[11px] font-semibold text-emerald-50">{st.title}</span>
                   </div>
-                  <div className="px-2 py-1.5 rounded bg-[#061813] border border-emerald-500/20 font-mono text-[11px] text-emerald-300">
+                  <div className="px-2 py-1.5 rounded bg-[var(--surface-elevated)] border border-emerald-500/20 font-mono text-[11px] text-emerald-300">
                     {st.symbolicMath}
                   </div>
                   <p className="text-[11px] text-emerald-100/85 leading-relaxed">
@@ -488,7 +488,7 @@ export function TorqueWork62AnalysisPanel({
             </div>
 
             {/* Interactive Skill 2.A Symbolic Derivation Checkpoint */}
-            <div className="p-2.5 rounded-lg bg-[#051410] border border-emerald-500/25 space-y-2">
+            <div className="p-2.5 rounded-lg bg-[var(--surface-elevated)] border border-emerald-500/25 space-y-2">
               <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-amber-300">
                 <Sparkles className="w-3 h-3" />
                 Skill 2.A Derivation Check
@@ -513,7 +513,7 @@ export function TorqueWork62AnalysisPanel({
                           ? isCorrect
                             ? 'bg-emerald-500/25 border-emerald-400 text-emerald-50'
                             : 'bg-rose-500/20 border-rose-400 text-rose-100'
-                          : 'bg-[#030b09] border-emerald-500/20 text-emerald-200/80 hover:border-emerald-400/50'
+                          : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-200/80 hover:border-emerald-400/50'
                       }`}
                     >
                       {opt.label}
@@ -542,19 +542,19 @@ export function TorqueWork62AnalysisPanel({
         {activeTab === '2C' && (
           <div data-testid="torquework62-panel-2C" className="space-y-3">
             {/* Live Quantitative Comparison Summary */}
-            <div className="p-2.5 rounded-lg bg-[#030b09] border border-emerald-500/25 space-y-1.5 text-[10.5px] font-mono">
+            <div className="p-2.5 rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/25 space-y-1.5 text-[10.5px] font-mono">
               <div className="text-[10px] uppercase tracking-wider text-emerald-400">
                 Active Apparatus Comparison
               </div>
               {params.mode === 'area_graph_lab' ? (
                 <>
-                  <div className="flex justify-between p-1.5 rounded bg-[#061813] border border-sky-500/25">
+                  <div className="flex justify-between p-1.5 rounded bg-[var(--surface-elevated)] border border-sky-500/25">
                     <span className="text-sky-300">Trial A ({result.areaLab.trialA.scheduleLabel})</span>
                     <span className="font-bold text-sky-200 tabular-nums">
                       {result.areaLab.trialA.workExactJ.toFixed(1)} J
                     </span>
                   </div>
-                  <div className="flex justify-between p-1.5 rounded bg-[#061813] border border-amber-500/25">
+                  <div className="flex justify-between p-1.5 rounded bg-[var(--surface-elevated)] border border-amber-500/25">
                     <span className="text-amber-300">Trial B ({result.areaLab.trialB.scheduleLabel})</span>
                     <span className="font-bold text-amber-200 tabular-nums">
                       {result.areaLab.trialB.workExactJ.toFixed(1)} J
@@ -567,14 +567,14 @@ export function TorqueWork62AnalysisPanel({
                 </>
               ) : (
                 <div className="grid grid-cols-2 gap-1.5">
-                  <div className="p-1.5 rounded bg-[#061813] border border-emerald-500/20">
+                  <div className="p-1.5 rounded bg-[var(--surface-elevated)] border border-emerald-500/20">
                     <div className="text-[9px] text-emerald-300/75">Active Net Work</div>
                     <div className="text-sm font-bold text-emerald-200 tabular-nums">
                       {result.activeWorkJ >= 0 ? '+' : ''}
                       {result.activeWorkJ.toFixed(1)} J
                     </div>
                   </div>
-                  <div className="p-1.5 rounded bg-[#061813] border border-amber-500/20">
+                  <div className="p-1.5 rounded bg-[var(--surface-elevated)] border border-amber-500/20">
                     <div className="text-[9px] text-amber-300/75">Energy Change ΔK</div>
                     <div className="text-sm font-bold text-amber-200 tabular-nums">
                       {result.activeDeltaKJ >= 0 ? '+' : ''}
@@ -596,7 +596,7 @@ export function TorqueWork62AnalysisPanel({
                 return (
                   <div
                     key={sc.id}
-                    className="p-2.5 rounded-lg bg-[#051410] border border-emerald-500/20 space-y-2"
+                    className="p-2.5 rounded-lg bg-[var(--surface-elevated)] border border-emerald-500/20 space-y-2"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-[10px] font-mono text-emerald-300">{sc.ekRef}</span>
@@ -627,7 +627,7 @@ export function TorqueWork62AnalysisPanel({
                                 ? opt.id === sc.correctOptionId
                                   ? 'bg-emerald-500/25 border-emerald-400 text-emerald-50'
                                   : 'bg-rose-500/20 border-rose-400 text-rose-100'
-                                : 'bg-[#030b09] border-emerald-500/20 text-emerald-200/80 hover:border-emerald-400/45'
+                                : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-200/80 hover:border-emerald-400/45'
                             }`}
                           >
                             {opt.label}
@@ -672,7 +672,7 @@ export function TorqueWork62AnalysisPanel({
               {lawApp.steps.map((st) => (
                 <div
                   key={st.stepNumber}
-                  className="p-2.5 rounded-lg bg-[#030b09] border border-emerald-500/20 space-y-1.5"
+                  className="p-2.5 rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20 space-y-1.5"
                 >
                   <div className="flex items-center gap-2">
                     <span className="w-5 h-5 rounded-full bg-emerald-500/20 border border-emerald-400/50 flex items-center justify-center text-[10px] font-mono font-bold text-emerald-200 shrink-0">
@@ -680,7 +680,7 @@ export function TorqueWork62AnalysisPanel({
                     </span>
                     <span className="text-[11px] font-semibold text-emerald-50">{st.title}</span>
                   </div>
-                  <div className="px-2 py-1 rounded bg-[#061813] border border-emerald-500/20 font-mono text-[10.5px] text-emerald-300">
+                  <div className="px-2 py-1 rounded bg-[var(--surface-elevated)] border border-emerald-500/20 font-mono text-[10.5px] text-emerald-300">
                     {st.lawApplied}
                   </div>
                   <p className="text-[11px] text-emerald-100/85 leading-relaxed">
@@ -712,7 +712,7 @@ export function TorqueWork62AnalysisPanel({
                 return (
                   <div
                     key={cl.id}
-                    className="p-2.5 rounded-lg bg-[#051410] border border-emerald-500/20 space-y-2"
+                    className="p-2.5 rounded-lg bg-[var(--surface-elevated)] border border-emerald-500/20 space-y-2"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-[10px] font-mono text-emerald-300">{cl.ekRef}</span>
@@ -739,7 +739,7 @@ export function TorqueWork62AnalysisPanel({
                             ? cl.verdict === 'supported'
                               ? 'bg-emerald-500/25 border-emerald-400 text-emerald-100'
                               : 'bg-rose-500/20 border-rose-400 text-rose-100'
-                            : 'bg-[#030b09] border-emerald-500/20 text-emerald-200/80 hover:border-emerald-400/50'
+                            : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-200/80 hover:border-emerald-400/50'
                         }`}
                       >
                         <CheckCircle2 className="w-3 h-3" />
@@ -755,7 +755,7 @@ export function TorqueWork62AnalysisPanel({
                             ? cl.verdict === 'refuted'
                               ? 'bg-emerald-500/25 border-emerald-400 text-emerald-100'
                               : 'bg-rose-500/20 border-rose-400 text-rose-100'
-                            : 'bg-[#030b09] border-emerald-500/20 text-emerald-200/80 hover:border-emerald-400/50'
+                            : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-200/80 hover:border-emerald-400/50'
                         }`}
                       >
                         <XCircle className="w-3 h-3" />

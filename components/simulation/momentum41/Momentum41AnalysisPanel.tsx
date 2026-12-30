@@ -180,21 +180,21 @@ export const Momentum41AnalysisPanel: React.FC<Momentum41AnalysisPanelProps> = (
     const isCorrect = picked === drill.correctIndex;
 
     return (
-      <div className="rounded-xl border border-emerald-500/20 bg-[#061813] p-2.5 space-y-2">
+      <div className="rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-2.5 space-y-2">
         <p className="text-[11px] font-medium leading-snug text-slate-200">{drill.prompt}</p>
         <div className="space-y-1.5">
           {drill.choices.map((choice, idx) => {
             const isPicked = picked === idx;
             const isRight = idx === drill.correctIndex;
             let cls =
-              'border-emerald-500/20 bg-[#04100d] text-slate-300 hover:border-emerald-400/45 hover:text-white';
+              'border-emerald-500/20 bg-[var(--surface-elevated)] text-slate-300 hover:border-emerald-400/45 hover:text-white';
             if (answered) {
               if (isRight) {
                 cls = 'border-emerald-400/75 bg-emerald-500/20 text-emerald-100';
               } else if (isPicked) {
                 cls = 'border-rose-400/75 bg-rose-500/20 text-rose-100';
               } else {
-                cls = 'border-slate-700/40 bg-[#04100d] text-slate-500';
+                cls = 'border-slate-700/40 bg-[var(--surface-elevated)] text-slate-500';
               }
             }
             return (
@@ -236,10 +236,10 @@ export const Momentum41AnalysisPanel: React.FC<Momentum41AnalysisPanelProps> = (
     <aside
       data-testid="momentum41-analysis-panel"
       aria-label="Topic 4.1 Linear Momentum AP Analysis Panel"
-      className="pointer-events-auto flex max-h-[calc(100vh-106px)] w-[346px] flex-col overflow-hidden rounded-2xl border border-emerald-500/25 bg-[#04110e]/95 text-slate-100 shadow-2xl"
+      className="pointer-events-auto flex max-h-[calc(100vh-106px)] w-[346px] flex-col overflow-hidden rounded-2xl border border-emerald-500/25 bg-[var(--surface-elevated)]/95 text-slate-100 shadow-2xl"
     >
       {/* 4-column AP Topic 4.1 Suggested Skills Tab Header */}
-      <div className="grid grid-cols-4 gap-1 border-b border-emerald-500/20 bg-[#051612] p-1.5">
+      <div className="grid grid-cols-4 gap-1 border-b border-emerald-500/20 bg-[var(--surface-elevated)] p-1.5">
         {tabs.map(t => {
           const Icon = t.icon;
           const active = activeTab === t.id;
@@ -274,12 +274,12 @@ export const Momentum41AnalysisPanel: React.FC<Momentum41AnalysisPanelProps> = (
         ================================================================ */}
         {activeTab === '1C' && (
           <>
-            <div className="rounded-xl border border-emerald-500/20 bg-[#061813] p-2.5">
+            <div className="rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-2.5">
               <div className="mb-2 flex flex-col gap-1.5">
                 <span className="text-[11px] font-semibold leading-tight text-emerald-200">
                   {chart.title}
                 </span>
-                <div className="flex items-center gap-1 rounded-md border border-emerald-500/25 bg-[#04100d] p-0.5 text-[9.5px]">
+                <div className="flex items-center gap-1 rounded-md border border-emerald-500/25 bg-[var(--surface-elevated)] p-0.5 text-[9.5px]">
                   {metricButtons.map(opt => (
                     <button
                       key={opt.id}
@@ -299,7 +299,7 @@ export const Momentum41AnalysisPanel: React.FC<Momentum41AnalysisPanelProps> = (
 
               <svg
                 viewBox={`0 0 ${svgW} ${svgH}`}
-                className="w-full overflow-visible rounded-lg border border-emerald-500/15 bg-[#030c09]"
+                className="w-full overflow-visible rounded-lg border border-emerald-500/15 bg-[var(--surface-canvas)]"
                 role="img"
                 aria-label={chart.title}
               >
@@ -425,7 +425,7 @@ export const Momentum41AnalysisPanel: React.FC<Momentum41AnalysisPanelProps> = (
                   </div>
                   <div className="flex flex-wrap gap-1 font-mono text-[9px] text-amber-200">
                     {modeTrials.slice(-4).map(tr => (
-                      <span key={tr.id} className="rounded bg-[#04100d] px-1.5 py-0.5">
+                      <span key={tr.id} className="rounded bg-[var(--surface-elevated)] px-1.5 py-0.5">
                         {tr.label}
                       </span>
                     ))}
@@ -443,14 +443,14 @@ export const Momentum41AnalysisPanel: React.FC<Momentum41AnalysisPanelProps> = (
         ================================================================ */}
         {activeTab === '2B' && (
           <>
-            <div className="space-y-2 rounded-xl border border-emerald-500/20 bg-[#061813] p-2.5">
+            <div className="space-y-2 rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-2.5">
               <div className="text-[11px] font-semibold text-emerald-200">
                 Live Calculation Pathway (SI Units)
               </div>
               {calcSteps.map((s, idx) => (
                 <div
                   key={idx}
-                  className="rounded-lg border border-emerald-500/15 bg-[#04100d] p-2 font-mono text-[10px]"
+                  className="rounded-lg border border-emerald-500/15 bg-[var(--surface-elevated)] p-2 font-mono text-[10px]"
                 >
                   <div className="text-[9.5px] font-sans font-semibold text-slate-300">
                     {s.step}
@@ -471,7 +471,7 @@ export const Momentum41AnalysisPanel: React.FC<Momentum41AnalysisPanelProps> = (
         ================================================================ */}
         {activeTab === '2D' && (
           <>
-            <div className="space-y-2 rounded-xl border border-emerald-500/20 bg-[#061813] p-2.5">
+            <div className="space-y-2 rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-2.5">
               <div className="text-[11px] font-semibold text-emerald-200">
                 Functional Dependence &amp; Scaling Predictor
               </div>
@@ -479,7 +479,7 @@ export const Momentum41AnalysisPanel: React.FC<Momentum41AnalysisPanelProps> = (
                 {scalingRows.map((row, idx) => (
                   <div
                     key={idx}
-                    className="rounded-lg border border-emerald-500/15 bg-[#04100d] p-2 text-[10.5px]"
+                    className="rounded-lg border border-emerald-500/15 bg-[var(--surface-elevated)] p-2 text-[10.5px]"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-semibold text-slate-200">{row.change}</span>
@@ -510,7 +510,7 @@ export const Momentum41AnalysisPanel: React.FC<Momentum41AnalysisPanelProps> = (
               return (
                 <div
                   key={item.id}
-                  className="rounded-xl border border-emerald-500/20 bg-[#061813] p-2.5 space-y-1.5"
+                  className="rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-2.5 space-y-1.5"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-mono text-[9.5px] font-bold text-emerald-300">
@@ -540,7 +540,7 @@ export const Momentum41AnalysisPanel: React.FC<Momentum41AnalysisPanelProps> = (
                     {revealed ? 'Hide Physical Justification' : 'Show Physical Justification'}
                   </button>
                   {revealed && (
-                    <div className="rounded-lg border border-sky-400/25 bg-[#04100d] p-2 text-[10px] leading-snug text-sky-100">
+                    <div className="rounded-lg border border-sky-400/25 bg-[var(--surface-elevated)] p-2 text-[10px] leading-snug text-sky-100">
                       {item.evidence}
                     </div>
                   )}

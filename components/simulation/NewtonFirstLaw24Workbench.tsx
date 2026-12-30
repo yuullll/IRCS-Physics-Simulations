@@ -222,7 +222,7 @@ export const NewtonFirstLaw24Workbench: React.FC<NewtonFirstLaw24WorkbenchProps>
       : 'Inertial vs. Non-Inertial Frames';
 
   return (
-    <div className="relative w-full h-screen overflow-hidden bg-[#040d0a] text-slate-100 select-none">
+    <div className="relative w-full h-screen overflow-hidden bg-[var(--surface-canvas)] text-slate-100 select-none">
       {/* FULL-SCREEN 3D/2D WEBGL VIEWPORT */}
       <Newton24Viewport params={params} evaluation={evaluation} viewMode={externalViewMode} />
 
@@ -230,7 +230,7 @@ export const NewtonFirstLaw24Workbench: React.FC<NewtonFirstLaw24WorkbenchProps>
       {/* TOP CENTER HUD BANNER (Positioned cleanly below global top pods)      */}
       {/* ===================================================================== */}
       <div className="pointer-events-none fixed top-[76px] left-1/2 -translate-x-1/2 z-20 flex items-center justify-center max-w-[630px]">
-        <div className="pointer-events-auto flex items-center gap-3 bg-[#061410]/95 border border-emerald-500/30 rounded-2xl px-3.5 py-1.5 shadow-2xl">
+        <div className="pointer-events-auto flex items-center gap-3 bg-[var(--surface-elevated)]/95 border border-emerald-500/30 rounded-2xl px-3.5 py-1.5 shadow-2xl">
           <div className="min-w-0">
             <div className="text-[9.5px] font-mono text-emerald-400 tracking-wide whitespace-nowrap">
               UNIT 2 · TOPIC 2.4 · NEWTON’S FIRST LAW
@@ -259,7 +259,7 @@ export const NewtonFirstLaw24Workbench: React.FC<NewtonFirstLaw24WorkbenchProps>
       {/* ===================================================================== */}
       <aside
         aria-label="Topic 2.4 Controls"
-        className="absolute top-20 left-4 z-20 w-[322px] max-h-[calc(100vh-6.5rem)] flex flex-col bg-[#061410]/95 border border-emerald-500/30 rounded-2xl shadow-2xl overflow-hidden"
+        className="absolute top-20 left-4 z-20 w-[322px] max-h-[calc(100vh-6.5rem)] flex flex-col bg-[var(--surface-elevated)]/95 border border-emerald-500/30 rounded-2xl shadow-2xl overflow-hidden"
       >
         <div className="flex items-center justify-between px-4 py-3 border-b border-emerald-500/20">
           <div className="flex items-center gap-2">
@@ -290,7 +290,7 @@ export const NewtonFirstLaw24Workbench: React.FC<NewtonFirstLaw24WorkbenchProps>
                     className={`p-2 rounded-xl border text-left transition cursor-pointer ${
                       active
                         ? 'bg-emerald-400 text-slate-950 border-emerald-300 shadow-lg shadow-emerald-500/15'
-                        : 'bg-[#040d0a] text-slate-200 border-emerald-500/20 hover:border-emerald-400/50'
+                        : 'bg-[var(--surface-canvas)] text-slate-200 border-emerald-500/20 hover:border-emerald-400/50'
                     }`}
                   >
                     <div className="flex items-center gap-1.5 font-bold text-[11px] whitespace-nowrap">
@@ -327,7 +327,7 @@ export const NewtonFirstLaw24Workbench: React.FC<NewtonFirstLaw24WorkbenchProps>
                       className={`py-1.5 px-2 rounded-lg border text-[10.5px] font-semibold transition cursor-pointer ${
                         params.eqPreset === pr.id
                           ? 'bg-emerald-500/20 border-emerald-400 text-emerald-200'
-                          : 'bg-[#040d0a] border-emerald-500/20 text-slate-300'
+                          : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-slate-300'
                       }`}
                     >
                       {pr.label}
@@ -448,7 +448,7 @@ export const NewtonFirstLaw24Workbench: React.FC<NewtonFirstLaw24WorkbenchProps>
                       className={`w-full py-1.5 px-3 rounded-lg border text-[10.5px] font-semibold transition cursor-pointer ${
                         params.showTipToTail
                           ? 'bg-emerald-500/20 border-emerald-400 text-emerald-200'
-                          : 'bg-[#040d0a] border-emerald-500/20 text-slate-300'
+                          : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-slate-300'
                       }`}
                     >
                       {params.showTipToTail ? '3D Tip-to-Tail Loop Visible ✓' : 'Show 3D Tip-to-Tail Loop'}
@@ -531,7 +531,7 @@ export const NewtonFirstLaw24Workbench: React.FC<NewtonFirstLaw24WorkbenchProps>
                       className={`py-1.5 px-1.5 rounded-lg border text-[10px] font-semibold transition cursor-pointer whitespace-nowrap ${
                         params.cvPreset === pr.id
                           ? 'bg-emerald-500/20 border-emerald-400 text-emerald-200'
-                          : 'bg-[#040d0a] border-emerald-500/20 text-slate-300'
+                          : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-slate-300'
                       }`}
                     >
                       {pr.label}
@@ -699,7 +699,7 @@ export const NewtonFirstLaw24Workbench: React.FC<NewtonFirstLaw24WorkbenchProps>
                   className={`w-full py-1.5 px-3 rounded-lg border text-[10.5px] font-semibold transition cursor-pointer ${
                     params.showStrobeDots
                       ? 'bg-amber-500/20 border-amber-400 text-amber-200'
-                      : 'bg-[#040d0a] border-emerald-500/20 text-slate-300'
+                      : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-slate-300'
                   }`}
                 >
                   {params.showStrobeDots ? 'Equal-Δt Strobe Dots Active ✓' : 'Show Strobe Dots'}
@@ -729,7 +729,7 @@ export const NewtonFirstLaw24Workbench: React.FC<NewtonFirstLaw24WorkbenchProps>
                         className={`py-1.5 px-2 rounded-lg border text-[10.5px] font-semibold transition cursor-pointer ${
                           params.observerFrame === obs.id
                             ? 'bg-emerald-500/20 border-emerald-400 text-emerald-200'
-                            : 'bg-[#040d0a] border-emerald-500/20 text-slate-300'
+                            : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-slate-300'
                         }`}
                       >
                         {obs.label}
@@ -745,7 +745,7 @@ export const NewtonFirstLaw24Workbench: React.FC<NewtonFirstLaw24WorkbenchProps>
                     className={`py-1.5 px-2 rounded-lg border text-[10.5px] font-semibold transition cursor-pointer ${
                       Math.abs(params.railcarAccelMs2) < 0.05
                         ? 'bg-emerald-400 text-slate-950 border-emerald-300 font-bold'
-                        : 'bg-[#040d0a] border-emerald-500/20 text-slate-300'
+                        : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-slate-300'
                     }`}
                   >
                     Inertial (a=0)
@@ -761,7 +761,7 @@ export const NewtonFirstLaw24Workbench: React.FC<NewtonFirstLaw24WorkbenchProps>
                     className={`py-1.5 px-2 rounded-lg border text-[10.5px] font-semibold transition cursor-pointer ${
                       Math.abs(params.railcarAccelMs2) >= 0.05
                         ? 'bg-rose-400 text-slate-950 border-rose-300 font-bold'
-                        : 'bg-[#040d0a] border-emerald-500/20 text-slate-300'
+                        : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-slate-300'
                     }`}
                   >
                     Accelerating
@@ -854,7 +854,7 @@ export const NewtonFirstLaw24Workbench: React.FC<NewtonFirstLaw24WorkbenchProps>
       {/* BOTTOM COMPACT LEGEND BAR                                             */}
       {/* ===================================================================== */}
       <div className="pointer-events-none fixed bottom-4 left-1/2 -translate-x-1/2 z-10 max-w-[680px]">
-        <div className="bg-[#061410]/95 border border-emerald-500/25 rounded-xl px-4 py-1.5 text-center shadow-xl">
+        <div className="bg-[var(--surface-elevated)]/95 border border-emerald-500/25 rounded-xl px-4 py-1.5 text-center shadow-xl">
           <div className="text-[11px] font-semibold text-slate-100 truncate">
             {evaluation.headlineSummary}
           </div>
@@ -876,7 +876,7 @@ export const NewtonFirstLaw24Workbench: React.FC<NewtonFirstLaw24WorkbenchProps>
             role="dialog"
             aria-modal="true"
             aria-label="AP Physics C Topic 2.4 Newton's First Law Requirements"
-            className="w-full max-w-2xl max-h-[85vh] overflow-y-auto bg-[#061410] border border-emerald-500/40 rounded-2xl p-5 shadow-2xl space-y-4 text-xs text-slate-200"
+            className="w-full max-w-2xl max-h-[85vh] overflow-y-auto bg-[var(--surface-elevated)] border border-emerald-500/40 rounded-2xl p-5 shadow-2xl space-y-4 text-xs text-slate-200"
           >
             <div className="flex items-start justify-between border-b border-emerald-500/20 pb-3">
               <div>
@@ -896,7 +896,7 @@ export const NewtonFirstLaw24Workbench: React.FC<NewtonFirstLaw24WorkbenchProps>
               </button>
             </div>
 
-            <div className="space-y-2.5 bg-[#040d0a] border border-emerald-500/20 rounded-xl p-3.5">
+            <div className="space-y-2.5 bg-[var(--surface-canvas)] border border-emerald-500/20 rounded-xl p-3.5">
               <div className="font-bold text-emerald-300">
                 LO 2.4.A — Describe the conditions under which a system’s velocity remains constant
               </div>

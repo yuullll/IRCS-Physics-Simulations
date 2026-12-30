@@ -179,7 +179,7 @@ export default function Shm73AnalysisPanel({
   return (
     <aside
       aria-label="AP Physics C Topic 7.3 Skills Analysis Panel"
-      className="flex h-full w-[356px] shrink-0 flex-col border-l border-emerald-500/20 bg-[#050f0d] text-emerald-50"
+      className="flex h-full w-[356px] shrink-0 flex-col border-l border-emerald-500/20 bg-[var(--surface-canvas)] text-emerald-50"
     >
       {/* Skill Tab Switcher (pt-16 clears the fixed top-right global pod) */}
       <div className="border-b border-emerald-500/15 px-3 pt-16 pb-2">
@@ -191,7 +191,7 @@ export default function Shm73AnalysisPanel({
             t = {simTime.toFixed(2)}s
           </span>
         </div>
-        <div className="grid grid-cols-4 gap-1 rounded-lg border border-emerald-500/15 bg-[#030908] p-1">
+        <div className="grid grid-cols-4 gap-1 rounded-lg border border-emerald-500/15 bg-[var(--surface-canvas)] p-1">
           {tabs.map((tab) => {
             const active = activeTab === tab.id;
             return (
@@ -243,7 +243,7 @@ export default function Shm73AnalysisPanel({
                   className={`rounded-md border px-2 py-1 text-[10.5px] font-semibold transition-colors cursor-pointer ${
                     graphSubView === opt.id
                       ? 'border-emerald-400/60 bg-emerald-500/20 text-emerald-100'
-                      : 'border-emerald-500/15 bg-[#071613] text-emerald-200/70 hover:border-emerald-400/35'
+                      : 'border-emerald-500/15 bg-[var(--surface-elevated)] text-emerald-200/70 hover:border-emerald-400/35'
                   }`}
                 >
                   {opt.label}
@@ -252,7 +252,7 @@ export default function Shm73AnalysisPanel({
             </div>
 
             {graphSubView === 'xva' && (
-              <div className="rounded-xl border border-emerald-500/20 bg-[#071613] p-2.5 space-y-2">
+              <div className="rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-2.5 space-y-2">
                 <StackedTraceRow
                   title="Position x(t) = A cos(ωt + φ)"
                   valueText={`${instant.xA >= 0 ? '+' : ''}${instant.xA.toFixed(2)} m`}
@@ -287,7 +287,7 @@ export default function Shm73AnalysisPanel({
                   midY={stackedTraces.midY}
                 />
 
-                <div className="rounded-lg border border-emerald-500/15 bg-[#040d0c] px-2.5 py-2 text-[10.5px] leading-snug text-emerald-200/80">
+                <div className="rounded-lg border border-emerald-500/15 bg-[var(--surface-canvas)] px-2.5 py-2 text-[10.5px] leading-snug text-emerald-200/80">
                   <strong className="text-emerald-200">EK 7.3.A.1.i–ii Pattern:</strong>{' '}
                   Whenever x(t) hits ±A, v(t) crosses 0 and a(t) hits ∓a_max. Whenever x(t) crosses 0, |v(t)| hits v_max and a(t) = 0.
                 </div>
@@ -295,7 +295,7 @@ export default function Shm73AnalysisPanel({
             )}
 
             {graphSubView === 'ode' && (
-              <div className="rounded-xl border border-emerald-500/20 bg-[#071613] p-2.5 space-y-2">
+              <div className="rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-2.5 space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-semibold text-emerald-100">
                     Linear Restoring Law: a = −ω²x
@@ -306,7 +306,7 @@ export default function Shm73AnalysisPanel({
                 </div>
                 <svg
                   viewBox="0 0 300 152"
-                  className="w-full rounded-lg border border-emerald-500/15 bg-[#040d0c]"
+                  className="w-full rounded-lg border border-emerald-500/15 bg-[var(--surface-canvas)]"
                   role="img"
                   aria-label="Acceleration versus position linear SHM graph"
                 >
@@ -352,7 +352,7 @@ export default function Shm73AnalysisPanel({
                     −a (−Aω²)
                   </text>
                 </svg>
-                <div className="rounded-lg border border-emerald-500/15 bg-[#040d0c] px-2.5 py-2 font-mono text-[10.5px] text-emerald-100 tabular-nums space-y-0.5">
+                <div className="rounded-lg border border-emerald-500/15 bg-[var(--surface-canvas)] px-2.5 py-2 font-mono text-[10.5px] text-emerald-100 tabular-nums space-y-0.5">
                   <div>a(t) = {instant.aA.toFixed(2)} m/s²</div>
                   <div>−ω²x(t) = {instant.negOmegaSqXA.toFixed(2)} m/s²</div>
                 </div>
@@ -360,7 +360,7 @@ export default function Shm73AnalysisPanel({
             )}
 
             {graphSubView === 'resonance' && (
-              <div className="rounded-xl border border-emerald-500/20 bg-[#071613] p-2.5 space-y-2">
+              <div className="rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-2.5 space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-semibold text-emerald-100">
                     Resonance Curve: Gain vs. f_d / f₀
@@ -371,7 +371,7 @@ export default function Shm73AnalysisPanel({
                 </div>
                 <svg
                   viewBox={`0 0 ${resSvg.svgW} ${resSvg.svgH}`}
-                  className="w-full rounded-lg border border-emerald-500/15 bg-[#040d0c]"
+                  className="w-full rounded-lg border border-emerald-500/15 bg-[var(--surface-canvas)]"
                   role="img"
                   aria-label="Resonance amplitude versus driving frequency graph"
                 >
@@ -479,7 +479,7 @@ export default function Shm73AnalysisPanel({
                   className={`rounded-lg border px-2.5 py-1.5 text-left text-[11px] font-semibold transition-colors cursor-pointer ${
                     derivationId === deriv.id
                       ? 'border-emerald-400/60 bg-emerald-500/20 text-emerald-100'
-                      : 'border-emerald-500/15 bg-[#071613] text-emerald-200/70 hover:border-emerald-400/35'
+                      : 'border-emerald-500/15 bg-[var(--surface-elevated)] text-emerald-200/70 hover:border-emerald-400/35'
                   }`}
                 >
                   <div>{deriv.shortTitle}</div>
@@ -490,7 +490,7 @@ export default function Shm73AnalysisPanel({
               ))}
             </div>
 
-            <div className="rounded-xl border border-emerald-500/20 bg-[#071613] p-3 space-y-2.5">
+            <div className="rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-3 space-y-2.5">
               <div>
                 <div className="text-xs font-semibold text-emerald-100">
                   {activeDerivation.goalTitle}
@@ -506,7 +506,7 @@ export default function Shm73AnalysisPanel({
                   return (
                     <div
                       key={step.stepNumber}
-                      className="rounded-lg border border-emerald-500/20 bg-[#040d0c] p-2.5"
+                      className="rounded-lg border border-emerald-500/20 bg-[var(--surface-canvas)] p-2.5"
                     >
                       <div className="text-[10px] font-semibold text-emerald-400">
                         Step {step.stepNumber} • {step.label}
@@ -543,7 +543,7 @@ export default function Shm73AnalysisPanel({
                   <button
                     type="button"
                     onClick={() => setRevealedSteps(1)}
-                    className="flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-emerald-500/25 bg-[#040d0c] px-3 py-1.5 text-xs font-medium text-emerald-200 hover:border-emerald-400/45 cursor-pointer"
+                    className="flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-emerald-500/25 bg-[var(--surface-canvas)] px-3 py-1.5 text-xs font-medium text-emerald-200 hover:border-emerald-400/45 cursor-pointer"
                   >
                     <RotateCcw className="h-3.5 w-3.5" />
                     <span>Step Through Again</span>
@@ -586,7 +586,7 @@ export default function Shm73AnalysisPanel({
               </p>
             </div>
 
-            <div className="grid grid-cols-2 gap-1.5 rounded-lg border border-emerald-500/15 bg-[#030908] p-1">
+            <div className="grid grid-cols-2 gap-1.5 rounded-lg border border-emerald-500/15 bg-[var(--surface-canvas)] p-1">
               <button
                 type="button"
                 onClick={() => setCompareView('locations')}
@@ -612,7 +612,7 @@ export default function Shm73AnalysisPanel({
             </div>
 
             {compareView === 'locations' ? (
-              <div className="rounded-xl border border-emerald-500/20 bg-[#071613] p-3 space-y-3">
+              <div className="rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-3 space-y-3">
                 <LocationPicker
                   label="Location 1 (x₁ / A)"
                   value={locAFrac}
@@ -625,7 +625,7 @@ export default function Shm73AnalysisPanel({
                 />
 
                 <div className="grid grid-cols-2 gap-2 font-mono text-[11px] tabular-nums">
-                  <div className="rounded-lg border border-emerald-500/25 bg-[#040d0c] p-2 space-y-1">
+                  <div className="rounded-lg border border-emerald-500/25 bg-[var(--surface-canvas)] p-2 space-y-1">
                     <div className="text-[10px] font-bold text-emerald-300">
                       At x₁ = {(locAFrac * params.amplitude).toFixed(2)} m
                     </div>
@@ -638,7 +638,7 @@ export default function Shm73AnalysisPanel({
                       ({(locAData.accAbsFracOfMax * 100).toFixed(0)}% of a_max)
                     </div>
                   </div>
-                  <div className="rounded-lg border border-amber-500/25 bg-[#040d0c] p-2 space-y-1">
+                  <div className="rounded-lg border border-amber-500/25 bg-[var(--surface-canvas)] p-2 space-y-1">
                     <div className="text-[10px] font-bold text-amber-300">
                       At x₂ = {(locBFrac * params.amplitude).toFixed(2)} m
                     </div>
@@ -653,27 +653,27 @@ export default function Shm73AnalysisPanel({
                   </div>
                 </div>
 
-                <div className="rounded-lg border border-emerald-500/15 bg-[#040d0c] p-2 text-[10.5px] leading-snug text-emerald-200/80">
+                <div className="rounded-lg border border-emerald-500/15 bg-[var(--surface-canvas)] p-2 text-[10.5px] leading-snug text-emerald-200/80">
                   <strong className="text-emerald-100">Exact Comparison:</strong>{' '}
                   At x = ±0.5 A, speed is STILL √3/2 ≈ 86.6% of v_max while |a| is 50% of a_max!
                 </div>
               </div>
             ) : (
-              <div className="rounded-xl border border-emerald-500/20 bg-[#071613] p-3 space-y-2.5">
+              <div className="rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-3 space-y-2.5">
                 <div className="grid grid-cols-3 gap-1.5 font-mono text-[10.5px] tabular-nums">
-                  <div className="rounded-lg bg-[#040d0c] p-2 border border-emerald-500/15">
+                  <div className="rounded-lg bg-[var(--surface-canvas)] p-2 border border-emerald-500/15">
                     <div className="text-[9.5px] text-emerald-300/75">T_B / T_A</div>
                     <div className="mt-0.5 text-sm font-bold text-emerald-100">
                       {metrics.periodRatioBtoA.toFixed(2)}×
                     </div>
                   </div>
-                  <div className="rounded-lg bg-[#040d0c] p-2 border border-sky-500/20">
+                  <div className="rounded-lg bg-[var(--surface-canvas)] p-2 border border-sky-500/20">
                     <div className="text-[9.5px] text-sky-300/75">v_max B/A</div>
                     <div className="mt-0.5 text-sm font-bold text-sky-100">
                       {metrics.vMaxRatioBtoA.toFixed(2)}×
                     </div>
                   </div>
-                  <div className="rounded-lg bg-[#040d0c] p-2 border border-rose-500/20">
+                  <div className="rounded-lg bg-[var(--surface-canvas)] p-2 border border-rose-500/20">
                     <div className="text-[9.5px] text-rose-300/75">a_max B/A</div>
                     <div className="mt-0.5 text-sm font-bold text-rose-100">
                       {metrics.aMaxRatioBtoA.toFixed(2)}×
@@ -682,13 +682,13 @@ export default function Shm73AnalysisPanel({
                 </div>
 
                 <div className="space-y-1 text-[11px] font-mono tabular-nums text-emerald-100/90">
-                  <div className="flex justify-between rounded bg-[#040d0c] px-2.5 py-1.5">
+                  <div className="flex justify-between rounded bg-[var(--surface-canvas)] px-2.5 py-1.5">
                     <span className="text-emerald-300">Osc A:</span>
                     <span>
                       A={params.amplitude.toFixed(2)}m · ω={metrics.omegaA.toFixed(1)} · v_max={metrics.vMaxA.toFixed(2)}
                     </span>
                   </div>
-                  <div className="flex justify-between rounded bg-[#040d0c] px-2.5 py-1.5">
+                  <div className="flex justify-between rounded bg-[var(--surface-canvas)] px-2.5 py-1.5">
                     <span className="text-amber-300">Osc B:</span>
                     <span>
                       A={metrics.amplitudeB.toFixed(2)}m · ω={metrics.omegaB.toFixed(1)} · v_max={metrics.vMaxB.toFixed(2)}
@@ -733,7 +733,7 @@ export default function Shm73AnalysisPanel({
                   className={`flex-1 rounded-md border py-1 text-[11px] font-semibold transition-colors cursor-pointer ${
                     idx === questionIndex
                       ? 'border-emerald-400 bg-emerald-500/25 text-emerald-50'
-                      : 'border-emerald-500/20 bg-[#071613] text-emerald-200/70 hover:border-emerald-400/40'
+                      : 'border-emerald-500/20 bg-[var(--surface-elevated)] text-emerald-200/70 hover:border-emerald-400/40'
                   }`}
                 >
                   Q{idx + 1}
@@ -741,7 +741,7 @@ export default function Shm73AnalysisPanel({
               ))}
             </div>
 
-            <div className="rounded-xl border border-emerald-500/20 bg-[#071613] p-3 space-y-2.5">
+            <div className="rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-3 space-y-2.5">
               <div className="flex items-center justify-between text-[10px] font-semibold">
                 <span className="rounded bg-emerald-500/20 px-1.5 py-0.5 text-emerald-300">
                   Skill {activeQuestion.skillCode}
@@ -760,7 +760,7 @@ export default function Shm73AnalysisPanel({
                   const picked = selectedChoice === idx;
                   const isCorrect = idx === activeQuestion.correctIndex;
                   let cls =
-                    'border-emerald-500/20 bg-[#040d0c] text-emerald-100/90 hover:border-emerald-400/45';
+                    'border-emerald-500/20 bg-[var(--surface-canvas)] text-emerald-100/90 hover:border-emerald-400/45';
                   if (selectedChoice !== null) {
                     if (isCorrect) {
                       cls = 'border-emerald-400 bg-emerald-500/20 text-emerald-50';
@@ -768,7 +768,7 @@ export default function Shm73AnalysisPanel({
                       cls = 'border-rose-400 bg-rose-500/20 text-rose-100';
                     } else {
                       cls =
-                        'border-emerald-500/10 bg-[#040d0c] text-emerald-200/45';
+                        'border-emerald-500/10 bg-[var(--surface-canvas)] text-emerald-200/45';
                     }
                   }
                   return (
@@ -862,7 +862,7 @@ function StackedTraceRow({
       </div>
       <svg
         viewBox={`0 0 ${w} ${h}`}
-        className="w-full rounded-md border border-emerald-500/15 bg-[#040d0c]"
+        className="w-full rounded-md border border-emerald-500/15 bg-[var(--surface-canvas)]"
       >
         <line x1="0" y1={midY} x2={w} y2={midY} stroke="#133830" strokeWidth="1" />
         <line
@@ -909,7 +909,7 @@ function LocationPicker({
             className={`rounded border py-1 font-mono text-[10.5px] font-semibold transition-colors cursor-pointer ${
               value === pr.val
                 ? 'border-emerald-400 bg-emerald-500/25 text-emerald-50'
-                : 'border-emerald-500/15 bg-[#040d0c] text-emerald-200/70 hover:border-emerald-400/40'
+                : 'border-emerald-500/15 bg-[var(--surface-canvas)] text-emerald-200/70 hover:border-emerald-400/40'
             }`}
           >
             {pr.label}

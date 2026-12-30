@@ -161,7 +161,7 @@ export const Power35Workbench: React.FC<Power35WorkbenchProps> = ({
     <div
       data-testid="power35-workbench"
       data-mode={params.mode}
-      className="relative h-screen w-screen overflow-hidden bg-[#040c0a] text-slate-100 select-none"
+      className="relative h-screen w-screen overflow-hidden bg-[var(--surface-canvas)] text-slate-100 select-none"
     >
       {/* Full-bleed 3D / 2D WebGL Viewport */}
       <div className="absolute inset-0 z-0">
@@ -170,7 +170,7 @@ export const Power35Workbench: React.FC<Power35WorkbenchProps> = ({
 
       {/* Top-Center AP Topic 3.5 Header Badge (positioned clear of top-nav-right-pod) */}
       <div className="pointer-events-none fixed left-1/2 top-[68px] z-20 -translate-x-1/2">
-        <div className="pointer-events-auto flex items-center gap-3 rounded-xl border border-emerald-500/30 bg-[#04110e]/95 px-3.5 py-1.5 shadow-xl">
+        <div className="pointer-events-auto flex items-center gap-3 rounded-xl border border-emerald-500/30 bg-[var(--surface-elevated)]/95 px-3.5 py-1.5 shadow-xl">
           <span className="flex items-center gap-1.5 rounded-md border border-emerald-400/35 bg-emerald-500/15 px-2 py-0.5 font-mono text-[11px] font-bold text-emerald-300">
             <Zap className="h-3 w-3" />
             3.5 Power
@@ -192,10 +192,10 @@ export const Power35Workbench: React.FC<Power35WorkbenchProps> = ({
       {/* Left Floating Controls Dock */}
       <aside
         aria-label="Topic 3.5 Power Simulation Controls"
-        className="pointer-events-auto fixed left-4 top-[72px] z-20 flex max-h-[calc(100vh-106px)] w-[304px] flex-col overflow-hidden rounded-2xl border border-emerald-500/25 bg-[#04110e]/95 shadow-2xl"
+        className="pointer-events-auto fixed left-4 top-[72px] z-20 flex max-h-[calc(100vh-106px)] w-[304px] flex-col overflow-hidden rounded-2xl border border-emerald-500/25 bg-[var(--surface-elevated)]/95 shadow-2xl"
       >
         {/* 2x2 Mode Selector */}
-        <div className="grid grid-cols-2 gap-1.5 border-b border-emerald-500/20 bg-[#051612] p-2">
+        <div className="grid grid-cols-2 gap-1.5 border-b border-emerald-500/20 bg-[var(--surface-elevated)] p-2">
           {modes.map(m => {
             const Icon = m.icon;
             const active = params.mode === m.id;
@@ -207,7 +207,7 @@ export const Power35Workbench: React.FC<Power35WorkbenchProps> = ({
                 className={`flex flex-col items-start rounded-xl border px-2.5 py-1.5 text-left transition-colors ${
                   active
                     ? 'border-emerald-400/70 bg-emerald-500/20 text-emerald-100'
-                    : 'border-emerald-500/15 bg-[#04100d] text-slate-400 hover:border-emerald-400/35 hover:text-slate-200'
+                    : 'border-emerald-500/15 bg-[var(--surface-elevated)] text-slate-400 hover:border-emerald-400/35 hover:text-slate-200'
                 }`}
               >
                 <div className="flex items-center gap-1.5 text-[11px] font-bold">
@@ -237,7 +237,7 @@ export const Power35Workbench: React.FC<Power35WorkbenchProps> = ({
           <button
             type="button"
             onClick={handleReset}
-            className="flex items-center gap-1 rounded-lg border border-emerald-500/25 bg-[#061813] px-2.5 py-1.5 text-xs font-semibold text-slate-300 transition-colors hover:border-emerald-400/45 hover:text-white"
+            className="flex items-center gap-1 rounded-lg border border-emerald-500/25 bg-[var(--surface-elevated)] px-2.5 py-1.5 text-xs font-semibold text-slate-300 transition-colors hover:border-emerald-400/45 hover:text-white"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             <span>Reset</span>
@@ -265,7 +265,7 @@ export const Power35Workbench: React.FC<Power35WorkbenchProps> = ({
                   className={`rounded-lg border px-2 py-1.5 text-[10.5px] font-semibold transition-colors ${
                     params.winchKinematics === 'constant_speed'
                       ? 'border-emerald-400/60 bg-emerald-500/20 text-emerald-200'
-                      : 'border-emerald-500/20 bg-[#061813] text-slate-400 hover:text-slate-200'
+                      : 'border-emerald-500/20 bg-[var(--surface-elevated)] text-slate-400 hover:text-slate-200'
                   }`}
                 >
                   Constant Speed
@@ -276,7 +276,7 @@ export const Power35Workbench: React.FC<Power35WorkbenchProps> = ({
                   className={`rounded-lg border px-2 py-1.5 text-[10.5px] font-semibold transition-colors ${
                     params.winchKinematics === 'constant_accel'
                       ? 'border-amber-400/60 bg-amber-500/20 text-amber-200'
-                      : 'border-emerald-500/20 bg-[#061813] text-slate-400 hover:text-slate-200'
+                      : 'border-emerald-500/20 bg-[var(--surface-elevated)] text-slate-400 hover:text-slate-200'
                   }`}
                 >
                   Constant Accel
@@ -367,26 +367,26 @@ export const Power35Workbench: React.FC<Power35WorkbenchProps> = ({
               </div>
 
               <div className="grid grid-cols-2 gap-1.5 font-mono text-[10.5px]">
-                <div className="rounded-lg border border-emerald-500/20 bg-[#061813] p-2">
+                <div className="rounded-lg border border-emerald-500/20 bg-[var(--surface-elevated)] p-2">
                   <div className="text-[9px] text-slate-400">Work W_A / W_B</div>
                   <div className="font-bold text-emerald-300">
                     {(evaluation.winch.motorA.workTotalJ / 1000).toFixed(2)} /{' '}
                     {(evaluation.winch.motorB.workTotalJ / 1000).toFixed(2)} kJ
                   </div>
                 </div>
-                <div className="rounded-lg border border-amber-500/25 bg-[#061813] p-2">
+                <div className="rounded-lg border border-amber-500/25 bg-[var(--surface-elevated)] p-2">
                   <div className="text-[9px] text-slate-400">Power Ratio B / A</div>
                   <div className="font-bold text-amber-300">
                     {evaluation.winch.powerRatioBOverA.toFixed(2)}×
                   </div>
                 </div>
-                <div className="rounded-lg border border-emerald-500/20 bg-[#061813] p-2">
+                <div className="rounded-lg border border-emerald-500/20 bg-[var(--surface-elevated)] p-2">
                   <div className="text-[9px] text-slate-400">Motor A P_avg</div>
                   <div className="font-bold text-emerald-200">
                     {evaluation.winch.motorA.pAvgW.toFixed(0)} W
                   </div>
                 </div>
-                <div className="rounded-lg border border-sky-500/25 bg-[#061813] p-2">
+                <div className="rounded-lg border border-sky-500/25 bg-[var(--surface-elevated)] p-2">
                   <div className="text-[9px] text-slate-400">Motor B P_avg</div>
                   <div className="font-bold text-sky-300">
                     {evaluation.winch.motorB.pAvgW.toFixed(0)} W
@@ -412,7 +412,7 @@ export const Power35Workbench: React.FC<Power35WorkbenchProps> = ({
                           : deg > 90
                             ? 'border-rose-400/70 bg-rose-500/25 text-rose-200'
                             : 'border-emerald-400/70 bg-emerald-500/25 text-emerald-200'
-                        : 'border-emerald-500/20 bg-[#061813] text-slate-400 hover:text-slate-200'
+                        : 'border-emerald-500/20 bg-[var(--surface-elevated)] text-slate-400 hover:text-slate-200'
                     }`}
                   >
                     {deg}°
@@ -483,7 +483,7 @@ export const Power35Workbench: React.FC<Power35WorkbenchProps> = ({
               </div>
 
               <div className="grid grid-cols-2 gap-1.5 font-mono text-[10.5px]">
-                <div className="rounded-lg border border-emerald-500/20 bg-[#061813] p-2">
+                <div className="rounded-lg border border-emerald-500/20 bg-[var(--surface-elevated)] p-2">
                   <div className="text-[9px] text-slate-400">Parallel F_∥ = F cosθ</div>
                   <div
                     className={`font-bold ${
@@ -497,13 +497,13 @@ export const Power35Workbench: React.FC<Power35WorkbenchProps> = ({
                     {evaluation.tractor.fParallelN.toFixed(1)} N
                   </div>
                 </div>
-                <div className="rounded-lg border border-slate-600/35 bg-[#061813] p-2">
+                <div className="rounded-lg border border-slate-600/35 bg-[var(--surface-elevated)] p-2">
                   <div className="text-[9px] text-slate-400">Perp F_⊥ (0 W)</div>
                   <div className="font-bold text-slate-300">
                     {evaluation.tractor.fPerpN.toFixed(1)} N
                   </div>
                 </div>
-                <div className="rounded-lg border border-amber-500/25 bg-[#061813] p-2">
+                <div className="rounded-lg border border-amber-500/25 bg-[var(--surface-elevated)] p-2">
                   <div className="text-[9px] text-slate-400">Instant. Power P</div>
                   <div
                     className={`font-bold ${
@@ -517,7 +517,7 @@ export const Power35Workbench: React.FC<Power35WorkbenchProps> = ({
                     {evaluation.tractor.pInstW.toFixed(1)} W
                   </div>
                 </div>
-                <div className="rounded-lg border border-sky-500/25 bg-[#061813] p-2">
+                <div className="rounded-lg border border-sky-500/25 bg-[var(--surface-elevated)] p-2">
                   <div className="text-[9px] text-slate-400">Energy Transfer</div>
                   <div className="font-bold text-sky-200">
                     {evaluation.tractor.regime === 'positive'
@@ -549,7 +549,7 @@ export const Power35Workbench: React.FC<Power35WorkbenchProps> = ({
                     className={`rounded-lg border py-1.5 text-[10px] font-semibold transition-colors ${
                       params.driveProfile === prof.id
                         ? 'border-emerald-400/65 bg-emerald-500/20 text-emerald-200'
-                        : 'border-emerald-500/20 bg-[#061813] text-slate-400 hover:text-slate-200'
+                        : 'border-emerald-500/20 bg-[var(--surface-elevated)] text-slate-400 hover:text-slate-200'
                     }`}
                   >
                     {prof.label}
@@ -631,25 +631,25 @@ export const Power35Workbench: React.FC<Power35WorkbenchProps> = ({
               </div>
 
               <div className="grid grid-cols-2 gap-1.5 font-mono text-[10.5px]">
-                <div className="rounded-lg border border-amber-500/25 bg-[#061813] p-2">
+                <div className="rounded-lg border border-amber-500/25 bg-[var(--surface-elevated)] p-2">
                   <div className="text-[9px] text-slate-400">P_inst = dW/dt</div>
                   <div className="font-bold text-amber-300">
                     {evaluation.drive.pInstNowW.toFixed(1)} W
                   </div>
                 </div>
-                <div className="rounded-lg border border-emerald-500/20 bg-[#061813] p-2">
+                <div className="rounded-lg border border-emerald-500/20 bg-[var(--surface-elevated)] p-2">
                   <div className="text-[9px] text-slate-400">Interval P_avg</div>
                   <div className="font-bold text-emerald-300">
                     {evaluation.drive.pAvgTotalW.toFixed(1)} W
                   </div>
                 </div>
-                <div className="rounded-lg border border-sky-500/20 bg-[#061813] p-2">
+                <div className="rounded-lg border border-sky-500/20 bg-[var(--surface-elevated)] p-2">
                   <div className="text-[9px] text-slate-400">Work W(t) = ∫P dt</div>
                   <div className="font-bold text-sky-300">
                     {evaluation.drive.workNowJ.toFixed(0)} J
                   </div>
                 </div>
-                <div className="rounded-lg border border-orange-500/25 bg-[#061813] p-2">
+                <div className="rounded-lg border border-orange-500/25 bg-[var(--surface-elevated)] p-2">
                   <div className="text-[9px] text-slate-400">Ratio P_i / P_avg</div>
                   <div className="font-bold text-orange-300">
                     {evaluation.drive.ratioInstToAvg.toFixed(2)}×
@@ -745,25 +745,25 @@ export const Power35Workbench: React.FC<Power35WorkbenchProps> = ({
               </div>
 
               <div className="grid grid-cols-2 gap-1.5 font-mono text-[10.5px]">
-                <div className="rounded-lg border border-amber-500/25 bg-[#061813] p-2">
+                <div className="rounded-lg border border-amber-500/25 bg-[var(--surface-elevated)] p-2">
                   <div className="text-[9px] text-slate-400">Engine Output</div>
                   <div className="font-bold text-amber-300">
                     {evaluation.hill.pEngineTotalKw.toFixed(1)} kW
                   </div>
                 </div>
-                <div className="rounded-lg border border-emerald-500/20 bg-[#061813] p-2">
+                <div className="rounded-lg border border-emerald-500/20 bg-[var(--surface-elevated)] p-2">
                   <div className="text-[9px] text-slate-400">Gravity Climb P_g</div>
                   <div className="font-bold text-emerald-300">
                     {(evaluation.hill.pGravW / 1000).toFixed(1)} kW
                   </div>
                 </div>
-                <div className="rounded-lg border border-orange-500/25 bg-[#061813] p-2">
+                <div className="rounded-lg border border-orange-500/25 bg-[var(--surface-elevated)] p-2">
                   <div className="text-[9px] text-slate-400">Air Drag c_d v³</div>
                   <div className="font-bold text-orange-300">
                     {(evaluation.hill.pDragW / 1000).toFixed(1)} kW
                   </div>
                 </div>
-                <div className="rounded-lg border border-sky-500/20 bg-[#061813] p-2">
+                <div className="rounded-lg border border-sky-500/20 bg-[var(--surface-elevated)] p-2">
                   <div className="text-[9px] text-slate-400">At 2× Speed (2v)</div>
                   <div className="font-bold text-sky-300">
                     {evaluation.hill.pEngineDoubleSpeedKw.toFixed(1)} kW
@@ -797,7 +797,7 @@ export const Power35Workbench: React.FC<Power35WorkbenchProps> = ({
                     className={`rounded-lg border px-2 py-1 font-semibold transition-colors ${
                       active
                         ? 'border-emerald-400/50 bg-emerald-500/15 text-emerald-200'
-                        : 'border-slate-700/60 bg-[#04100d] text-slate-500 hover:text-slate-300'
+                        : 'border-slate-700/60 bg-[var(--surface-elevated)] text-slate-500 hover:text-slate-300'
                     }`}
                   >
                     {item.label}
@@ -822,7 +822,7 @@ export const Power35Workbench: React.FC<Power35WorkbenchProps> = ({
 
       {/* Bottom Key Physics Insight Bar */}
       <div className="pointer-events-none fixed bottom-3 left-1/2 z-20 w-[min(780px,calc(100vw-690px))] -translate-x-1/2">
-        <div className="flex items-center gap-2 rounded-xl border border-emerald-500/25 bg-[#04110e]/95 px-3.5 py-2 text-[11.5px] leading-snug text-slate-200 shadow-xl">
+        <div className="flex items-center gap-2 rounded-xl border border-emerald-500/25 bg-[var(--surface-elevated)]/95 px-3.5 py-2 text-[11.5px] leading-snug text-slate-200 shadow-xl">
           <Compass className="h-4 w-4 shrink-0 text-emerald-400" />
           <span>{evaluation.keyInsight}</span>
         </div>
@@ -836,7 +836,7 @@ export const Power35Workbench: React.FC<Power35WorkbenchProps> = ({
           aria-modal="true"
           aria-label="AP Physics C Topic 3.5 Power Course Requirements"
         >
-          <div className="custom-scrollbar max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-emerald-500/35 bg-[#04110e] p-5 text-slate-100 shadow-2xl">
+          <div className="custom-scrollbar max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-emerald-500/35 bg-[var(--surface-elevated)] p-5 text-slate-100 shadow-2xl">
             <div className="mb-4 flex items-center justify-between border-b border-emerald-500/20 pb-3">
               <div>
                 <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-emerald-400">
@@ -849,7 +849,7 @@ export const Power35Workbench: React.FC<Power35WorkbenchProps> = ({
               <button
                 type="button"
                 onClick={() => setShowCedModal(false)}
-                className="rounded-lg border border-emerald-500/30 bg-[#061813] p-1.5 text-slate-300 hover:text-white"
+                className="rounded-lg border border-emerald-500/30 bg-[var(--surface-elevated)] p-1.5 text-slate-300 hover:text-white"
                 aria-label="Close CED 3.5 modal"
               >
                 <X className="h-4 w-4" />
@@ -857,7 +857,7 @@ export const Power35Workbench: React.FC<Power35WorkbenchProps> = ({
             </div>
 
             <div className="space-y-3 text-xs leading-relaxed">
-              <div className="rounded-xl border border-emerald-500/20 bg-[#061813] p-3">
+              <div className="rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-3">
                 <div className="font-bold text-emerald-300">
                   LO 3.5.A — Describe the transfer of energy into, out of, or within a system in
                   terms of power

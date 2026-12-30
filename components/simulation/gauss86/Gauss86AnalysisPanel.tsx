@@ -75,7 +75,7 @@ export const Gauss86AnalysisPanel: React.FC<Gauss86AnalysisPanelProps> = ({
   return (
     <aside
       aria-label="Gauss's Law Analysis and AP Skills"
-      className="absolute top-20 right-4 z-20 w-[356px] max-h-[calc(100vh-6.25rem)] overflow-y-auto bg-[#080e1e]/95 border border-sky-500/30 rounded-2xl p-3.5 shadow-2xl flex flex-col space-y-3"
+      className="absolute top-20 right-4 z-20 w-[356px] max-h-[calc(100vh-6.25rem)] overflow-y-auto bg-[var(--surface-elevated)]/95 border border-sky-500/30 rounded-2xl p-3.5 shadow-2xl flex flex-col space-y-3"
     >
       {/* Header */}
       <div className="flex items-center justify-between border-b border-white/10 pb-2">
@@ -103,7 +103,7 @@ export const Gauss86AnalysisPanel: React.FC<Gauss86AnalysisPanelProps> = ({
       {!isCollapsed && (
         <>
           {/* 4 AP Skill Tabs */}
-          <div className="grid grid-cols-4 gap-1 bg-[#050811] p-1 rounded-xl border border-white/10">
+          <div className="grid grid-cols-4 gap-1 bg-[var(--surface-canvas)] p-1 rounded-xl border border-white/10">
             {[
               { id: 'charts' as const, label: '1.A Charts', icon: <Activity className="w-3 h-3" /> },
               { id: 'derive' as const, label: '2.A Derive', icon: <Sigma className="w-3 h-3" /> },
@@ -136,7 +136,7 @@ export const Gauss86AnalysisPanel: React.FC<Gauss86AnalysisPanelProps> = ({
             <div className="space-y-2.5">
               {/* Key Live Metrics Strip */}
               <div className="grid grid-cols-3 gap-1.5">
-                <div className="bg-[#050811] border border-white/10 rounded-xl p-2">
+                <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2">
                   <div className="text-[9.5px] font-mono text-slate-400">q_enc</div>
                   <div className="text-xs font-mono font-bold text-amber-300 tabular-nums mt-0.5">
                     {evaluation.qEncMicro >= 0 ? '+' : ''}
@@ -146,7 +146,7 @@ export const Gauss86AnalysisPanel: React.FC<Gauss86AnalysisPanelProps> = ({
                     μC ({(evaluation.enclosedFraction * 100).toFixed(0)}%)
                   </div>
                 </div>
-                <div className="bg-[#050811] border border-white/10 rounded-xl p-2">
+                <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2">
                   <div className="text-[9.5px] font-mono text-slate-400">Φ_E = q/ε₀</div>
                   <div
                     className={`text-xs font-mono font-bold tabular-nums mt-0.5 ${
@@ -162,7 +162,7 @@ export const Gauss86AnalysisPanel: React.FC<Gauss86AnalysisPanelProps> = ({
                   </div>
                   <div className="text-[9px] font-mono text-slate-500">kN·m²/C</div>
                 </div>
-                <div className="bg-[#050811] border border-white/10 rounded-xl p-2">
+                <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2">
                   <div className="text-[9.5px] font-mono text-slate-400">|E(r)|</div>
                   <div className="text-xs font-mono font-bold text-sky-300 tabular-nums mt-0.5">
                     {evaluation.fieldMagKNPerC.toFixed(1)}
@@ -172,7 +172,7 @@ export const Gauss86AnalysisPanel: React.FC<Gauss86AnalysisPanelProps> = ({
               </div>
 
               {/* Dual-Curve SVG Profile Chart */}
-              <div className="bg-[#050811] border border-white/10 rounded-xl p-2.5 space-y-1.5">
+              <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2.5 space-y-1.5">
                 <div className="flex items-center justify-between text-[10px] font-mono">
                   <span className="text-slate-200 font-bold">
                     1.A Radial Profile: |E| &amp; q_enc / Q
@@ -182,7 +182,7 @@ export const Gauss86AnalysisPanel: React.FC<Gauss86AnalysisPanelProps> = ({
 
                 <svg
                   viewBox={`0 0 ${graphLayout.width} ${graphLayout.height}`}
-                  className="w-full h-36 bg-[#070d1c] rounded-lg border border-white/5"
+                  className="w-full h-36 bg-[var(--surface-elevated)] rounded-lg border border-white/5"
                   role="img"
                   aria-label="Electric field magnitude and enclosed charge fraction graph"
                 >
@@ -327,7 +327,7 @@ export const Gauss86AnalysisPanel: React.FC<Gauss86AnalysisPanelProps> = ({
               {derivationSteps.map(step => (
                 <div
                   key={step.stepNumber}
-                  className="bg-[#050811] border border-white/10 rounded-xl p-2.5 space-y-1.5"
+                  className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2.5 space-y-1.5"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex items-center gap-2 min-w-0">
@@ -343,7 +343,7 @@ export const Gauss86AnalysisPanel: React.FC<Gauss86AnalysisPanelProps> = ({
                     </span>
                   </div>
 
-                  <div className="bg-[#0b1327] border border-white/5 rounded-lg px-2 py-1.5 text-[10.5px] font-mono text-amber-200 leading-snug">
+                  <div className="bg-[var(--surface-elevated)] border border-white/5 rounded-lg px-2 py-1.5 text-[10.5px] font-mono text-amber-200 leading-snug">
                     {step.symbolic}
                   </div>
 
@@ -362,7 +362,7 @@ export const Gauss86AnalysisPanel: React.FC<Gauss86AnalysisPanelProps> = ({
             <div className="space-y-2.5">
               {/* Side-by-Side Gauss's Law Equality Proof */}
               <div className="grid grid-cols-2 gap-1.5">
-                <div className="bg-[#050811] border border-emerald-500/30 rounded-xl p-2">
+                <div className="bg-[var(--surface-canvas)] border border-emerald-500/30 rounded-xl p-2">
                   <div className="text-[9.5px] font-mono text-emerald-300">
                     LHS: ∮ E · dA
                   </div>
@@ -372,7 +372,7 @@ export const Gauss86AnalysisPanel: React.FC<Gauss86AnalysisPanelProps> = ({
                   </div>
                   <div className="text-[9px] font-mono text-slate-400">kN·m²/C</div>
                 </div>
-                <div className="bg-[#050811] border border-sky-500/30 rounded-xl p-2">
+                <div className="bg-[var(--surface-canvas)] border border-sky-500/30 rounded-xl p-2">
                   <div className="text-[9.5px] font-mono text-sky-300">
                     RHS: q_enc / ε₀
                   </div>
@@ -387,7 +387,7 @@ export const Gauss86AnalysisPanel: React.FC<Gauss86AnalysisPanelProps> = ({
               </div>
 
               {/* Gaussian Surface Region Breakdown (EK 8.6.A.4) */}
-              <div className="bg-[#050811] border border-white/10 rounded-xl overflow-hidden">
+              <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl overflow-hidden">
                 <div className="px-2.5 py-1.5 border-b border-white/10 flex items-center justify-between text-[10px] font-mono text-slate-400">
                   <span>Gaussian Regions (8.6.A.4)</span>
                   <span>Φ_region</span>
@@ -438,7 +438,7 @@ export const Gauss86AnalysisPanel: React.FC<Gauss86AnalysisPanelProps> = ({
                 )}
               </div>
 
-              <div className="bg-[#050811] border border-white/10 rounded-xl overflow-hidden">
+              <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl overflow-hidden">
                 <div className="px-2.5 py-1.5 border-b border-white/10 flex items-center justify-between text-[10px] font-mono text-slate-400">
                   <span>2.B Calculation Log ({records.length})</span>
                   <span>|E| &amp; Φ_E</span>
@@ -493,7 +493,7 @@ export const Gauss86AnalysisPanel: React.FC<Gauss86AnalysisPanelProps> = ({
           {activeTab === 'scale' && (
             <div className="space-y-2.5">
               {/* Interactive 2.D Scaling Predictor */}
-              <div className="bg-[#050811] border border-sky-500/25 rounded-xl p-2.5 space-y-2">
+              <div className="bg-[var(--surface-canvas)] border border-sky-500/25 rounded-xl p-2.5 space-y-2">
                 <div className="flex items-center justify-between text-[10px] font-mono">
                   <span className="text-sky-300 font-bold">2.D Scaling Factor Predictor</span>
                   <span className="text-slate-400">
@@ -518,19 +518,19 @@ export const Gauss86AnalysisPanel: React.FC<Gauss86AnalysisPanelProps> = ({
                   ))}
                 </div>
                 <div className="grid grid-cols-3 gap-1.5 text-center font-mono">
-                  <div className="bg-[#0b1327] rounded-lg p-1.5">
+                  <div className="bg-[var(--surface-elevated)] rounded-lg p-1.5">
                     <div className="text-[9px] text-slate-400">q_enc ({scalingPred.qEncExponentText.split(' ')[0]})</div>
                     <div className="text-xs font-bold text-amber-300 tabular-nums">
                       ×{scalingPred.qEncFactor.toFixed(2)}
                     </div>
                   </div>
-                  <div className="bg-[#0b1327] rounded-lg p-1.5">
+                  <div className="bg-[var(--surface-elevated)] rounded-lg p-1.5">
                     <div className="text-[9px] text-slate-400">Φ_E</div>
                     <div className="text-xs font-bold text-emerald-300 tabular-nums">
                       ×{scalingPred.fluxFactor.toFixed(2)}
                     </div>
                   </div>
-                  <div className="bg-[#0b1327] rounded-lg p-1.5">
+                  <div className="bg-[var(--surface-elevated)] rounded-lg p-1.5">
                     <div className="text-[9px] text-slate-400">|E| ({scalingPred.fieldExponentText.split(' ')[0]})</div>
                     <div className="text-xs font-bold text-sky-300 tabular-nums">
                       ×{scalingPred.fieldFactor.toFixed(3)}
@@ -554,7 +554,7 @@ export const Gauss86AnalysisPanel: React.FC<Gauss86AnalysisPanelProps> = ({
                 return (
                   <div
                     key={q.id}
-                    className="bg-[#050811] border border-white/10 rounded-xl p-2.5 space-y-2"
+                    className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2.5 space-y-2"
                   >
                     <div className="flex items-center justify-between text-[10px] font-mono">
                       <span className="text-sky-300 font-bold">
@@ -568,7 +568,7 @@ export const Gauss86AnalysisPanel: React.FC<Gauss86AnalysisPanelProps> = ({
                         const isPicked = chosen === opt.id;
                         const optCorrect = opt.id === q.correctId;
                         let style =
-                          'bg-[#0a1224] border-white/10 text-slate-300 hover:border-sky-400/40';
+                          'bg-[var(--surface-elevated)] border-white/10 text-slate-300 hover:border-sky-400/40';
                         if (chosen) {
                           if (isPicked && optCorrect) {
                             style = 'bg-emerald-500/20 border-emerald-400 text-emerald-200 font-semibold';

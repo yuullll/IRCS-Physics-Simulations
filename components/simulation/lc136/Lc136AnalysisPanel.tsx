@@ -178,7 +178,7 @@ export const Lc136AnalysisPanel: React.FC<Lc136AnalysisPanelProps> = ({
     const toY = (t2: number) => lPadT + lInnerH - (t2 / maxT2) * lInnerH;
 
     return (
-      <svg viewBox={`0 0 ${lW} ${lH}`} className="w-full rounded-lg bg-[#050c19] border border-sky-500/20">
+      <svg viewBox={`0 0 ${lW} ${lH}`} className="w-full rounded-lg bg-[var(--surface-canvas)] border border-sky-500/20">
         {/* Grid lines */}
         {[0.25, 0.5, 0.75, 1].map((f) => {
           const y = lPadT + lInnerH * (1 - f);
@@ -257,9 +257,9 @@ export const Lc136AnalysisPanel: React.FC<Lc136AnalysisPanelProps> = ({
   ];
 
   return (
-    <aside className="w-[368px] shrink-0 bg-[#071122]/95 border-l border-sky-500/25 flex flex-col overflow-hidden">
+    <aside className="w-[368px] shrink-0 bg-[var(--surface-elevated)]/95 border-l border-sky-500/25 flex flex-col overflow-hidden">
       {/* AP Skills Header Tabs */}
-      <div className="px-2.5 pt-2.5 pb-2 border-b border-sky-500/20 bg-[#09152b]">
+      <div className="px-2.5 pt-2.5 pb-2 border-b border-sky-500/20 bg-[var(--surface-elevated)]">
         <div className="flex items-center justify-between mb-1.5 px-1">
           <span className="text-[10px] font-bold uppercase tracking-wider text-sky-300">
             AP CED 13.6 Suggested Skills
@@ -276,7 +276,7 @@ export const Lc136AnalysisPanel: React.FC<Lc136AnalysisPanelProps> = ({
                 className={`rounded-lg py-1.5 px-1 text-center transition border ${
                   active
                     ? 'bg-sky-500/20 border-sky-400/70 text-sky-100 shadow-sm'
-                    : 'bg-[#0b1830]/70 border-slate-700/60 text-slate-400 hover:text-slate-200 hover:border-sky-500/40'
+                    : 'bg-[var(--surface-elevated)]/70 border-slate-700/60 text-slate-400 hover:text-slate-200 hover:border-sky-500/40'
                 }`}
               >
                 <div className="text-[10px] font-bold text-sky-300 leading-none">{tab.code}</div>
@@ -301,7 +301,7 @@ export const Lc136AnalysisPanel: React.FC<Lc136AnalysisPanelProps> = ({
                   Scaled SI axes · 90° phase quadrature & 2ω energy cycle
                 </div>
               </div>
-              <div className="flex rounded-lg bg-[#050c19] p-0.5 border border-sky-500/25 text-[10px]">
+              <div className="flex rounded-lg bg-[var(--surface-canvas)] p-0.5 border border-sky-500/25 text-[10px]">
                 <button
                   onClick={() => setGraphView('waveforms')}
                   className={`px-2 py-0.5 rounded-md ${
@@ -324,12 +324,12 @@ export const Lc136AnalysisPanel: React.FC<Lc136AnalysisPanelProps> = ({
             {graphView === 'waveforms' ? (
               <>
                 {/* Plot 1: q(t) and I(t) */}
-                <div className="rounded-xl bg-[#09162c] border border-sky-500/20 p-2.5">
+                <div className="rounded-xl bg-[var(--surface-elevated)] border border-sky-500/20 p-2.5">
                   <div className="flex items-center justify-between mb-1.5 text-[10px]">
                     <span className="font-semibold text-emerald-300">q(t) [±{qMax.toFixed(2)} mC]</span>
                     <span className="font-semibold text-sky-300">I(t) [±{iMax.toFixed(2)} A]</span>
                   </div>
-                  <svg viewBox={`0 0 ${plotW} ${plotH}`} className="w-full rounded-lg bg-[#050c19]">
+                  <svg viewBox={`0 0 ${plotW} ${plotH}`} className="w-full rounded-lg bg-[var(--surface-canvas)]">
                     {/* Zero line & quarter-period guides */}
                     <line x1={padL} y1={padT + innerH / 2} x2={plotW - padR} y2={padT + innerH / 2} stroke="#334155" strokeWidth="0.9" />
                     {[0.25, 0.5, 0.75, 1, 1.5, 2].map((cyc) => {
@@ -362,13 +362,13 @@ export const Lc136AnalysisPanel: React.FC<Lc136AnalysisPanelProps> = ({
                 </div>
 
                 {/* Plot 2: Energy U_C(t), U_L(t), U_total */}
-                <div className="rounded-xl bg-[#09162c] border border-sky-500/20 p-2.5">
+                <div className="rounded-xl bg-[var(--surface-elevated)] border border-sky-500/20 p-2.5">
                   <div className="flex items-center justify-between mb-1.5 text-[10px]">
                     <span className="font-semibold text-emerald-300"><MathText text="U_C(t)" /></span>
                     <span className="font-semibold text-sky-300"><MathText text="U_L(t)" /></span>
                     <span className="font-semibold text-amber-300"><MathText text={`U_tot = ${uMax.toFixed(2)} mJ`} /></span>
                   </div>
-                  <svg viewBox={`0 0 ${plotW} ${plotH}`} className="w-full rounded-lg bg-[#050c19]">
+                  <svg viewBox={`0 0 ${plotW} ${plotH}`} className="w-full rounded-lg bg-[var(--surface-canvas)]">
                     {/* Total energy line */}
                     <line
                       x1={padL}
@@ -419,7 +419,7 @@ export const Lc136AnalysisPanel: React.FC<Lc136AnalysisPanelProps> = ({
                 </div>
               </>
             ) : (
-              <div className="rounded-xl bg-[#09162c] border border-sky-500/20 p-2.5 space-y-2">
+              <div className="rounded-xl bg-[var(--surface-elevated)] border border-sky-500/20 p-2.5 space-y-2">
                 <div className="flex items-center justify-between text-[10px]">
                   <span className="font-semibold text-amber-200"><MathText text="Linearized Plot: T² = (4π² L_x) C" /></span>
                   <span className="font-mono text-sky-300">{trials.length} pts</span>
@@ -427,11 +427,11 @@ export const Lc136AnalysisPanel: React.FC<Lc136AnalysisPanelProps> = ({
                 {renderLinearizationSvg()}
                 {linearFit ? (
                   <div className="grid grid-cols-2 gap-1.5 text-[10px] font-mono">
-                    <div className="rounded-lg bg-[#050c19] p-2 border border-sky-500/20">
+                    <div className="rounded-lg bg-[var(--surface-canvas)] p-2 border border-sky-500/20">
                       <div className="text-slate-400 font-sans">Slope m = ΔT²/ΔC</div>
                       <div className="text-amber-300 font-bold">{linearFit.slopeMs2PerUF.toFixed(3)} H</div>
                     </div>
-                    <div className="rounded-lg bg-[#050c19] p-2 border border-sky-500/20">
+                    <div className="rounded-lg bg-[var(--surface-canvas)] p-2 border border-sky-500/20">
                       <div className="text-slate-400 font-sans"><MathText text="L_est = m / (4π²)" /></div>
                       <div className="text-emerald-300 font-bold">{linearFit.estimatedInductanceMH.toFixed(2)} mH</div>
                     </div>
@@ -451,7 +451,7 @@ export const Lc136AnalysisPanel: React.FC<Lc136AnalysisPanelProps> = ({
             )}
 
             {/* SHM ODE Live Numerical Verification Box */}
-            <div className="rounded-xl bg-[#0a1830] border border-emerald-500/25 p-2.5">
+            <div className="rounded-xl bg-[var(--surface-elevated)] border border-emerald-500/25 p-2.5">
               <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-300 mb-1">
                 EK 13.6.A.2 Live SHM Identity Check
               </div>
@@ -479,7 +479,7 @@ export const Lc136AnalysisPanel: React.FC<Lc136AnalysisPanelProps> = ({
             </div>
 
             {/* Interactive Partial-Charge Target Slider */}
-            <div className="rounded-xl bg-[#09162c] border border-sky-500/25 p-2.5 space-y-2">
+            <div className="rounded-xl bg-[var(--surface-elevated)] border border-sky-500/25 p-2.5 space-y-2">
               <div className="flex items-center justify-between text-[10.5px]">
                 <span className="text-slate-300">Target Charge Fraction α = q / Q₀</span>
                 <span className="font-mono font-bold text-amber-300">{(alphaQ * 100).toFixed(1)}%</span>
@@ -504,7 +504,7 @@ export const Lc136AnalysisPanel: React.FC<Lc136AnalysisPanelProps> = ({
                   <button
                     key={pt.lbl}
                     onClick={() => setAlphaQ(pt.val)}
-                    className="rounded bg-[#050c19] hover:bg-sky-500/20 border border-sky-500/25 py-1 text-sky-200 font-mono"
+                    className="rounded bg-[var(--surface-canvas)] hover:bg-sky-500/20 border border-sky-500/25 py-1 text-sky-200 font-mono"
                   >
                     {pt.lbl}
                   </button>
@@ -515,7 +515,7 @@ export const Lc136AnalysisPanel: React.FC<Lc136AnalysisPanelProps> = ({
             {/* 4 Worked Calculation Cards */}
             <div className="space-y-2">
               {pathwaySteps.map((step) => (
-                <div key={step.stepNumber} className="rounded-xl bg-[#09162c] border border-sky-500/20 p-2.5">
+                <div key={step.stepNumber} className="rounded-xl bg-[var(--surface-elevated)] border border-sky-500/20 p-2.5">
                   <div className="flex items-center gap-1.5 mb-1">
                     <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-sky-500/25 text-[9.5px] font-bold text-sky-200">
                       {step.stepNumber}
@@ -539,7 +539,7 @@ export const Lc136AnalysisPanel: React.FC<Lc136AnalysisPanelProps> = ({
               {DERIVATIONS_136.map((d) => {
                 const open = openDerivId === d.id;
                 return (
-                  <div key={d.id} className="rounded-xl bg-[#09162c] border border-sky-500/20 overflow-hidden">
+                  <div key={d.id} className="rounded-xl bg-[var(--surface-elevated)] border border-sky-500/20 overflow-hidden">
                     <button
                       onClick={() => setOpenDerivId(open ? '' : d.id)}
                       className="w-full flex items-center justify-between px-2.5 py-2 text-left hover:bg-sky-500/10"
@@ -553,7 +553,7 @@ export const Lc136AnalysisPanel: React.FC<Lc136AnalysisPanelProps> = ({
                     {open && (
                       <div className="px-2.5 pb-2.5 space-y-1.5 border-t border-sky-500/15 pt-2">
                         {d.steps.map((s) => (
-                          <div key={s.label} className="rounded-lg bg-[#050c19] p-2">
+                          <div key={s.label} className="rounded-lg bg-[var(--surface-canvas)] p-2">
                             <div className="text-[9.5px] font-semibold text-amber-300"><MathText text={s.label} /></div>
                             <div className="text-[10.5px] text-sky-200 mt-0.5"><MathText text={s.math} /></div>
                             <div className="text-[9.5px] text-slate-400 mt-0.5 leading-snug"><MathText text={s.note} /></div>
@@ -581,7 +581,7 @@ export const Lc136AnalysisPanel: React.FC<Lc136AnalysisPanelProps> = ({
             </div>
 
             {/* One-Click Dual LC Presets */}
-            <div className="rounded-xl bg-[#09162c] border border-sky-500/20 p-2.5 space-y-2">
+            <div className="rounded-xl bg-[var(--surface-elevated)] border border-sky-500/20 p-2.5 space-y-2">
               <div className="text-[10px] font-bold uppercase tracking-wider text-amber-300">
                 Dual LC Scaling Presets (Launches Dual View)
               </div>
@@ -611,7 +611,7 @@ export const Lc136AnalysisPanel: React.FC<Lc136AnalysisPanelProps> = ({
                   <button
                     key={pr.label}
                     onClick={() => onUpdateParams({ ...pr.patch, timeMs: 0 })}
-                    className="rounded-lg bg-[#050c19] hover:bg-sky-500/15 border border-sky-500/25 p-2 text-left transition"
+                    className="rounded-lg bg-[var(--surface-canvas)] hover:bg-sky-500/15 border border-sky-500/25 p-2 text-left transition"
                   >
                     <div className="text-[10.5px] font-semibold text-sky-200"><MathText text={pr.label} /></div>
                     <div className="text-[9.5px] text-slate-400"><MathText text={pr.sub} /></div>
@@ -620,7 +620,7 @@ export const Lc136AnalysisPanel: React.FC<Lc136AnalysisPanelProps> = ({
               </div>
 
               {/* Ratio Table */}
-              <div className="rounded-lg bg-[#050c19] p-2 border border-sky-500/15">
+              <div className="rounded-lg bg-[var(--surface-canvas)] p-2 border border-sky-500/15">
                 <div className="grid grid-cols-4 text-[9.5px] text-slate-400 pb-1 border-b border-slate-800">
                   <span>Quantity</span>
                   <span className="text-right text-sky-300">A</span>
@@ -657,7 +657,7 @@ export const Lc136AnalysisPanel: React.FC<Lc136AnalysisPanelProps> = ({
             </div>
 
             {/* Single-Scenario Quarter-Cycle Matrix */}
-            <div className="rounded-xl bg-[#09162c] border border-sky-500/20 p-2.5">
+            <div className="rounded-xl bg-[var(--surface-elevated)] border border-sky-500/20 p-2.5">
               <div className="text-[10px] font-bold uppercase tracking-wider text-sky-300 mb-1.5">
                 Single-Circuit Phase Comparison (Click to Jump)
               </div>
@@ -692,7 +692,7 @@ export const Lc136AnalysisPanel: React.FC<Lc136AnalysisPanelProps> = ({
             </div>
 
             {/* LC <-> Mechanical SHM Analogy Table */}
-            <div className="rounded-xl bg-[#09162c] border border-emerald-500/25 p-2.5">
+            <div className="rounded-xl bg-[var(--surface-elevated)] border border-emerald-500/25 p-2.5">
               <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-300 mb-1.5">
                 EK 13.6.A.2 · LC Oscillator ↔ Block-Spring SHM
               </div>
@@ -706,7 +706,7 @@ export const Lc136AnalysisPanel: React.FC<Lc136AnalysisPanelProps> = ({
                   ['U_L = ½LI²', 'K = ½mv²', 'Kinetic energy'],
                   ['ω = 1/√(LC)', 'ω = √(k/m)', 'Angular frequency'],
                 ].map(([lc, shm, role]) => (
-                  <div key={lc} className="grid grid-cols-3 bg-[#050c19] rounded px-2 py-1 text-[9.5px]">
+                  <div key={lc} className="grid grid-cols-3 bg-[var(--surface-canvas)] rounded px-2 py-1 text-[9.5px]">
                     <span className="text-sky-300"><MathText text={lc} /></span>
                     <span className="text-emerald-300"><MathText text={shm} /></span>
                     <span className="text-slate-400 text-right font-sans">{role}</span>
@@ -730,7 +730,7 @@ export const Lc136AnalysisPanel: React.FC<Lc136AnalysisPanelProps> = ({
             </div>
 
             {/* Scientific Question & Procedure Checklist */}
-            <div className="rounded-xl bg-[#09162c] border border-sky-500/25 p-2.5 space-y-1.5">
+            <div className="rounded-xl bg-[var(--surface-elevated)] border border-sky-500/25 p-2.5 space-y-1.5">
               <div className="text-[10px] font-bold uppercase tracking-wider text-amber-300">
                 AP Experimental Protocol
               </div>
@@ -743,7 +743,7 @@ export const Lc136AnalysisPanel: React.FC<Lc136AnalysisPanelProps> = ({
             </div>
 
             {/* Mystery Coil Selector & Quick Acquisition */}
-            <div className="rounded-xl bg-[#09162c] border border-sky-500/20 p-2.5 space-y-2">
+            <div className="rounded-xl bg-[var(--surface-elevated)] border border-sky-500/20 p-2.5 space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-semibold text-sky-200">Select Mystery Coil</span>
                 {params.mode !== 'exp_design_lab' && (
@@ -766,7 +766,7 @@ export const Lc136AnalysisPanel: React.FC<Lc136AnalysisPanelProps> = ({
                     className={`rounded-lg py-1.5 text-[10px] font-semibold border transition ${
                       params.mysteryCoilId === cid
                         ? 'bg-sky-500/25 border-sky-400 text-sky-100'
-                        : 'bg-[#050c19] border-slate-700 text-slate-400 hover:text-slate-200'
+                        : 'bg-[var(--surface-canvas)] border-slate-700 text-slate-400 hover:text-slate-200'
                     }`}
                   >
                     {MYSTERY_COILS_136[cid].label.replace('Mystery ', '')}
@@ -800,7 +800,7 @@ export const Lc136AnalysisPanel: React.FC<Lc136AnalysisPanelProps> = ({
 
             {/* Data Table */}
             {trials.length > 0 && (
-              <div className="rounded-xl bg-[#09162c] border border-sky-500/20 p-2">
+              <div className="rounded-xl bg-[var(--surface-elevated)] border border-sky-500/20 p-2">
                 <div className="flex items-center justify-between mb-1">
                   <span className="text-[10px] font-semibold text-slate-300">Recorded Trials</span>
                   <button onClick={onClearTrials} className="text-[9.5px] text-rose-300 hover:underline">
@@ -828,7 +828,7 @@ export const Lc136AnalysisPanel: React.FC<Lc136AnalysisPanelProps> = ({
 
             {/* Linear Fit Result & Reveal */}
             {linearFit && (
-              <div className="rounded-xl bg-[#0a1a33] border border-emerald-400/35 p-2.5 space-y-1.5">
+              <div className="rounded-xl bg-[var(--surface-elevated)] border border-emerald-400/35 p-2.5 space-y-1.5">
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] font-bold text-emerald-300 uppercase">Regression Analysis</span>
                   <span className="font-mono text-[10px] text-slate-300">R² = {linearFit.rSquared.toFixed(5)}</span>
@@ -878,7 +878,7 @@ export const Lc136AnalysisPanel: React.FC<Lc136AnalysisPanelProps> = ({
                 const chosen = answers[q.id];
                 const isCorrect = chosen === q.correctId;
                 return (
-                  <div key={q.id} className="rounded-xl bg-[#09162c] border border-sky-500/20 p-2.5 space-y-2">
+                  <div key={q.id} className="rounded-xl bg-[var(--surface-elevated)] border border-sky-500/20 p-2.5 space-y-2">
                     <div className="flex items-center justify-between text-[9.5px]">
                       <span className="font-bold text-sky-300">Q{idx + 1} · {q.lawTag}</span>
                       {chosen && (
@@ -892,7 +892,7 @@ export const Lc136AnalysisPanel: React.FC<Lc136AnalysisPanelProps> = ({
                       {q.options.map((opt) => {
                         const selected = chosen === opt.id;
                         const right = opt.id === q.correctId;
-                        let cls = 'bg-[#050c19] border-slate-700/70 text-slate-300 hover:border-sky-500/50';
+                        let cls = 'bg-[var(--surface-canvas)] border-slate-700/70 text-slate-300 hover:border-sky-500/50';
                         if (chosen) {
                           if (right) cls = 'bg-emerald-500/20 border-emerald-400/70 text-emerald-100';
                           else if (selected) cls = 'bg-rose-500/20 border-rose-400/70 text-rose-100';
@@ -910,7 +910,7 @@ export const Lc136AnalysisPanel: React.FC<Lc136AnalysisPanelProps> = ({
                       })}
                     </div>
                     {chosen && (
-                      <div className="rounded-lg bg-[#050c19] border border-sky-500/25 p-2 text-[10px] text-slate-300 leading-relaxed">
+                      <div className="rounded-lg bg-[var(--surface-canvas)] border border-sky-500/25 p-2 text-[10px] text-slate-300 leading-relaxed">
                         <span className="font-semibold text-sky-300">{q.ekRef}: </span>
                         <MathText text={q.explanation} />
                       </div>

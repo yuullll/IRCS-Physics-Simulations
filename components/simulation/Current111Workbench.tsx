@@ -143,7 +143,7 @@ export function Current111Workbench({
   return (
     <div
       data-testid="current111-workbench"
-      className="relative w-full h-full overflow-hidden bg-[#060d1b] text-slate-100 select-none"
+      className="relative w-full h-full overflow-hidden bg-[var(--surface-canvas)] text-slate-100 select-none"
     >
       {/* Full-bleed 3D/2D WebGL Canvas */}
       <div className="absolute inset-0">
@@ -157,7 +157,7 @@ export function Current111Workbench({
 
       {/* Top Center Equation Header */}
       <div className="pointer-events-none fixed top-[68px] left-1/2 -translate-x-1/2 z-20 flex items-center gap-2">
-        <div className="pointer-events-auto flex items-center gap-3 px-3.5 py-1.5 rounded-xl bg-[#071122]/95 border border-sky-500/30 shadow-lg">
+        <div className="pointer-events-auto flex items-center gap-3 px-3.5 py-1.5 rounded-xl bg-[var(--surface-elevated)]/95 border border-sky-500/30 shadow-lg">
           <div className="flex items-center gap-1.5">
             <span className="text-[10px] font-bold uppercase tracking-wider text-sky-300">
               Topic 11.1
@@ -184,7 +184,7 @@ export function Current111Workbench({
       </div>
 
       {/* Left Controls Dock */}
-      <aside className="fixed top-[68px] left-4 bottom-14 w-[300px] z-20 flex flex-col rounded-xl bg-[#071122]/95 border border-sky-500/25 shadow-2xl overflow-hidden">
+      <aside className="fixed top-[68px] left-4 bottom-14 w-[300px] z-20 flex flex-col rounded-xl bg-[var(--surface-elevated)]/95 border border-sky-500/25 shadow-2xl overflow-hidden">
         {/* Mode Switcher */}
         <div className="p-2.5 border-b border-sky-500/20 bg-slate-950/60">
           <div className="flex items-center justify-between mb-1.5 px-0.5">
@@ -999,7 +999,7 @@ export function Current111Workbench({
 
       {/* Bottom Key Insight Strip */}
       <div className="pointer-events-none fixed bottom-3 left-1/2 -translate-x-1/2 z-20 max-w-[660px] w-[calc(100%-690px)] min-w-[340px]">
-        <div className="px-3.5 py-2 rounded-xl bg-[#071122]/95 border border-sky-500/25 shadow-lg text-center">
+        <div className="px-3.5 py-2 rounded-xl bg-[var(--surface-elevated)]/95 border border-sky-500/25 shadow-lg text-center">
           <p className="text-[11px] text-slate-200 leading-snug">{bottomInsight}</p>
         </div>
       </div>
@@ -1010,7 +1010,7 @@ export function Current111Workbench({
           data-testid="current111-ced-modal"
           className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4"
         >
-          <div className="w-full max-w-2xl max-h-[86vh] flex flex-col rounded-2xl bg-[#071122] border border-sky-500/40 shadow-2xl overflow-hidden">
+          <div className="w-full max-w-2xl max-h-[86vh] flex flex-col rounded-2xl bg-[var(--surface-elevated)] border border-sky-500/40 shadow-2xl overflow-hidden">
             <div className="flex items-center justify-between px-5 py-3.5 border-b border-sky-500/25 bg-slate-950/70">
               <div>
                 <div className="text-[10px] font-bold uppercase tracking-widest text-sky-300">

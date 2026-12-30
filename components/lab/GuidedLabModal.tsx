@@ -10,6 +10,7 @@ import {
   formatRoleLabel,
 } from '@/lib/types/lab';
 import { getSceneSnapshotSummary, getSimulationBadgeInfo } from '@/lib/catalog/simulation-meta';
+import { getUnitThemePalette } from '@/lib/ui/unit-selection-data';
 import { COULOMB_K } from '@/lib/physics/coulomb';
 import {
   ClipboardList,
@@ -93,33 +94,34 @@ export const GuidedLabModal: React.FC<GuidedLabModalProps> = ({
 
   if (!isOpen) return null;
 
-  const isMechanics = (activeAssignment?.course || course) === 'mechanics';
+  const effectiveCourse = (activeAssignment?.course || course) === 'mechanics' ? 'mechanics' : 'em';
+  const palette = getUnitThemePalette(effectiveCourse);
 
   // Strict Blank Panel when Guest OR when no lab reports have been assigned to this user
   if (isGuest || !activeAssignment) {
     return (
-      <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 select-none">
+      <div
+        data-course={effectiveCourse}
+        data-sim-surface="true"
+        className="fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4 select-none font-ui"
+      >
         <div
-          className={`border max-w-2xl w-full rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh] ${
-            isMechanics
-              ? 'bg-[#050f0c] border-emerald-500/30 shadow-emerald-950/40 text-slate-200'
-              : 'bg-[#060c18] border-sky-500/30 shadow-sky-950/40 text-slate-200'
-          }`}
+          className={`border max-w-2xl w-full rounded-[24px] overflow-hidden flex flex-col max-h-[85vh] backdrop-blur-2xl ${palette.modalPanelClass}`}
         >
           <div
-            className={`px-6 py-4 border-b flex items-center justify-between ${
-              isMechanics ? 'bg-[#030907] border-emerald-500/20' : 'bg-[#040810] border-sky-500/20'
-            }`}
+            className={`px-6 py-4 border-b flex items-center justify-between ${palette.modalHeaderClass}`}
           >
             <div className="flex items-center space-x-3">
-              <ClipboardList
-                className={`w-5 h-5 ${isMechanics ? 'text-emerald-400' : 'text-sky-400'}`}
-              />
-              <h2 className="text-base font-bold text-white tracking-tight">Lab Reports</h2>
+              <div className={`w-9 h-9 rounded-xl border flex items-center justify-center ${palette.accentPillClass}`}>
+                <ClipboardList className="w-4 h-4" />
+              </div>
+              <h2 className="font-display text-xl text-[color:var(--ink-primary)] tracking-[-0.018em]">
+                Lab Reports
+              </h2>
             </div>
             <button
               onClick={onClose}
-              className="p-1.5 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 transition"
+              className="p-1.5 rounded-xl text-[color:var(--ink-muted)] hover:text-white hover:bg-white/[0.06] transition cursor-pointer"
               aria-label="Close Lab Reports"
             >
               <X className="w-5 h-5" />
@@ -127,23 +129,23 @@ export const GuidedLabModal: React.FC<GuidedLabModalProps> = ({
           </div>
 
           <div className="p-14 flex flex-col items-center justify-center text-center space-y-3 min-h-[280px]">
-            <div className="w-12 h-12 rounded-2xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-slate-500">
+            <div className={`w-12 h-12 rounded-2xl border flex items-center justify-center text-[color:var(--ink-muted)] ${palette.modalInsetClass}`}>
               <Inbox className="w-6 h-6" />
             </div>
-            <div className="text-sm font-semibold text-slate-200">
+            <div className="font-display text-lg text-[color:var(--ink-primary)]">
               No Lab Reports Assigned
             </div>
-            <p className="text-xs text-slate-400 max-w-sm leading-relaxed">
+            <p className="text-xs text-[color:var(--ink-secondary)] max-w-sm leading-relaxed">
               {isGuest
                 ? 'Sign in and enroll in a class to view lab reports assigned to you.'
                 : 'You currently have no assigned lab reports. When your teacher assigns a lab to your class or directly to you, it will appear here.'}
             </p>
           </div>
 
-          <div className="px-6 py-3 border-t border-white/10 bg-black/50 flex justify-end">
+          <div className={`px-6 py-3 border-t flex justify-end ${palette.modalHeaderClass}`}>
             <button
               onClick={onClose}
-              className="px-4 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 text-xs font-semibold transition"
+              className={`px-4 py-1.5 rounded-full text-xs font-medium transition cursor-pointer ${palette.secondaryButtonClass}`}
             >
               Close
             </button>
@@ -153,6 +155,7 @@ export const GuidedLabModal: React.FC<GuidedLabModalProps> = ({
     );
   }
 
+  const isMechanics = effectiveCourse === 'mechanics';
   const isGraded = activeSubmission?.status === 'graded';
   const isSubmitted = activeSubmission?.status === 'submitted';
 
@@ -279,43 +282,37 @@ export const GuidedLabModal: React.FC<GuidedLabModalProps> = ({
   const previewBadge = snapshotPreview ? getSimulationBadgeInfo(snapshotPreview.mode) : null;
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 select-none">
+    <div
+      data-course={effectiveCourse}
+      data-sim-surface="true"
+      className="fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4 select-none font-ui"
+    >
       <div
-        className={`border max-w-3xl w-full rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] transition-colors ${
-          isMechanics
-            ? 'bg-[#050f0c] border-emerald-500/30 shadow-emerald-950/40 text-slate-200'
-            : 'bg-[#060c18] border-sky-500/30 shadow-sky-950/40 text-slate-200'
-        }`}
+        className={`border max-w-3xl w-full rounded-[24px] overflow-hidden flex flex-col max-h-[90vh] backdrop-blur-2xl transition-colors ${palette.modalPanelClass}`}
       >
         {/* Header */}
         <div
-          className={`px-6 py-4 border-b flex items-center justify-between gap-3 ${
-            isMechanics ? 'bg-[#030907] border-emerald-500/20' : 'bg-[#040810] border-sky-500/20'
-          }`}
+          className={`px-6 py-4 border-b flex items-center justify-between gap-3 ${palette.modalHeaderClass}`}
         >
           <div className="flex items-center space-x-3 min-w-0">
-            <ClipboardList
-              className={`w-5 h-5 shrink-0 ${isMechanics ? 'text-emerald-400' : 'text-sky-400'}`}
-            />
+            <div className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 ${palette.accentPillClass}`}>
+              <ClipboardList className="w-4 h-4" />
+            </div>
             <div className="min-w-0">
               <div className="flex items-center flex-wrap gap-2">
-                <h2 className="text-base font-bold text-white tracking-tight truncate">
+                <h2 className="font-display text-xl text-[color:var(--ink-primary)] tracking-[-0.018em] truncate">
                   {activeAssignment.title}
                 </h2>
-                <span
-                  className={`text-[10px] font-mono px-2 py-0.5 rounded font-bold uppercase ${
-                    isMechanics ? 'bg-emerald-500/20 text-emerald-300' : 'bg-sky-500/20 text-sky-300'
-                  }`}
-                >
+                <span className={`text-[10px] font-tech px-2 py-0.5 rounded-md border uppercase ${palette.accentPillClass}`}>
                   {isMechanics ? 'Mechanics Lab' : 'E&M Lab'}
                 </span>
                 <span
-                  className={`text-[10px] font-mono px-2 py-0.5 rounded ${
+                  className={`text-[10px] font-tech px-2 py-0.5 rounded-md border ${
                     isGraded
-                      ? 'bg-emerald-950 text-emerald-400 border border-emerald-800/60'
+                      ? palette.accentPillClass
                       : isSubmitted
-                      ? 'bg-amber-950 text-amber-400 border border-amber-800/60'
-                      : 'bg-white/10 text-slate-300'
+                      ? 'bg-[#e2b872]/[0.12] text-[#ebcd98] border-[#e2b872]/30'
+                      : 'bg-white/[0.04] text-[color:var(--ink-secondary)] border-white/[0.08]'
                   }`}
                 >
                   {isGraded
@@ -325,10 +322,10 @@ export const GuidedLabModal: React.FC<GuidedLabModalProps> = ({
                     : 'Draft In Progress'}
                 </span>
               </div>
-              <div className="flex items-center gap-3 text-[11px] text-slate-400 mt-0.5">
+              <div className="flex items-center gap-3 text-[11px] text-[color:var(--ink-secondary)] mt-0.5">
                 {activeAssignment.subtitle && <span>{activeAssignment.subtitle}</span>}
                 {activeAssignment.dueDate && (
-                  <span className="flex items-center gap-1 font-mono text-slate-400">
+                  <span className="flex items-center gap-1 font-tech text-[color:var(--ink-muted)]">
                     <Calendar className="w-3 h-3" />
                     Due: {activeAssignment.dueDate}
                   </span>
@@ -338,7 +335,7 @@ export const GuidedLabModal: React.FC<GuidedLabModalProps> = ({
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 transition shrink-0"
+            className="p-1.5 rounded-xl text-[color:var(--ink-muted)] hover:text-white hover:bg-white/[0.06] transition shrink-0 cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -346,8 +343,8 @@ export const GuidedLabModal: React.FC<GuidedLabModalProps> = ({
 
         {/* Assignment Switcher when user has multiple assigned lab reports */}
         {assignments.length > 1 && (
-          <div className="px-6 py-2.5 border-b border-white/10 bg-black/30 flex items-center gap-2 overflow-x-auto">
-            <span className="text-[10px] font-mono uppercase text-slate-400 shrink-0">
+          <div className={`px-6 py-2.5 border-b flex items-center gap-2 overflow-x-auto ${palette.modalHeaderClass}`}>
+            <span className="text-[10px] font-tech uppercase text-[color:var(--ink-muted)] shrink-0">
               Assigned ({assignments.length}):
             </span>
             {assignments.map(a => {
@@ -356,12 +353,8 @@ export const GuidedLabModal: React.FC<GuidedLabModalProps> = ({
                 <button
                   key={a.id}
                   onClick={() => setSelectedAssignmentId(a.id)}
-                  className={`px-3 py-1 rounded-xl text-xs font-semibold shrink-0 transition border ${
-                    active
-                      ? isMechanics
-                        ? 'bg-emerald-500/20 text-emerald-200 border-emerald-500/40'
-                        : 'bg-sky-500/20 text-sky-200 border-sky-500/40'
-                      : 'bg-white/5 text-slate-400 border-white/10 hover:text-white'
+                  className={`px-3 py-1 rounded-full text-xs shrink-0 transition border cursor-pointer ${
+                    active ? palette.activeTabClass + ' border-transparent' : palette.secondaryButtonClass
                   }`}
                 >
                   {a.title}
@@ -372,22 +365,16 @@ export const GuidedLabModal: React.FC<GuidedLabModalProps> = ({
         )}
 
         {/* Content Body */}
-        <div className="p-6 overflow-y-auto space-y-6 text-xs text-slate-300">
+        <div className="p-6 overflow-y-auto space-y-6 text-xs text-[color:var(--ink-secondary)]">
           {activeAssignment.description && (
-            <div
-              className={`p-4 rounded-2xl border text-xs leading-relaxed ${
-                isMechanics
-                  ? 'bg-[#071610] border-emerald-500/25 text-emerald-100/90'
-                  : 'bg-[#081224] border-sky-500/25 text-sky-100/90'
-              }`}
-            >
-              <div className="text-[10px] font-mono uppercase tracking-wider font-bold mb-1 opacity-80 flex items-center gap-1.5">
+            <div className={`p-4 rounded-2xl border text-xs leading-relaxed ${palette.modalInsetClass}`}>
+              <div className={`text-[10px] font-tech uppercase tracking-[0.14em] mb-1.5 flex items-center gap-1.5 ${palette.accentTextClass}`}>
                 <Sparkles className="w-3.5 h-3.5" />
-                <span>Instructor Assignment Description &amp; Directives</span>
+                <span>Instructor Assignment Directives</span>
               </div>
-              <div>{activeAssignment.description}</div>
+              <div className="text-[color:var(--ink-primary)]">{activeAssignment.description}</div>
               {activeAssignment.objectives?.length > 0 && (
-                <ul className="mt-2.5 pt-2.5 border-t border-white/10 space-y-1 text-[11px] text-slate-300 list-disc pl-4">
+                <ul className="mt-2.5 pt-2.5 border-t border-white/[0.07] space-y-1 text-[11px] text-[color:var(--ink-secondary)] list-disc pl-4">
                   {activeAssignment.objectives.map((obj, idx) => (
                     <li key={idx}>{obj}</li>
                   ))}
@@ -663,17 +650,17 @@ export const GuidedLabModal: React.FC<GuidedLabModalProps> = ({
         </div>
 
         {/* Footer Actions */}
-        <div className="px-6 py-3.5 border-t border-white/10 bg-black/60 flex items-center justify-between">
-          <div className="text-[11px] text-slate-400">
-            Account: <span className="text-white font-medium">{currentUser.name}</span> (
-            {currentUser.className})
+        <div className={`px-6 py-3.5 border-t flex items-center justify-between ${palette.modalHeaderClass}`}>
+          <div className="text-[11px] text-[color:var(--ink-secondary)]">
+            Account: <span className="text-[color:var(--ink-primary)] font-medium">{currentUser.name}</span>
+            {currentUser.className ? ` (${currentUser.className})` : ''}
           </div>
 
           <div className="flex items-center space-x-2">
             {!isSubmitted && (
               <button
                 onClick={handleSaveDraft}
-                className="px-3.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 font-semibold transition flex items-center space-x-1.5"
+                className={`px-3.5 py-1.5 rounded-full font-medium transition flex items-center space-x-1.5 cursor-pointer ${palette.secondaryButtonClass}`}
               >
                 <Save className="w-3.5 h-3.5" />
                 <span>Save Draft</span>
@@ -683,11 +670,7 @@ export const GuidedLabModal: React.FC<GuidedLabModalProps> = ({
             {!isSubmitted ? (
               <button
                 onClick={handleSubmit}
-                className={`px-4 py-1.5 rounded-xl font-bold transition flex items-center space-x-1.5 shadow-md ${
-                  isMechanics
-                    ? 'bg-emerald-400 hover:bg-emerald-300 text-slate-950 shadow-emerald-600/30'
-                    : 'bg-sky-400 hover:bg-sky-300 text-slate-950 shadow-sky-600/30'
-                }`}
+                className={`px-4 py-1.5 rounded-full font-semibold transition flex items-center space-x-1.5 cursor-pointer ${palette.accentSolidClass}`}
               >
                 <Send className="w-3.5 h-3.5" />
                 <span>Submit Final Lab</span>
@@ -695,7 +678,7 @@ export const GuidedLabModal: React.FC<GuidedLabModalProps> = ({
             ) : (
               <button
                 onClick={onClose}
-                className="px-4 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 transition"
+                className={`px-4 py-1.5 rounded-full text-xs font-medium transition cursor-pointer ${palette.secondaryButtonClass}`}
               >
                 Close Lab Card
               </button>

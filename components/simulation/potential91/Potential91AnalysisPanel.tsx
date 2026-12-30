@@ -201,7 +201,7 @@ export const Potential91AnalysisPanel: React.FC<Potential91AnalysisPanelProps> =
     const picked = selectedAnswers[drill.id];
     const isCorrect = picked === drill.correctIndex;
     return (
-      <div className="rounded-xl border border-sky-500/20 bg-[#061124] p-2.5">
+      <div className="rounded-xl border border-sky-500/20 bg-[var(--surface-elevated)] p-2.5">
         <div className="mb-1.5 flex items-center gap-1.5 font-mono text-[10px] font-bold tracking-wider text-sky-300">
           <Icon className="h-3.5 w-3.5" />
           <span>{title}</span>
@@ -212,14 +212,14 @@ export const Potential91AnalysisPanel: React.FC<Potential91AnalysisPanelProps> =
             const chosen = picked === idx;
             const correctChoice = idx === drill.correctIndex;
             let cls =
-              'border-sky-500/20 bg-[#040c1a] text-slate-300 hover:border-sky-400/50 hover:text-white';
+              'border-sky-500/20 bg-[var(--surface-canvas)] text-slate-300 hover:border-sky-400/50 hover:text-white';
             if (picked !== undefined) {
               if (correctChoice) {
                 cls = 'border-emerald-400/70 bg-emerald-500/15 text-emerald-100';
               } else if (chosen) {
                 cls = 'border-rose-400/70 bg-rose-500/15 text-rose-100';
               } else {
-                cls = 'border-slate-700/40 bg-[#040c1a]/60 text-slate-500';
+                cls = 'border-slate-700/40 bg-[var(--surface-canvas)]/60 text-slate-500';
               }
             }
             return (
@@ -257,10 +257,10 @@ export const Potential91AnalysisPanel: React.FC<Potential91AnalysisPanelProps> =
   return (
     <aside
       data-testid="potential91-analysis-panel"
-      className="pointer-events-auto flex max-h-[calc(100vh-146px)] w-[348px] flex-col overflow-hidden rounded-2xl border border-sky-400/25 bg-[#050d1e]/95 text-slate-100 shadow-2xl"
+      className="pointer-events-auto flex max-h-[calc(100vh-146px)] w-[348px] flex-col overflow-hidden rounded-2xl border border-sky-400/25 bg-[var(--surface-elevated)]/95 text-slate-100 shadow-2xl"
     >
       {/* 4 AP Physics C Topic 9.1 Suggested Skill Tabs (1.C, 2.C, 3.B, 3.C) */}
-      <div className="grid grid-cols-4 gap-1 border-b border-sky-500/20 bg-[#040a18] p-1.5">
+      <div className="grid grid-cols-4 gap-1 border-b border-sky-500/20 bg-[var(--surface-canvas)] p-1.5">
         {tabs.map(t => {
           const Icon = t.icon;
           const active = activeTab === t.id;
@@ -294,12 +294,12 @@ export const Potential91AnalysisPanel: React.FC<Potential91AnalysisPanelProps> =
         ================================================================ */}
         {activeTab === '1C' && (
           <>
-            <div className="rounded-xl border border-sky-500/20 bg-[#061124] p-2.5">
+            <div className="rounded-xl border border-sky-500/20 bg-[var(--surface-elevated)] p-2.5">
               <div className="mb-2 flex flex-col gap-1.5">
                 <span className="text-[11px] font-semibold leading-tight text-sky-200">
                   {chart.title}
                 </span>
-                <div className="flex items-center gap-1 rounded-md border border-sky-500/25 bg-[#040a18] p-0.5 text-[9.5px]">
+                <div className="flex items-center gap-1 rounded-md border border-sky-500/25 bg-[var(--surface-canvas)] p-0.5 text-[9.5px]">
                   {metricLabels.map(opt => (
                     <button
                       key={opt.id}
@@ -319,7 +319,7 @@ export const Potential91AnalysisPanel: React.FC<Potential91AnalysisPanelProps> =
 
               <svg
                 viewBox={`0 0 ${svgW} ${svgH}`}
-                className="w-full overflow-visible rounded-lg border border-sky-500/15 bg-[#030812]"
+                className="w-full overflow-visible rounded-lg border border-sky-500/15 bg-[var(--surface-canvas)]"
                 role="img"
                 aria-label={chart.title}
               >
@@ -456,7 +456,7 @@ export const Potential91AnalysisPanel: React.FC<Potential91AnalysisPanelProps> =
         ================================================================ */}
         {activeTab === '2C' && (
           <>
-            <div className="rounded-xl border border-sky-500/20 bg-[#061124] p-2.5">
+            <div className="rounded-xl border border-sky-500/20 bg-[var(--surface-elevated)] p-2.5">
               <div className="mb-2 flex items-center justify-between font-mono text-[10px]">
                 <span className="font-bold tracking-wider text-sky-300">
                   LIVE TWO-SCENARIO COMPARISON
@@ -497,7 +497,7 @@ export const Potential91AnalysisPanel: React.FC<Potential91AnalysisPanelProps> =
             </div>
 
             {params.mode === 'multi_pair_sum' && (
-              <div className="rounded-xl border border-sky-500/20 bg-[#061124] p-2.5">
+              <div className="rounded-xl border border-sky-500/20 bg-[var(--surface-elevated)] p-2.5">
                 <div className="mb-1.5 font-mono text-[10px] font-bold tracking-wider text-amber-300">
                   STEP-BY-STEP ASSEMBLY AUDIT ({evaluation.multiPair.order.toUpperCase()})
                 </div>
@@ -507,8 +507,8 @@ export const Potential91AnalysisPanel: React.FC<Potential91AnalysisPanelProps> =
                       key={sw.step}
                       className={`flex items-center justify-between rounded-md border px-2 py-1 ${
                         sw.step <= evaluation.multiPair.activeStep
-                          ? 'border-sky-500/25 bg-[#040c1a] text-slate-200'
-                          : 'border-slate-800 bg-[#040c1a]/40 text-slate-500'
+                          ? 'border-sky-500/25 bg-[var(--surface-canvas)] text-slate-200'
+                          : 'border-slate-800 bg-[var(--surface-canvas)]/40 text-slate-500'
                       }`}
                     >
                       <span className="truncate pr-2">
@@ -538,7 +538,7 @@ export const Potential91AnalysisPanel: React.FC<Potential91AnalysisPanelProps> =
               return (
                 <div
                   key={card.id}
-                  className="rounded-xl border border-sky-500/20 bg-[#061124] p-2.5"
+                  className="rounded-xl border border-sky-500/20 bg-[var(--surface-elevated)] p-2.5"
                 >
                   <div className="mb-1 flex items-center justify-between gap-2">
                     <span className="font-mono text-[9.5px] font-bold text-sky-300">
@@ -560,7 +560,7 @@ export const Potential91AnalysisPanel: React.FC<Potential91AnalysisPanelProps> =
                     <button
                       type="button"
                       onClick={() => setRevealedClaims(prev => ({ ...prev, [card.id]: true }))}
-                      className="w-full rounded-lg border border-sky-500/30 bg-[#040c1a] py-1.5 font-mono text-[10px] font-semibold text-sky-200 transition-colors hover:bg-sky-500/15"
+                      className="w-full rounded-lg border border-sky-500/30 bg-[var(--surface-canvas)] py-1.5 font-mono text-[10px] font-semibold text-sky-200 transition-colors hover:bg-sky-500/15"
                     >
                       Reveal AP Claim Verdict & Proof
                     </button>
@@ -589,7 +589,7 @@ export const Potential91AnalysisPanel: React.FC<Potential91AnalysisPanelProps> =
         ================================================================ */}
         {activeTab === '3C' && (
           <>
-            <div className="rounded-xl border border-sky-500/20 bg-[#061124] p-2.5">
+            <div className="rounded-xl border border-sky-500/20 bg-[var(--surface-elevated)] p-2.5">
               <div className="mb-1.5 flex items-center justify-between">
                 <span className="font-mono text-[10px] font-bold tracking-wider text-sky-300">
                   LIVE LAW EVIDENCE PROOF
@@ -599,19 +599,19 @@ export const Potential91AnalysisPanel: React.FC<Potential91AnalysisPanelProps> =
 
               {params.mode === 'work_from_inf' && (
                 <div className="space-y-1 font-mono text-[10px] text-slate-200">
-                  <div className="flex justify-between rounded bg-[#040c1a] px-2 py-1">
+                  <div className="flex justify-between rounded bg-[var(--surface-canvas)] px-2 py-1">
                     <span className="text-slate-400">U_E = k q₁q₂ / r</span>
                     <span className="font-bold text-sky-300 tabular-nums">
                       {evaluation.workInf.uExactMj.toFixed(2)} mJ
                     </span>
                   </div>
-                  <div className="flex justify-between rounded bg-[#040c1a] px-2 py-1">
+                  <div className="flex justify-between rounded bg-[var(--surface-canvas)] px-2 py-1">
                     <span className="text-slate-400">Invariant U_E · r</span>
                     <span className="font-bold text-amber-300 tabular-nums">
                       {evaluation.workInf.uTimesRMjM.toFixed(2)} mJ·m
                     </span>
                   </div>
-                  <div className="flex justify-between rounded bg-[#040c1a] px-2 py-1">
+                  <div className="flex justify-between rounded bg-[var(--surface-canvas)] px-2 py-1">
                     <span className="text-slate-400">W_ext + W_field</span>
                     <span className="font-bold text-emerald-300 tabular-nums">0.00 mJ (ΔK = 0)</span>
                   </div>
@@ -620,19 +620,19 @@ export const Potential91AnalysisPanel: React.FC<Potential91AnalysisPanelProps> =
 
               {params.mode === 'two_charge_well' && (
                 <div className="space-y-1 font-mono text-[10px] text-slate-200">
-                  <div className="flex justify-between rounded bg-[#040c1a] px-2 py-1">
+                  <div className="flex justify-between rounded bg-[var(--surface-canvas)] px-2 py-1">
                     <span className="text-slate-400">U_E(r) + K(r)</span>
                     <span className="font-bold text-emerald-300 tabular-nums">
                       {(evaluation.well.uCurrentMj + evaluation.well.kineticMj).toFixed(2)} mJ
                     </span>
                   </div>
-                  <div className="flex justify-between rounded bg-[#040c1a] px-2 py-1">
+                  <div className="flex justify-between rounded bg-[var(--surface-canvas)] px-2 py-1">
                     <span className="text-slate-400">Initial E_tot = U_E(r₀)</span>
                     <span className="font-bold text-amber-300 tabular-nums">
                       {evaluation.well.totalEnergyMj.toFixed(2)} mJ
                     </span>
                   </div>
-                  <div className="flex justify-between rounded bg-[#040c1a] px-2 py-1">
+                  <div className="flex justify-between rounded bg-[var(--surface-canvas)] px-2 py-1">
                     <span className="text-slate-400">Conservation Residual</span>
                     <span className="font-bold text-sky-300 tabular-nums">0.00 mJ</span>
                   </div>
@@ -641,19 +641,19 @@ export const Potential91AnalysisPanel: React.FC<Potential91AnalysisPanelProps> =
 
               {params.mode === 'multi_pair_sum' && (
                 <div className="space-y-1 font-mono text-[10px] text-slate-200">
-                  <div className="flex justify-between rounded bg-[#040c1a] px-2 py-1">
+                  <div className="flex justify-between rounded bg-[var(--surface-canvas)] px-2 py-1">
                     <span className="text-slate-400">Pair Sum Σ U_ij</span>
                     <span className="font-bold text-sky-300 tabular-nums">
                       {evaluation.multiPair.uFullSystemMj.toFixed(2)} mJ
                     </span>
                   </div>
-                  <div className="flex justify-between rounded bg-[#040c1a] px-2 py-1">
+                  <div className="flex justify-between rounded bg-[var(--surface-canvas)] px-2 py-1">
                     <span className="text-slate-400">Forward Σ ΔW_k</span>
                     <span className="font-bold text-emerald-300 tabular-nums">
                       {evaluation.multiPair.uForwardCheckMj.toFixed(2)} mJ
                     </span>
                   </div>
-                  <div className="flex justify-between rounded bg-[#040c1a] px-2 py-1">
+                  <div className="flex justify-between rounded bg-[var(--surface-canvas)] px-2 py-1">
                     <span className="text-slate-400">Reverse Σ ΔW_k</span>
                     <span className="font-bold text-amber-300 tabular-nums">
                       {evaluation.multiPair.uReverseCheckMj.toFixed(2)} mJ
@@ -664,19 +664,19 @@ export const Potential91AnalysisPanel: React.FC<Potential91AnalysisPanelProps> =
 
               {params.mode === 'axis_landscape' && (
                 <div className="space-y-1 font-mono text-[10px] text-slate-200">
-                  <div className="flex justify-between rounded bg-[#040c1a] px-2 py-1">
+                  <div className="flex justify-between rounded bg-[var(--surface-canvas)] px-2 py-1">
                     <span className="text-slate-400">U₁₂ + U₁₃ + U₂₃</span>
                     <span className="font-bold text-sky-300 tabular-nums">
                       {evaluation.axis.uTotalSystemMj.toFixed(2)} mJ
                     </span>
                   </div>
-                  <div className="flex justify-between rounded bg-[#040c1a] px-2 py-1">
+                  <div className="flex justify-between rounded bg-[var(--surface-canvas)] px-2 py-1">
                     <span className="text-slate-400">Slope −dU_E/dx</span>
                     <span className="font-bold text-amber-300 tabular-nums">
                       {(-evaluation.axis.dUdXMjPerM).toFixed(1)} mN
                     </span>
                   </div>
-                  <div className="flex justify-between rounded bg-[#040c1a] px-2 py-1">
+                  <div className="flex justify-between rounded bg-[var(--surface-canvas)] px-2 py-1">
                     <span className="text-slate-400">Net Coulomb F_x</span>
                     <span className="font-bold text-emerald-300 tabular-nums">
                       {(evaluation.axis.fNetXN * 1000).toFixed(1)} mN
@@ -687,7 +687,7 @@ export const Potential91AnalysisPanel: React.FC<Potential91AnalysisPanelProps> =
             </div>
 
             {/* Logged Trial Evidence Table */}
-            <div className="rounded-xl border border-sky-500/20 bg-[#061124] p-2.5">
+            <div className="rounded-xl border border-sky-500/20 bg-[var(--surface-elevated)] p-2.5">
               <div className="mb-1.5 flex items-center justify-between">
                 <span className="font-mono text-[10px] font-bold tracking-wider text-slate-300">
                   LOGGED EVIDENCE TRIALS ({trials.length})
@@ -713,7 +713,7 @@ export const Potential91AnalysisPanel: React.FC<Potential91AnalysisPanelProps> =
                   {trials.map(tr => (
                     <div
                       key={tr.id}
-                      className="rounded-lg border border-sky-500/20 bg-[#040c1a] px-2 py-1.5 font-mono text-[9.5px]"
+                      className="rounded-lg border border-sky-500/20 bg-[var(--surface-canvas)] px-2 py-1.5 font-mono text-[9.5px]"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="truncate text-slate-300">

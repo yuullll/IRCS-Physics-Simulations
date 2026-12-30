@@ -208,7 +208,7 @@ export const Conservation34Workbench: React.FC<Conservation34WorkbenchProps> = (
   };
 
   return (
-    <div className="relative h-screen w-screen overflow-hidden bg-[#040c0a] text-slate-100">
+    <div className="relative h-screen w-screen overflow-hidden bg-[var(--surface-canvas)] text-slate-100">
       {/* Full-Bleed Interactive 3D/2D WebGL Stage */}
       <Conservation34Viewport
         params={params}
@@ -218,7 +218,7 @@ export const Conservation34Workbench: React.FC<Conservation34WorkbenchProps> = (
 
       {/* Top-Center AP Topic Header Badge (positioned cleanly below global nav pods) */}
       <div className="pointer-events-none fixed left-1/2 top-[68px] z-20 -translate-x-1/2">
-        <div className="pointer-events-auto flex items-center gap-3 rounded-2xl border border-emerald-500/30 bg-[#04100d]/95 px-4 py-1.5 shadow-2xl">
+        <div className="pointer-events-auto flex items-center gap-3 rounded-2xl border border-emerald-500/30 bg-[var(--surface-elevated)]/95 px-4 py-1.5 shadow-2xl">
           <div className="flex items-center gap-2">
             <span className="rounded-md border border-emerald-400/40 bg-emerald-500/20 px-1.5 py-0.5 font-mono text-[10px] font-bold text-emerald-300">
               3.4 Conservation of Energy
@@ -242,11 +242,11 @@ export const Conservation34Workbench: React.FC<Conservation34WorkbenchProps> = (
       {/* Left Floating Controls Dock */}
       <div className="pointer-events-none fixed bottom-16 left-4 top-[74px] z-20 flex flex-col justify-start">
         <section
-          className="pointer-events-auto flex max-h-full w-[304px] flex-col overflow-hidden rounded-2xl border border-emerald-500/25 bg-[#04100d]/95 shadow-2xl"
+          className="pointer-events-auto flex max-h-full w-[304px] flex-col overflow-hidden rounded-2xl border border-emerald-500/25 bg-[var(--surface-elevated)]/95 shadow-2xl"
           aria-label="Topic 3.4 Conservation of Energy Controls"
         >
           {/* 2x2 Mode Selector */}
-          <div className="grid grid-cols-2 gap-1.5 border-b border-emerald-500/20 bg-[#051813] p-2">
+          <div className="grid grid-cols-2 gap-1.5 border-b border-emerald-500/20 bg-[var(--surface-elevated)] p-2">
             {(
               [
                 { id: 'coaster_track', label: 'Coaster Track', sub: 'K + U_g + E_th', icon: Activity },
@@ -265,7 +265,7 @@ export const Conservation34Workbench: React.FC<Conservation34WorkbenchProps> = (
                   className={`flex flex-col items-start rounded-xl border px-2.5 py-1.5 text-left transition-colors ${
                     active
                       ? 'border-emerald-400/60 bg-emerald-500/20 text-emerald-100'
-                      : 'border-emerald-500/15 bg-[#04100d] text-slate-400 hover:border-emerald-500/35 hover:text-slate-200'
+                      : 'border-emerald-500/15 bg-[var(--surface-elevated)] text-slate-400 hover:border-emerald-500/35 hover:text-slate-200'
                   }`}
                 >
                   <div className="flex items-center gap-1.5 text-[11px] font-bold">
@@ -295,7 +295,7 @@ export const Conservation34Workbench: React.FC<Conservation34WorkbenchProps> = (
             <button
               type="button"
               onClick={handleReset}
-              className="flex items-center justify-center gap-1 rounded-lg border border-emerald-500/25 bg-[#061813] px-2.5 py-1.5 text-xs font-semibold text-slate-200 hover:border-emerald-400/45"
+              className="flex items-center justify-center gap-1 rounded-lg border border-emerald-500/25 bg-[var(--surface-elevated)] px-2.5 py-1.5 text-xs font-semibold text-slate-200 hover:border-emerald-400/45"
               title="Reset current mode"
             >
               <RotateCcw className="h-3.5 w-3.5" />
@@ -324,7 +324,7 @@ export const Conservation34Workbench: React.FC<Conservation34WorkbenchProps> = (
                     className={`rounded-lg border px-2 py-1 text-[10px] font-semibold ${
                       params.coasterMuK < 0.005
                         ? 'border-emerald-400/60 bg-emerald-500/20 text-emerald-100'
-                        : 'border-emerald-500/20 bg-[#061813] text-slate-400'
+                        : 'border-emerald-500/20 bg-[var(--surface-elevated)] text-slate-400'
                     }`}
                   >
                     Frictionless (μ_k=0)
@@ -335,7 +335,7 @@ export const Conservation34Workbench: React.FC<Conservation34WorkbenchProps> = (
                     className={`rounded-lg border px-2 py-1 text-[10px] font-semibold ${
                       params.coasterMuK >= 0.005
                         ? 'border-amber-400/60 bg-amber-500/20 text-amber-100'
-                        : 'border-emerald-500/20 bg-[#061813] text-slate-400'
+                        : 'border-emerald-500/20 bg-[var(--surface-elevated)] text-slate-400'
                     }`}
                   >
                     Rough Track (Thermal)
@@ -452,25 +452,25 @@ export const Conservation34Workbench: React.FC<Conservation34WorkbenchProps> = (
                 </div>
 
                 <div className="grid grid-cols-2 gap-1.5 font-mono text-[10.5px]">
-                  <div className="rounded-lg border border-sky-500/20 bg-[#061813] p-2">
+                  <div className="rounded-lg border border-sky-500/20 bg-[var(--surface-elevated)] p-2">
                     <div className="text-[9px] text-slate-400">Kinetic K</div>
                     <div className="font-bold text-sky-300">
                       {evaluation.coaster.current.kineticJ.toFixed(1)} J
                     </div>
                   </div>
-                  <div className="rounded-lg border border-emerald-500/20 bg-[#061813] p-2">
+                  <div className="rounded-lg border border-emerald-500/20 bg-[var(--surface-elevated)] p-2">
                     <div className="text-[9px] text-slate-400">Potential U_g</div>
                     <div className="font-bold text-emerald-300">
                       {evaluation.coaster.current.potentialJ.toFixed(1)} J
                     </div>
                   </div>
-                  <div className="rounded-lg border border-orange-500/25 bg-[#061813] p-2">
+                  <div className="rounded-lg border border-orange-500/25 bg-[var(--surface-elevated)] p-2">
                     <div className="text-[9px] text-slate-400">Thermal E_th</div>
                     <div className="font-bold text-orange-300">
                       {evaluation.coaster.current.thermalJ.toFixed(1)} J
                     </div>
                   </div>
-                  <div className="rounded-lg border border-amber-500/25 bg-[#061813] p-2">
+                  <div className="rounded-lg border border-amber-500/25 bg-[var(--surface-elevated)] p-2">
                     <div className="text-[9px] text-slate-400">Total E_tot</div>
                     <div className="font-bold text-amber-300">
                       {evaluation.coaster.current.totalJ.toFixed(1)} J
@@ -483,7 +483,7 @@ export const Conservation34Workbench: React.FC<Conservation34WorkbenchProps> = (
             {/* MODE 2: SPRING LAUNCHER */}
             {params.mode === 'spring_launcher' && (
               <>
-                <div className="rounded-lg border border-emerald-500/20 bg-[#061813] px-2.5 py-1.5 text-[10.5px] font-semibold text-emerald-200">
+                <div className="rounded-lg border border-emerald-500/20 bg-[var(--surface-elevated)] px-2.5 py-1.5 text-[10.5px] font-semibold text-emerald-200">
                   Phase: <span className="font-mono text-sky-300">{evaluation.launcher.phaseLabel}</span>
                 </div>
 
@@ -600,25 +600,25 @@ export const Conservation34Workbench: React.FC<Conservation34WorkbenchProps> = (
                 </div>
 
                 <div className="grid grid-cols-2 gap-1.5 font-mono text-[10.5px]">
-                  <div className="rounded-lg border border-sky-500/20 bg-[#061813] p-2">
+                  <div className="rounded-lg border border-sky-500/20 bg-[var(--surface-elevated)] p-2">
                     <div className="text-[9px] text-slate-400">Elastic U_s</div>
                     <div className="font-bold text-sky-300">
                       {evaluation.launcher.usJ.toFixed(1)} J
                     </div>
                   </div>
-                  <div className="rounded-lg border border-emerald-500/20 bg-[#061813] p-2">
+                  <div className="rounded-lg border border-emerald-500/20 bg-[var(--surface-elevated)] p-2">
                     <div className="text-[9px] text-slate-400">Kinetic K</div>
                     <div className="font-bold text-emerald-300">
                       {evaluation.launcher.kineticJ.toFixed(1)} J
                     </div>
                   </div>
-                  <div className="rounded-lg border border-amber-500/20 bg-[#061813] p-2">
+                  <div className="rounded-lg border border-amber-500/20 bg-[var(--surface-elevated)] p-2">
                     <div className="text-[9px] text-slate-400">Grav. U_g</div>
                     <div className="font-bold text-amber-300">
                       {evaluation.launcher.ugJ.toFixed(1)} J
                     </div>
                   </div>
-                  <div className="rounded-lg border border-orange-500/25 bg-[#061813] p-2">
+                  <div className="rounded-lg border border-orange-500/25 bg-[var(--surface-elevated)] p-2">
                     <div className="text-[9px] text-slate-400">Ideal / Actual h</div>
                     <div className="font-bold text-orange-300">
                       {evaluation.launcher.idealMaxHeightM.toFixed(2)} /{' '}
@@ -632,7 +632,7 @@ export const Conservation34Workbench: React.FC<Conservation34WorkbenchProps> = (
             {/* MODE 3: INTERACTIVE SYSTEM BOUNDARY SELECTOR */}
             {params.mode === 'system_boundary' && (
               <>
-                <div className="rounded-xl border border-emerald-500/25 bg-[#061813] p-2">
+                <div className="rounded-xl border border-emerald-500/25 bg-[var(--surface-elevated)] p-2">
                   <div className="mb-1.5 text-[10px] font-bold uppercase tracking-wider text-emerald-300">
                     Select System Boundary (3.4.A &amp; 3.4.C)
                   </div>
@@ -673,7 +673,7 @@ export const Conservation34Workbench: React.FC<Conservation34WorkbenchProps> = (
                         className={`w-full rounded-lg border px-2 py-1.5 text-left transition-colors ${
                           params.boundaryChoice === opt.id
                             ? opt.activeClass
-                            : 'border-emerald-500/20 bg-[#04100d] text-slate-400 hover:text-slate-200'
+                            : 'border-emerald-500/20 bg-[var(--surface-elevated)] text-slate-400 hover:text-slate-200'
                         }`}
                       >
                         <div className="text-[11px] font-bold">{opt.label}</div>
@@ -754,26 +754,26 @@ export const Conservation34Workbench: React.FC<Conservation34WorkbenchProps> = (
                 </div>
 
                 <div className="grid grid-cols-2 gap-1.5 font-mono text-[10.5px]">
-                  <div className="rounded-lg border border-amber-500/25 bg-[#061813] p-2">
+                  <div className="rounded-lg border border-amber-500/25 bg-[var(--surface-elevated)] p-2">
                     <div className="text-[9px] text-slate-400">E_sys Current</div>
                     <div className="font-bold text-amber-300">
                       {evaluation.boundary.systemCurrentEJ.toFixed(1)} J
                     </div>
                   </div>
-                  <div className="rounded-lg border border-sky-500/25 bg-[#061813] p-2">
+                  <div className="rounded-lg border border-sky-500/25 bg-[var(--surface-elevated)] p-2">
                     <div className="text-[9px] text-slate-400">ΔE_sys = W_ext</div>
                     <div className="font-bold text-sky-300">
                       {evaluation.boundary.systemDeltaEJ >= 0 ? '+' : ''}
                       {evaluation.boundary.systemDeltaEJ.toFixed(1)} J
                     </div>
                   </div>
-                  <div className="rounded-lg border border-emerald-500/20 bg-[#061813] p-2">
+                  <div className="rounded-lg border border-emerald-500/20 bg-[var(--surface-elevated)] p-2">
                     <div className="text-[9px] text-slate-400">Block Speed v</div>
                     <div className="font-bold text-emerald-300">
                       {evaluation.boundary.speedMs.toFixed(2)} m/s
                     </div>
                   </div>
-                  <div className="rounded-lg border border-rose-500/20 bg-[#061813] p-2">
+                  <div className="rounded-lg border border-rose-500/20 bg-[var(--surface-elevated)] p-2">
                     <div className="text-[9px] text-slate-400">Status</div>
                     <div className="font-bold text-rose-200">
                       {evaluation.boundary.systemTotalConserved ? 'Closed (ΔE=0)' : 'Open (W≠0)'}
@@ -792,7 +792,7 @@ export const Conservation34Workbench: React.FC<Conservation34WorkbenchProps> = (
                     onClick={() =>
                       setParams(prev => ({ ...prev, pendPegDepthRatio: 0.5, pendInitAngleDeg: 60, pendDamping: 0.0 }))
                     }
-                    className="rounded-lg border border-emerald-500/30 bg-[#061813] px-2 py-1 text-[10px] font-semibold text-emerald-200 hover:border-emerald-400/60"
+                    className="rounded-lg border border-emerald-500/30 bg-[var(--surface-elevated)] px-2 py-1 text-[10px] font-semibold text-emerald-200 hover:border-emerald-400/60"
                   >
                     60° · Peg d=L/2
                   </button>
@@ -801,7 +801,7 @@ export const Conservation34Workbench: React.FC<Conservation34WorkbenchProps> = (
                     onClick={() =>
                       setParams(prev => ({ ...prev, pendDamping: 0.12, pendPhaseRad: 0.4 }))
                     }
-                    className="rounded-lg border border-orange-500/30 bg-[#061813] px-2 py-1 text-[10px] font-semibold text-orange-200 hover:border-orange-400/60"
+                    className="rounded-lg border border-orange-500/30 bg-[var(--surface-elevated)] px-2 py-1 text-[10px] font-semibold text-orange-200 hover:border-orange-400/60"
                   >
                     Enable Drag+Sound
                   </button>
@@ -880,26 +880,26 @@ export const Conservation34Workbench: React.FC<Conservation34WorkbenchProps> = (
                 </div>
 
                 <div className="grid grid-cols-2 gap-1.5 font-mono text-[10.5px]">
-                  <div className="rounded-lg border border-sky-500/20 bg-[#061813] p-2">
+                  <div className="rounded-lg border border-sky-500/20 bg-[var(--surface-elevated)] p-2">
                     <div className="text-[9px] text-slate-400">Left / Right h_max</div>
                     <div className="font-bold text-sky-300">
                       {evaluation.pendulum.initialHeightM.toFixed(2)} /{' '}
                       {evaluation.pendulum.currentMaxHeightM.toFixed(2)} m
                     </div>
                   </div>
-                  <div className="rounded-lg border border-amber-500/25 bg-[#061813] p-2">
+                  <div className="rounded-lg border border-amber-500/25 bg-[var(--surface-elevated)] p-2">
                     <div className="text-[9px] text-slate-400">Right Peak Angle</div>
                     <div className="font-bold text-amber-300">
                       {evaluation.pendulum.rightSidePeakAngleDeg.toFixed(0)}°
                     </div>
                   </div>
-                  <div className="rounded-lg border border-emerald-500/20 bg-[#061813] p-2">
+                  <div className="rounded-lg border border-emerald-500/20 bg-[var(--surface-elevated)] p-2">
                     <div className="text-[9px] text-slate-400">E_mech</div>
                     <div className="font-bold text-emerald-300">
                       {evaluation.pendulum.mechJ.toFixed(1)} J
                     </div>
                   </div>
-                  <div className="rounded-lg border border-orange-500/25 bg-[#061813] p-2">
+                  <div className="rounded-lg border border-orange-500/25 bg-[var(--surface-elevated)] p-2">
                     <div className="text-[9px] text-slate-400">Thermal + Sound</div>
                     <div className="font-bold text-orange-300">
                       {evaluation.pendulum.thermalSoundJ.toFixed(1)} J
@@ -933,7 +933,7 @@ export const Conservation34Workbench: React.FC<Conservation34WorkbenchProps> = (
                     className={`rounded-md border px-2 py-1 font-semibold transition-colors ${
                       params[item.key]
                         ? 'border-emerald-400/50 bg-emerald-500/20 text-emerald-200'
-                        : 'border-slate-700/60 bg-[#04100d] text-slate-500'
+                        : 'border-slate-700/60 bg-[var(--surface-elevated)] text-slate-500'
                     }`}
                   >
                     {item.label}
@@ -959,7 +959,7 @@ export const Conservation34Workbench: React.FC<Conservation34WorkbenchProps> = (
 
       {/* Bottom Floating Key Insight Bar */}
       <div className="pointer-events-none fixed bottom-3 left-1/2 z-20 w-[min(92vw,790px)] -translate-x-1/2">
-        <div className="pointer-events-auto flex items-center gap-2.5 rounded-xl border border-emerald-500/30 bg-[#04100d]/95 px-3.5 py-2 shadow-2xl">
+        <div className="pointer-events-auto flex items-center gap-2.5 rounded-xl border border-emerald-500/30 bg-[var(--surface-elevated)]/95 px-3.5 py-2 shadow-2xl">
           <Compass className="h-4 w-4 shrink-0 text-emerald-400" />
           <p className="text-[11.5px] leading-snug text-slate-200">{evaluation.headlineInsight}</p>
         </div>
@@ -973,7 +973,7 @@ export const Conservation34Workbench: React.FC<Conservation34WorkbenchProps> = (
           aria-modal="true"
           aria-label="AP Physics C Topic 3.4 Conservation of Energy Course Requirements"
         >
-          <div className="max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-emerald-500/35 bg-[#04110e] p-5 text-slate-100 shadow-2xl custom-scrollbar">
+          <div className="max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-emerald-500/35 bg-[var(--surface-elevated)] p-5 text-slate-100 shadow-2xl custom-scrollbar">
             <div className="mb-4 flex items-center justify-between border-b border-emerald-500/20 pb-3">
               <div>
                 <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-emerald-400">
@@ -986,7 +986,7 @@ export const Conservation34Workbench: React.FC<Conservation34WorkbenchProps> = (
               <button
                 type="button"
                 onClick={() => setShowCedModal(false)}
-                className="rounded-lg border border-emerald-500/30 bg-[#061813] p-1.5 text-slate-300 hover:text-white"
+                className="rounded-lg border border-emerald-500/30 bg-[var(--surface-elevated)] p-1.5 text-slate-300 hover:text-white"
                 aria-label="Close CED 3.4 modal"
               >
                 <X className="h-4 w-4" />
@@ -994,7 +994,7 @@ export const Conservation34Workbench: React.FC<Conservation34WorkbenchProps> = (
             </div>
 
             <div className="space-y-3 text-xs leading-relaxed">
-              <div className="rounded-xl border border-emerald-500/20 bg-[#061813] p-3">
+              <div className="rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-3">
                 <div className="font-bold text-emerald-300">
                   LO 3.4.A — Describe the energies present in a system
                 </div>
@@ -1011,7 +1011,7 @@ export const Conservation34Workbench: React.FC<Conservation34WorkbenchProps> = (
                 </ul>
               </div>
 
-              <div className="rounded-xl border border-emerald-500/20 bg-[#061813] p-3">
+              <div className="rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-3">
                 <div className="font-bold text-emerald-300">
                   LO 3.4.B — Conservation of mechanical energy principles
                 </div>
@@ -1035,7 +1035,7 @@ export const Conservation34Workbench: React.FC<Conservation34WorkbenchProps> = (
                 </ul>
               </div>
 
-              <div className="rounded-xl border border-emerald-500/20 bg-[#061813] p-3">
+              <div className="rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-3">
                 <div className="font-bold text-emerald-300">
                   LO 3.4.C — System selection &amp; conservation of total energy
                 </div>

@@ -699,7 +699,7 @@ export const FieldSandbox: React.FC<FieldSandboxProps> = ({
 
     // Scene
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x04060d);
+    scene.background = new THREE.Color(0x0a0d14);
 
     // Cameras
     const aspect = width / height;
@@ -1561,7 +1561,7 @@ export const FieldSandbox: React.FC<FieldSandboxProps> = ({
                 isSelected
                   ? 'bg-cyan-950/95 text-cyan-200 border-cyan-400 ring-2 ring-cyan-400/30 scale-105'
                   : pt.saved
-                  ? 'bg-[#081022]/90 text-slate-200 border-sky-500/50 hover:border-cyan-300'
+                  ? 'bg-[var(--surface-elevated)]/90 text-slate-200 border-sky-500/50 hover:border-cyan-300'
                   : 'bg-[#1a1505]/90 text-amber-200 border-amber-400/70'
               }`}
               title="Click to inspect E-field strength at this point"
@@ -1585,13 +1585,13 @@ export const FieldSandbox: React.FC<FieldSandboxProps> = ({
       </div>
 
       {/* Top-Center Mode Switcher for Topic 8.3: Point Charges vs Conductor Sphere vs Insulator Sphere (LO 8.3.B) */}
-      <div className="absolute top-4 left-1/2 -translate-x-1/2 z-20 bg-[#080e1e]/90 backdrop-blur-xl border border-white/15 rounded-2xl p-1.5 shadow-2xl flex items-center gap-1.5 text-xs">
+      <div className="absolute top-[74px] left-1/2 -translate-x-1/2 z-20 max-w-[calc(100vw-2rem)] overflow-x-auto bg-[var(--surface-elevated)]/92 backdrop-blur-2xl border border-white/[0.08] rounded-full p-1 shadow-[0_12px_32px_-18px_rgba(0,0,0,0.85)] flex items-center gap-1 text-xs">
         <button
           onClick={() => setMaterialMode('point_charges')}
-          className={`px-3 py-1.5 rounded-xl font-semibold transition flex items-center gap-1.5 ${
+          className={`px-3.5 py-1.5 rounded-full transition flex items-center gap-1.5 ${
             materialMode === 'point_charges'
-              ? 'bg-sky-400 text-slate-950 font-bold shadow'
-              : 'text-slate-300 hover:text-white'
+              ? 'bg-[var(--course-accent)] text-[var(--course-accent-ink)] font-semibold'
+              : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-white/[0.05]'
           }`}
         >
           <Zap className="w-3.5 h-3.5" />
@@ -1599,10 +1599,10 @@ export const FieldSandbox: React.FC<FieldSandboxProps> = ({
         </button>
         <button
           onClick={() => loadPreset('conductor_sphere')}
-          className={`px-3 py-1.5 rounded-xl font-semibold transition flex items-center gap-1.5 ${
+          className={`px-3.5 py-1.5 rounded-full transition flex items-center gap-1.5 ${
             materialMode === 'conductor_sphere'
-              ? 'bg-emerald-400 text-slate-950 font-bold shadow'
-              : 'text-slate-300 hover:text-white'
+              ? 'bg-emerald-400 text-[#08100d] font-semibold'
+              : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-white/[0.05]'
           }`}
         >
           <Shield className="w-3.5 h-3.5" />
@@ -1610,10 +1610,10 @@ export const FieldSandbox: React.FC<FieldSandboxProps> = ({
         </button>
         <button
           onClick={() => loadPreset('insulator_sphere')}
-          className={`px-3 py-1.5 rounded-xl font-semibold transition flex items-center gap-1.5 ${
+          className={`px-3.5 py-1.5 rounded-full transition flex items-center gap-1.5 ${
             materialMode === 'insulator_sphere'
-              ? 'bg-amber-400 text-slate-950 font-bold shadow'
-              : 'text-slate-300 hover:text-white'
+              ? 'bg-amber-400 text-[#0e0c07] font-semibold'
+              : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-white/[0.05]'
           }`}
         >
           <Layers className="w-3.5 h-3.5" />
@@ -1621,20 +1621,20 @@ export const FieldSandbox: React.FC<FieldSandboxProps> = ({
         </button>
         <button
           onClick={() => setShowTheoryModal(prev => !prev)}
-          className={`px-2.5 py-1.5 rounded-xl font-semibold border transition flex items-center gap-1 ${
+          className={`px-3 py-1.5 rounded-full font-medium border transition flex items-center gap-1 ${
             showTheoryModal
-              ? 'bg-cyan-500/20 text-cyan-300 border-cyan-400/40'
-              : 'bg-white/5 text-slate-300 border-white/10 hover:text-white'
+              ? 'bg-sky-500/15 text-sky-300 border-sky-400/35'
+              : 'bg-transparent text-[var(--ink-secondary)] border-white/[0.08] hover:text-[var(--ink-primary)] hover:bg-white/[0.05]'
           }`}
           title="Topic 8.3 AP Course Requirements Summary"
         >
-          <Info className="w-3.5 h-3.5 text-cyan-400" />
+          <Info className="w-3.5 h-3.5 text-sky-400" />
           <span className="hidden lg:inline">8.3 Guide</span>
         </button>
       </div>
 
       {/* Floating E-Field Point Probe & Equilibrium Inspector Dock (Bottom-Left / Center-Right safe zone) */}
-      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 w-[92vw] max-w-xl bg-[#080e1e]/92 backdrop-blur-xl border border-cyan-500/35 rounded-2xl p-3.5 shadow-2xl text-xs text-slate-200 space-y-2.5">
+      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 w-[92vw] max-w-xl bg-[var(--surface-elevated)]/92 backdrop-blur-2xl border border-white/[0.08] rounded-2xl p-3.5 shadow-[0_24px_60px_-28px_rgba(0,0,0,0.9)] text-xs text-[var(--ink-secondary)] space-y-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2">
           <div className="flex items-center gap-2">
             <Crosshair className="w-4 h-4 text-cyan-400" />
@@ -1812,7 +1812,7 @@ export const FieldSandbox: React.FC<FieldSandboxProps> = ({
 
       {/* Topic 8.3 Course Requirements Guide Modal */}
       {showTheoryModal && (
-        <div className="absolute top-16 left-1/2 -translate-x-1/2 z-30 w-[92vw] max-w-2xl bg-[#070d1d]/95 backdrop-blur-xl border border-cyan-500/40 rounded-2xl p-4 shadow-2xl text-xs text-slate-200 space-y-3">
+        <div className="absolute top-[128px] left-1/2 -translate-x-1/2 z-30 w-[92vw] max-w-2xl bg-[var(--surface-elevated)]/95 backdrop-blur-2xl border border-white/[0.09] rounded-2xl p-4 shadow-2xl text-xs text-[var(--ink-secondary)] space-y-3">
           <div className="flex items-center justify-between border-b border-white/10 pb-2">
             <div className="flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-cyan-400" />

@@ -104,10 +104,10 @@ export const Conductors101AnalysisPanel: React.FC<Conductors101AnalysisPanelProp
   return (
     <aside
       aria-label="Topic 10.1 Analysis and AP Skills"
-      className="pointer-events-auto fixed top-[74px] right-4 bottom-16 w-[348px] z-20 flex flex-col rounded-2xl bg-[#061124]/95 border border-sky-400/20 shadow-[0_18px_50px_rgba(2,6,23,0.7)] overflow-hidden"
+      className="pointer-events-auto fixed top-[74px] right-4 bottom-16 w-[348px] z-20 flex flex-col rounded-2xl bg-[var(--surface-elevated)]/95 border border-sky-400/20 shadow-[0_18px_50px_rgba(2,6,23,0.7)] overflow-hidden"
     >
       {/* 4 Suggested AP Skills Tab Bar: 1.A, 2.C, 3.B, 3.C */}
-      <div className="grid grid-cols-4 border-b border-sky-400/15 bg-[#040c1b]">
+      <div className="grid grid-cols-4 border-b border-sky-400/15 bg-[var(--surface-canvas)]">
         {(
           [
             { id: 'charts', label: '1.A Charts', icon: BarChart3 },
@@ -137,20 +137,20 @@ export const Conductors101AnalysisPanel: React.FC<Conductors101AnalysisPanelProp
       </div>
 
       {/* Live 3-Metric Telemetry Header */}
-      <div className="grid grid-cols-3 gap-2 px-3 py-2.5 border-b border-sky-400/15 bg-[#07152c]/80">
-        <div className="rounded-xl bg-[#040d1e] border border-emerald-400/25 px-2.5 py-1.5">
+      <div className="grid grid-cols-3 gap-2 px-3 py-2.5 border-b border-sky-400/15 bg-[var(--surface-elevated)]/80">
+        <div className="rounded-xl bg-[var(--surface-elevated)] border border-emerald-400/25 px-2.5 py-1.5">
           <div className="text-[9px] font-semibold text-emerald-300/90 uppercase tracking-wider">Interior |E|</div>
           <div className="text-xs font-mono tabular-nums font-bold text-emerald-200">
             {evaluation.kpiInteriorEKVPerM.toFixed(2)} kV/m
           </div>
         </div>
-        <div className="rounded-xl bg-[#040d1e] border border-sky-400/25 px-2.5 py-1.5">
+        <div className="rounded-xl bg-[var(--surface-elevated)] border border-sky-400/25 px-2.5 py-1.5">
           <div className="text-[9px] font-semibold text-sky-300/90 uppercase tracking-wider">Surface E⊥</div>
           <div className="text-xs font-mono tabular-nums font-bold text-sky-200">
             {evaluation.kpiSurfaceEKVPerM.toFixed(1)} kV/m
           </div>
         </div>
-        <div className="rounded-xl bg-[#040d1e] border border-amber-400/25 px-2.5 py-1.5">
+        <div className="rounded-xl bg-[var(--surface-elevated)] border border-amber-400/25 px-2.5 py-1.5">
           <div className="text-[9px] font-semibold text-amber-300/90 uppercase tracking-wider">Potential V</div>
           <div className="text-xs font-mono tabular-nums font-bold text-amber-200">
             {evaluation.kpiPotentialKV >= 0 ? '+' : ''}
@@ -167,14 +167,14 @@ export const Conductors101AnalysisPanel: React.FC<Conductors101AnalysisPanelProp
         {activeTab === 'charts' && (
           <>
             {params.mode === 'curvature_density' ? (
-              <div className="rounded-xl bg-[#040d1e] border border-sky-400/20 p-3 space-y-2">
+              <div className="rounded-xl bg-[var(--surface-elevated)] border border-sky-400/20 p-3 space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] font-bold uppercase tracking-wider text-sky-300">
                     1.A · Surface |σ(θ)| &amp; Equipotential V
                   </span>
                   <span className="text-[10px] font-mono text-amber-300">V = const</span>
                 </div>
-                <svg viewBox={`0 0 ${svgW} 118`} className="w-full h-[118px] rounded-lg bg-[#030816] border border-slate-800">
+                <svg viewBox={`0 0 ${svgW} 118`} className="w-full h-[118px] rounded-lg bg-[var(--surface-canvas)] border border-slate-800">
                   <line x1={padX} y1={102} x2={svgW - padX} y2={102} stroke="#1e293b" strokeWidth="1" />
                   <line x1={padX} y1={14} x2={padX} y2={102} stroke="#1e293b" strokeWidth="1" />
                   {/* Flat constant potential line V(θ) = const */}
@@ -209,14 +209,14 @@ export const Conductors101AnalysisPanel: React.FC<Conductors101AnalysisPanelProp
               </div>
             ) : (
               <>
-                <div className="rounded-xl bg-[#040d1e] border border-sky-400/20 p-3 space-y-1.5">
+                <div className="rounded-xl bg-[var(--surface-elevated)] border border-sky-400/20 p-3 space-y-1.5">
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] font-bold uppercase tracking-wider text-sky-300">
                       1.A · Electric Field |E| Profile (kV/m)
                     </span>
                     <span className="text-[10px] font-mono text-emerald-300">E_metal = 0</span>
                   </div>
-                  <svg viewBox={`0 0 ${svgW} ${svgH}`} className="w-full h-[104px] rounded-lg bg-[#030816] border border-slate-800">
+                  <svg viewBox={`0 0 ${svgW} ${svgH}`} className="w-full h-[104px] rounded-lg bg-[var(--surface-canvas)] border border-slate-800">
                     <line x1={padX} y1={svgH - padY} x2={svgW - padX} y2={svgH - padY} stroke="#1e293b" strokeWidth="1" />
                     <line x1={padX} y1={padY} x2={padX} y2={svgH - padY} stroke="#1e293b" strokeWidth="1" />
                     <polyline fill="none" stroke="#38bdf8" strokeWidth="2.1" points={eLine} />
@@ -243,14 +243,14 @@ export const Conductors101AnalysisPanel: React.FC<Conductors101AnalysisPanelProp
                   </svg>
                 </div>
 
-                <div className="rounded-xl bg-[#040d1e] border border-amber-400/20 p-3 space-y-1.5">
+                <div className="rounded-xl bg-[var(--surface-elevated)] border border-amber-400/20 p-3 space-y-1.5">
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] font-bold uppercase tracking-wider text-amber-300">
                       1.A · Electric Potential V Profile (kV)
                     </span>
                     <span className="text-[10px] font-mono text-amber-200">Equipotential Flat</span>
                   </div>
-                  <svg viewBox={`0 0 ${svgW} ${svgH}`} className="w-full h-[104px] rounded-lg bg-[#030816] border border-slate-800">
+                  <svg viewBox={`0 0 ${svgW} ${svgH}`} className="w-full h-[104px] rounded-lg bg-[var(--surface-canvas)] border border-slate-800">
                     <line x1={padX} y1={svgH - padY} x2={svgW - padX} y2={svgH - padY} stroke="#1e293b" strokeWidth="1" />
                     <line x1={padX} y1={padY} x2={padX} y2={svgH - padY} stroke="#1e293b" strokeWidth="1" />
                     <polyline fill="none" stroke="#f59e0b" strokeWidth="2.1" points={vLine} />
@@ -277,7 +277,7 @@ export const Conductors101AnalysisPanel: React.FC<Conductors101AnalysisPanelProp
             )}
 
             {/* Region Summary Table */}
-            <div className="rounded-xl bg-[#040d1e] border border-sky-400/20 p-3">
+            <div className="rounded-xl bg-[var(--surface-elevated)] border border-sky-400/20 p-3">
               <div className="text-[10px] font-bold uppercase tracking-wider text-sky-300 mb-2">
                 1.A · Electrostatic Equilibrium State Table
               </div>
@@ -342,7 +342,7 @@ export const Conductors101AnalysisPanel: React.FC<Conductors101AnalysisPanelProp
         {/* ============================================================== */}
         {activeTab === 'compare' && (
           <div className="space-y-2.5">
-            <div className="rounded-xl bg-[#040d1e] border border-sky-400/20 p-3">
+            <div className="rounded-xl bg-[var(--surface-elevated)] border border-sky-400/20 p-3">
               <div className="text-[10px] font-bold uppercase tracking-wider text-sky-300">
                 2.C · Quantitative Location Comparison
               </div>
@@ -354,7 +354,7 @@ export const Conductors101AnalysisPanel: React.FC<Conductors101AnalysisPanelProp
             {evaluation.comparisonRows.map(row => (
               <div
                 key={row.quantity}
-                className="rounded-xl bg-[#040d1e] border border-slate-700/60 p-3 space-y-2"
+                className="rounded-xl bg-[var(--surface-elevated)] border border-slate-700/60 p-3 space-y-2"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[11px] font-bold text-slate-100">
@@ -365,13 +365,13 @@ export const Conductors101AnalysisPanel: React.FC<Conductors101AnalysisPanelProp
                   </span>
                 </div>
                 <div className="grid grid-cols-2 gap-2">
-                  <div className="rounded-lg bg-[#07142b] border border-slate-800 px-2.5 py-1.5">
+                  <div className="rounded-lg bg-[var(--surface-elevated)] border border-slate-800 px-2.5 py-1.5">
                     <div className="text-[9.5px] text-slate-400">{row.locALabel}</div>
                     <div className="text-xs font-mono tabular-nums font-bold text-sky-200 mt-0.5">
                       {row.locAValue}
                     </div>
                   </div>
-                  <div className="rounded-lg bg-[#07142b] border border-slate-800 px-2.5 py-1.5">
+                  <div className="rounded-lg bg-[var(--surface-elevated)] border border-slate-800 px-2.5 py-1.5">
                     <div className="text-[9.5px] text-slate-400">{row.locBLabel}</div>
                     <div className="text-xs font-mono tabular-nums font-bold text-rose-200 mt-0.5">
                       {row.locBValue}
@@ -389,7 +389,7 @@ export const Conductors101AnalysisPanel: React.FC<Conductors101AnalysisPanelProp
         {/* ============================================================== */}
         {activeTab === 'law' && (
           <div className="space-y-3">
-            <div className="rounded-xl bg-[#040d1e] border border-sky-400/20 p-3">
+            <div className="rounded-xl bg-[var(--surface-elevated)] border border-sky-400/20 p-3">
               <div className="text-[10px] font-bold uppercase tracking-wider text-sky-300">
                 3.B · Apply Conductor Laws to Make a Claim
               </div>
@@ -405,7 +405,7 @@ export const Conductors101AnalysisPanel: React.FC<Conductors101AnalysisPanelProp
               return (
                 <div
                   key={ch.id}
-                  className="rounded-xl bg-[#040d1e] border border-slate-700/60 p-3 space-y-2"
+                  className="rounded-xl bg-[var(--surface-elevated)] border border-slate-700/60 p-3 space-y-2"
                 >
                   <div className="text-[10px] font-mono text-sky-300">{ch.principleTag}</div>
                   <p className="text-[11px] text-slate-100 leading-relaxed">{ch.prompt}</p>
@@ -426,7 +426,7 @@ export const Conductors101AnalysisPanel: React.FC<Conductors101AnalysisPanelProp
                               ? 'bg-rose-500/15 border-rose-400/60 text-rose-200'
                               : active
                               ? 'bg-sky-500/15 border-sky-400/60 text-sky-100'
-                              : 'bg-[#07142b] border-slate-800 text-slate-300 hover:border-sky-400/40'
+                              : 'bg-[var(--surface-elevated)] border-slate-800 text-slate-300 hover:border-sky-400/40'
                           }`}
                         >
                           {opt}
@@ -480,7 +480,7 @@ export const Conductors101AnalysisPanel: React.FC<Conductors101AnalysisPanelProp
               return (
                 <div
                   key={card.id}
-                  className="rounded-xl bg-[#040d1e] border border-slate-700/60 p-3 space-y-2"
+                  className="rounded-xl bg-[var(--surface-elevated)] border border-slate-700/60 p-3 space-y-2"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[10px] font-mono text-sky-300">{card.ekTag}</span>
@@ -498,7 +498,7 @@ export const Conductors101AnalysisPanel: React.FC<Conductors101AnalysisPanelProp
                   </div>
                   <p className="text-[11px] text-slate-100 leading-relaxed">“{card.statement}”</p>
                   {revealed && (
-                    <div className="rounded-lg bg-[#07142b] border border-sky-400/20 p-2.5 text-[10.5px] text-slate-200 leading-relaxed">
+                    <div className="rounded-lg bg-[var(--surface-elevated)] border border-sky-400/20 p-2.5 text-[10.5px] text-slate-200 leading-relaxed">
                       {card.evidence}
                     </div>
                   )}

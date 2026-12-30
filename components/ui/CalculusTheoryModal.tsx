@@ -25,6 +25,7 @@ import {
   BigInt,
   BigContourInt,
 } from './MathFormula';
+import { getUnitThemePalette } from '@/lib/ui/unit-selection-data';
 
 export interface CalculusTheoryModalProps {
   isOpen: boolean;
@@ -49,66 +50,56 @@ export const CalculusTheoryModal: React.FC<CalculusTheoryModalProps> = ({
   if (!isOpen) return null;
 
   const isMechanics = activeCourse === 'mechanics';
+  const palette = getUnitThemePalette(activeCourse);
   const pdfUrl = isMechanics
     ? '/assets/aistudio/Mechanics_Formula_Sheet_388c2fc2.pdf'
     : '/assets/aistudio/E_M_Formula_Sheet_dc063adc.pdf';
+  void pdfUrl;
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 select-text">
+    <div
+      data-course={activeCourse}
+      data-sim-surface="true"
+      className="fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 select-text font-ui"
+    >
       <div
-        className={`w-full max-w-5xl rounded-3xl shadow-2xl flex flex-col max-h-[92vh] overflow-hidden border transition-colors duration-300 ${
-          isMechanics
-            ? 'bg-[#050f0c] border-emerald-500/30'
-            : 'bg-[#060c18] border-sky-500/30'
-        }`}
+        className={`w-full max-w-5xl rounded-[24px] flex flex-col max-h-[92vh] overflow-hidden border backdrop-blur-2xl transition-colors duration-300 ${palette.modalPanelClass}`}
       >
         {/* ========================================================================= */}
-        {/* MODAL HEADER: TITLE, COURSE TOGGLE, EXTERNAL PDF LINK, CLOSE BUTTON      */}
+        {/* MODAL HEADER: TITLE, COURSE TOGGLE, CLOSE BUTTON                          */}
         {/* ========================================================================= */}
-        <div className="px-6 py-4 border-b border-white/10 flex flex-wrap items-center justify-between gap-4 bg-black/40">
+        <div
+          className={`px-6 py-4 border-b flex flex-wrap items-center justify-between gap-4 ${palette.modalHeaderClass}`}
+        >
           <div className="flex items-center gap-3">
-            <div
-              className={`p-2 rounded-xl border ${
-                isMechanics
-                  ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30'
-                  : 'bg-sky-500/20 text-sky-400 border-sky-500/30'
-              }`}
-            >
-              <BookOpen className="w-5 h-5" />
+            <div className={`w-9 h-9 rounded-xl border flex items-center justify-center ${palette.accentPillClass}`}>
+              <BookOpen className="w-4 h-4" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span
-                  className={`text-[10px] font-mono uppercase px-2 py-0.5 rounded-full font-bold ${
-                    isMechanics
-                      ? 'bg-emerald-500/20 text-emerald-300'
-                      : 'bg-sky-500/20 text-sky-300'
-                  }`}
-                >
-                  OFFICIAL COLLEGE BOARD CED APPENDIX
+                <span className={`text-[10px] font-tech uppercase tracking-[0.14em] ${palette.accentTextClass}`}>
+                  College Board CED Appendix
                 </span>
-                <span className="text-slate-400 text-xs hidden sm:inline">· 2025–2026 Edition</span>
+                <span className="text-[color:var(--ink-muted)] text-[11px] font-tech hidden sm:inline">· 2025–2026</span>
               </div>
-              <h2 className="text-lg sm:text-xl font-bold text-white tracking-tight mt-0.5">
+              <h2 className="font-display text-xl sm:text-2xl text-[color:var(--ink-primary)] tracking-[-0.02em] leading-tight mt-0.5">
                 {isMechanics
-                  ? 'AP Physics C: Mechanics — Official Formula Sheet'
-                  : 'AP Physics C: Electricity & Magnetism — Official Formula Sheet'}
+                  ? 'AP Physics C: Mechanics — Formula Sheet'
+                  : 'AP Physics C: Electricity & Magnetism — Formula Sheet'}
               </h2>
             </div>
           </div>
 
           <div className="flex items-center gap-2">
             {/* Direct Switch between Mechanics and E&M Formula Sheets */}
-            <div className="bg-black/60 p-1 rounded-xl border border-white/10 flex items-center text-xs">
+            <div className={`p-1 rounded-full border flex items-center text-xs ${palette.modalInsetClass}`}>
               <button
                 onClick={() => {
                   setUserSelectedCourse('mechanics');
                   setUserSelectedTab('equations');
                 }}
-                className={`px-3 py-1.5 rounded-lg font-bold transition flex items-center gap-1.5 ${
-                  isMechanics
-                    ? 'bg-emerald-400 text-slate-950 shadow-md'
-                    : 'text-slate-400 hover:text-white'
+                className={`px-3 py-1 rounded-full transition flex items-center gap-1.5 cursor-pointer ${
+                  isMechanics ? getUnitThemePalette('mechanics').activeTabClass : palette.inactiveTabClass
                 }`}
               >
                 <Orbit className="w-3.5 h-3.5" />
@@ -119,10 +110,8 @@ export const CalculusTheoryModal: React.FC<CalculusTheoryModalProps> = ({
                   setUserSelectedCourse('em');
                   setUserSelectedTab('em_equations');
                 }}
-                className={`px-3 py-1.5 rounded-lg font-bold transition flex items-center gap-1.5 ${
-                  !isMechanics
-                    ? 'bg-sky-400 text-slate-950 shadow-md'
-                    : 'text-slate-400 hover:text-white'
+                className={`px-3 py-1 rounded-full transition flex items-center gap-1.5 cursor-pointer ${
+                  !isMechanics ? getUnitThemePalette('em').activeTabClass : palette.inactiveTabClass
                 }`}
               >
                 <Zap className="w-3.5 h-3.5" />
@@ -133,7 +122,7 @@ export const CalculusTheoryModal: React.FC<CalculusTheoryModalProps> = ({
             {/* Close Button */}
             <button
               onClick={onClose}
-              className="p-1.5 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 transition"
+              className="p-1.5 rounded-xl text-[color:var(--ink-muted)] hover:text-white hover:bg-white/[0.06] transition cursor-pointer"
               title="Close modal"
             >
               <X className="w-5 h-5" />
@@ -144,28 +133,24 @@ export const CalculusTheoryModal: React.FC<CalculusTheoryModalProps> = ({
         {/* ========================================================================= */}
         {/* TAB NAVIGATION BAR (MATCHES SECTIONS OF THE ATTACHED FORMULA SHEETS)      */}
         {/* ========================================================================= */}
-        <div className="px-6 py-3.5 border-b border-white/10 bg-black/40 flex items-center gap-2.5 text-xs font-semibold overflow-x-auto shrink-0 min-h-[58px]">
+        <div
+          className={`px-6 py-3 border-b flex items-center gap-2 text-xs font-medium overflow-x-auto shrink-0 ${palette.modalHeaderClass}`}
+        >
           <button
             onClick={() => setUserSelectedTab('constants')}
-            className={`px-3.5 py-2 rounded-xl transition flex items-center gap-2 shrink-0 whitespace-nowrap ${
-              activeTab === 'constants'
-                ? isMechanics
-                  ? 'bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 shadow-sm'
-                  : 'bg-sky-500/25 text-sky-300 border border-sky-500/40 shadow-sm'
-                : 'text-slate-400 hover:text-white bg-white/5 border border-transparent'
+            className={`px-3.5 py-1.5 rounded-full border transition flex items-center gap-2 shrink-0 whitespace-nowrap cursor-pointer ${
+              activeTab === 'constants' ? palette.accentPillClass : palette.secondaryButtonClass
             }`}
           >
             <Table className="w-3.5 h-3.5" />
-            <span>Table of Information (Constants, Prefixes &amp; Trig)</span>
+            <span>Table of Information</span>
           </button>
 
           {isMechanics ? (
             <button
               onClick={() => setUserSelectedTab('equations')}
-              className={`px-3.5 py-2 rounded-xl transition flex items-center gap-2 shrink-0 whitespace-nowrap ${
-                activeTab === 'equations'
-                  ? 'bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 shadow-sm'
-                  : 'text-slate-400 hover:text-white bg-white/5 border border-transparent'
+              className={`px-3.5 py-1.5 rounded-full border transition flex items-center gap-2 shrink-0 whitespace-nowrap cursor-pointer ${
+                activeTab === 'equations' ? palette.accentPillClass : palette.secondaryButtonClass
               }`}
             >
               <Sigma className="w-3.5 h-3.5" />
@@ -175,10 +160,8 @@ export const CalculusTheoryModal: React.FC<CalculusTheoryModalProps> = ({
             <>
               <button
                 onClick={() => setUserSelectedTab('em_equations')}
-                className={`px-3.5 py-2 rounded-xl transition flex items-center gap-2 shrink-0 whitespace-nowrap ${
-                  activeTab === 'em_equations'
-                    ? 'bg-sky-500/25 text-sky-300 border border-sky-500/40 shadow-sm'
-                    : 'text-slate-400 hover:text-white bg-white/5 border border-transparent'
+                className={`px-3.5 py-1.5 rounded-full border transition flex items-center gap-2 shrink-0 whitespace-nowrap cursor-pointer ${
+                  activeTab === 'em_equations' ? palette.accentPillClass : palette.secondaryButtonClass
                 }`}
               >
                 <Zap className="w-3.5 h-3.5" />
@@ -186,10 +169,8 @@ export const CalculusTheoryModal: React.FC<CalculusTheoryModalProps> = ({
               </button>
               <button
                 onClick={() => setUserSelectedTab('equations')}
-                className={`px-3.5 py-2 rounded-xl transition flex items-center gap-2 shrink-0 whitespace-nowrap ${
-                  activeTab === 'equations'
-                    ? 'bg-sky-500/25 text-sky-300 border border-sky-500/40 shadow-sm'
-                    : 'text-slate-400 hover:text-white bg-white/5 border border-transparent'
+                className={`px-3.5 py-1.5 rounded-full border transition flex items-center gap-2 shrink-0 whitespace-nowrap cursor-pointer ${
+                  activeTab === 'equations' ? palette.accentPillClass : palette.secondaryButtonClass
                 }`}
               >
                 <Orbit className="w-3.5 h-3.5" />
@@ -200,16 +181,12 @@ export const CalculusTheoryModal: React.FC<CalculusTheoryModalProps> = ({
 
           <button
             onClick={() => setUserSelectedTab('geometry')}
-            className={`px-3.5 py-2 rounded-xl transition flex items-center gap-2 shrink-0 whitespace-nowrap ${
-              activeTab === 'geometry'
-                ? isMechanics
-                  ? 'bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 shadow-sm'
-                  : 'bg-sky-500/25 text-sky-300 border border-sky-500/40 shadow-sm'
-                : 'text-slate-400 hover:text-white bg-white/5 border border-transparent'
+            className={`px-3.5 py-1.5 rounded-full border transition flex items-center gap-2 shrink-0 whitespace-nowrap cursor-pointer ${
+              activeTab === 'geometry' ? palette.accentPillClass : palette.secondaryButtonClass
             }`}
           >
             <Compass className="w-3.5 h-3.5" />
-            <span>Geometry, Trigonometry, Vectors &amp; Calculus</span>
+            <span>Geometry, Trig, Vectors &amp; Calculus</span>
           </button>
         </div>
 
@@ -1118,13 +1095,11 @@ export const CalculusTheoryModal: React.FC<CalculusTheoryModalProps> = ({
         </div>
 
         {/* Modal Footer */}
-        <div className="px-6 py-3 border-t border-white/10 bg-black/40 flex items-center justify-between text-xs text-slate-400">
+        <div
+          className={`px-6 py-3 border-t flex items-center justify-between text-xs text-[color:var(--ink-secondary)] ${palette.modalHeaderClass}`}
+        >
           <div className="flex items-center gap-2">
-            <span
-              className={`w-2 h-2 rounded-full ${
-                isMechanics ? 'bg-emerald-400' : 'bg-sky-400'
-              }`}
-            />
+            <span className={`w-2 h-2 rounded-full ${palette.accentDotClass}`} />
             <span>
               {isMechanics
                 ? 'College Board AP Physics C: Mechanics Course and Exam Description Appendix'
@@ -1133,11 +1108,7 @@ export const CalculusTheoryModal: React.FC<CalculusTheoryModalProps> = ({
           </div>
           <button
             onClick={onClose}
-            className={`px-4 py-1.5 rounded-xl text-slate-950 font-bold transition shadow-md ${
-              isMechanics
-                ? 'bg-emerald-400 hover:bg-emerald-300 shadow-emerald-500/20'
-                : 'bg-sky-400 hover:bg-sky-300 shadow-sky-500/20'
-            }`}
+            className={`px-4 py-1.5 rounded-full font-semibold transition cursor-pointer ${palette.accentSolidClass}`}
           >
             Close Guide
           </button>

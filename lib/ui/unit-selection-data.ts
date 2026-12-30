@@ -78,11 +78,19 @@ export interface UnitThemePalette {
   diagram: DiagramTokens;
   /** CSS custom properties applied at page root (equation inks, accents) */
   cssVars: Record<string, string>;
-  /** Matching floating menu bar styles on catalog and unit pages */
+  /** Matching floating menu bar styles on catalog, unit, and simulation pages */
   topBarContainerClass: string;
   topBarButtonClass: string;
   topBarIconClass: string;
   topBarBreadcrumbClass: string;
+  /** Shared editorial modal / drawer / panel styling derived from the same tokens */
+  modalPanelClass: string;
+  modalHeaderClass: string;
+  modalInsetClass: string;
+  modalInputClass: string;
+  secondaryButtonClass: string;
+  activeTabClass: string;
+  inactiveTabClass: string;
 }
 
 const MECHANICS_DIAGRAM: DiagramTokens = {
@@ -168,6 +176,18 @@ export const UNIT_THEME_PALETTES: Record<UnitThemeVariant, UnitThemePalette> = {
     svgGlowColor: MECHANICS_DIAGRAM.glow,
     diagram: MECHANICS_DIAGRAM,
     cssVars: {
+      '--surface-canvas': '#0b0f0e',
+      '--surface-elevated': '#111715',
+      '--surface-card': '#121816',
+      '--surface-inset': '#0d1311',
+      '--ink-primary': '#f2efe9',
+      '--ink-secondary': '#a6acab',
+      '--ink-muted': '#767d7b',
+      '--border-hairline': 'rgba(255, 255, 255, 0.07)',
+      '--course-accent': MECHANICS_DIAGRAM.primary,
+      '--course-accent-soft': MECHANICS_DIAGRAM.highlight,
+      '--course-accent-ink': '#08100d',
+      '--course-warm': MECHANICS_DIAGRAM.warm,
       '--eq-ink': '#ece9e1',
       '--eq-soft': 'rgba(166, 224, 207, 0.82)',
       '--eq-sep': 'rgba(127, 209, 185, 0.55)',
@@ -175,11 +195,21 @@ export const UNIT_THEME_PALETTES: Record<UnitThemeVariant, UnitThemePalette> = {
       '--accent-warm': MECHANICS_DIAGRAM.warm,
     },
     topBarContainerClass:
-      'bg-[#111715]/85 border-white/[0.07] shadow-[0_12px_32px_-18px_rgba(0,0,0,0.85)]',
+      'bg-[#111715]/88 border-white/[0.08] shadow-[0_12px_32px_-18px_rgba(0,0,0,0.85)]',
     topBarButtonClass:
-      'bg-transparent hover:bg-white/[0.05] text-[#d9d6ce] hover:text-white border-white/[0.07] hover:border-[#7fd1b9]/30',
+      'bg-transparent hover:bg-white/[0.05] text-[#d9d6ce] hover:text-white border-white/[0.08] hover:border-[#7fd1b9]/30',
     topBarIconClass: 'text-[#7fd1b9]',
     topBarBreadcrumbClass: 'text-[#b2e6d6]',
+    modalPanelClass:
+      'bg-[#111715]/96 border-white/[0.08] text-[#e8e6e1] shadow-[0_32px_90px_-32px_rgba(0,0,0,0.95)]',
+    modalHeaderClass: 'bg-[#0d1311]/90 border-white/[0.07]',
+    modalInsetClass: 'bg-[#0d1311]/85 border-white/[0.07]',
+    modalInputClass:
+      'bg-[#0b0f0e] border-white/[0.09] text-[#f2efe9] placeholder:text-[#6d7573] focus:outline-none focus:border-[#7fd1b9]/55',
+    secondaryButtonClass:
+      'bg-white/[0.03] hover:bg-white/[0.07] text-[#d9d6ce] hover:text-white border border-white/[0.08] hover:border-white/[0.16]',
+    activeTabClass: 'bg-[#7fd1b9] text-[#08100d] font-semibold',
+    inactiveTabClass: 'text-[#9aa19e] hover:text-[#f2efe9] hover:bg-white/[0.04]',
   },
   em: {
     course: 'em',
@@ -211,6 +241,18 @@ export const UNIT_THEME_PALETTES: Record<UnitThemeVariant, UnitThemePalette> = {
     svgGlowColor: EM_DIAGRAM.glow,
     diagram: EM_DIAGRAM,
     cssVars: {
+      '--surface-canvas': '#0a0d14',
+      '--surface-elevated': '#111520',
+      '--surface-card': '#121722',
+      '--surface-inset': '#0d111b',
+      '--ink-primary': '#eef0f5',
+      '--ink-secondary': '#a6abb8',
+      '--ink-muted': '#777e8e',
+      '--border-hairline': 'rgba(255, 255, 255, 0.07)',
+      '--course-accent': EM_DIAGRAM.primary,
+      '--course-accent-soft': EM_DIAGRAM.highlight,
+      '--course-accent-ink': '#080b12',
+      '--course-warm': EM_DIAGRAM.warm,
       '--eq-ink': '#e9eaef',
       '--eq-soft': 'rgba(179, 203, 250, 0.82)',
       '--eq-sep': 'rgba(141, 179, 247, 0.55)',
@@ -218,11 +260,21 @@ export const UNIT_THEME_PALETTES: Record<UnitThemeVariant, UnitThemePalette> = {
       '--accent-warm': EM_DIAGRAM.warm,
     },
     topBarContainerClass:
-      'bg-[#111520]/85 border-white/[0.07] shadow-[0_12px_32px_-18px_rgba(0,0,0,0.85)]',
+      'bg-[#111520]/88 border-white/[0.08] shadow-[0_12px_32px_-18px_rgba(0,0,0,0.85)]',
     topBarButtonClass:
-      'bg-transparent hover:bg-white/[0.05] text-[#d8dae2] hover:text-white border-white/[0.07] hover:border-[#8db3f7]/30',
+      'bg-transparent hover:bg-white/[0.05] text-[#d8dae2] hover:text-white border-white/[0.08] hover:border-[#8db3f7]/30',
     topBarIconClass: 'text-[#8db3f7]',
     topBarBreadcrumbClass: 'text-[#bcd2fb]',
+    modalPanelClass:
+      'bg-[#111520]/96 border-white/[0.08] text-[#e6e8ee] shadow-[0_32px_90px_-32px_rgba(0,0,0,0.95)]',
+    modalHeaderClass: 'bg-[#0d111b]/90 border-white/[0.07]',
+    modalInsetClass: 'bg-[#0d111b]/85 border-white/[0.07]',
+    modalInputClass:
+      'bg-[#0a0d14] border-white/[0.09] text-[#eef0f5] placeholder:text-[#6e7585] focus:outline-none focus:border-[#8db3f7]/55',
+    secondaryButtonClass:
+      'bg-white/[0.03] hover:bg-white/[0.07] text-[#d8dae2] hover:text-white border border-white/[0.08] hover:border-white/[0.16]',
+    activeTabClass: 'bg-[#8db3f7] text-[#080b12] font-semibold',
+    inactiveTabClass: 'text-[#9aa0b0] hover:text-[#eef0f5] hover:bg-white/[0.04]',
   },
 };
 

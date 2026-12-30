@@ -188,12 +188,12 @@ export const Friction27Workbench: React.FC<Friction27WorkbenchProps> = ({
   const activeMeta = MODE_META[params.mode];
 
   return (
-    <div className="relative w-full h-screen overflow-hidden bg-[#040d0a] text-slate-100 select-none">
+    <div className="relative w-full h-screen overflow-hidden bg-[var(--surface-canvas)] text-slate-100 select-none">
       {/* FULL-BLEED 3D / 2D WEBGL LABORATORY VIEWPORT */}
       <Friction27Viewport params={params} evaluation={evaluation} viewMode={viewMode} />
 
       {/* TOP-CENTER CURRICULUM SPEC BADGE */}
-      <div className="fixed top-[68px] left-1/2 -translate-x-1/2 z-20 pointer-events-auto hidden lg:flex items-center gap-3 px-4 py-2 rounded-2xl bg-[#071510]/95 border border-emerald-500/25 shadow-2xl">
+      <div className="fixed top-[68px] left-1/2 -translate-x-1/2 z-20 pointer-events-auto hidden lg:flex items-center gap-3 px-4 py-2 rounded-2xl bg-[var(--surface-elevated)]/95 border border-emerald-500/25 shadow-2xl">
         <div>
           <div className="text-[10px] font-mono uppercase tracking-wider text-emerald-400">
             Unit 2 · Topic 2.7 · Kinetic and Static Friction
@@ -215,7 +215,7 @@ export const Friction27Workbench: React.FC<Friction27WorkbenchProps> = ({
       {/* LEFT FLOATING FRICTION CONTROLS DOCK */}
       <aside
         aria-label="Friction Controls"
-        className="fixed top-[68px] left-3 z-20 w-[300px] max-w-[calc(100vw-24px)] bg-[#071510]/95 border border-emerald-500/25 rounded-2xl shadow-2xl flex flex-col max-h-[calc(100vh-84px)] overflow-hidden"
+        className="fixed top-[68px] left-3 z-20 w-[300px] max-w-[calc(100vw-24px)] bg-[var(--surface-elevated)]/95 border border-emerald-500/25 rounded-2xl shadow-2xl flex flex-col max-h-[calc(100vh-84px)] overflow-hidden"
       >
         <button
           onClick={() => setControlsCollapsed(v => !v)}
@@ -247,7 +247,7 @@ export const Friction27Workbench: React.FC<Friction27WorkbenchProps> = ({
                     className={`p-2 rounded-xl text-left border transition cursor-pointer ${
                       active
                         ? 'bg-emerald-400 text-slate-950 border-emerald-300 shadow-lg shadow-emerald-500/15'
-                        : 'bg-[#040d0a] text-slate-200 border-white/10 hover:border-emerald-500/40'
+                        : 'bg-[var(--surface-canvas)] text-slate-200 border-white/10 hover:border-emerald-500/40'
                     }`}
                   >
                     <div className="flex items-center gap-1.5 font-bold text-[11px] whitespace-nowrap">
@@ -286,7 +286,7 @@ export const Friction27Workbench: React.FC<Friction27WorkbenchProps> = ({
                         className={`py-1 px-1.5 rounded-lg text-[10px] font-semibold border transition cursor-pointer truncate ${
                           active
                             ? 'bg-emerald-400/20 border-emerald-400 text-emerald-200'
-                            : 'bg-[#040d0a] border-white/10 text-slate-400 hover:text-white'
+                            : 'bg-[var(--surface-canvas)] border-white/10 text-slate-400 hover:text-white'
                         }`}
                       >
                         {spec.shortName.split(' / ')[0]}
@@ -323,7 +323,7 @@ export const Friction27Workbench: React.FC<Friction27WorkbenchProps> = ({
                       className={`py-1.5 px-2 rounded-lg text-[10.5px] font-semibold border transition cursor-pointer whitespace-nowrap ${
                         params.orientation === opt.id
                           ? 'bg-amber-400/20 border-amber-400 text-amber-200'
-                          : 'bg-[#040d0a] border-white/10 text-slate-400 hover:text-white'
+                          : 'bg-[var(--surface-canvas)] border-white/10 text-slate-400 hover:text-white'
                       }`}
                     >
                       {opt.label}
@@ -521,7 +521,7 @@ export const Friction27Workbench: React.FC<Friction27WorkbenchProps> = ({
                         inclineInitialVelocityMs: 0,
                       }));
                     }}
-                    className="py-1 px-1.5 rounded-lg bg-[#040d0a] border border-white/10 hover:border-emerald-400/50 text-[10px] text-slate-300 cursor-pointer whitespace-nowrap"
+                    className="py-1 px-1.5 rounded-lg bg-[var(--surface-canvas)] border border-white/10 hover:border-emerald-400/50 text-[10px] text-slate-300 cursor-pointer whitespace-nowrap"
                   >
                     Hold (&lt; θ_c)
                   </button>
@@ -535,7 +535,7 @@ export const Friction27Workbench: React.FC<Friction27WorkbenchProps> = ({
                         inclineInitialVelocityMs: 0,
                       }));
                     }}
-                    className="py-1 px-1.5 rounded-lg bg-[#040d0a] border border-white/10 hover:border-rose-400/50 text-[10px] text-slate-300 cursor-pointer whitespace-nowrap"
+                    className="py-1 px-1.5 rounded-lg bg-[var(--surface-canvas)] border border-white/10 hover:border-rose-400/50 text-[10px] text-slate-300 cursor-pointer whitespace-nowrap"
                   >
                     Slip (&gt; θ_c)
                   </button>
@@ -552,7 +552,7 @@ export const Friction27Workbench: React.FC<Friction27WorkbenchProps> = ({
                     className={`py-1 px-1.5 rounded-lg border text-[10px] cursor-pointer whitespace-nowrap ${
                       params.inclineInitialVelocityMs > 0
                         ? 'bg-sky-400/20 border-sky-400 text-sky-200'
-                        : 'bg-[#040d0a] border-white/10 text-slate-300'
+                        : 'bg-[var(--surface-canvas)] border-white/10 text-slate-300'
                     }`}
                   >
                     Push Uphill
@@ -662,7 +662,7 @@ export const Friction27Workbench: React.FC<Friction27WorkbenchProps> = ({
                       setSimTimeS(0);
                       setParams(prev => ({ ...prev, stackPullForceN: 24 }));
                     }}
-                    className="py-1.5 px-2 rounded-lg bg-[#040d0a] border border-emerald-400/40 text-emerald-200 text-[10.5px] font-semibold cursor-pointer whitespace-nowrap"
+                    className="py-1.5 px-2 rounded-lg bg-[var(--surface-canvas)] border border-emerald-400/40 text-emerald-200 text-[10.5px] font-semibold cursor-pointer whitespace-nowrap"
                   >
                     Grip Together
                   </button>
@@ -672,7 +672,7 @@ export const Friction27Workbench: React.FC<Friction27WorkbenchProps> = ({
                       setSimTimeS(0);
                       setParams(prev => ({ ...prev, stackPullForceN: 58 }));
                     }}
-                    className="py-1.5 px-2 rounded-lg bg-[#040d0a] border border-rose-400/40 text-rose-200 text-[10.5px] font-semibold cursor-pointer whitespace-nowrap"
+                    className="py-1.5 px-2 rounded-lg bg-[var(--surface-canvas)] border border-rose-400/40 text-rose-200 text-[10.5px] font-semibold cursor-pointer whitespace-nowrap"
                   >
                     Slip Top Block
                   </button>
@@ -805,7 +805,7 @@ export const Friction27Workbench: React.FC<Friction27WorkbenchProps> = ({
                           className={`py-1 px-1.5 rounded-lg text-[10px] font-semibold border transition cursor-pointer truncate ${
                             active
                               ? 'bg-amber-400/20 border-amber-400 text-amber-200'
-                              : 'bg-[#040d0a] border-white/10 text-slate-400 hover:text-white'
+                              : 'bg-[var(--surface-canvas)] border-white/10 text-slate-400 hover:text-white'
                           }`}
                         >
                           {spec.shortName.split(' / ')[0]}
@@ -894,7 +894,7 @@ export const Friction27Workbench: React.FC<Friction27WorkbenchProps> = ({
       />
 
       {/* BOTTOM STATUS & VECTOR COLOR LEGEND BAR */}
-      <div className="fixed bottom-3 left-1/2 -translate-x-1/2 z-20 max-w-[min(920px,calc(100vw-24px))] px-4 py-2 rounded-2xl bg-[#071510]/95 border border-emerald-500/25 shadow-2xl text-center">
+      <div className="fixed bottom-3 left-1/2 -translate-x-1/2 z-20 max-w-[min(920px,calc(100vw-24px))] px-4 py-2 rounded-2xl bg-[var(--surface-elevated)]/95 border border-emerald-500/25 shadow-2xl text-center">
         <div className="text-[11px] font-semibold text-white leading-snug">
           {evaluation.statusBanner}
         </div>
@@ -915,7 +915,7 @@ export const Friction27Workbench: React.FC<Friction27WorkbenchProps> = ({
           aria-label="AP Physics C Topic 2.7 Course Requirements"
           className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4"
         >
-          <div className="w-full max-w-2xl max-h-[85vh] overflow-y-auto bg-[#071510] border border-emerald-500/35 rounded-2xl shadow-2xl p-5 space-y-4">
+          <div className="w-full max-w-2xl max-h-[85vh] overflow-y-auto bg-[var(--surface-elevated)] border border-emerald-500/35 rounded-2xl shadow-2xl p-5 space-y-4">
             <div className="flex items-start justify-between gap-4 border-b border-emerald-500/20 pb-3">
               <div>
                 <div className="text-[10px] font-mono uppercase tracking-wider text-emerald-400">
@@ -935,7 +935,7 @@ export const Friction27Workbench: React.FC<Friction27WorkbenchProps> = ({
             </div>
 
             <div className="space-y-3 text-xs text-slate-200">
-              <div className="p-3 rounded-xl bg-[#040d0a] border border-emerald-500/20 space-y-1.5">
+              <div className="p-3 rounded-xl bg-[var(--surface-canvas)] border border-emerald-500/20 space-y-1.5">
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-mono font-bold text-emerald-400">
                     2.7.A · KINETIC FRICTION
@@ -947,7 +947,7 @@ export const Friction27Workbench: React.FC<Friction27WorkbenchProps> = ({
                 </p>
               </div>
 
-              <div className="p-3 rounded-xl bg-[#040d0a] border border-emerald-500/20 space-y-1.5">
+              <div className="p-3 rounded-xl bg-[var(--surface-canvas)] border border-emerald-500/20 space-y-1.5">
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-mono font-bold text-emerald-400">
                     2.7.B · STATIC FRICTION
@@ -959,7 +959,7 @@ export const Friction27Workbench: React.FC<Friction27WorkbenchProps> = ({
                 </p>
               </div>
 
-              <div className="p-3 rounded-xl bg-[#040d0a] border border-emerald-500/20 space-y-1.5">
+              <div className="p-3 rounded-xl bg-[var(--surface-canvas)] border border-emerald-500/20 space-y-1.5">
                 <div className="font-mono font-bold text-emerald-400">
                   SUGGESTED SCIENCE PRACTICES (ALL 5 INTERACTIVE)
                 </div>

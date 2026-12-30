@@ -315,8 +315,8 @@ export const Capacitors103Viewport: React.FC<Capacitors103ViewportProps> = ({
     isSoftwareGlRef.current = isSoftwareGl;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x040914);
-    scene.fog = new THREE.FogExp2(0x040914, 0.024);
+    scene.background = new THREE.Color(0x0a0d14);
+    scene.fog = new THREE.FogExp2(0x0a0d14, 0.024);
     sceneRef.current = scene;
 
     const w = container.clientWidth || 1000;

@@ -222,7 +222,7 @@ export const SystemsCom21Workbench: React.FC<SystemsCom21WorkbenchProps> = ({
 
   return (
     <div
-      className="relative w-full h-full bg-[#040b09] overflow-hidden select-none"
+      className="relative w-full h-full bg-[var(--surface-canvas)] overflow-hidden select-none"
       data-testid="systems-21-workbench"
       data-mode={params.mode}
       data-xcom={evaluation.xComM.toFixed(2)}
@@ -241,7 +241,7 @@ export const SystemsCom21Workbench: React.FC<SystemsCom21WorkbenchProps> = ({
       </div>
 
       {/* Centered Top COM HUD Readout (stays clear of top nav & side docks) */}
-      <div className="pointer-events-none absolute top-20 left-1/2 -translate-x-1/2 z-10 px-4 py-1.5 rounded-xl bg-[#061410]/95 border border-emerald-400/40 shadow-xl text-center">
+      <div className="pointer-events-none absolute top-20 left-1/2 -translate-x-1/2 z-10 px-4 py-1.5 rounded-xl bg-[var(--surface-elevated)]/95 border border-emerald-400/40 shadow-xl text-center">
         <div className="text-[10px] font-mono text-slate-300 tracking-wide whitespace-nowrap">
           {evaluation.hudTopTitle}
         </div>
@@ -255,7 +255,7 @@ export const SystemsCom21Workbench: React.FC<SystemsCom21WorkbenchProps> = ({
       {/* ===================================================================== */}
       <aside
         aria-label="Systems and Center of Mass Controls"
-        className="absolute top-20 left-4 z-20 w-80 max-h-[calc(100vh-6.25rem)] overflow-y-auto bg-[#061410]/95 border border-emerald-500/30 rounded-2xl p-3.5 shadow-2xl flex flex-col space-y-3"
+        className="absolute top-20 left-4 z-20 w-80 max-h-[calc(100vh-6.25rem)] overflow-y-auto bg-[var(--surface-elevated)]/95 border border-emerald-500/30 rounded-2xl p-3.5 shadow-2xl flex flex-col space-y-3"
       >
         {/* Header */}
         <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-2">
@@ -314,7 +314,7 @@ export const SystemsCom21Workbench: React.FC<SystemsCom21WorkbenchProps> = ({
                       className={`text-left px-2.5 py-2 rounded-xl border transition cursor-pointer flex items-center gap-2 ${
                         active
                           ? 'bg-emerald-400 text-slate-950 border-emerald-300 font-bold shadow'
-                          : 'bg-[#040b09] text-slate-300 border-white/10 hover:border-emerald-400/40 hover:text-white'
+                          : 'bg-[var(--surface-canvas)] text-slate-300 border-white/10 hover:border-emerald-400/40 hover:text-white'
                       }`}
                     >
                       <span className={active ? 'text-slate-950 shrink-0' : 'text-emerald-400 shrink-0'}>
@@ -339,7 +339,7 @@ export const SystemsCom21Workbench: React.FC<SystemsCom21WorkbenchProps> = ({
             {/* MODE 1 CONTROLS: Discrete Point Masses */}
             {params.mode === 'discrete_com' && (
               <>
-                <div className="bg-[#040b09] border border-white/10 rounded-xl p-2.5 space-y-2">
+                <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2.5 space-y-2">
                   <div className="text-[10px] font-mono text-slate-400">
                     Symmetry Presets (2.1.B.1)
                   </div>
@@ -375,7 +375,7 @@ export const SystemsCom21Workbench: React.FC<SystemsCom21WorkbenchProps> = ({
                 </div>
 
                 {/* Constituent Mass Editor */}
-                <div className="bg-[#040b09] border border-white/10 rounded-xl p-2.5 space-y-2">
+                <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2.5 space-y-2">
                   <div className="grid grid-cols-3 gap-1">
                     {params.masses.map((m, idx) => (
                       <button
@@ -482,7 +482,7 @@ export const SystemsCom21Workbench: React.FC<SystemsCom21WorkbenchProps> = ({
             {/* MODE 2 CONTROLS: Continuous Nonuniform Rod */}
             {params.mode === 'continuous_rod' && (
               <>
-                <div className="bg-[#040b09] border border-white/10 rounded-xl p-2.5 space-y-2">
+                <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2.5 space-y-2">
                   <div className="text-[10px] font-mono text-slate-400">
                     Linear Density λ(x) = dm/dx (2.1.B.3.i)
                   </div>
@@ -511,7 +511,7 @@ export const SystemsCom21Workbench: React.FC<SystemsCom21WorkbenchProps> = ({
                   </div>
                 </div>
 
-                <div className="bg-[#040b09] border border-white/10 rounded-xl p-2.5 space-y-2.5">
+                <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2.5 space-y-2.5">
                   <div className="space-y-1">
                     <div className="flex items-center justify-between text-[11px]">
                       <span className="text-slate-300">Rod Length L</span>
@@ -585,7 +585,7 @@ export const SystemsCom21Workbench: React.FC<SystemsCom21WorkbenchProps> = ({
             {/* MODE 3 CONTROLS: 2D Composite Plate & Cutout */}
             {params.mode === 'composite_2d' && (
               <>
-                <div className="bg-[#040b09] border border-white/10 rounded-xl p-2.5 space-y-2">
+                <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2.5 space-y-2">
                   <div className="text-[10px] font-mono text-slate-400">
                     2D Plate Geometry (2.1.B.1 &amp; 2.1.B.3.ii)
                   </div>
@@ -614,7 +614,7 @@ export const SystemsCom21Workbench: React.FC<SystemsCom21WorkbenchProps> = ({
                   </div>
                 </div>
 
-                <div className="bg-[#040b09] border border-white/10 rounded-xl p-2.5 space-y-2.5">
+                <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2.5 space-y-2.5">
                   <div className="space-y-1">
                     <div className="flex items-center justify-between text-[11px]">
                       <span className="text-slate-300">Surface Density σ</span>
@@ -671,7 +671,7 @@ export const SystemsCom21Workbench: React.FC<SystemsCom21WorkbenchProps> = ({
             {/* MODE 4 CONTROLS: System vs. Parts Dynamics (LO 2.1.A & 2.1.B.4) */}
             {params.mode === 'system_dynamics' && (
               <>
-                <div className="bg-[#040b09] border border-white/10 rounded-xl p-2.5 space-y-2">
+                <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2.5 space-y-2">
                   <div className="text-[10px] font-mono text-slate-400">
                     Multi-Object Scenario (LO 2.1.A)
                   </div>
@@ -733,7 +733,7 @@ export const SystemsCom21Workbench: React.FC<SystemsCom21WorkbenchProps> = ({
                   </div>
                 </div>
 
-                <div className="bg-[#040b09] border border-white/10 rounded-xl p-2.5 space-y-2">
+                <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2.5 space-y-2">
                   <div className="space-y-1">
                     <div className="flex items-center justify-between text-[11px]">
                       <span className="text-slate-300">Time t</span>
@@ -835,7 +835,7 @@ export const SystemsCom21Workbench: React.FC<SystemsCom21WorkbenchProps> = ({
                 className={`py-1.5 px-1 rounded-lg text-[10px] font-semibold border whitespace-nowrap transition cursor-pointer ${
                   showSymmetryGuides
                     ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-200'
-                    : 'bg-[#040b09] border-white/10 text-slate-500'
+                    : 'bg-[var(--surface-canvas)] border-white/10 text-slate-500'
                 }`}
               >
                 {params.mode === 'system_dynamics' ? 'Boundary' : 'Symmetry'}
@@ -846,7 +846,7 @@ export const SystemsCom21Workbench: React.FC<SystemsCom21WorkbenchProps> = ({
                 className={`py-1.5 px-1 rounded-lg text-[10px] font-semibold border whitespace-nowrap transition cursor-pointer ${
                   showTrailsAndVectors
                     ? 'bg-sky-500/20 border-sky-400/50 text-sky-200'
-                    : 'bg-[#040b09] border-white/10 text-slate-500'
+                    : 'bg-[var(--surface-canvas)] border-white/10 text-slate-500'
                 }`}
               >
                 {params.mode === 'system_dynamics' ? 'Trails' : 'Vectors'}
@@ -857,7 +857,7 @@ export const SystemsCom21Workbench: React.FC<SystemsCom21WorkbenchProps> = ({
                 className={`py-1.5 px-1 rounded-lg text-[10px] font-semibold border whitespace-nowrap transition cursor-pointer ${
                   showSingleObjectModel
                     ? 'bg-amber-500/20 border-amber-400/50 text-amber-200'
-                    : 'bg-[#040b09] border-white/10 text-slate-500'
+                    : 'bg-[var(--surface-canvas)] border-white/10 text-slate-500'
                 }`}
                 title="Model system as a single point mass M at its center of mass (2.1.A.2 & 2.1.B.4)"
               >
@@ -887,7 +887,7 @@ export const SystemsCom21Workbench: React.FC<SystemsCom21WorkbenchProps> = ({
       {/* ===================================================================== */}
       {/* BOTTOM SUMMARY & LEGEND BAR                                           */}
       {/* ===================================================================== */}
-      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-10 max-w-[740px] px-4 py-2 rounded-2xl bg-[#061410]/95 border border-white/10 shadow-xl text-center">
+      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-10 max-w-[740px] px-4 py-2 rounded-2xl bg-[var(--surface-elevated)]/95 border border-white/10 shadow-xl text-center">
         <div className="text-[11px] font-semibold text-white truncate">
           {evaluation.headlineSummary}
         </div>
@@ -921,7 +921,7 @@ export const SystemsCom21Workbench: React.FC<SystemsCom21WorkbenchProps> = ({
           aria-modal="true"
           aria-label="AP Physics C Topic 2.1 Systems and Center of Mass Requirements"
         >
-          <div className="bg-[#061410] border border-emerald-500/40 rounded-2xl max-w-2xl w-full max-h-[86vh] overflow-y-auto p-5 shadow-2xl space-y-4">
+          <div className="bg-[var(--surface-elevated)] border border-emerald-500/40 rounded-2xl max-w-2xl w-full max-h-[86vh] overflow-y-auto p-5 shadow-2xl space-y-4">
             <div className="flex items-start justify-between gap-3 border-b border-white/10 pb-3">
               <div>
                 <div className="text-[10.5px] font-mono text-emerald-400">
@@ -941,7 +941,7 @@ export const SystemsCom21Workbench: React.FC<SystemsCom21WorkbenchProps> = ({
               </button>
             </div>
 
-            <div className="bg-[#040b09] border border-white/10 rounded-xl p-3 space-y-1.5 text-xs text-slate-200 leading-relaxed">
+            <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-3 space-y-1.5 text-xs text-slate-200 leading-relaxed">
               <div className="text-[10.5px] font-mono font-bold text-emerald-300">
                 LO 2.1.A — Describe the properties and interactions of a system (2.1.A.1 – 2.1.A.6)
               </div>
@@ -952,7 +952,7 @@ export const SystemsCom21Workbench: React.FC<SystemsCom21WorkbenchProps> = ({
               <p><strong className="text-white">2.1.A.5–6:</strong> Internal structure affects system analysis, and changing external variables may change the system&apos;s substructure.</p>
             </div>
 
-            <div className="bg-[#040b09] border border-white/10 rounded-xl p-3 space-y-2 text-xs text-slate-200 leading-relaxed">
+            <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-3 space-y-2 text-xs text-slate-200 leading-relaxed">
               <div className="text-[10.5px] font-mono font-bold text-emerald-300">
                 LO 2.1.B — Describe a system&apos;s center of mass with respect to its parts (2.1.B.1 – 2.1.B.4)
               </div>
@@ -961,21 +961,21 @@ export const SystemsCom21Workbench: React.FC<SystemsCom21WorkbenchProps> = ({
               </p>
               <p>
                 <strong className="text-white">2.1.B.2:</strong> Discrete system center of mass:{' '}
-                <span className="inline-block bg-[#081a14] px-2 py-0.5 rounded border border-white/10 mx-1">
+                <span className="inline-block bg-[var(--surface-elevated)] px-2 py-0.5 rounded border border-white/10 mx-1">
                   <MathFormula formulaKey="sim-systems21" className="text-emerald-300" />
                 </span>
               </p>
               <p>
                 <strong className="text-white">2.1.B.3 (i–ii):</strong> Continuous nonuniform solid center of mass:{' '}
-                <span className="inline-block bg-[#081a14] px-2 py-0.5 rounded border border-white/10 mx-1">
+                <span className="inline-block bg-[var(--surface-elevated)] px-2 py-0.5 rounded border border-white/10 mx-1">
                   <MathFormula formulaKey="sim-systems21-int" className="text-amber-300" />
                 </span>{' '}
                 with linear mass density{' '}
-                <span className="inline-block bg-[#081a14] px-2 py-0.5 rounded border border-white/10 mx-1">
+                <span className="inline-block bg-[var(--surface-elevated)] px-2 py-0.5 rounded border border-white/10 mx-1">
                   <MathFormula formulaKey="sim-systems21-lambda" className="text-sky-300" />
                 </span>{' '}
                 and total mass{' '}
-                <span className="inline-block bg-[#081a14] px-2 py-0.5 rounded border border-white/10 mx-1">
+                <span className="inline-block bg-[var(--surface-elevated)] px-2 py-0.5 rounded border border-white/10 mx-1">
                   <MathFormula formulaKey="sim-systems21-mass" className="text-emerald-300" />
                 </span>
               </p>

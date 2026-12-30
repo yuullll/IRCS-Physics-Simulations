@@ -144,10 +144,10 @@ export const Power35AnalysisPanel: React.FC<Power35AnalysisPanelProps> = ({
   return (
     <aside
       aria-label="Topic 3.5 Power AP Analysis Panel"
-      className="pointer-events-auto flex max-h-[calc(100vh-106px)] w-[346px] flex-col overflow-hidden rounded-2xl border border-emerald-500/25 bg-[#04110e]/95 text-slate-100 shadow-2xl"
+      className="pointer-events-auto flex max-h-[calc(100vh-106px)] w-[346px] flex-col overflow-hidden rounded-2xl border border-emerald-500/25 bg-[var(--surface-elevated)]/95 text-slate-100 shadow-2xl"
     >
       {/* 4-column AP Topic 3.5 Suggested Skills Tab Header */}
-      <div className="grid grid-cols-4 gap-1 border-b border-emerald-500/20 bg-[#051612] p-1.5">
+      <div className="grid grid-cols-4 gap-1 border-b border-emerald-500/20 bg-[var(--surface-elevated)] p-1.5">
         {tabs.map(t => {
           const Icon = t.icon;
           const active = activeTab === t.id;
@@ -181,14 +181,14 @@ export const Power35AnalysisPanel: React.FC<Power35AnalysisPanelProps> = ({
         ================================================================ */}
         {activeTab === '1A' && (
           <>
-            <div className="rounded-xl border border-emerald-500/20 bg-[#061813] p-2.5">
+            <div className="rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-2.5">
               <div className="mb-2 flex flex-col gap-1.5">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[11px] font-semibold leading-tight text-emerald-200">
                     {chart.title}
                   </span>
                 </div>
-                <div className="flex items-center gap-1 rounded-md border border-emerald-500/25 bg-[#04100d] p-0.5 text-[9.5px]">
+                <div className="flex items-center gap-1 rounded-md border border-emerald-500/25 bg-[var(--surface-elevated)] p-0.5 text-[9.5px]">
                   {(
                     [
                       { id: 'power', label: 'P(t)' },
@@ -214,7 +214,7 @@ export const Power35AnalysisPanel: React.FC<Power35AnalysisPanelProps> = ({
 
               <svg
                 viewBox={`0 0 ${svgW} ${svgH}`}
-                className="w-full overflow-visible rounded-lg border border-emerald-500/15 bg-[#030c09]"
+                className="w-full overflow-visible rounded-lg border border-emerald-500/15 bg-[var(--surface-canvas)]"
                 role="img"
                 aria-label={chart.title}
               >
@@ -350,7 +350,7 @@ export const Power35AnalysisPanel: React.FC<Power35AnalysisPanelProps> = ({
             </div>
 
             {/* Skill 1.A Quick Check */}
-            <div className="rounded-xl border border-emerald-500/20 bg-[#061813] p-2.5">
+            <div className="rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-2.5">
               <div className="mb-1 flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-sky-300">
                 <Activity className="h-3 w-3" />
                 Skill 1.A Representation Check
@@ -374,7 +374,7 @@ export const Power35AnalysisPanel: React.FC<Power35AnalysisPanelProps> = ({
                           ? 'border-emerald-400/70 bg-emerald-500/20 text-emerald-100'
                           : answered && isPicked && !isCorrect
                             ? 'border-rose-400/70 bg-rose-500/20 text-rose-100'
-                            : 'border-emerald-500/20 bg-[#04100d] text-slate-300 hover:border-emerald-400/40'
+                            : 'border-emerald-500/20 bg-[var(--surface-elevated)] text-slate-300 hover:border-emerald-400/40'
                       }`}
                     >
                       {opt}
@@ -383,7 +383,7 @@ export const Power35AnalysisPanel: React.FC<Power35AnalysisPanelProps> = ({
                 })}
               </div>
               {selected1A[active1ADrill.id] !== undefined && (
-                <div className="mt-2 rounded-lg border border-emerald-500/25 bg-[#04120e] p-2 text-[10.5px] leading-snug text-emerald-200">
+                <div className="mt-2 rounded-lg border border-emerald-500/25 bg-[var(--surface-elevated)] p-2 text-[10.5px] leading-snug text-emerald-200">
                   {active1ADrill.explanation}
                 </div>
               )}
@@ -400,12 +400,12 @@ export const Power35AnalysisPanel: React.FC<Power35AnalysisPanelProps> = ({
               {calcSteps.map(step => (
                 <div
                   key={step.step}
-                  className="rounded-xl border border-emerald-500/20 bg-[#061813] p-2.5"
+                  className="rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-2.5"
                 >
                   <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-300">
                     {step.step}
                   </div>
-                  <div className="mt-1 rounded-md border border-emerald-500/15 bg-[#030c09] px-2 py-1 font-mono text-[11px] text-sky-200">
+                  <div className="mt-1 rounded-md border border-emerald-500/15 bg-[var(--surface-canvas)] px-2 py-1 font-mono text-[11px] text-sky-200">
                     {step.equation}
                   </div>
                   <div className="mt-1 font-mono text-[10px] text-slate-400">
@@ -418,7 +418,7 @@ export const Power35AnalysisPanel: React.FC<Power35AnalysisPanelProps> = ({
               ))}
             </div>
 
-            <div className="rounded-xl border border-emerald-500/20 bg-[#061813] p-2.5">
+            <div className="rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-2.5">
               <div className="mb-1 text-[10px] font-bold uppercase tracking-wider text-amber-300">
                 Skill 2.B Quantitative Calculation Check
               </div>
@@ -441,7 +441,7 @@ export const Power35AnalysisPanel: React.FC<Power35AnalysisPanelProps> = ({
                           ? 'border-emerald-400/70 bg-emerald-500/20 text-emerald-100'
                           : answered && isPicked && !isCorrect
                             ? 'border-rose-400/70 bg-rose-500/20 text-rose-100'
-                            : 'border-emerald-500/20 bg-[#04100d] text-slate-300 hover:border-emerald-400/40'
+                            : 'border-emerald-500/20 bg-[var(--surface-elevated)] text-slate-300 hover:border-emerald-400/40'
                       }`}
                     >
                       {opt}
@@ -450,7 +450,7 @@ export const Power35AnalysisPanel: React.FC<Power35AnalysisPanelProps> = ({
                 })}
               </div>
               {selected2B[active2BDrill.id] !== undefined && (
-                <div className="mt-2 rounded-lg border border-emerald-500/25 bg-[#04120e] p-2 text-[10.5px] leading-snug text-emerald-200">
+                <div className="mt-2 rounded-lg border border-emerald-500/25 bg-[var(--surface-elevated)] p-2 text-[10.5px] leading-snug text-emerald-200">
                   {active2BDrill.explanation}
                 </div>
               )}
@@ -463,7 +463,7 @@ export const Power35AnalysisPanel: React.FC<Power35AnalysisPanelProps> = ({
         ================================================================ */}
         {activeTab === '2C' && (
           <>
-            <div className="rounded-xl border border-emerald-500/25 bg-[#061813] p-2.5">
+            <div className="rounded-xl border border-emerald-500/25 bg-[var(--surface-elevated)] p-2.5">
               <div className="mb-2 flex items-center justify-between">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-300">
                   Live Two-Scenario Comparison
@@ -471,9 +471,9 @@ export const Power35AnalysisPanel: React.FC<Power35AnalysisPanelProps> = ({
                 <span className="font-mono text-[10px] text-sky-300">Skill 2.C</span>
               </div>
 
-              <div className="overflow-hidden rounded-lg border border-emerald-500/20 bg-[#030c09]">
+              <div className="overflow-hidden rounded-lg border border-emerald-500/20 bg-[var(--surface-canvas)]">
                 <table className="w-full text-left font-mono text-[10px]">
-                  <thead className="border-b border-emerald-500/20 bg-[#051813] text-slate-400">
+                  <thead className="border-b border-emerald-500/20 bg-[var(--surface-elevated)] text-slate-400">
                     <tr>
                       <th className="px-2 py-1.5 font-semibold">Quantity</th>
                       <th className="whitespace-nowrap px-1.5 py-1.5 font-semibold text-emerald-300">
@@ -506,7 +506,7 @@ export const Power35AnalysisPanel: React.FC<Power35AnalysisPanelProps> = ({
               </div>
             </div>
 
-            <div className="rounded-xl border border-emerald-500/20 bg-[#061813] p-2.5">
+            <div className="rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-2.5">
               <div className="mb-1 text-[10px] font-bold uppercase tracking-wider text-sky-300">
                 Skill 2.C Comparison Checkpoint
               </div>
@@ -529,7 +529,7 @@ export const Power35AnalysisPanel: React.FC<Power35AnalysisPanelProps> = ({
                           ? 'border-emerald-400/70 bg-emerald-500/20 text-emerald-100'
                           : answered && isPicked && !isCorrect
                             ? 'border-rose-400/70 bg-rose-500/20 text-rose-100'
-                            : 'border-emerald-500/20 bg-[#04100d] text-slate-300 hover:border-emerald-400/40'
+                            : 'border-emerald-500/20 bg-[var(--surface-elevated)] text-slate-300 hover:border-emerald-400/40'
                       }`}
                     >
                       {opt}
@@ -538,7 +538,7 @@ export const Power35AnalysisPanel: React.FC<Power35AnalysisPanelProps> = ({
                 })}
               </div>
               {selected2C[active2CDrill.id] !== undefined && (
-                <div className="mt-2 rounded-lg border border-emerald-500/25 bg-[#04120e] p-2 text-[10.5px] leading-snug text-emerald-200">
+                <div className="mt-2 rounded-lg border border-emerald-500/25 bg-[var(--surface-elevated)] p-2 text-[10.5px] leading-snug text-emerald-200">
                   {active2CDrill.explanation}
                 </div>
               )}
@@ -556,7 +556,7 @@ export const Power35AnalysisPanel: React.FC<Power35AnalysisPanelProps> = ({
               return (
                 <div
                   key={card.id}
-                  className="rounded-xl border border-emerald-500/20 bg-[#061813] p-2.5"
+                  className="rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-2.5"
                 >
                   <div className="mb-1 flex items-center justify-between gap-2">
                     <span className="font-mono text-[9.5px] font-bold uppercase tracking-wider text-emerald-300">
@@ -577,7 +577,7 @@ export const Power35AnalysisPanel: React.FC<Power35AnalysisPanelProps> = ({
                     <button
                       type="button"
                       onClick={() => setRevealedClaims(prev => ({ ...prev, [card.id]: true }))}
-                      className="mt-2 w-full rounded-lg border border-emerald-500/25 bg-[#04100d] py-1 text-[10.5px] font-semibold text-emerald-300 transition-colors hover:border-emerald-400/50"
+                      className="mt-2 w-full rounded-lg border border-emerald-500/25 bg-[var(--surface-elevated)] py-1 text-[10.5px] font-semibold text-emerald-300 transition-colors hover:border-emerald-400/50"
                     >
                       Reveal AP Claim Verdict &amp; Proof
                     </button>

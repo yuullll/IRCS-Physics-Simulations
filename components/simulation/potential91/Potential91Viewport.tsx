@@ -572,8 +572,8 @@ export const Potential91Viewport: React.FC<Potential91ViewportProps> = ({
     const height = container.clientHeight || window.innerHeight;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color('#040914');
-    scene.fog = new THREE.FogExp2('#040914', 0.015);
+    scene.background = new THREE.Color('#0a0d14');
+    scene.fog = new THREE.FogExp2('#0a0d14', 0.015);
 
     const perspCam = new THREE.PerspectiveCamera(40, width / height, 0.1, 120);
     perspCam.position.set(0.05, 2.7, 11.4);

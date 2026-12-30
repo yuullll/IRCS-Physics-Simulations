@@ -120,7 +120,7 @@ function MiniSvgPlot({
   }, [shadeArea, primaryPts, zeroY, xMin, xMax, yMin, yMax, padL, padT, innerW, innerH]);
 
   return (
-    <div className="p-2 rounded-lg bg-[#030b09] border border-emerald-500/20 space-y-1">
+    <div className="p-2 rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20 space-y-1">
       <div className="flex items-center justify-between gap-1 text-[10px] font-mono text-emerald-200">
         <span className="font-semibold truncate">{label}</span>
       </div>
@@ -283,10 +283,10 @@ export function AngMom63AnalysisPanel({
   return (
     <aside
       data-testid="angmom63-analysis-panel"
-      className="fixed right-4 top-[68px] bottom-14 w-[356px] z-20 flex flex-col rounded-xl bg-[#04100d]/95 border border-emerald-500/25 shadow-2xl overflow-hidden text-emerald-50"
+      className="fixed right-4 top-[68px] bottom-14 w-[356px] z-20 flex flex-col rounded-xl bg-[var(--surface-elevated)]/95 border border-emerald-500/25 shadow-2xl overflow-hidden text-emerald-50"
     >
       {/* Header + 4 Exact AP CED Topic 6.3 Suggested Skill Tabs */}
-      <div className="px-3 pt-3 pb-2 border-b border-emerald-500/20 bg-[#030c09]">
+      <div className="px-3 pt-3 pb-2 border-b border-emerald-500/20 bg-[var(--surface-canvas)]">
         <div className="flex items-center justify-between mb-2">
           <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-emerald-300/85">
             AP CED 6.3 Suggested Skills
@@ -306,7 +306,7 @@ export function AngMom63AnalysisPanel({
                 className={`flex flex-col items-center justify-center py-1.5 px-1 rounded-lg border text-[10px] font-mono transition-colors cursor-pointer ${
                   active
                     ? 'bg-emerald-500/22 border-emerald-400 text-emerald-50 shadow-sm'
-                    : 'bg-[#040d0a] border-emerald-500/20 text-emerald-200/75 hover:border-emerald-400/45 hover:text-emerald-50'
+                    : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-200/75 hover:border-emerald-400/45 hover:text-emerald-50'
                 }`}
               >
                 <div className="flex items-center gap-1 font-bold">
@@ -370,7 +370,7 @@ export function AngMom63AnalysisPanel({
             />
 
             {/* Qualitative Graph Feature Checklist */}
-            <div className="p-2.5 rounded-lg bg-[#030b09] border border-emerald-500/20 space-y-1.5">
+            <div className="p-2.5 rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20 space-y-1.5">
               <div className="text-[10px] font-mono uppercase tracking-wider text-emerald-300/85">
                 Qualitative Sketch Features to Verify
               </div>
@@ -408,12 +408,12 @@ export function AngMom63AnalysisPanel({
               {derivation.steps.map((step) => (
                 <div
                   key={step.stepNumber}
-                  className="p-2.5 rounded-lg bg-[#030b09] border border-emerald-500/20 space-y-1"
+                  className="p-2.5 rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20 space-y-1"
                 >
                   <div className="text-[10px] font-mono text-emerald-400">
                     Step {step.stepNumber} · {step.title}
                   </div>
-                  <div className="px-2 py-1 rounded bg-[#061813] border border-emerald-500/25 font-mono text-[11px] font-bold text-emerald-100">
+                  <div className="px-2 py-1 rounded bg-[var(--surface-elevated)] border border-emerald-500/25 font-mono text-[11px] font-bold text-emerald-100">
                     {step.symbolicMath}
                   </div>
                   <p className="text-[11px] text-emerald-200/80 leading-relaxed">
@@ -436,7 +436,7 @@ export function AngMom63AnalysisPanel({
             </div>
 
             {/* Interactive Symbolic Checkpoint */}
-            <div className="p-2.5 rounded-lg bg-[#030b09] border border-emerald-500/25 space-y-2">
+            <div className="p-2.5 rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/25 space-y-2">
               <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase text-amber-300">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>AP Derivation Check</span>
@@ -461,7 +461,7 @@ export function AngMom63AnalysisPanel({
                           ? isRight
                             ? 'bg-emerald-500/25 border-emerald-400 text-emerald-100'
                             : 'bg-rose-500/25 border-rose-400 text-rose-100'
-                          : 'bg-[#061813] border-emerald-500/20 text-emerald-200 hover:border-emerald-400/50'
+                          : 'bg-[var(--surface-elevated)] border-emerald-500/20 text-emerald-200 hover:border-emerald-400/50'
                       }`}
                     >
                       {opt.label}
@@ -499,7 +499,7 @@ export function AngMom63AnalysisPanel({
             </div>
 
             {/* Active Live Comparison Banner */}
-            <div className="p-2.5 rounded-lg bg-[#061813] border border-emerald-400/35 space-y-1">
+            <div className="p-2.5 rounded-lg bg-[var(--surface-elevated)] border border-emerald-400/35 space-y-1">
               <div className="text-[10px] font-mono uppercase text-emerald-300">
                 Active Live Comparison
               </div>
@@ -518,7 +518,7 @@ export function AngMom63AnalysisPanel({
               return (
                 <div
                   key={sc.id}
-                  className="p-2.5 rounded-lg bg-[#030b09] border border-emerald-500/20 space-y-2"
+                  className="p-2.5 rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20 space-y-2"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[10px] font-mono text-emerald-400">{sc.ekRef}</span>
@@ -532,7 +532,7 @@ export function AngMom63AnalysisPanel({
                     </button>
                   </div>
                   <p className="text-[11px] text-emerald-100 leading-relaxed">{sc.question}</p>
-                  <div className="text-[10px] font-mono text-sky-300/90 bg-[#061813] px-2 py-1 rounded">
+                  <div className="text-[10px] font-mono text-sky-300/90 bg-[var(--surface-elevated)] px-2 py-1 rounded">
                     {sc.relation}
                   </div>
                   <div className="grid grid-cols-2 gap-1">
@@ -551,7 +551,7 @@ export function AngMom63AnalysisPanel({
                               ? right
                                 ? 'bg-emerald-500/25 border-emerald-400 text-emerald-100'
                                 : 'bg-rose-500/25 border-rose-400 text-rose-100'
-                              : 'bg-[#061813] border-emerald-500/20 text-emerald-200 hover:border-emerald-400/45'
+                              : 'bg-[var(--surface-elevated)] border-emerald-500/20 text-emerald-200 hover:border-emerald-400/45'
                           }`}
                         >
                           {opt.label}
@@ -588,8 +588,8 @@ export function AngMom63AnalysisPanel({
             </div>
 
             {/* Live Evidence -> Law -> Justification Chain */}
-            <div className="p-2.5 rounded-lg bg-[#030b09] border border-emerald-500/25 space-y-2">
-              <div className="px-2 py-1 rounded bg-[#061813] border border-emerald-500/25 font-mono text-[11px] font-bold text-emerald-200">
+            <div className="p-2.5 rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/25 space-y-2">
+              <div className="px-2 py-1 rounded bg-[var(--surface-elevated)] border border-emerald-500/25 font-mono text-[11px] font-bold text-emerald-200">
                 {evidenceFrame.lawEquation}
               </div>
               <div className="text-[11px] text-sky-200 leading-relaxed">
@@ -616,7 +616,7 @@ export function AngMom63AnalysisPanel({
                 return (
                   <div
                     key={card.id}
-                    className="p-2.5 rounded-lg bg-[#030b09] border border-emerald-500/20 space-y-2"
+                    className="p-2.5 rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20 space-y-2"
                   >
                     <div className="flex items-center justify-between">
                       <span className="text-[10px] font-mono text-emerald-400">{card.ekRef}</span>
@@ -643,7 +643,7 @@ export function AngMom63AnalysisPanel({
                             ? card.verdict === 'supported'
                               ? 'bg-emerald-500/25 border-emerald-400 text-emerald-100'
                               : 'bg-rose-500/25 border-rose-400 text-rose-100'
-                            : 'bg-[#061813] border-emerald-500/20 text-emerald-200 hover:border-emerald-400/50'
+                            : 'bg-[var(--surface-elevated)] border-emerald-500/20 text-emerald-200 hover:border-emerald-400/50'
                         }`}
                       >
                         <CheckCircle2 className="w-3 h-3" />
@@ -659,7 +659,7 @@ export function AngMom63AnalysisPanel({
                             ? card.verdict === 'refuted'
                               ? 'bg-emerald-500/25 border-emerald-400 text-emerald-100'
                               : 'bg-rose-500/25 border-rose-400 text-rose-100'
-                            : 'bg-[#061813] border-emerald-500/20 text-emerald-200 hover:border-emerald-400/50'
+                            : 'bg-[var(--surface-elevated)] border-emerald-500/20 text-emerald-200 hover:border-emerald-400/50'
                         }`}
                       >
                         <XCircle className="w-3 h-3" />

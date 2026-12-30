@@ -107,10 +107,10 @@ export const Capacitors103AnalysisPanel: React.FC<Capacitors103AnalysisPanelProp
   return (
     <aside
       data-testid="capacitors103-analysis-panel"
-      className="fixed top-[72px] right-4 bottom-16 z-20 w-[348px] flex flex-col rounded-2xl bg-[#061124]/95 border border-sky-400/25 shadow-2xl overflow-hidden"
+      className="fixed top-[72px] right-4 bottom-16 z-20 w-[348px] flex flex-col rounded-2xl bg-[var(--surface-elevated)]/95 border border-sky-400/25 shadow-2xl overflow-hidden"
     >
       {/* 4 AP Suggested Skills Tabs: 1.C, 2.A, 2.D, 3.B */}
-      <div className="grid grid-cols-4 border-b border-sky-400/15 bg-[#040c1b]">
+      <div className="grid grid-cols-4 border-b border-sky-400/15 bg-[var(--surface-canvas)]">
         {tabs.map(t => {
           const active = activeTab === t.id;
           return (
@@ -132,8 +132,8 @@ export const Capacitors103AnalysisPanel: React.FC<Capacitors103AnalysisPanelProp
       </div>
 
       {/* Live 3-KPI Telemetry Strip */}
-      <div className="grid grid-cols-3 gap-2 px-3 py-2.5 border-b border-sky-400/15 bg-[#07152c]/80">
-        <div className="rounded-xl bg-[#040d1e] border border-emerald-400/25 px-2.5 py-1.5 min-w-0">
+      <div className="grid grid-cols-3 gap-2 px-3 py-2.5 border-b border-sky-400/15 bg-[var(--surface-elevated)]/80">
+        <div className="rounded-xl bg-[var(--surface-elevated)] border border-emerald-400/25 px-2.5 py-1.5 min-w-0">
           <div className="text-[9px] font-semibold text-emerald-300/90 tracking-wider truncate">
             {evaluation.kpiPrimaryLabel}
           </div>
@@ -141,7 +141,7 @@ export const Capacitors103AnalysisPanel: React.FC<Capacitors103AnalysisPanelProp
             {evaluation.kpiPrimaryValue}
           </div>
         </div>
-        <div className="rounded-xl bg-[#040d1e] border border-sky-400/25 px-2.5 py-1.5 min-w-0">
+        <div className="rounded-xl bg-[var(--surface-elevated)] border border-sky-400/25 px-2.5 py-1.5 min-w-0">
           <div className="text-[9px] font-semibold text-sky-300/90 tracking-wider truncate">
             {evaluation.kpiSecondaryLabel}
           </div>
@@ -149,7 +149,7 @@ export const Capacitors103AnalysisPanel: React.FC<Capacitors103AnalysisPanelProp
             {evaluation.kpiSecondaryValue}
           </div>
         </div>
-        <div className="rounded-xl bg-[#040d1e] border border-amber-400/25 px-2.5 py-1.5 min-w-0">
+        <div className="rounded-xl bg-[var(--surface-elevated)] border border-amber-400/25 px-2.5 py-1.5 min-w-0">
           <div className="text-[9px] font-semibold text-amber-300/90 tracking-wider truncate">
             {evaluation.kpiTertiaryLabel}
           </div>
@@ -168,14 +168,14 @@ export const Capacitors103AnalysisPanel: React.FC<Capacitors103AnalysisPanelProp
           <>
             {params.mode === 'parallel_plate' && (
               <>
-                <div className="rounded-xl bg-[#040d1e] border border-sky-400/20 p-3 space-y-1.5">
+                <div className="rounded-xl bg-[var(--surface-elevated)] border border-sky-400/20 p-3 space-y-1.5">
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] font-bold tracking-wider text-sky-300">
                       <span className="uppercase">1.C · Charge vs. Voltage</span> Q(ΔV)
                     </span>
                     <span className="text-[10px] font-mono text-emerald-300">slope = C</span>
                   </div>
-                  <svg viewBox={`0 0 ${svgW} ${svgH}`} className="w-full h-[104px] rounded-lg bg-[#030816] border border-slate-800">
+                  <svg viewBox={`0 0 ${svgW} ${svgH}`} className="w-full h-[104px] rounded-lg bg-[var(--surface-canvas)] border border-slate-800">
                     <line x1={padX} y1={padY + plotH} x2={svgW - padX} y2={padY + plotH} stroke="#334155" strokeWidth="1" />
                     <line x1={padX} y1={padY} x2={padX} y2={padY + plotH} stroke="#334155" strokeWidth="1" />
                     {/* Area under line */}
@@ -193,14 +193,14 @@ export const Capacitors103AnalysisPanel: React.FC<Capacitors103AnalysisPanelProp
                   </svg>
                 </div>
 
-                <div className="rounded-xl bg-[#040d1e] border border-amber-400/20 p-3 space-y-1.5">
+                <div className="rounded-xl bg-[var(--surface-elevated)] border border-amber-400/20 p-3 space-y-1.5">
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] font-bold tracking-wider text-amber-300">
                       <span className="uppercase">1.C · Inverse Separation</span> C(d) ∝ 1/d
                     </span>
                     <span className="text-[10px] font-mono text-amber-200">d (mm)</span>
                   </div>
-                  <svg viewBox={`0 0 ${svgW} ${svgH}`} className="w-full h-[104px] rounded-lg bg-[#030816] border border-slate-800">
+                  <svg viewBox={`0 0 ${svgW} ${svgH}`} className="w-full h-[104px] rounded-lg bg-[var(--surface-canvas)] border border-slate-800">
                     <line x1={padX} y1={padY + plotH} x2={svgW - padX} y2={padY + plotH} stroke="#334155" strokeWidth="1" />
                     <line x1={padX} y1={padY} x2={padX} y2={padY + plotH} stroke="#334155" strokeWidth="1" />
                     <polyline fill="none" stroke="#f59e0b" strokeWidth="2.1" points={cCurvePts.join(' ')} />
@@ -214,14 +214,14 @@ export const Capacitors103AnalysisPanel: React.FC<Capacitors103AnalysisPanelProp
             )}
 
             {params.mode === 'particle_deflection' && (
-              <div className="rounded-xl bg-[#040d1e] border border-sky-400/20 p-3 space-y-1.5">
+              <div className="rounded-xl bg-[var(--surface-elevated)] border border-sky-400/20 p-3 space-y-1.5">
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] font-bold tracking-wider text-sky-300">
                     <span className="uppercase">1.C · Parabolic Path</span> y(x) vs. 2v₀
                   </span>
                   <span className="text-[10px] font-mono text-emerald-300">a_y = qE/m</span>
                 </div>
-                <svg viewBox={`0 0 ${svgW} ${svgH}`} className="w-full h-[112px] rounded-lg bg-[#030816] border border-slate-800">
+                <svg viewBox={`0 0 ${svgW} ${svgH}`} className="w-full h-[112px] rounded-lg bg-[var(--surface-canvas)] border border-slate-800">
                   {/* Top + plate and Bottom - plate walls */}
                   <line x1={padX} y1={padY} x2={svgW - padX} y2={padY} stroke="#f43f5e" strokeWidth="2" />
                   <line x1={padX} y1={padY + plotH} x2={svgW - padX} y2={padY + plotH} stroke="#38bdf8" strokeWidth="2" />
@@ -237,14 +237,14 @@ export const Capacitors103AnalysisPanel: React.FC<Capacitors103AnalysisPanelProp
             )}
 
             {params.mode === 'energy_work' && (
-              <div className="rounded-xl bg-[#040d1e] border border-amber-400/20 p-3 space-y-1.5">
+              <div className="rounded-xl bg-[var(--surface-elevated)] border border-amber-400/20 p-3 space-y-1.5">
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] font-bold tracking-wider text-amber-300">
                     <span className="uppercase">1.C · Charging Area</span> V(q) = q/C
                   </span>
                   <span className="text-[10px] font-mono text-amber-200">Area = ½QΔV</span>
                 </div>
-                <svg viewBox={`0 0 ${svgW} ${svgH}`} className="w-full h-[112px] rounded-lg bg-[#030816] border border-slate-800">
+                <svg viewBox={`0 0 ${svgW} ${svgH}`} className="w-full h-[112px] rounded-lg bg-[var(--surface-canvas)] border border-slate-800">
                   <line x1={padX} y1={padY + plotH} x2={svgW - padX} y2={padY + plotH} stroke="#334155" strokeWidth="1" />
                   <line x1={padX} y1={padY} x2={padX} y2={padY + plotH} stroke="#334155" strokeWidth="1" />
                   {/* Battery work rectangle QΔV dashed reference */}
@@ -271,14 +271,14 @@ export const Capacitors103AnalysisPanel: React.FC<Capacitors103AnalysisPanelProp
             )}
 
             {params.mode === 'geometries_boundary' && (
-              <div className="rounded-xl bg-[#040d1e] border border-sky-400/20 p-3 space-y-1.5">
+              <div className="rounded-xl bg-[var(--surface-elevated)] border border-sky-400/20 p-3 space-y-1.5">
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] font-bold tracking-wider text-sky-300">
                     <span className="uppercase">1.C · Radial Field Sketch</span> E(r) / E(a)
                   </span>
                   <span className="text-[10px] font-mono text-emerald-300">a ≤ r ≤ b</span>
                 </div>
-                <svg viewBox={`0 0 ${svgW} ${svgH}`} className="w-full h-[112px] rounded-lg bg-[#030816] border border-slate-800">
+                <svg viewBox={`0 0 ${svgW} ${svgH}`} className="w-full h-[112px] rounded-lg bg-[var(--surface-canvas)] border border-slate-800">
                   <line x1={padX} y1={padY + plotH} x2={svgW - padX} y2={padY + plotH} stroke="#334155" strokeWidth="1" />
                   <line x1={padX} y1={padY} x2={padX} y2={padY + plotH} stroke="#334155" strokeWidth="1" />
                   <polyline
@@ -311,7 +311,7 @@ export const Capacitors103AnalysisPanel: React.FC<Capacitors103AnalysisPanelProp
             )}
 
             {/* Live Quantitative State Table */}
-            <div className="rounded-xl bg-[#040d1e] border border-sky-400/20 p-3 space-y-2">
+            <div className="rounded-xl bg-[var(--surface-elevated)] border border-sky-400/20 p-3 space-y-2">
               <div className="text-[10px] font-bold uppercase tracking-wider text-sky-300">
                 1.C · Live Physical Properties Table
               </div>
@@ -430,7 +430,7 @@ export const Capacitors103AnalysisPanel: React.FC<Capacitors103AnalysisPanelProp
         {/* ============================================================== */}
         {activeTab === 'derive' && (
           <div className="space-y-3">
-            <div className="rounded-xl bg-[#040d1e] border border-sky-400/25 p-3 space-y-2">
+            <div className="rounded-xl bg-[var(--surface-elevated)] border border-sky-400/25 p-3 space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-sky-300">
                   2.A · Symbolic Derivation Pathway
@@ -442,7 +442,7 @@ export const Capacitors103AnalysisPanel: React.FC<Capacitors103AnalysisPanelProp
               <div className="text-[12px] font-bold text-slate-100 leading-snug">
                 {evaluation.activeDerivation.title}
               </div>
-              <div className="rounded-lg bg-[#030816] border border-slate-800 px-2.5 py-1.5 font-mono text-[10.5px] text-emerald-300">
+              <div className="rounded-lg bg-[var(--surface-canvas)] border border-slate-800 px-2.5 py-1.5 font-mono text-[10.5px] text-emerald-300">
                 Target: {evaluation.activeDerivation.targetExpression}
               </div>
             </div>
@@ -471,12 +471,12 @@ export const Capacitors103AnalysisPanel: React.FC<Capacitors103AnalysisPanelProp
               {evaluation.activeDerivation.steps.slice(0, revealedSteps).map(step => (
                 <div
                   key={step.stepNumber}
-                  className="rounded-xl bg-[#040d1e] border border-slate-800 p-3 space-y-1.5"
+                  className="rounded-xl bg-[var(--surface-elevated)] border border-slate-800 p-3 space-y-1.5"
                 >
                   <div className="text-[10.5px] font-bold text-amber-300">
                     Step {step.stepNumber} · {step.title}
                   </div>
-                  <div className="rounded-lg bg-[#030816] border border-slate-800/90 px-2.5 py-1.5 font-mono text-[10.5px] text-sky-200">
+                  <div className="rounded-lg bg-[var(--surface-canvas)] border border-slate-800/90 px-2.5 py-1.5 font-mono text-[10.5px] text-sky-200">
                     {step.equation}
                   </div>
                   <p className="text-[10.5px] text-slate-400 leading-relaxed">{step.justification}</p>
@@ -500,7 +500,7 @@ export const Capacitors103AnalysisPanel: React.FC<Capacitors103AnalysisPanelProp
         {/* ============================================================== */}
         {activeTab === 'predict' && (
           <div className="space-y-2.5">
-            <div className="rounded-xl bg-[#040d1e] border border-sky-400/20 p-3 space-y-1">
+            <div className="rounded-xl bg-[var(--surface-elevated)] border border-sky-400/20 p-3 space-y-1">
               <div className="text-[10px] font-bold uppercase tracking-wider text-sky-300">
                 2.D · Functional Dependence & Factor Scaling
               </div>
@@ -512,7 +512,7 @@ export const Capacitors103AnalysisPanel: React.FC<Capacitors103AnalysisPanelProp
             {evaluation.factorRows.map(row => (
               <div
                 key={row.id}
-                className="rounded-xl bg-[#040d1e] border border-slate-800 p-3 space-y-2"
+                className="rounded-xl bg-[var(--surface-elevated)] border border-slate-800 p-3 space-y-2"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[11px] font-bold text-slate-100">{row.quantity}</span>
@@ -521,13 +521,13 @@ export const Capacitors103AnalysisPanel: React.FC<Capacitors103AnalysisPanelProp
                   </span>
                 </div>
                 <div className="grid grid-cols-2 gap-2 font-mono tabular-nums text-[10.5px]">
-                  <div className="rounded-lg bg-[#030816] border border-slate-800 px-2 py-1.5">
+                  <div className="rounded-lg bg-[var(--surface-canvas)] border border-slate-800 px-2 py-1.5">
                     <div className="text-[9px] font-sans text-sky-300">
                       {params.mode === 'parallel_plate' ? 'Battery (ΔV const)' : 'Case A'}
                     </div>
                     <div className="text-slate-100 font-semibold">{row.batteryFactor}</div>
                   </div>
-                  <div className="rounded-lg bg-[#030816] border border-slate-800 px-2 py-1.5">
+                  <div className="rounded-lg bg-[var(--surface-canvas)] border border-slate-800 px-2 py-1.5">
                     <div className="text-[9px] font-sans text-amber-300">
                       {params.mode === 'parallel_plate' ? 'Isolated (Q const)' : 'Case B'}
                     </div>
@@ -545,7 +545,7 @@ export const Capacitors103AnalysisPanel: React.FC<Capacitors103AnalysisPanelProp
         {/* ============================================================== */}
         {activeTab === 'apply' && (
           <div className="space-y-3">
-            <div className="rounded-xl bg-[#040d1e] border border-sky-400/20 p-3 space-y-1">
+            <div className="rounded-xl bg-[var(--surface-elevated)] border border-sky-400/20 p-3 space-y-1">
               <div className="text-[10px] font-bold uppercase tracking-wider text-sky-300">
                 3.B · Apply Capacitor Laws to Make a Claim
               </div>
@@ -560,7 +560,7 @@ export const Capacitors103AnalysisPanel: React.FC<Capacitors103AnalysisPanelProp
               return (
                 <div
                   key={ch.id}
-                  className="rounded-xl bg-[#040d1e] border border-slate-800 p-3 space-y-2.5"
+                  className="rounded-xl bg-[var(--surface-elevated)] border border-slate-800 p-3 space-y-2.5"
                 >
                   <div className="space-y-1">
                     <div className="text-[10px] font-mono text-sky-300">
@@ -584,7 +584,7 @@ export const Capacitors103AnalysisPanel: React.FC<Capacitors103AnalysisPanelProp
                               ? 'bg-emerald-500/20 border-emerald-400/60 text-emerald-100'
                               : showWrong
                                 ? 'bg-rose-500/20 border-rose-400/60 text-rose-100'
-                                : 'bg-[#030816] border-slate-800 text-slate-300 hover:border-sky-400/40 hover:text-white'
+                                : 'bg-[var(--surface-canvas)] border-slate-800 text-slate-300 hover:border-sky-400/40 hover:text-white'
                           }`}
                         >
                           {opt.text}

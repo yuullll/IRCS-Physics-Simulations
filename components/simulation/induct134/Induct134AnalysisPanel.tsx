@@ -63,7 +63,7 @@ export function Induct134AnalysisPanel({ params, result }: Induct134AnalysisPane
         .join(' ');
 
       return (
-        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-[132px] rounded-lg bg-[#050b18] border border-sky-500/20">
+        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-[132px] rounded-lg bg-[var(--surface-canvas)] border border-sky-500/20">
           <line x1={padL} y1={padT} x2={padL} y2={H - padB} stroke="#475569" strokeWidth="1" />
           <line x1={padL} y1={H - padB} x2={W - padR} y2={H - padB} stroke="#475569" strokeWidth="1" />
           {/* Flat dashed line symbolizing constant L independent of I */}
@@ -107,7 +107,7 @@ export function Induct134AnalysisPanel({ params, result }: Induct134AnalysisPane
         .join(' ');
 
       return (
-        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-[132px] rounded-lg bg-[#050b18] border border-sky-500/20">
+        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-[132px] rounded-lg bg-[var(--surface-canvas)] border border-sky-500/20">
           <line x1={padL} y1={padT} x2={padL} y2={H - padB} stroke="#475569" strokeWidth="1" />
           <line x1={padL} y1={midY} x2={W - padR} y2={midY} stroke="#475569" strokeWidth="1" />
           <path d={iPath} fill="none" stroke="#34d399" strokeWidth="1.9" />
@@ -144,7 +144,7 @@ export function Induct134AnalysisPanel({ params, result }: Induct134AnalysisPane
         .join(' ');
 
       return (
-        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-[132px] rounded-lg bg-[#050b18] border border-sky-500/20">
+        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-[132px] rounded-lg bg-[var(--surface-canvas)] border border-sky-500/20">
           <line x1={padL} y1={padT} x2={padL} y2={H - padB} stroke="#475569" strokeWidth="1" />
           <line x1={padL} y1={H - padB} x2={W - padR} y2={H - padB} stroke="#475569" strokeWidth="1" />
           <line x1={padL} y1={padT} x2={W - padR} y2={padT} stroke="#34d399" strokeWidth="1.2" strokeDasharray="3 2" />
@@ -178,7 +178,7 @@ export function Induct134AnalysisPanel({ params, result }: Induct134AnalysisPane
       .join(' ');
 
     return (
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-[132px] rounded-lg bg-[#050b18] border border-sky-500/20">
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-[132px] rounded-lg bg-[var(--surface-canvas)] border border-sky-500/20">
         <line x1={padL} y1={padT} x2={padL} y2={H - padB} stroke="#475569" strokeWidth="1" />
         <line x1={padL} y1={H - padB} x2={W - padR} y2={H - padB} stroke="#475569" strokeWidth="1" />
         <line x1={padL} y1={padT} x2={W - padR} y2={padT} stroke="#34d399" strokeWidth="1.2" strokeDasharray="3 2" />
@@ -198,9 +198,9 @@ export function Induct134AnalysisPanel({ params, result }: Induct134AnalysisPane
   };
 
   return (
-    <aside className="w-[356px] shrink-0 h-full flex flex-col bg-[#071122]/95 border-l border-sky-500/25 text-slate-100 overflow-hidden">
+    <aside className="w-[356px] shrink-0 h-full flex flex-col bg-[var(--surface-elevated)]/95 border-l border-sky-500/25 text-slate-100 overflow-hidden">
       {/* 4 Suggested AP Skill Tabs: 1.C · 2.A · 2.C · 3.B */}
-      <div className="grid grid-cols-4 gap-1 p-2 border-b border-sky-500/20 bg-[#050c19]">
+      <div className="grid grid-cols-4 gap-1 p-2 border-b border-sky-500/20 bg-[var(--surface-canvas)]">
         {(
           [
             { id: '1C', label: '1.C', sub: 'Sketches', icon: Activity },
@@ -359,7 +359,7 @@ export function Induct134AnalysisPanel({ params, result }: Induct134AnalysisPane
                 <span className="font-semibold text-sky-200 text-[11px]"><MathText text={activeDerivation.title} /></span>
                 <span className="text-[10px] font-mono text-amber-300">{activeDerivation.ekRef}</span>
               </div>
-              <div className="rounded-lg bg-[#050c19] border border-white/10 px-2.5 py-1.5 font-serif text-[12px] text-cyan-200">
+              <div className="rounded-lg bg-[var(--surface-canvas)] border border-white/10 px-2.5 py-1.5 font-serif text-[12px] text-cyan-200">
                 Target: <MathText text={activeDerivation.targetFormula} />
               </div>
 
@@ -367,7 +367,7 @@ export function Induct134AnalysisPanel({ params, result }: Induct134AnalysisPane
                 {activeDerivation.steps.slice(0, revealedSteps).map((st) => (
                   <div
                     key={st.step}
-                    className="rounded-lg bg-[#08152b] border border-sky-500/20 p-2 space-y-1"
+                    className="rounded-lg bg-[var(--surface-elevated)] border border-sky-500/20 p-2 space-y-1"
                   >
                     <div className="text-[10px] font-mono text-sky-300">{st.step}</div>
                     <div className="font-serif text-[12px] text-white"><MathText text={st.formula} /></div>
@@ -453,11 +453,11 @@ export function Induct134AnalysisPanel({ params, result }: Induct134AnalysisPane
             <div className="rounded-xl bg-slate-900/75 border border-white/10 p-2.5 space-y-1.5 text-[10.5px]">
               <div className="font-semibold text-sky-200">Energy Transfer Comparison (13.4.A.2.i–ii)</div>
               <div className="grid grid-cols-2 gap-2">
-                <div className="rounded-lg bg-[#060f20] border border-orange-400/25 p-2 space-y-0.5">
+                <div className="rounded-lg bg-[var(--surface-elevated)] border border-orange-400/25 p-2 space-y-0.5">
                   <div className="font-mono text-[9.5px] text-orange-300">Into Resistor (RL)</div>
                   <div className="text-slate-300"><MathText text="Irreversible Joule heat E_th = ½ L I_0²; decays monotonically (τ = L/R)." /></div>
                 </div>
-                <div className="rounded-lg bg-[#060f20] border border-amber-400/25 p-2 space-y-0.5">
+                <div className="rounded-lg bg-[var(--surface-elevated)] border border-amber-400/25 p-2 space-y-0.5">
                   <div className="font-mono text-[9.5px] text-amber-300">Into Capacitor (LC)</div>
                   <div className="text-slate-300"><MathText text="Reversible U_L ↔ U_C oscillation; peaks at ½ C V_max² = ½ L I_0²." /></div>
                 </div>
@@ -512,7 +512,7 @@ export function Induct134AnalysisPanel({ params, result }: Induct134AnalysisPane
                               ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-100'
                               : hasAnswered && isPicked && !isRight
                               ? 'bg-rose-500/20 border-rose-400/50 text-rose-100'
-                              : 'bg-[#060f20] border-white/10 text-slate-300 hover:border-sky-400/40'
+                              : 'bg-[var(--surface-elevated)] border-white/10 text-slate-300 hover:border-sky-400/40'
                           }`}
                         >
                           <MathText text={ch} />

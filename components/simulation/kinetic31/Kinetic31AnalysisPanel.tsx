@@ -150,7 +150,7 @@ export const Kinetic31AnalysisPanel: React.FC<Kinetic31AnalysisPanelProps> = ({
   ];
 
   return (
-    <aside className="fixed right-3 top-[68px] z-20 w-[348px] max-h-[calc(100vh-146px)] bg-[#04100d]/92 border border-emerald-500/25 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-slate-200">
+    <aside className="fixed right-3 top-[68px] z-20 w-[348px] max-h-[calc(100vh-146px)] bg-[var(--surface-elevated)]/92 border border-emerald-500/25 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-slate-200">
       {/* Header + 4 AP Science Practice Tabs (CED p. 67: 1.C, 2.C, 3.B, 3.C) */}
       <div className="px-3 pt-2.5 pb-2 border-b border-emerald-500/20 bg-emerald-950/30">
         <div className="flex items-center justify-between mb-2">
@@ -217,7 +217,7 @@ export const Kinetic31AnalysisPanel: React.FC<Kinetic31AnalysisPanelProps> = ({
             </div>
 
             {/* Precision SVG Plot */}
-            <div className="rounded-xl bg-[#030a08] border border-emerald-500/20 p-2">
+            <div className="rounded-xl bg-[var(--surface-canvas)] border border-emerald-500/20 p-2">
               <div className="flex items-center justify-between text-[10px] mb-1 gap-1">
                 <span className="font-semibold text-emerald-300 truncate">{chart.title}</span>
                 {chart.curveBLabel && (
@@ -682,7 +682,7 @@ export const Kinetic31AnalysisPanel: React.FC<Kinetic31AnalysisPanelProps> = ({
                   </span>
                   <span className="text-[11px] font-bold text-emerald-200">{s.title}</span>
                 </div>
-                <div className="px-2 py-1.5 rounded-lg bg-[#030a08] border border-white/10 font-mono text-[10.5px] text-white break-words">
+                <div className="px-2 py-1.5 rounded-lg bg-[var(--surface-canvas)] border border-white/10 font-mono text-[10.5px] text-white break-words">
                   {s.equation}
                 </div>
                 <div className="text-[10.5px] text-slate-300 leading-snug">{s.note}</div>

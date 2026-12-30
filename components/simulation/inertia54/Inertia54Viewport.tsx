@@ -241,7 +241,7 @@ export function Inertia54Viewport({
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color('#040c0a');
+    scene.background = new THREE.Color('#0b0f0e');
 
     const pmrem = new THREE.PMREMGenerator(renderer);
     const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;

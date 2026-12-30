@@ -695,8 +695,8 @@ export function AngMom63Viewport({
     const aspect = width / Math.max(1, height);
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x040c0a);
-    scene.fog = new THREE.FogExp2(0x040c0a, 0.022);
+    scene.background = new THREE.Color(0x0b0f0e);
+    scene.fog = new THREE.FogExp2(0x0b0f0e, 0.022);
 
     const perspCamera = new THREE.PerspectiveCamera(42, aspect, 0.1, 120);
     perspCamera.position.set(0.35, 1.35, 10.6);

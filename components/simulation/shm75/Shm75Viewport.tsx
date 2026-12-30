@@ -208,8 +208,8 @@ export function Shm75Viewport({
     if (!container) return;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x030a09);
-    scene.fog = new THREE.FogExp2(0x030a09, 0.02);
+    scene.background = new THREE.Color(0x0b0f0e);
+    scene.fog = new THREE.FogExp2(0x0b0f0e, 0.02);
 
     const camera = new THREE.PerspectiveCamera(
       42,

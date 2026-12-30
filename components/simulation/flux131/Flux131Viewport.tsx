@@ -179,7 +179,7 @@ export function Flux131Viewport({
     if (!container) return;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x060d1b);
+    scene.background = new THREE.Color(0x0a0d14);
     sceneRef.current = scene;
 
     const width = Math.max(container.clientWidth, 320);
@@ -943,11 +943,11 @@ export function Flux131Viewport({
   }, [params, result]);
 
   return (
-    <div className="relative w-full h-full overflow-hidden bg-[#060d1b]">
+    <div className="relative w-full h-full overflow-hidden bg-[var(--surface-canvas)]">
       <div ref={mountRef} className="w-full h-full" />
 
       {/* Top-Left Legend Overlay */}
-      <div className="pointer-events-none absolute top-3 left-3 flex flex-wrap items-center gap-3 rounded-xl bg-[#071122]/85 border border-sky-500/25 px-3.5 py-2 text-[11px] text-slate-200 backdrop-blur-md shadow-lg">
+      <div className="pointer-events-none absolute top-3 left-3 flex flex-wrap items-center gap-3 rounded-xl bg-[var(--surface-elevated)]/85 border border-sky-500/25 px-3.5 py-2 text-[11px] text-slate-200 backdrop-blur-md shadow-lg">
         <span className="inline-flex items-center gap-1.5">
           <span className="w-2.5 h-2.5 rounded-full bg-sky-400 shrink-0" />
           <MathText text="\vec{B} Field" />
@@ -972,7 +972,7 @@ export function Flux131Viewport({
       </div>
 
       {/* Bottom-Left Camera Hint */}
-      <div className="pointer-events-none absolute bottom-3 left-3 rounded-lg bg-[#071122]/80 border border-white/10 px-2.5 py-1 text-[10px] text-slate-400 backdrop-blur-sm">
+      <div className="pointer-events-none absolute bottom-3 left-3 rounded-lg bg-[var(--surface-elevated)]/80 border border-white/10 px-2.5 py-1 text-[10px] text-slate-400 backdrop-blur-sm">
         {viewMode === '3d'
           ? '3D Orbit · Drag to rotate · Scroll to zoom · Right-drag to pan'
           : '2D View · Drag to orbit into 3D · Scroll to zoom'}

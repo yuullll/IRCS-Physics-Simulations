@@ -102,7 +102,7 @@ export const Springs28AnalysisPanel: React.FC<Springs28AnalysisPanelProps> = ({
   return (
     <aside
       aria-label="AP Physics C Analysis Dock"
-      className="fixed top-[68px] right-3 z-20 w-[348px] max-w-[calc(100vw-24px)] bg-[#071510]/95 border border-emerald-500/25 rounded-2xl shadow-2xl flex flex-col max-h-[calc(100vh-84px)] overflow-hidden"
+      className="fixed top-[68px] right-3 z-20 w-[348px] max-w-[calc(100vw-24px)] bg-[var(--surface-elevated)]/95 border border-emerald-500/25 rounded-2xl shadow-2xl flex flex-col max-h-[calc(100vh-84px)] overflow-hidden"
     >
       {/* Dock Header */}
       <button
@@ -124,7 +124,7 @@ export const Springs28AnalysisPanel: React.FC<Springs28AnalysisPanelProps> = ({
       {!collapsed && (
         <>
           {/* 4 Suggested Science Practice Tabs */}
-          <div className="grid grid-cols-4 gap-1 p-2 border-b border-emerald-500/15 bg-[#040d0a]/80">
+          <div className="grid grid-cols-4 gap-1 p-2 border-b border-emerald-500/15 bg-[var(--surface-canvas)]/80">
             {(
               [
                 { id: '1A', label: '1.A', sub: 'Graph', icon: <BarChart3 className="w-3 h-3" /> },
@@ -141,7 +141,7 @@ export const Springs28AnalysisPanel: React.FC<Springs28AnalysisPanelProps> = ({
                   className={`py-1.5 px-1 rounded-xl border text-center transition cursor-pointer ${
                     active
                       ? 'bg-emerald-400 text-slate-950 border-emerald-300 font-bold'
-                      : 'bg-[#071510] text-slate-300 border-white/10 hover:border-emerald-500/40'
+                      : 'bg-[var(--surface-elevated)] text-slate-300 border-white/10 hover:border-emerald-500/40'
                   }`}
                 >
                   <div className="flex items-center justify-center gap-1 text-[11px] leading-none whitespace-nowrap">
@@ -173,7 +173,7 @@ export const Springs28AnalysisPanel: React.FC<Springs28AnalysisPanelProps> = ({
                     className={`py-1.5 px-2 rounded-lg text-[10.5px] font-semibold border transition cursor-pointer whitespace-nowrap ${
                       chartKind === 'fs_vs_dx'
                         ? 'bg-emerald-400/20 border-emerald-400 text-emerald-200'
-                        : 'bg-[#040d0a] border-white/10 text-slate-400 hover:text-white'
+                        : 'bg-[var(--surface-canvas)] border-white/10 text-slate-400 hover:text-white'
                     }`}
                   >
                     F_s vs. Δx (Hooke)
@@ -183,7 +183,7 @@ export const Springs28AnalysisPanel: React.FC<Springs28AnalysisPanelProps> = ({
                     className={`py-1.5 px-2 rounded-lg text-[10.5px] font-semibold border transition cursor-pointer whitespace-nowrap ${
                       chartKind === 'series_vs_parallel'
                         ? 'bg-emerald-400/20 border-emerald-400 text-emerald-200'
-                        : 'bg-[#040d0a] border-white/10 text-slate-400 hover:text-white'
+                        : 'bg-[var(--surface-canvas)] border-white/10 text-slate-400 hover:text-white'
                     }`}
                   >
                     Series vs. Parallel
@@ -191,7 +191,7 @@ export const Springs28AnalysisPanel: React.FC<Springs28AnalysisPanelProps> = ({
                 </div>
 
                 {/* SVG Quantitative Graph */}
-                <div className="p-2.5 rounded-xl bg-[#040d0a] border border-emerald-500/20 space-y-2">
+                <div className="p-2.5 rounded-xl bg-[var(--surface-canvas)] border border-emerald-500/20 space-y-2">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[11px] font-bold text-emerald-300 truncate">
                       {chartSpec.title}
@@ -408,7 +408,7 @@ export const Springs28AnalysisPanel: React.FC<Springs28AnalysisPanelProps> = ({
 
                 {/* Live Schematic Breakdown Table (Series & Parallel modes) */}
                 {activeCombo && (
-                  <div className="p-2.5 rounded-xl bg-[#040d0a] border border-emerald-500/20 space-y-1.5">
+                  <div className="p-2.5 rounded-xl bg-[var(--surface-canvas)] border border-emerald-500/20 space-y-1.5">
                     <div className="text-[10.5px] font-bold text-emerald-300 uppercase tracking-wider font-mono">
                       {activeCombo.arrangement === 'series'
                         ? 'Series Table · Equal F, Stretches Add'
@@ -520,7 +520,7 @@ export const Springs28AnalysisPanel: React.FC<Springs28AnalysisPanelProps> = ({
             {/* ============================================================= */}
             {activeTab === '2B' && (
               <div className="space-y-2.5">
-                <div className="p-2.5 rounded-xl bg-[#040d0a] border border-emerald-500/20 space-y-1.5">
+                <div className="p-2.5 rounded-xl bg-[var(--surface-canvas)] border border-emerald-500/20 space-y-1.5">
                   <div className="text-[11px] font-bold text-emerald-300">{calculation.title}</div>
                   <div className="text-[10px] font-mono text-slate-400 space-y-0.5">
                     {calculation.givens.map((g, i) => (
@@ -533,7 +533,7 @@ export const Springs28AnalysisPanel: React.FC<Springs28AnalysisPanelProps> = ({
                   {calculation.steps.map((st, idx) => (
                     <div
                       key={idx}
-                      className="p-2.5 rounded-xl bg-[#040d0a] border border-white/10 space-y-1"
+                      className="p-2.5 rounded-xl bg-[var(--surface-canvas)] border border-white/10 space-y-1"
                     >
                       <div className="text-[10.5px] font-bold text-sky-300">{st.label}</div>
                       <div className="text-[10.5px] font-mono text-slate-200 leading-relaxed break-words">
@@ -575,7 +575,7 @@ export const Springs28AnalysisPanel: React.FC<Springs28AnalysisPanelProps> = ({
                   return (
                     <div
                       key={sc.id}
-                      className="p-2.5 rounded-xl bg-[#040d0a] border border-white/10 space-y-2"
+                      className="p-2.5 rounded-xl bg-[var(--surface-canvas)] border border-white/10 space-y-2"
                     >
                       <div className="flex items-center justify-between">
                         <span className="text-[10px] font-mono font-bold text-emerald-400">
@@ -607,7 +607,7 @@ export const Springs28AnalysisPanel: React.FC<Springs28AnalysisPanelProps> = ({
                           const isPicked = chosen === idx;
                           const isRightOpt = idx === sc.correctIndex;
                           let cls =
-                            'bg-[#071510] border-white/10 text-slate-300 hover:border-emerald-400/50';
+                            'bg-[var(--surface-elevated)] border-white/10 text-slate-300 hover:border-emerald-400/50';
                           if (isPicked && isRightOpt) {
                             cls = 'bg-emerald-500/20 border-emerald-400 text-emerald-200 font-semibold';
                           } else if (isPicked && !isRightOpt) {
@@ -664,7 +664,7 @@ export const Springs28AnalysisPanel: React.FC<Springs28AnalysisPanelProps> = ({
                   return (
                     <div
                       key={claim.id}
-                      className="p-2.5 rounded-xl bg-[#040d0a] border border-white/10 space-y-2"
+                      className="p-2.5 rounded-xl bg-[var(--surface-canvas)] border border-white/10 space-y-2"
                     >
                       <div className="flex items-center justify-between">
                         <span className="text-[10px] font-mono font-bold text-sky-300">
@@ -696,7 +696,7 @@ export const Springs28AnalysisPanel: React.FC<Springs28AnalysisPanelProps> = ({
                           const isSelected = picked === val;
                           const isRightVal = val === claim.verdict;
                           let cls =
-                            'bg-[#071510] border-white/10 text-slate-300 hover:border-emerald-400/50';
+                            'bg-[var(--surface-elevated)] border-white/10 text-slate-300 hover:border-emerald-400/50';
                           if (isSelected && isRightVal) {
                             cls = 'bg-emerald-500/20 border-emerald-400 text-emerald-200 font-bold';
                           } else if (isSelected && !isRightVal) {
@@ -753,7 +753,7 @@ function MetricBox({
             ? 'text-rose-300'
             : 'text-slate-200';
   return (
-    <div className="p-2 rounded-xl bg-[#040d0a] border border-white/10">
+    <div className="p-2 rounded-xl bg-[var(--surface-canvas)] border border-white/10">
       <div className="text-[9.5px] text-slate-400 font-mono truncate">{label}</div>
       <div className={`text-xs font-mono font-bold tabular-nums mt-0.5 ${valueCls}`}>{value}</div>
     </div>

@@ -211,7 +211,7 @@ export function Force133AnalysisPanel({ params, result }: Force133AnalysisPanelP
       const l1 = xOf(tr.leadEdgeCm);
 
       return (
-        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-[132px] rounded-lg bg-[#050b18] border border-sky-500/20">
+        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-[132px] rounded-lg bg-[var(--surface-canvas)] border border-sky-500/20">
           {/* Magnetic field zone */}
           <rect x={z0} y={24} width={Math.max(4, z1 - z0)} height={74} fill="rgba(14, 165, 233, 0.16)" stroke="#38bdf8" strokeDasharray="3 2" />
           <SvgMathText x={(z0 + z1) * 0.5} y={36} textAnchor="middle" fill="#7dd3fc" fontSize="8" text="\vec{B} Zone (⊗)" />
@@ -255,7 +255,7 @@ export function Force133AnalysisPanel({ params, result }: Force133AnalysisPanelP
         .join(' ');
 
       return (
-        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-[132px] rounded-lg bg-[#050b18] border border-sky-500/20">
+        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-[132px] rounded-lg bg-[var(--surface-canvas)] border border-sky-500/20">
           <line x1={padL} y1={padT} x2={padL} y2={H - padB} stroke="#475569" strokeWidth="1" />
           <line x1={padL} y1={H - padB} x2={W - padR} y2={H - padB} stroke="#475569" strokeWidth="1" />
           {isFall && (
@@ -302,7 +302,7 @@ export function Force133AnalysisPanel({ params, result }: Force133AnalysisPanelP
       .join(' ');
 
     return (
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-[132px] rounded-lg bg-[#050b18] border border-sky-500/20">
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-[132px] rounded-lg bg-[var(--surface-canvas)] border border-sky-500/20">
         <line x1={padL} y1={padT} x2={padL} y2={H - padB} stroke="#475569" strokeWidth="1" />
         <line x1={padL} y1={H - padB} x2={W - padR} y2={H - padB} stroke="#475569" strokeWidth="1" />
         <path d={dPath} fill="none" stroke="#fbbf24" strokeWidth="2.1" />
@@ -318,9 +318,9 @@ export function Force133AnalysisPanel({ params, result }: Force133AnalysisPanelP
   };
 
   return (
-    <aside className="w-[356px] shrink-0 h-full flex flex-col bg-[#071122]/95 border-l border-sky-500/25 text-slate-100 overflow-hidden">
+    <aside className="w-[356px] shrink-0 h-full flex flex-col bg-[var(--surface-elevated)]/95 border-l border-sky-500/25 text-slate-100 overflow-hidden">
       {/* 4 Suggested AP Skill Tabs: 1.A · 2.B · 2.D · 3.B */}
-      <div className="grid grid-cols-4 gap-1 p-2 border-b border-sky-500/20 bg-[#050c19]">
+      <div className="grid grid-cols-4 gap-1 p-2 border-b border-sky-500/20 bg-[var(--surface-canvas)]">
         {(
           [
             { id: '1A', label: '1.A', sub: 'Diagrams', icon: BarChart3 },
@@ -376,7 +376,7 @@ export function Force133AnalysisPanel({ params, result }: Force133AnalysisPanelP
                   {result.transit.segments.map((seg) => (
                     <div
                       key={seg.id}
-                      className="flex items-center justify-between rounded-lg bg-[#060f20] border border-white/5 px-2 py-1.5 text-[10.5px]"
+                      className="flex items-center justify-between rounded-lg bg-[var(--surface-elevated)] border border-white/5 px-2 py-1.5 text-[10.5px]"
                     >
                       <div className="min-w-0 pr-2">
                         <div className="font-semibold text-slate-200 truncate"><MathText text={seg.label} /></div>
@@ -524,7 +524,7 @@ export function Force133AnalysisPanel({ params, result }: Force133AnalysisPanelP
                           ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-200'
                           : showState && chosen && !isRight
                           ? 'bg-rose-500/20 border-rose-400/50 text-rose-200'
-                          : 'bg-[#060f20] border-white/10 text-slate-200 hover:border-sky-400/40'
+                          : 'bg-[var(--surface-elevated)] border-white/10 text-slate-200 hover:border-sky-400/40'
                       }`}
                     >
                       <span><MathText text={opt} /></span>
@@ -536,7 +536,7 @@ export function Force133AnalysisPanel({ params, result }: Force133AnalysisPanelP
               </div>
 
               {calcChoice !== null && (
-                <div className="rounded-lg bg-[#050c19] border border-sky-500/20 p-2 space-y-1">
+                <div className="rounded-lg bg-[var(--surface-canvas)] border border-sky-500/20 p-2 space-y-1">
                   <div className="text-[10px] font-mono uppercase text-cyan-300">Step-by-Step Pathway</div>
                   {calcDrill.steps.map((line) => (
                     <div key={line} className="text-[10.5px] text-slate-300 leading-relaxed">
@@ -572,7 +572,7 @@ export function Force133AnalysisPanel({ params, result }: Force133AnalysisPanelP
                   className={`rounded-lg py-1.5 text-[10.5px] font-mono font-semibold border transition ${
                     scalingChoice === item.id
                       ? 'bg-sky-500/20 border-sky-400/50 text-sky-100'
-                      : 'bg-[#050c19] border-white/10 text-slate-400 hover:text-slate-200'
+                      : 'bg-[var(--surface-canvas)] border-white/10 text-slate-400 hover:text-slate-200'
                   }`}
                 >
                   {item.label}
@@ -663,7 +663,7 @@ export function Force133AnalysisPanel({ params, result }: Force133AnalysisPanelP
                               ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-100'
                               : hasAnswered && isPicked && !isRight
                               ? 'bg-rose-500/20 border-rose-400/50 text-rose-100'
-                              : 'bg-[#060f20] border-white/10 text-slate-300 hover:border-sky-400/40'
+                              : 'bg-[var(--surface-elevated)] border-white/10 text-slate-300 hover:border-sky-400/40'
                           }`}
                         >
                           <MathText text={ch} />

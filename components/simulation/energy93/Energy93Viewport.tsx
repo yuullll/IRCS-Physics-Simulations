@@ -372,8 +372,8 @@ export const Energy93Viewport: React.FC<Energy93ViewportProps> = ({
     const height = container.clientHeight || 800;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x040914);
-    scene.fog = new THREE.FogExp2(0x040914, 0.022);
+    scene.background = new THREE.Color(0x0a0d14);
+    scene.fog = new THREE.FogExp2(0x0a0d14, 0.022);
 
     const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 120);
     camera.position.set(0.05, 3.85, 11.15);

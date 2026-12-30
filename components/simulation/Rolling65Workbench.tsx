@@ -140,7 +140,7 @@ export function Rolling65Workbench({
   return (
     <div
       data-testid="rolling65-workbench"
-      className="relative w-full h-screen overflow-hidden bg-[#040c0a] text-emerald-50 select-none"
+      className="relative w-full h-screen overflow-hidden bg-[var(--surface-canvas)] text-emerald-50 select-none"
     >
       <Rolling65Viewport
         params={params}
@@ -150,7 +150,7 @@ export function Rolling65Workbench({
       />
 
       {/* Top-Center Header */}
-      <header className="fixed top-[68px] left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 px-4 py-1.5 rounded-xl bg-[#04100d]/95 border border-emerald-500/30 shadow-xl">
+      <header className="fixed top-[68px] left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 px-4 py-1.5 rounded-xl bg-[var(--surface-elevated)]/95 border border-emerald-500/30 shadow-xl">
         <div className="flex items-center gap-2">
           <CircleDot className="w-4 h-4 text-emerald-400" />
           <span className="text-[11px] font-mono font-bold uppercase tracking-[0.14em] text-emerald-300 whitespace-nowrap">
@@ -170,16 +170,16 @@ export function Rolling65Workbench({
       </header>
 
       {/* Live Proof Strip */}
-      <div className="fixed top-[110px] left-1/2 -translate-x-1/2 z-20 px-3.5 py-1 rounded-lg bg-[#04100d]/95 border border-emerald-400/35 shadow-lg text-[11px] font-mono font-semibold text-emerald-300 whitespace-nowrap">
+      <div className="fixed top-[110px] left-1/2 -translate-x-1/2 z-20 px-3.5 py-1 rounded-lg bg-[var(--surface-elevated)]/95 border border-emerald-400/35 shadow-lg text-[11px] font-mono font-semibold text-emerald-300 whitespace-nowrap">
         {liveProofText}
       </div>
 
       {/* Left Controls Dock */}
       <aside
         aria-label="Topic 6.5 Rolling Controls"
-        className="fixed left-4 top-[68px] bottom-14 w-[300px] z-20 flex flex-col rounded-xl bg-[#04100d]/95 border border-emerald-500/25 shadow-2xl overflow-hidden text-emerald-50"
+        className="fixed left-4 top-[68px] bottom-14 w-[300px] z-20 flex flex-col rounded-xl bg-[var(--surface-elevated)]/95 border border-emerald-500/25 shadow-2xl overflow-hidden text-emerald-50"
       >
-        <div className="px-3.5 py-2.5 border-b border-emerald-500/20 bg-[#051510] flex items-center justify-between">
+        <div className="px-3.5 py-2.5 border-b border-emerald-500/20 bg-[var(--surface-elevated)] flex items-center justify-between">
           <div className="flex items-center gap-1.5">
             <CircleDot className="w-3.5 h-3.5 text-emerald-400" />
             <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-300">
@@ -191,7 +191,7 @@ export function Rolling65Workbench({
               type="button"
               onClick={() => updateParam('isPlaying', !params.isPlaying)}
               title={params.isPlaying ? 'Pause' : 'Play'}
-              className="p-1.5 rounded-md bg-[#040d0a] hover:bg-emerald-950/60 border border-emerald-500/25 text-emerald-300"
+              className="p-1.5 rounded-md bg-[var(--surface-canvas)] hover:bg-emerald-950/60 border border-emerald-500/25 text-emerald-300"
             >
               {params.isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
             </button>
@@ -199,7 +199,7 @@ export function Rolling65Workbench({
               type="button"
               onClick={handleReset}
               title="Reset lab & camera"
-              className="p-1.5 rounded-md bg-[#040d0a] hover:bg-emerald-950/60 border border-emerald-500/25 text-emerald-200"
+              className="p-1.5 rounded-md bg-[var(--surface-canvas)] hover:bg-emerald-950/60 border border-emerald-500/25 text-emerald-200"
             >
               <RotateCcw className="w-3.5 h-3.5" />
             </button>
@@ -207,7 +207,7 @@ export function Rolling65Workbench({
         </div>
 
         {/* 4 Interactive Mode Tabs */}
-        <div className="p-2.5 border-b border-emerald-500/20 bg-[#04120e]">
+        <div className="p-2.5 border-b border-emerald-500/20 bg-[var(--surface-elevated)]">
           <div className="grid grid-cols-2 gap-1.5">
             {modeButtons.map((btn) => {
               const active = params.mode === btn.id;
@@ -222,7 +222,7 @@ export function Rolling65Workbench({
                   className={`flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg text-[11px] font-bold border transition-colors ${
                     active
                       ? 'bg-emerald-500/25 border-emerald-400 text-emerald-50 shadow-inner'
-                      : 'bg-[#040d0a] border-emerald-500/20 text-emerald-200/75 hover:border-emerald-400/45 hover:text-emerald-50'
+                      : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-200/75 hover:border-emerald-400/45 hover:text-emerald-50'
                   }`}
                 >
                   {btn.icon}
@@ -251,7 +251,7 @@ export function Rolling65Workbench({
                         className={`p-1.5 rounded-lg border text-left transition-colors ${
                           params.pureShape === sid
                             ? 'bg-emerald-500/25 border-emerald-400 text-emerald-100'
-                            : 'bg-[#040d0a] border-emerald-500/20 text-slate-400'
+                            : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-slate-400'
                         }`}
                       >
                         <div className="text-[10.5px] font-bold">{spec.shortLabel}</div>
@@ -294,7 +294,7 @@ export function Rolling65Workbench({
                   type="button"
                   onClick={() => updateParam('recordedPurePoints', [])}
                   disabled={params.recordedPurePoints.length === 0}
-                  className="px-2.5 py-1.5 rounded-lg bg-[#040d0a] border border-emerald-500/25 text-slate-300 disabled:opacity-40"
+                  className="px-2.5 py-1.5 rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/25 text-slate-300 disabled:opacity-40"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>
@@ -311,7 +311,7 @@ export function Rolling65Workbench({
                   <select
                     value={params.raceShapeA}
                     onChange={(e) => updateParam('raceShapeA', e.target.value as RollingShapeId)}
-                    className="w-full rounded-lg bg-[#040d0a] border border-emerald-500/30 px-2 py-1.5 text-[10.5px] text-emerald-100"
+                    className="w-full rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/30 px-2 py-1.5 text-[10.5px] text-emerald-100"
                   >
                     {RACE_SHAPES.map((s) => (
                       <option key={s} value={s}>{ROLLING_SHAPES[s].shortLabel}</option>
@@ -323,7 +323,7 @@ export function Rolling65Workbench({
                   <select
                     value={params.raceShapeB}
                     onChange={(e) => updateParam('raceShapeB', e.target.value as RollingShapeId)}
-                    className="w-full rounded-lg bg-[#040d0a] border border-amber-500/30 px-2 py-1.5 text-[10.5px] text-amber-100"
+                    className="w-full rounded-lg bg-[var(--surface-canvas)] border border-amber-500/30 px-2 py-1.5 text-[10.5px] text-amber-100"
                   >
                     {RACE_SHAPES.map((s) => (
                       <option key={s} value={s}>{ROLLING_SHAPES[s].shortLabel}</option>
@@ -377,7 +377,7 @@ export function Rolling65Workbench({
                     className={`p-1.5 rounded-lg border text-left ${
                       params.slipShape === sid
                         ? 'bg-emerald-500/25 border-emerald-400 text-emerald-100'
-                        : 'bg-[#040d0a] border-emerald-500/20 text-slate-400'
+                        : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-slate-400'
                     }`}
                   >
                     <div className="text-[10.5px] font-bold">{ROLLING_SHAPES[sid].shortLabel}</div>
@@ -405,9 +405,9 @@ export function Rolling65Workbench({
               </div>
 
               <div className="grid grid-cols-3 gap-1">
-                <button type="button" onClick={() => handleApplyPreset({ slipV0Ms: 7, slipOmega0RadS: 0 })} className="py-1 rounded bg-[#040d0a] border border-emerald-500/25 text-[9.5px] font-bold text-amber-300">No Spin</button>
-                <button type="button" onClick={() => handleApplyPreset({ slipV0Ms: 4, slipOmega0RadS: -45 })} className="py-1 rounded bg-[#040d0a] border border-rose-500/35 text-[9.5px] font-bold text-rose-300">Backspin</button>
-                <button type="button" onClick={() => handleApplyPreset({ slipV0Ms: 3, slipOmega0RadS: 36 })} className="py-1 rounded bg-[#040d0a] border border-sky-500/35 text-[9.5px] font-bold text-sky-300">Overspin</button>
+                <button type="button" onClick={() => handleApplyPreset({ slipV0Ms: 7, slipOmega0RadS: 0 })} className="py-1 rounded bg-[var(--surface-canvas)] border border-emerald-500/25 text-[9.5px] font-bold text-amber-300">No Spin</button>
+                <button type="button" onClick={() => handleApplyPreset({ slipV0Ms: 4, slipOmega0RadS: -45 })} className="py-1 rounded bg-[var(--surface-canvas)] border border-rose-500/35 text-[9.5px] font-bold text-rose-300">Backspin</button>
+                <button type="button" onClick={() => handleApplyPreset({ slipV0Ms: 3, slipOmega0RadS: 36 })} className="py-1 rounded bg-[var(--surface-canvas)] border border-sky-500/35 text-[9.5px] font-bold text-sky-300">Overspin</button>
               </div>
             </>
           )}
@@ -425,7 +425,7 @@ export function Rolling65Workbench({
                     className={`w-full px-2.5 py-1.5 rounded-lg border text-left text-[10.5px] font-bold ${
                       params.mysteryId === mid
                         ? 'bg-emerald-500/25 border-emerald-400 text-emerald-100'
-                        : 'bg-[#040d0a] border-emerald-500/20 text-slate-400'
+                        : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-slate-400'
                     }`}
                   >
                     {MYSTERY_SPECIMENS[mid].label}
@@ -454,10 +454,10 @@ export function Rolling65Workbench({
           <div className="pt-1 border-t border-emerald-500/20">
             <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-300 mb-1.5">3D Visual Overlays</div>
             <div className="grid grid-cols-2 gap-1.5">
-              <button type="button" onClick={() => updateParam('showVelocityVectors', !params.showVelocityVectors)} className={`py-1.5 px-2 rounded-md border text-[10.5px] font-bold ${params.showVelocityVectors ? 'bg-sky-500/20 border-sky-400 text-sky-100' : 'bg-[#040d0a] border-emerald-500/20 text-slate-400'}`}>v Vectors</button>
-              <button type="button" onClick={() => updateParam('showCycloidTrail', !params.showCycloidTrail)} className={`py-1.5 px-2 rounded-md border text-[10.5px] font-bold ${params.showCycloidTrail ? 'bg-amber-500/20 border-amber-400 text-amber-100' : 'bg-[#040d0a] border-emerald-500/20 text-slate-400'}`}>Cycloid Path</button>
-              <button type="button" onClick={() => updateParam('showEnergyBars', !params.showEnergyBars)} className={`py-1.5 px-2 rounded-md border text-[10.5px] font-bold ${params.showEnergyBars ? 'bg-emerald-500/20 border-emerald-400 text-emerald-100' : 'bg-[#040d0a] border-emerald-500/20 text-slate-400'}`}>Energy Bars</button>
-              <button type="button" onClick={() => updateParam('showLabels', !params.showLabels)} className={`py-1.5 px-2 rounded-md border text-[10.5px] font-bold ${params.showLabels ? 'bg-violet-500/20 border-violet-400 text-violet-100' : 'bg-[#040d0a] border-emerald-500/20 text-slate-400'}`}>3D Labels</button>
+              <button type="button" onClick={() => updateParam('showVelocityVectors', !params.showVelocityVectors)} className={`py-1.5 px-2 rounded-md border text-[10.5px] font-bold ${params.showVelocityVectors ? 'bg-sky-500/20 border-sky-400 text-sky-100' : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-slate-400'}`}>v Vectors</button>
+              <button type="button" onClick={() => updateParam('showCycloidTrail', !params.showCycloidTrail)} className={`py-1.5 px-2 rounded-md border text-[10.5px] font-bold ${params.showCycloidTrail ? 'bg-amber-500/20 border-amber-400 text-amber-100' : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-slate-400'}`}>Cycloid Path</button>
+              <button type="button" onClick={() => updateParam('showEnergyBars', !params.showEnergyBars)} className={`py-1.5 px-2 rounded-md border text-[10.5px] font-bold ${params.showEnergyBars ? 'bg-emerald-500/20 border-emerald-400 text-emerald-100' : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-slate-400'}`}>Energy Bars</button>
+              <button type="button" onClick={() => updateParam('showLabels', !params.showLabels)} className={`py-1.5 px-2 rounded-md border text-[10.5px] font-bold ${params.showLabels ? 'bg-violet-500/20 border-violet-400 text-violet-100' : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-slate-400'}`}>3D Labels</button>
             </div>
           </div>
         </div>
@@ -471,7 +471,7 @@ export function Rolling65Workbench({
       />
 
       {/* Bottom Key Insight Bar */}
-      <div className="fixed bottom-3 left-1/2 -translate-x-1/2 z-20 max-w-[660px] w-[calc(100%-690px)] min-w-[340px] px-4 py-2 rounded-xl bg-[#04100d]/95 border border-emerald-500/25 shadow-xl text-[11.5px] text-emerald-100 leading-snug text-center">
+      <div className="fixed bottom-3 left-1/2 -translate-x-1/2 z-20 max-w-[660px] w-[calc(100%-690px)] min-w-[340px] px-4 py-2 rounded-xl bg-[var(--surface-elevated)]/95 border border-emerald-500/25 shadow-xl text-[11.5px] text-emerald-100 leading-snug text-center">
         {bottomInsight}
       </div>
 
@@ -483,15 +483,15 @@ export function Rolling65Workbench({
           aria-modal="true"
           aria-label="AP Physics C Mechanics Topic 6.5 Course Requirements"
         >
-          <div className="w-full max-w-2xl max-h-[85vh] flex flex-col rounded-2xl bg-[#04100d] border border-emerald-500/35 shadow-2xl overflow-hidden text-emerald-50">
-            <div className="px-5 py-3.5 border-b border-emerald-500/25 bg-[#061a14] flex items-center justify-between">
+          <div className="w-full max-w-2xl max-h-[85vh] flex flex-col rounded-2xl bg-[var(--surface-elevated)] border border-emerald-500/35 shadow-2xl overflow-hidden text-emerald-50">
+            <div className="px-5 py-3.5 border-b border-emerald-500/25 bg-[var(--surface-elevated)] flex items-center justify-between">
               <div>
                 <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-400">
                   AP Physics C: Mechanics · Unit 6 · Page 117
                 </div>
                 <h2 className="text-base font-extrabold text-white">Topic 6.5: Rolling</h2>
               </div>
-              <button type="button" onClick={() => setShowCedModal(false)} className="p-1.5 rounded-lg bg-[#040d0a] hover:bg-emerald-950 border border-emerald-500/30 text-emerald-200" aria-label="Close CED 6.5 modal">
+              <button type="button" onClick={() => setShowCedModal(false)} className="p-1.5 rounded-lg bg-[var(--surface-canvas)] hover:bg-emerald-950 border border-emerald-500/30 text-emerald-200" aria-label="Close CED 6.5 modal">
                 <X className="w-4 h-4" />
               </button>
             </div>
@@ -529,11 +529,11 @@ export function Rolling65Workbench({
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-[11px]">
-                <div className="rounded-lg bg-[#030b09] border border-emerald-500/20 p-2"><strong className="text-emerald-300">1.B:</strong> Quantitative graphs &amp; data.</div>
-                <div className="rounded-lg bg-[#030b09] border border-emerald-500/20 p-2"><strong className="text-emerald-300">2.A:</strong> Derive symbolic expressions.</div>
-                <div className="rounded-lg bg-[#030b09] border border-emerald-500/20 p-2"><strong className="text-emerald-300">2.D:</strong> Predict functional scaling.</div>
-                <div className="rounded-lg bg-[#030b09] border border-emerald-500/20 p-2"><strong className="text-emerald-300">3.A:</strong> Experimental procedures.</div>
-                <div className="rounded-lg bg-[#030b09] border border-emerald-500/20 p-2"><strong className="text-emerald-300">3.B:</strong> Apply law/model to claim.</div>
+                <div className="rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20 p-2"><strong className="text-emerald-300">1.B:</strong> Quantitative graphs &amp; data.</div>
+                <div className="rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20 p-2"><strong className="text-emerald-300">2.A:</strong> Derive symbolic expressions.</div>
+                <div className="rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20 p-2"><strong className="text-emerald-300">2.D:</strong> Predict functional scaling.</div>
+                <div className="rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20 p-2"><strong className="text-emerald-300">3.A:</strong> Experimental procedures.</div>
+                <div className="rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20 p-2"><strong className="text-emerald-300">3.B:</strong> Apply law/model to claim.</div>
               </div>
             </div>
           </div>

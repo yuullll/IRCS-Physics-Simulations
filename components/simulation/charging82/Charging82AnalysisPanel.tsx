@@ -103,7 +103,7 @@ export const Charging82AnalysisPanel: React.FC<Charging82AnalysisPanelProps> = (
   return (
     <div className="flex flex-col space-y-3 text-xs">
       {/* AP Physics C Science Practice Tabs */}
-      <div className="grid grid-cols-3 gap-1 bg-[#050811] p-1 rounded-xl border border-sky-500/20">
+      <div className="grid grid-cols-3 gap-1 bg-[var(--surface-canvas)] p-1 rounded-xl border border-sky-500/20">
         <button
           onClick={() => setActiveTab('diagrams_1a')}
           className={`py-1.5 px-1.5 rounded-lg font-semibold flex items-center justify-center gap-1 transition text-[11px] ${
@@ -145,7 +145,7 @@ export const Charging82AnalysisPanel: React.FC<Charging82AnalysisPanelProps> = (
       {activeTab === 'diagrams_1a' && (
         <div className="space-y-3">
           {/* Conservation Law Verification Banner */}
-          <div className="p-2.5 rounded-xl bg-[#050811] border border-sky-500/25 space-y-1.5">
+          <div className="p-2.5 rounded-xl bg-[var(--surface-canvas)] border border-sky-500/25 space-y-1.5">
             <div className="flex items-center justify-between">
               <span className="text-[10px] font-mono uppercase tracking-wider text-sky-400 font-bold">
                 Conservation Ledger (8.2.A.2)
@@ -155,13 +155,13 @@ export const Charging82AnalysisPanel: React.FC<Charging82AnalysisPanelProps> = (
               </span>
             </div>
             <div className="grid grid-cols-2 gap-2 text-[11px] font-mono">
-              <div className="bg-[#0b1328] rounded-lg px-2 py-1.5 border border-white/5">
+              <div className="bg-[var(--surface-elevated)] rounded-lg px-2 py-1.5 border border-white/5">
                 <div className="text-[10px] text-slate-400">System Q_sys</div>
                 <div className="text-sm font-bold text-white">
                   {formatSignedQ(simState.systemCurrentCharge)} q₀
                 </div>
               </div>
-              <div className="bg-[#0b1328] rounded-lg px-2 py-1.5 border border-white/5">
+              <div className="bg-[var(--surface-elevated)] rounded-lg px-2 py-1.5 border border-white/5">
                 <div className="text-[10px] text-slate-400">
                   {simState.scenario === 'grounding_earth' ? 'Sys + Earth' : 'Initial ΣQ'}
                 </div>
@@ -181,7 +181,7 @@ export const Charging82AnalysisPanel: React.FC<Charging82AnalysisPanelProps> = (
           </div>
 
           {/* Skill 1.A Quantitative Charge Bar Chart SVG */}
-          <div className="p-2.5 rounded-xl bg-[#050811] border border-white/10 space-y-1.5">
+          <div className="p-2.5 rounded-xl bg-[var(--surface-canvas)] border border-white/10 space-y-1.5">
             <div className="flex items-center justify-between">
               <span className="text-[10px] font-mono uppercase tracking-wider text-slate-300 font-bold">
                 Skill 1.A · Before vs. After Charge Chart
@@ -204,7 +204,7 @@ export const Charging82AnalysisPanel: React.FC<Charging82AnalysisPanelProps> = (
 
             <svg
               viewBox={`0 0 ${chartLayout.width} ${chartLayout.height}`}
-              className="w-full h-40 rounded-lg bg-[#070d1c] border border-white/5"
+              className="w-full h-40 rounded-lg bg-[var(--surface-elevated)] border border-white/5"
             >
               {/* Horizontal reference lines */}
               <line
@@ -287,7 +287,7 @@ export const Charging82AnalysisPanel: React.FC<Charging82AnalysisPanelProps> = (
           </div>
 
           {/* Microscopic Proton vs Electron Carrier Accounting Table (8.2.A.2.i) */}
-          <div className="p-2.5 rounded-xl bg-[#050811] border border-white/10 space-y-2">
+          <div className="p-2.5 rounded-xl bg-[var(--surface-canvas)] border border-white/10 space-y-2">
             <div className="flex items-center justify-between">
               <span className="text-[10px] font-mono uppercase tracking-wider text-sky-300 font-bold">
                 Carrier Table (8.2.A.2.i · e⁻ Only)
@@ -344,7 +344,7 @@ export const Charging82AnalysisPanel: React.FC<Charging82AnalysisPanelProps> = (
       {/* ================================================================= */}
       {activeTab === 'compare_2c' && (
         <div className="space-y-3">
-          <div className="p-2.5 rounded-xl bg-[#050811] border border-sky-500/25 space-y-2">
+          <div className="p-2.5 rounded-xl bg-[var(--surface-canvas)] border border-sky-500/25 space-y-2">
             <div className="flex items-center justify-between">
               <span className="text-[10px] font-mono uppercase tracking-wider text-sky-400 font-bold">
                 Skill 2.C · Quantitative Comparison
@@ -376,18 +376,18 @@ export const Charging82AnalysisPanel: React.FC<Charging82AnalysisPanelProps> = (
 
           {/* Live Conduction Radius Ratio Comparison when in Conduction mode */}
           {params.scenario === 'conduction_contact' && simState.equilibriumQA !== undefined && (
-            <div className="p-2.5 rounded-xl bg-[#0b1328] border border-sky-400/25 space-y-1.5">
+            <div className="p-2.5 rounded-xl bg-[var(--surface-elevated)] border border-sky-400/25 space-y-1.5">
               <div className="text-[10px] font-mono uppercase text-sky-300 font-bold">
                 Equipotential Radius Scaling (V_A = V_B)
               </div>
               <div className="grid grid-cols-2 gap-2 font-mono text-[11px]">
-                <div className="bg-[#050811] p-2 rounded-lg border border-white/5">
+                <div className="bg-[var(--surface-canvas)] p-2 rounded-lg border border-white/5">
                   <div className="text-[10px] text-slate-400">R_A / R_B</div>
                   <div className="text-white font-bold">
                     {(params.radiusA / params.radiusB).toFixed(2)}
                   </div>
                 </div>
-                <div className="bg-[#050811] p-2 rounded-lg border border-white/5">
+                <div className="bg-[var(--surface-canvas)] p-2 rounded-lg border border-white/5">
                   <div className="text-[10px] text-slate-400">Q_A,eq / Q_B,eq</div>
                   <div className="text-sky-300 font-bold">
                     {simState.ratioQAtoQB?.toFixed(2)}
@@ -403,7 +403,7 @@ export const Charging82AnalysisPanel: React.FC<Charging82AnalysisPanelProps> = (
 
           {/* Recorded Trials Comparison Table */}
           {trials.length === 0 ? (
-            <div className="p-4 rounded-xl bg-[#050811]/70 border border-dashed border-white/10 text-center text-slate-400 text-[11px]">
+            <div className="p-4 rounded-xl bg-[var(--surface-canvas)]/70 border border-dashed border-white/10 text-center text-slate-400 text-[11px]">
               Click <strong className="text-sky-300">Record Current State</strong> to log scenarios and compare initial vs. final charges side-by-side.
             </div>
           ) : (
@@ -411,7 +411,7 @@ export const Charging82AnalysisPanel: React.FC<Charging82AnalysisPanelProps> = (
               {trials.map((tr, i) => (
                 <div
                   key={tr.id}
-                  className="p-2 rounded-xl bg-[#050811] border border-white/10 space-y-1 font-mono text-[10px]"
+                  className="p-2 rounded-xl bg-[var(--surface-canvas)] border border-white/10 space-y-1 font-mono text-[10px]"
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-sky-300 font-bold">
@@ -445,7 +445,7 @@ export const Charging82AnalysisPanel: React.FC<Charging82AnalysisPanelProps> = (
       {/* ================================================================= */}
       {activeTab === 'claims_3bc' && (
         <div className="space-y-2.5">
-          <div className="p-2.5 rounded-xl bg-[#050811] border border-sky-500/25 flex items-center justify-between">
+          <div className="p-2.5 rounded-xl bg-[var(--surface-canvas)] border border-sky-500/25 flex items-center justify-between">
             <div>
               <div className="text-[10px] font-mono uppercase tracking-wider text-sky-400 font-bold">
                 Skills 3.B &amp; 3.C · Claim Verification
@@ -470,7 +470,7 @@ export const Charging82AnalysisPanel: React.FC<Charging82AnalysisPanelProps> = (
               return (
                 <div
                   key={claim.id}
-                  className="p-2.5 rounded-xl bg-[#050811] border border-white/10 space-y-2"
+                  className="p-2.5 rounded-xl bg-[var(--surface-canvas)] border border-white/10 space-y-2"
                 >
                   <div className="flex items-center justify-between text-[10px] font-mono">
                     <span className="text-sky-400 font-bold">Skill {claim.skill}</span>
@@ -495,7 +495,7 @@ export const Charging82AnalysisPanel: React.FC<Charging82AnalysisPanelProps> = (
                               ? 'bg-emerald-500/15 border-emerald-400/50 text-emerald-200'
                               : showWrong
                               ? 'bg-rose-500/15 border-rose-400/50 text-rose-200'
-                              : 'bg-[#0b1328] hover:bg-[#111d3a] border-white/10 text-slate-300'
+                              : 'bg-[var(--surface-elevated)] hover:bg-[var(--surface-elevated)] border-white/10 text-slate-300'
                           }`}
                         >
                           <span className="font-mono font-bold uppercase shrink-0 mt-0.5">

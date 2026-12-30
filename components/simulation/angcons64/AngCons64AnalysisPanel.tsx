@@ -83,7 +83,7 @@ function QualitativeGraphs1C({
         <div className="text-[10.5px] font-bold text-emerald-300">
           Qualitative Evolution During Shape Change (t)
         </div>
-        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-lg bg-[#030b09] border border-emerald-500/20">
+        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20">
           <line x1={padL} y1={padT + plotH} x2={padL + plotW} y2={padT + plotH} stroke="#334155" strokeWidth="1.2" />
           <line x1={padL} y1={padT} x2={padL} y2={padT + plotH} stroke="#334155" strokeWidth="1.2" />
           <path d={toPath(ptsK)} fill="none" stroke="#f59e0b" strokeWidth="1.8" strokeDasharray="4 2" />
@@ -115,7 +115,7 @@ function QualitativeGraphs1C({
         <div className="text-[10.5px] font-bold text-emerald-300">
           Mirror-Symmetric L₁(t), L₂(t) &amp; Constant L_sys(t)
         </div>
-        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-lg bg-[#030b09] border border-emerald-500/20">
+        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20">
           <line x1={padL} y1={sy(0)} x2={padL + plotW} y2={sy(0)} stroke="#475569" strokeWidth="1" strokeDasharray="3 3" />
           <line x1={padL} y1={padT} x2={padL} y2={padT + plotH} stroke="#334155" strokeWidth="1.2" />
           <path d={poly(c.l1InitKgM2S, c.l1FinalKgM2S)} fill="none" stroke="#38bdf8" strokeWidth="2" />
@@ -162,7 +162,7 @@ function QualitativeGraphs1C({
         <div className="text-[10.5px] font-bold text-emerald-300">
           Pivot Linear Impulse J_pin vs. Impact Fraction d/L
         </div>
-        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-lg bg-[#030b09] border border-emerald-500/20">
+        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20">
           <line x1={padL} y1={sy(0)} x2={padL + plotW} y2={sy(0)} stroke="#475569" strokeWidth="1.2" strokeDasharray="3 3" />
           <line x1={sx(2 / 3)} y1={padT} x2={sx(2 / 3)} y2={padT + plotH} stroke="#38bdf8" strokeWidth="1" strokeDasharray="3 2" />
           <path d={pathD} fill="none" stroke="#fb7185" strokeWidth="2.2" />
@@ -190,7 +190,7 @@ function QualitativeGraphs1C({
       <div className="text-[10.5px] font-bold text-emerald-300">
         L_disk(t), L_walker(t) &amp; Selected System L(t)
       </div>
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-lg bg-[#030b09] border border-emerald-500/20">
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20">
         <line x1={padL} y1={sy(0)} x2={padL + plotW} y2={sy(0)} stroke="#475569" strokeWidth="1" strokeDasharray="3 3" />
         <line x1={padL} y1={padT} x2={padL} y2={padT + plotH} stroke="#334155" strokeWidth="1.2" />
         <path d={ramp(tt.lDiskInitKgM2S, tt.lDiskFinalKgM2S)} fill="none" stroke="#38bdf8" strokeWidth="1.8" />
@@ -230,9 +230,9 @@ export function AngCons64AnalysisPanel({
   return (
     <aside
       aria-label="Topic 6.4 AP Skills Analysis Panel"
-      className="fixed right-4 top-[68px] bottom-14 w-[352px] z-20 flex flex-col rounded-xl bg-[#04100d]/95 border border-emerald-500/25 shadow-2xl overflow-hidden text-emerald-50"
+      className="fixed right-4 top-[68px] bottom-14 w-[352px] z-20 flex flex-col rounded-xl bg-[var(--surface-elevated)]/95 border border-emerald-500/25 shadow-2xl overflow-hidden text-emerald-50"
     >
-      <div className="px-3.5 pt-3 pb-2.5 border-b border-emerald-500/20 bg-[#051510]">
+      <div className="px-3.5 pt-3 pb-2.5 border-b border-emerald-500/20 bg-[var(--surface-elevated)]">
         <div className="flex items-center justify-between mb-2">
           <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-400">
             AP Physics C · Topic 6.4 Skills
@@ -251,7 +251,7 @@ export function AngCons64AnalysisPanel({
                 className={`flex items-center justify-center gap-1 py-1.5 rounded-lg text-[11px] font-bold transition-colors border ${
                   active
                     ? 'bg-emerald-500/25 text-emerald-100 border-emerald-400/70'
-                    : 'bg-[#040d0a] text-emerald-200/65 border-emerald-500/20 hover:text-emerald-50 hover:border-emerald-400/45'
+                    : 'bg-[var(--surface-canvas)] text-emerald-200/65 border-emerald-500/20 hover:text-emerald-50 hover:border-emerald-400/45'
                 }`}
               >
                 {t.icon}
@@ -273,7 +273,7 @@ export function AngCons64AnalysisPanel({
 
             <QualitativeGraphs1C params={params} result={result} />
 
-            <div className="rounded-lg border border-emerald-500/20 bg-[#030b09] p-2.5 space-y-1.5 text-[10.5px]">
+            <div className="rounded-lg border border-emerald-500/20 bg-[var(--surface-canvas)] p-2.5 space-y-1.5 text-[10.5px]">
               <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-300">
                 Live Conservation Audit
               </div>
@@ -307,14 +307,14 @@ export function AngCons64AnalysisPanel({
               <span className="text-[10px] text-amber-300 font-semibold">With SI Units</span>
             </div>
 
-            <div className="rounded-lg border border-emerald-500/25 bg-[#030b09] p-2.5 space-y-2">
+            <div className="rounded-lg border border-emerald-500/25 bg-[var(--surface-canvas)] p-2.5 space-y-2">
               <div className="text-[11px] font-bold text-amber-300">{pathway2B.title}</div>
               <div className="text-[10.5px] font-mono text-emerald-200 bg-emerald-950/50 border border-emerald-500/25 rounded px-2 py-1">
                 {pathway2B.governingLaw}
               </div>
               <div className="space-y-1.5">
                 {pathway2B.steps.map((st) => (
-                  <div key={st.stepNumber} className="rounded-md bg-[#05120e] border border-emerald-500/15 px-2.5 py-1.5 text-[10.5px]">
+                  <div key={st.stepNumber} className="rounded-md bg-[var(--surface-elevated)] border border-emerald-500/15 px-2.5 py-1.5 text-[10.5px]">
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-bold text-emerald-300">
                         {st.stepNumber}. {st.label}
@@ -341,7 +341,7 @@ export function AngCons64AnalysisPanel({
                 const answered = chosen !== undefined;
                 const correct = answered && chosen === q.correctIndex;
                 return (
-                  <div key={q.id} className="rounded-lg border border-emerald-500/20 bg-[#030b09] p-2.5 space-y-2">
+                  <div key={q.id} className="rounded-lg border border-emerald-500/20 bg-[var(--surface-canvas)] p-2.5 space-y-2">
                     <div className="flex items-center justify-between">
                       <span className="text-[10px] font-bold text-emerald-400">Problem {idx + 1}</span>
                       <button
@@ -364,7 +364,7 @@ export function AngCons64AnalysisPanel({
                               ? ci === q.correctIndex
                                 ? 'bg-emerald-500/25 border-emerald-400 text-emerald-200'
                                 : 'bg-rose-500/25 border-rose-400 text-rose-200'
-                              : 'bg-[#05120e] border-emerald-500/20 text-slate-300 hover:border-emerald-400/50'
+                              : 'bg-[var(--surface-elevated)] border-emerald-500/20 text-slate-300 hover:border-emerald-400/50'
                           }`}
                         >
                           {c}
@@ -406,7 +406,7 @@ export function AngCons64AnalysisPanel({
               const answered = userChoice !== undefined;
               const isCorrect = answered && userChoice === cl.isTrue;
               return (
-                <div key={cl.id} className="rounded-lg border border-emerald-500/20 bg-[#030b09] p-2.5 space-y-2">
+                <div key={cl.id} className="rounded-lg border border-emerald-500/20 bg-[var(--surface-canvas)] p-2.5 space-y-2">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[10px] font-bold text-emerald-400">{cl.cedRef}</span>
                     <button
@@ -425,7 +425,7 @@ export function AngCons64AnalysisPanel({
                       className={`py-1.5 rounded-md text-[11px] font-bold border transition-colors ${
                         userChoice === true
                           ? 'bg-emerald-500/25 border-emerald-400 text-emerald-200'
-                          : 'bg-[#05120e] border-emerald-500/20 text-slate-300'
+                          : 'bg-[var(--surface-elevated)] border-emerald-500/20 text-slate-300'
                       }`}
                     >
                       True
@@ -436,7 +436,7 @@ export function AngCons64AnalysisPanel({
                       className={`py-1.5 rounded-md text-[11px] font-bold border transition-colors ${
                         userChoice === false
                           ? 'bg-rose-500/25 border-rose-400 text-rose-200'
-                          : 'bg-[#05120e] border-emerald-500/20 text-slate-300'
+                          : 'bg-[var(--surface-elevated)] border-emerald-500/20 text-slate-300'
                       }`}
                     >
                       False
@@ -471,7 +471,7 @@ export function AngCons64AnalysisPanel({
               <span className="text-[10px] text-amber-300 font-semibold">Data + Laws</span>
             </div>
 
-            <div className="rounded-lg border border-emerald-500/25 bg-[#030b09] p-2.5 space-y-1.5 text-[10.5px]">
+            <div className="rounded-lg border border-emerald-500/25 bg-[var(--surface-canvas)] p-2.5 space-y-1.5 text-[10.5px]">
               <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-300">
                 Active Experiment Evidence Frame
               </div>
@@ -499,7 +499,7 @@ export function AngCons64AnalysisPanel({
                 const answered = chosen !== undefined;
                 const correct = answered && chosen === ch.correctIndex;
                 return (
-                  <div key={ch.id} className="rounded-lg border border-emerald-500/20 bg-[#030b09] p-2.5 space-y-2">
+                  <div key={ch.id} className="rounded-lg border border-emerald-500/20 bg-[var(--surface-canvas)] p-2.5 space-y-2">
                     <div className="flex items-center justify-between">
                       <span className="text-[10px] font-bold text-emerald-400">Evidence Prompt {idx + 1}</span>
                       <button
@@ -522,7 +522,7 @@ export function AngCons64AnalysisPanel({
                               ? ci === ch.correctIndex
                                 ? 'bg-emerald-500/25 border-emerald-400 text-emerald-200'
                                 : 'bg-rose-500/25 border-rose-400 text-rose-200'
-                              : 'bg-[#05120e] border-emerald-500/20 text-slate-300 hover:border-emerald-400/50'
+                              : 'bg-[var(--surface-elevated)] border-emerald-500/20 text-slate-300 hover:border-emerald-400/50'
                           }`}
                         >
                           {c}

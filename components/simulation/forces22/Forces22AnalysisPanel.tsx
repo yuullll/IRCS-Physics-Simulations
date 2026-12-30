@@ -51,7 +51,7 @@ export const Forces22AnalysisPanel: React.FC<Forces22AnalysisPanelProps> = ({
   return (
     <aside
       aria-label="Forces and Free-Body Diagrams Analysis"
-      className="absolute top-20 right-4 z-20 w-[356px] max-h-[calc(100vh-6.5rem)] flex flex-col bg-[#061410]/95 border border-emerald-500/30 rounded-2xl shadow-2xl overflow-hidden"
+      className="absolute top-20 right-4 z-20 w-[356px] max-h-[calc(100vh-6.5rem)] flex flex-col bg-[var(--surface-elevated)]/95 border border-emerald-500/30 rounded-2xl shadow-2xl overflow-hidden"
     >
       {/* Header */}
       <div className="flex items-center justify-between px-4 py-3 border-b border-emerald-500/20">
@@ -78,7 +78,7 @@ export const Forces22AnalysisPanel: React.FC<Forces22AnalysisPanelProps> = ({
       {!collapsed && (
         <>
           {/* 4 AP Suggested Skill Tabs */}
-          <div className="grid grid-cols-4 gap-1 p-2 bg-[#040d0a] border-b border-emerald-500/15">
+          <div className="grid grid-cols-4 gap-1 p-2 bg-[var(--surface-canvas)] border-b border-emerald-500/15">
             {(
               [
                 { id: 'fbd', label: '1.A FBD', icon: <Activity className="w-3 h-3" /> },
@@ -109,7 +109,7 @@ export const Forces22AnalysisPanel: React.FC<Forces22AnalysisPanelProps> = ({
             {/* =============================================================== */}
             {activeTab === 'fbd' && (
               <>
-                <div className="bg-[#040d0a] border border-emerald-500/20 rounded-xl p-2.5">
+                <div className="bg-[var(--surface-canvas)] border border-emerald-500/20 rounded-xl p-2.5">
                   <div className="flex items-center justify-between mb-1.5">
                     <span className="text-[10px] font-semibold text-emerald-300">
                       AP Exam 2D Free-Body Diagram
@@ -120,7 +120,7 @@ export const Forces22AnalysisPanel: React.FC<Forces22AnalysisPanelProps> = ({
                   </div>
                   <svg
                     viewBox={`0 0 ${diag.width} ${diag.height}`}
-                    className="w-full h-[182px] bg-[#020806] rounded-lg border border-emerald-500/15"
+                    className="w-full h-[182px] bg-[var(--surface-canvas)] rounded-lg border border-emerald-500/15"
                     role="img"
                     aria-label="AP Physics C 2D Free-Body Diagram"
                   >
@@ -248,7 +248,7 @@ export const Forces22AnalysisPanel: React.FC<Forces22AnalysisPanelProps> = ({
                 </div>
 
                 {/* Agent -> Target Force Inventory Table (LO 2.2.A.1 & 2.2.A.2) */}
-                <div className="bg-[#040d0a] border border-emerald-500/20 rounded-xl p-2.5">
+                <div className="bg-[var(--surface-canvas)] border border-emerald-500/20 rounded-xl p-2.5">
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-[10px] font-semibold text-emerald-300">
                       Force Interactions (Agent → Object)
@@ -266,7 +266,7 @@ export const Forces22AnalysisPanel: React.FC<Forces22AnalysisPanelProps> = ({
                       {evaluation.forces.map(f => (
                         <div
                           key={f.id}
-                          className="flex items-center justify-between gap-2 bg-[#071812] border border-emerald-500/15 rounded-lg px-2 py-1.5"
+                          className="flex items-center justify-between gap-2 bg-[var(--surface-elevated)] border border-emerald-500/15 rounded-lg px-2 py-1.5"
                         >
                           <div className="min-w-0">
                             <div className="flex items-center gap-1.5">
@@ -318,7 +318,7 @@ export const Forces22AnalysisPanel: React.FC<Forces22AnalysisPanelProps> = ({
             {/* =============================================================== */}
             {activeTab === 'comp' && (
               <>
-                <div className="bg-[#040d0a] border border-emerald-500/20 rounded-xl p-3 space-y-2">
+                <div className="bg-[var(--surface-canvas)] border border-emerald-500/20 rounded-xl p-3 space-y-2">
                   <div className="text-[11px] font-semibold text-emerald-300">
                     {evaluation.comparisonTitle}
                   </div>
@@ -326,17 +326,17 @@ export const Forces22AnalysisPanel: React.FC<Forces22AnalysisPanelProps> = ({
                     {evaluation.comparisonRows.map((row, idx) => (
                       <div
                         key={idx}
-                        className="bg-[#071812] border border-emerald-500/15 rounded-lg p-2"
+                        className="bg-[var(--surface-elevated)] border border-emerald-500/15 rounded-lg p-2"
                       >
                         <div className="flex items-center justify-between text-[10px] mb-1">
                           <span className="font-semibold text-slate-200">{row.label}</span>
                           <span className="font-mono text-amber-300">{row.deltaNote}</span>
                         </div>
                         <div className="grid grid-cols-2 gap-2 text-[10px] font-mono">
-                          <div className="bg-[#040d0a] rounded px-2 py-1 text-emerald-200">
+                          <div className="bg-[var(--surface-canvas)] rounded px-2 py-1 text-emerald-200">
                             {row.scenarioA}
                           </div>
-                          <div className="bg-[#040d0a] rounded px-2 py-1 text-slate-300">
+                          <div className="bg-[var(--surface-canvas)] rounded px-2 py-1 text-slate-300">
                             {row.scenarioB}
                           </div>
                         </div>
@@ -366,7 +366,7 @@ export const Forces22AnalysisPanel: React.FC<Forces22AnalysisPanelProps> = ({
                 </div>
 
                 {records.length > 0 && (
-                  <div className="bg-[#040d0a] border border-emerald-500/20 rounded-xl p-2.5 space-y-1.5">
+                  <div className="bg-[var(--surface-canvas)] border border-emerald-500/20 rounded-xl p-2.5 space-y-1.5">
                     <div className="flex items-center justify-between text-[10px] text-slate-400 font-mono">
                       <span>2.C Recorded Scenarios ({records.length})</span>
                       <span>|ΣF| &amp; a</span>
@@ -374,7 +374,7 @@ export const Forces22AnalysisPanel: React.FC<Forces22AnalysisPanelProps> = ({
                     {records.map(rec => (
                       <div
                         key={rec.id}
-                        className="flex items-center justify-between text-[10px] font-mono bg-[#071812] rounded-lg px-2 py-1.5 border border-emerald-500/10"
+                        className="flex items-center justify-between text-[10px] font-mono bg-[var(--surface-elevated)] rounded-lg px-2 py-1.5 border border-emerald-500/10"
                       >
                         <div className="min-w-0 pr-2">
                           <div className="text-slate-100 font-semibold truncate">{rec.label}</div>
@@ -413,7 +413,7 @@ export const Forces22AnalysisPanel: React.FC<Forces22AnalysisPanelProps> = ({
                   return (
                     <div
                       key={q.id}
-                      className="bg-[#040d0a] border border-emerald-500/20 rounded-xl p-2.5 space-y-2"
+                      className="bg-[var(--surface-canvas)] border border-emerald-500/20 rounded-xl p-2.5 space-y-2"
                     >
                       <div className="flex items-center justify-between text-[10px] font-mono">
                         <span className="text-emerald-300 font-bold">
@@ -426,7 +426,7 @@ export const Forces22AnalysisPanel: React.FC<Forces22AnalysisPanelProps> = ({
                         {q.options.map(opt => {
                           const isSelected = chosen === opt.id;
                           const stateCls = !isSelected
-                            ? 'bg-[#071812] border-emerald-500/15 text-slate-300 hover:border-emerald-400/40'
+                            ? 'bg-[var(--surface-elevated)] border-emerald-500/15 text-slate-300 hover:border-emerald-400/40'
                             : isCorrect
                             ? 'bg-emerald-500/20 border-emerald-400 text-emerald-100 font-semibold'
                             : 'bg-rose-500/20 border-rose-400 text-rose-100 font-semibold';
@@ -473,14 +473,14 @@ export const Forces22AnalysisPanel: React.FC<Forces22AnalysisPanelProps> = ({
             {/* =============================================================== */}
             {activeTab === 'justify' && (
               <div className="space-y-3">
-                <div className="bg-[#040d0a] border border-emerald-500/20 rounded-xl p-2.5 flex items-center justify-between">
+                <div className="bg-[var(--surface-canvas)] border border-emerald-500/20 rounded-xl p-2.5 flex items-center justify-between">
                   <span className="text-[10px] font-semibold text-slate-300">
                     FBD → Equation Law:
                   </span>
                   <MathFormula formulaKey="sim-forces22" className="text-emerald-300 text-xs" />
                 </div>
 
-                <div className="bg-[#040d0a] border border-emerald-500/20 rounded-xl p-3 space-y-2">
+                <div className="bg-[var(--surface-canvas)] border border-emerald-500/20 rounded-xl p-3 space-y-2">
                   <div className="flex items-center justify-between text-[10px] font-mono">
                     <span className="text-emerald-300 font-bold">1. Claim (Skill 3.B / 3.C)</span>
                     <span className="text-slate-400">{evaluation.justification.ekRef}</span>
@@ -490,26 +490,26 @@ export const Forces22AnalysisPanel: React.FC<Forces22AnalysisPanelProps> = ({
                   </p>
                 </div>
 
-                <div className="bg-[#040d0a] border border-emerald-500/20 rounded-xl p-3 space-y-2">
+                <div className="bg-[var(--surface-canvas)] border border-emerald-500/20 rounded-xl p-3 space-y-2">
                   <div className="text-[10px] font-mono font-bold text-sky-300">
                     2. Algebraic Translation from FBD (2.2.B.1 &amp; 2.2.B.4)
                   </div>
-                  <div className="font-mono text-[10.5px] text-emerald-200 bg-[#071812] rounded-lg px-2.5 py-1.5 border border-emerald-500/15">
+                  <div className="font-mono text-[10.5px] text-emerald-200 bg-[var(--surface-elevated)] rounded-lg px-2.5 py-1.5 border border-emerald-500/15">
                     {evaluation.justification.equationX}
                   </div>
-                  <div className="font-mono text-[10.5px] text-sky-200 bg-[#071812] rounded-lg px-2.5 py-1.5 border border-sky-500/15">
+                  <div className="font-mono text-[10.5px] text-sky-200 bg-[var(--surface-elevated)] rounded-lg px-2.5 py-1.5 border border-sky-500/15">
                     {evaluation.justification.equationY}
                   </div>
                 </div>
 
-                <div className="bg-[#040d0a] border border-emerald-500/20 rounded-xl p-3 space-y-1.5">
+                <div className="bg-[var(--surface-canvas)] border border-emerald-500/20 rounded-xl p-3 space-y-1.5">
                   <div className="text-[10px] font-mono font-bold text-amber-300">
                     3. Representation Evidence &amp; Principle (3.C)
                   </div>
                   {evaluation.justification.evidenceRows.map((evRow, idx) => (
                     <div
                       key={idx}
-                      className="flex items-center justify-between gap-2 text-[10.5px] bg-[#071812] rounded-lg px-2 py-1"
+                      className="flex items-center justify-between gap-2 text-[10.5px] bg-[var(--surface-elevated)] rounded-lg px-2 py-1"
                     >
                       <span className="text-slate-400">{evRow.label}</span>
                       <span className="font-mono text-slate-100 text-right">{evRow.value}</span>

@@ -189,7 +189,7 @@ export const ChargeDistributions84Workbench: React.FC<ChargeDistributions84Workb
 
   return (
     <div
-      className="relative w-full h-full bg-[#050811] overflow-hidden select-none"
+      className="relative w-full h-full bg-[var(--surface-canvas)] overflow-hidden select-none"
       data-testid="distributions-84-workbench"
       data-distribution={params.distribution}
       data-exact-ex={evaluation.exactE.x.toFixed(2)}
@@ -211,7 +211,7 @@ export const ChargeDistributions84Workbench: React.FC<ChargeDistributions84Workb
       {/* ===================================================================== */}
       <aside
         aria-label="Charge Distribution Controls"
-        className="absolute top-20 left-4 z-20 w-80 max-h-[calc(100vh-6.25rem)] overflow-y-auto bg-[#080e1e]/95 border border-sky-500/30 rounded-2xl p-3.5 shadow-2xl flex flex-col space-y-3"
+        className="absolute top-20 left-4 z-20 w-80 max-h-[calc(100vh-6.25rem)] overflow-y-auto bg-[var(--surface-elevated)]/95 border border-sky-500/30 rounded-2xl p-3.5 shadow-2xl flex flex-col space-y-3"
       >
         <div className="flex items-center justify-between border-b border-white/10 pb-2">
           <div className="flex items-center gap-2">
@@ -272,7 +272,7 @@ export const ChargeDistributions84Workbench: React.FC<ChargeDistributions84Workb
                       } text-left px-2.5 py-2 rounded-xl border transition cursor-pointer flex items-center gap-2 ${
                         active
                           ? 'bg-sky-400 text-slate-950 border-sky-300 font-bold shadow'
-                          : 'bg-[#050811] text-slate-300 border-white/10 hover:border-sky-400/40 hover:text-white'
+                          : 'bg-[var(--surface-canvas)] text-slate-300 border-white/10 hover:border-sky-400/40 hover:text-white'
                       }`}
                     >
                       <span className={active ? 'text-slate-950' : 'text-sky-400'}>{opt.icon}</span>
@@ -293,7 +293,7 @@ export const ChargeDistributions84Workbench: React.FC<ChargeDistributions84Workb
             </div>
 
             {/* Charge / Linear Charge Density Control */}
-            <div className="bg-[#050811] border border-white/10 rounded-xl p-2.5 space-y-2">
+            <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2.5 space-y-2">
               <div className="flex items-center justify-between text-xs">
                 <label htmlFor="dist84-charge-slider" className="text-slate-300 font-semibold">
                   {params.distribution === 'infinite_wire'
@@ -363,7 +363,7 @@ export const ChargeDistributions84Workbench: React.FC<ChargeDistributions84Workb
             </div>
 
             {/* Geometry & Probe Position Controls */}
-            <div className="bg-[#050811] border border-white/10 rounded-xl p-2.5 space-y-2.5">
+            <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2.5 space-y-2.5">
               {/* Radius R for Ring, Arc, or Wire Cylinder */}
               {(params.distribution === 'thin_ring' ||
                 params.distribution === 'arc_center' ||
@@ -557,7 +557,7 @@ export const ChargeDistributions84Workbench: React.FC<ChargeDistributions84Workb
             </div>
 
             {/* Calculus Superposition Controls: Segments N & Sweep dq */}
-            <div className="bg-[#050811] border border-sky-500/25 rounded-xl p-2.5 space-y-2.5">
+            <div className="bg-[var(--surface-canvas)] border border-sky-500/25 rounded-xl p-2.5 space-y-2.5">
               <div className="space-y-1">
                 <div className="flex items-center justify-between text-[11px]">
                   <label htmlFor="dist84-n-slider" className="text-slate-300 font-semibold">
@@ -660,7 +660,7 @@ export const ChargeDistributions84Workbench: React.FC<ChargeDistributions84Workb
                 className={`py-1.5 px-1.5 rounded-xl border text-[10px] font-semibold transition cursor-pointer ${
                   showSymmetryTwin
                     ? 'bg-cyan-500/20 border-cyan-400/50 text-cyan-200'
-                    : 'bg-[#050811] border-white/10 text-slate-400'
+                    : 'bg-[var(--surface-canvas)] border-white/10 text-slate-400'
                 }`}
               >
                 Twin dq′
@@ -671,7 +671,7 @@ export const ChargeDistributions84Workbench: React.FC<ChargeDistributions84Workb
                 className={`py-1.5 px-1.5 rounded-xl border text-[10px] font-semibold transition cursor-pointer ${
                   showDiffVectors
                     ? 'bg-amber-500/20 border-amber-400/50 text-amber-200'
-                    : 'bg-[#050811] border-white/10 text-slate-400'
+                    : 'bg-[var(--surface-canvas)] border-white/10 text-slate-400'
                 }`}
               >
                 dE Vectors
@@ -682,7 +682,7 @@ export const ChargeDistributions84Workbench: React.FC<ChargeDistributions84Workb
                 className={`py-1.5 px-1.5 rounded-xl border text-[10px] font-semibold transition cursor-pointer ${
                   showFieldGrid
                     ? 'bg-sky-500/20 border-sky-400/50 text-sky-200'
-                    : 'bg-[#050811] border-white/10 text-slate-400'
+                    : 'bg-[var(--surface-canvas)] border-white/10 text-slate-400'
                 }`}
               >
                 3D E-Grid
@@ -697,7 +697,7 @@ export const ChargeDistributions84Workbench: React.FC<ChargeDistributions84Workb
       {/* ===================================================================== */}
       <aside
         aria-label="Calculus Analysis and AP Physics C Skills"
-        className="absolute top-20 right-4 z-20 w-[356px] max-h-[calc(100vh-6.25rem)] overflow-y-auto bg-[#080e1e]/95 border border-sky-500/30 rounded-2xl p-3.5 shadow-2xl flex flex-col space-y-3"
+        className="absolute top-20 right-4 z-20 w-[356px] max-h-[calc(100vh-6.25rem)] overflow-y-auto bg-[var(--surface-elevated)]/95 border border-sky-500/30 rounded-2xl p-3.5 shadow-2xl flex flex-col space-y-3"
       >
         <div className="flex items-center justify-between border-b border-white/10 pb-2">
           <div className="flex items-center gap-2">
@@ -740,7 +740,7 @@ export const ChargeDistributions84Workbench: React.FC<ChargeDistributions84Workb
       {/* BOTTOM COMPACT COLOR LEGEND & LIVE MECHANISM BAR                      */}
       {/* ===================================================================== */}
       <div className="absolute bottom-3.5 left-1/2 -translate-x-1/2 z-10 max-w-[680px] pointer-events-none">
-        <div className="bg-[#080e1e]/95 border border-white/10 rounded-2xl px-4 py-2 shadow-xl flex flex-col items-center gap-1">
+        <div className="bg-[var(--surface-elevated)]/95 border border-white/10 rounded-2xl px-4 py-2 shadow-xl flex flex-col items-center gap-1">
           <div className="text-[11px] font-semibold text-slate-100 text-center truncate max-w-[620px]">
             {evaluation.headline}
           </div>
@@ -783,7 +783,7 @@ export const ChargeDistributions84Workbench: React.FC<ChargeDistributions84Workb
           aria-label="AP Physics C Topic 8.4 Course Requirements"
           className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4"
         >
-          <div className="bg-[#080e1e] border border-sky-500/40 rounded-2xl max-w-2xl w-full max-h-[84vh] overflow-y-auto p-5 shadow-2xl space-y-4">
+          <div className="bg-[var(--surface-elevated)] border border-sky-500/40 rounded-2xl max-w-2xl w-full max-h-[84vh] overflow-y-auto p-5 shadow-2xl space-y-4">
             <div className="flex items-start justify-between border-b border-white/10 pb-3">
               <div>
                 <div className="text-[10px] font-mono font-bold text-sky-400 uppercase tracking-wider">
@@ -804,14 +804,14 @@ export const ChargeDistributions84Workbench: React.FC<ChargeDistributions84Workb
             </div>
 
             <div className="space-y-3 text-xs text-slate-300 leading-relaxed">
-              <div className="bg-[#050811] border border-white/10 rounded-xl p-3 space-y-1.5">
+              <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-3 space-y-1.5">
                 <div className="font-bold text-sky-300 font-mono text-[11px]">
                   LEARNING OBJECTIVE 8.4.A
                 </div>
                 <p>Describe the electric field resulting from a given charge distribution.</p>
               </div>
 
-              <div className="bg-[#050811] border border-white/10 rounded-xl p-3 space-y-2">
+              <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-3 space-y-2">
                 <div className="font-bold text-sky-300 font-mono text-[11px]">
                   ESSENTIAL KNOWLEDGE
                 </div>
@@ -832,7 +832,7 @@ export const ChargeDistributions84Workbench: React.FC<ChargeDistributions84Workb
                 </p>
               </div>
 
-              <div className="bg-[#050811] border border-emerald-500/30 rounded-xl p-3 space-y-1.5">
+              <div className="bg-[var(--surface-canvas)] border border-emerald-500/30 rounded-xl p-3 space-y-1.5">
                 <div className="font-bold text-emerald-300 font-mono text-[11px] flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5" />
                   BOUNDARY STATEMENT — ALL 5 REQUIRED GEOMETRIES INCLUDED

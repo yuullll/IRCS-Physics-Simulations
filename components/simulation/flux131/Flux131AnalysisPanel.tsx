@@ -73,7 +73,7 @@ export function Flux131AnalysisPanel({
       const curY = yOf(u.fluxMicroWb);
 
       return (
-        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-[132px] rounded-lg bg-[#050b18] border border-sky-500/20">
+        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-[132px] rounded-lg bg-[var(--surface-canvas)] border border-sky-500/20">
           <line x1={padL} y1={padT} x2={padL} y2={H - padB} stroke="#475569" strokeWidth="1" />
           <line x1={padL} y1={midY} x2={W - padR} y2={midY} stroke="#475569" strokeWidth="1" />
           {/* 90° zero crossing guide */}
@@ -112,7 +112,7 @@ export function Flux131AnalysisPanel({
       const barW = plotW / Math.max(1, ni.strips.length);
 
       return (
-        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-[132px] rounded-lg bg-[#050b18] border border-sky-500/20">
+        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-[132px] rounded-lg bg-[var(--surface-canvas)] border border-sky-500/20">
           <line x1={padL} y1={padT} x2={padL} y2={H - padB} stroke="#475569" strokeWidth="1" />
           <line x1={padL} y1={zeroY} x2={W - padR} y2={zeroY} stroke="#475569" strokeWidth="1" />
 
@@ -151,7 +151,7 @@ export function Flux131AnalysisPanel({
       const rowH = Math.min(18, plotH / Math.max(1, cl.faces.length));
 
       return (
-        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-[132px] rounded-lg bg-[#050b18] border border-sky-500/20">
+        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-[132px] rounded-lg bg-[var(--surface-canvas)] border border-sky-500/20">
           <line x1={midX} y1={padT} x2={midX} y2={H - padB} stroke="#64748b" strokeWidth="1" />
           {cl.faces.map((f, idx) => {
             const y = padT + 4 + idx * rowH;
@@ -182,7 +182,7 @@ export function Flux131AnalysisPanel({
     const barB = (Math.abs(cmp.fluxBMicroWb) / maxMag) * (plotW * 0.44);
 
     return (
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-[132px] rounded-lg bg-[#050b18] border border-sky-500/20">
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-[132px] rounded-lg bg-[var(--surface-canvas)] border border-sky-500/20">
         <line x1={midX} y1={padT} x2={midX} y2={H - padB} stroke="#64748b" strokeWidth="1" />
         {/* Scenario A */}
         <rect
@@ -217,9 +217,9 @@ export function Flux131AnalysisPanel({
   };
 
   return (
-    <aside className="w-[356px] shrink-0 h-full flex flex-col bg-[#071122]/95 border-l border-sky-500/25 text-slate-100 overflow-hidden">
+    <aside className="w-[356px] shrink-0 h-full flex flex-col bg-[var(--surface-elevated)]/95 border-l border-sky-500/25 text-slate-100 overflow-hidden">
       {/* 4 Suggested AP Skill Tabs: 1.A · 2.A · 2.C · 3.B */}
-      <div className="grid grid-cols-4 gap-1 p-2 border-b border-sky-500/20 bg-[#050c19]">
+      <div className="grid grid-cols-4 gap-1 p-2 border-b border-sky-500/20 bg-[var(--surface-canvas)]">
         {(
           [
             { id: '1A', label: '1.A', sub: 'Diagrams', icon: BarChart3 },
@@ -313,7 +313,7 @@ export function Flux131AnalysisPanel({
                 <div className="text-[10px] font-semibold uppercase tracking-wider text-cyan-300">
                   <MathText text="Surface Integral ∫ \vec{B}·d\vec{A} Audit" />
                 </div>
-                <div className="rounded-lg bg-[#050c19] border border-sky-500/20 px-2.5 py-1.5 font-serif text-[11.5px] text-sky-200">
+                <div className="rounded-lg bg-[var(--surface-canvas)] border border-sky-500/20 px-2.5 py-1.5 font-serif text-[11.5px] text-sky-200">
                   <MathText text={result.nonuniform.analyticFormulaLabel} />
                 </div>
                 <table className="w-full text-[11px] font-mono">
@@ -360,7 +360,7 @@ export function Flux131AnalysisPanel({
                   {result.closed.faces.map((f) => (
                     <div
                       key={f.id}
-                      className="flex items-center justify-between rounded-lg bg-[#060f20] border border-white/5 px-2 py-1.5 text-[10.5px]"
+                      className="flex items-center justify-between rounded-lg bg-[var(--surface-elevated)] border border-white/5 px-2 py-1.5 text-[10.5px]"
                     >
                       <div className="min-w-0 pr-2">
                         <div className="font-semibold text-slate-200 truncate"><MathText text={f.label} /></div>
@@ -458,7 +458,7 @@ export function Flux131AnalysisPanel({
                 <span className="font-semibold text-sky-200 text-[11px]"><MathText text={activeDerivation.title} /></span>
                 <span className="text-[10px] font-mono text-amber-300">{activeDerivation.ekRef}</span>
               </div>
-              <div className="rounded-lg bg-[#050c19] border border-white/10 px-2.5 py-1.5 font-serif text-[12px] text-cyan-200">
+              <div className="rounded-lg bg-[var(--surface-canvas)] border border-white/10 px-2.5 py-1.5 font-serif text-[12px] text-cyan-200">
                 Target: <MathText text={activeDerivation.targetFormula} />
               </div>
 
@@ -466,7 +466,7 @@ export function Flux131AnalysisPanel({
                 {activeDerivation.steps.slice(0, revealedSteps).map((st) => (
                   <div
                     key={st.step}
-                    className="rounded-lg bg-[#08152b] border border-sky-500/20 p-2 space-y-1"
+                    className="rounded-lg bg-[var(--surface-elevated)] border border-sky-500/20 p-2 space-y-1"
                   >
                     <div className="text-[10px] font-mono text-sky-300">{st.step}</div>
                     <div className="font-serif text-[12px] text-white"><MathText text={st.formula} /></div>
@@ -510,7 +510,7 @@ export function Flux131AnalysisPanel({
             <div className="rounded-xl bg-sky-950/35 border border-sky-500/25 p-2.5 space-y-2">
               <div className="text-[11px] font-semibold text-white"><MathText text={result.compare.verdictLabel} /></div>
               <div className="grid grid-cols-2 gap-2 font-mono text-[10.5px]">
-                <div className="rounded-lg bg-[#050c19] border border-sky-400/30 p-2">
+                <div className="rounded-lg bg-[var(--surface-canvas)] border border-sky-400/30 p-2">
                   <div className="text-sky-300 text-[9.5px]">SCENARIO A</div>
                   <div className="text-sm font-bold text-white mt-0.5">
                     {result.compare.fluxAMicroWb.toFixed(1)} μWb
@@ -519,7 +519,7 @@ export function Flux131AnalysisPanel({
                     {params.compShapeA} · {params.compTiltADeg}°
                   </div>
                 </div>
-                <div className="rounded-lg bg-[#050c19] border border-amber-400/30 p-2">
+                <div className="rounded-lg bg-[var(--surface-canvas)] border border-amber-400/30 p-2">
                   <div className="text-amber-300 text-[9.5px]">SCENARIO B</div>
                   <div className="text-sm font-bold text-white mt-0.5">
                     {result.compare.fluxBMicroWb.toFixed(1)} μWb
@@ -605,7 +605,7 @@ export function Flux131AnalysisPanel({
                 <button
                   key={item.label}
                   onClick={() => onApplyComparePreset(item.preset)}
-                  className="w-full text-left rounded-lg bg-[#060f20] hover:bg-sky-500/15 border border-white/10 hover:border-sky-400/40 px-2.5 py-2 text-[10.5px] text-slate-200 transition"
+                  className="w-full text-left rounded-lg bg-[var(--surface-elevated)] hover:bg-sky-500/15 border border-white/10 hover:border-sky-400/40 px-2.5 py-2 text-[10.5px] text-slate-200 transition"
                 >
                   <MathText text={item.label} />
                 </button>
@@ -621,7 +621,7 @@ export function Flux131AnalysisPanel({
                 {[0, 45, 60, 90, 180].map((deg) => {
                   const val = result.uniform.fluxMaxMicroWb * Math.cos((deg * Math.PI) / 180);
                   return (
-                    <div key={deg} className="rounded-md bg-[#050c19] border border-white/5 py-1">
+                    <div key={deg} className="rounded-md bg-[var(--surface-canvas)] border border-white/5 py-1">
                       <div className="text-slate-400">{deg}°</div>
                       <div className={val > 0.1 ? 'text-emerald-300' : val < -0.1 ? 'text-rose-300' : 'text-slate-300'}>
                         {val.toFixed(0)}
@@ -680,7 +680,7 @@ export function Flux131AnalysisPanel({
                               ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-100'
                               : hasAnswered && isPicked && !isRight
                               ? 'bg-rose-500/20 border-rose-400/50 text-rose-100'
-                              : 'bg-[#060f20] border-white/10 text-slate-300 hover:border-sky-400/40'
+                              : 'bg-[var(--surface-elevated)] border-white/10 text-slate-300 hover:border-sky-400/40'
                           }`}
                         >
                           <MathText text={ch} />

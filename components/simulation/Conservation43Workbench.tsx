@@ -255,7 +255,7 @@ export const Conservation43Workbench: React.FC<Conservation43WorkbenchProps> = (
   const d2 = evaluation.coll2d;
 
   return (
-    <div className="relative w-full h-full overflow-hidden bg-[#040c0a] select-none">
+    <div className="relative w-full h-full overflow-hidden bg-[var(--surface-canvas)] select-none">
       {/* Full-Bleed Three.js 3D/2D Viewport */}
       <Conservation43Viewport
         params={params}
@@ -264,7 +264,7 @@ export const Conservation43Workbench: React.FC<Conservation43WorkbenchProps> = (
       />
 
       {/* Top-Center AP Curriculum Badge */}
-      <div className="fixed top-[68px] left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 px-4 py-1.5 rounded-2xl bg-[#04100d]/92 border border-emerald-500/30 shadow-xl">
+      <div className="fixed top-[68px] left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 px-4 py-1.5 rounded-2xl bg-[var(--surface-elevated)]/92 border border-emerald-500/30 shadow-xl">
         <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-400">
           4.3 Conservation of Linear Momentum
         </span>
@@ -281,7 +281,7 @@ export const Conservation43Workbench: React.FC<Conservation43WorkbenchProps> = (
       </div>
 
       {/* Left Floating Controls Dock */}
-      <aside className="fixed left-3 top-[68px] z-20 w-[300px] max-h-[calc(100vh-146px)] bg-[#04100d]/92 border border-emerald-500/25 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-slate-200">
+      <aside className="fixed left-3 top-[68px] z-20 w-[300px] max-h-[calc(100vh-146px)] bg-[var(--surface-elevated)]/92 border border-emerald-500/25 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-slate-200">
         <div className="px-3.5 py-2.5 border-b border-emerald-500/20 bg-emerald-950/30 flex items-center justify-between">
           <div>
             <div className="text-[10px] font-mono uppercase tracking-wider text-emerald-400 font-bold">
@@ -809,7 +809,7 @@ export const Conservation43Workbench: React.FC<Conservation43WorkbenchProps> = (
       />
 
       {/* Bottom Status & Vector Legend Bar */}
-      <div className="fixed bottom-3 left-1/2 -translate-x-1/2 z-20 max-w-[650px] px-4 py-2 rounded-2xl bg-[#04100d]/92 border border-emerald-500/25 shadow-xl flex flex-col items-center gap-1">
+      <div className="fixed bottom-3 left-1/2 -translate-x-1/2 z-20 max-w-[650px] px-4 py-2 rounded-2xl bg-[var(--surface-elevated)]/92 border border-emerald-500/25 shadow-xl flex flex-col items-center gap-1">
         <div className="text-[11px] text-slate-200 text-center leading-tight line-clamp-2">
           {evaluation.keyInsight}
         </div>
@@ -836,7 +836,7 @@ export const Conservation43Workbench: React.FC<Conservation43WorkbenchProps> = (
       {/* Official AP CED Topic 4.3 Modal */}
       {showCedModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80">
-          <div className="w-full max-w-2xl max-h-[85vh] bg-[#05120e] border border-emerald-500/35 rounded-3xl shadow-2xl overflow-hidden flex flex-col text-slate-200">
+          <div className="w-full max-w-2xl max-h-[85vh] bg-[var(--surface-elevated)] border border-emerald-500/35 rounded-3xl shadow-2xl overflow-hidden flex flex-col text-slate-200">
             <div className="px-6 py-4 border-b border-emerald-500/20 bg-emerald-950/35 flex items-center justify-between">
               <div>
                 <div className="text-[10px] font-mono uppercase tracking-wider text-emerald-400 font-bold">

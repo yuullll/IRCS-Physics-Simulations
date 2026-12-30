@@ -183,7 +183,7 @@ export function AngMom63Workbench({ externalViewMode = '3d' }: AngMom63Workbench
   return (
     <div
       data-testid="angmom63-workbench"
-      className="relative w-full h-full overflow-hidden bg-[#040c0a] select-none"
+      className="relative w-full h-full overflow-hidden bg-[var(--surface-canvas)] select-none"
     >
       {/* Full-Bleed 3D / 2D WebGL Viewport */}
       <AngMom63Viewport
@@ -196,7 +196,7 @@ export function AngMom63Workbench({ externalViewMode = '3d' }: AngMom63Workbench
       {/* Top Center Topic 6.3 Equation & CED Badge */}
       <div
         data-testid="angmom63-header-badge"
-        className="fixed top-[68px] left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 px-4 py-1.5 rounded-xl bg-[#04100d]/95 border border-emerald-500/30 shadow-xl"
+        className="fixed top-[68px] left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 px-4 py-1.5 rounded-xl bg-[var(--surface-elevated)]/95 border border-emerald-500/30 shadow-xl"
       >
         <div className="flex items-center gap-2">
           <Disc className="w-4 h-4 text-emerald-400" />
@@ -220,7 +220,7 @@ export function AngMom63Workbench({ externalViewMode = '3d' }: AngMom63Workbench
       {/* Live Physics Proof Strip below Header */}
       <div
         data-testid="angmom63-proof-strip"
-        className="fixed top-[112px] left-1/2 -translate-x-1/2 z-20 px-3.5 py-1 rounded-lg bg-[#04100d]/95 border border-emerald-400/35 shadow-lg text-[11px] font-mono font-semibold text-emerald-300 whitespace-nowrap"
+        className="fixed top-[112px] left-1/2 -translate-x-1/2 z-20 px-3.5 py-1 rounded-lg bg-[var(--surface-elevated)]/95 border border-emerald-400/35 shadow-lg text-[11px] font-mono font-semibold text-emerald-300 whitespace-nowrap"
       >
         {liveProofText}
       </div>
@@ -228,7 +228,7 @@ export function AngMom63Workbench({ externalViewMode = '3d' }: AngMom63Workbench
       {/* Left Controls Dock */}
       <aside
         data-testid="angmom63-controls-dock"
-        className="fixed left-4 top-[68px] bottom-14 w-[300px] z-20 flex flex-col rounded-xl bg-[#04100d]/95 border border-emerald-500/25 shadow-2xl overflow-hidden text-emerald-50"
+        className="fixed left-4 top-[68px] bottom-14 w-[300px] z-20 flex flex-col rounded-xl bg-[var(--surface-elevated)]/95 border border-emerald-500/25 shadow-2xl overflow-hidden text-emerald-50"
       >
         <div className="flex-1 overflow-y-auto p-3 space-y-3">
           {/* Mode Selector (2x2) */}
@@ -251,7 +251,7 @@ export function AngMom63Workbench({ externalViewMode = '3d' }: AngMom63Workbench
                     className={`flex items-center gap-1.5 px-2.5 py-2 rounded-lg border text-[11px] font-medium transition-colors cursor-pointer ${
                       active
                         ? 'bg-emerald-500/22 border-emerald-400 text-emerald-50 shadow-sm'
-                        : 'bg-[#040d0a] border-emerald-500/20 text-emerald-200/80 hover:border-emerald-400/45 hover:text-emerald-50'
+                        : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-200/80 hover:border-emerald-400/45 hover:text-emerald-50'
                     }`}
                   >
                     <span className="text-emerald-300 shrink-0">{mb.icon}</span>
@@ -265,12 +265,12 @@ export function AngMom63Workbench({ externalViewMode = '3d' }: AngMom63Workbench
           {/* 2x2 Live Telemetry Readout */}
           <div
             data-testid="angmom63-telemetry-grid"
-            className="grid grid-cols-2 gap-1.5 p-2 rounded-lg bg-[#030b09] border border-emerald-500/20"
+            className="grid grid-cols-2 gap-1.5 p-2 rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20"
           >
             {telemetryCells.map((cell) => (
               <div
                 key={cell.testId}
-                className="px-2 py-1.5 rounded bg-[#061813] border border-emerald-500/15"
+                className="px-2 py-1.5 rounded bg-[var(--surface-elevated)] border border-emerald-500/15"
               >
                 <div className="text-[9px] font-mono uppercase tracking-wider text-emerald-300/75 truncate">
                   {cell.label}
@@ -309,7 +309,7 @@ export function AngMom63Workbench({ externalViewMode = '3d' }: AngMom63Workbench
                 setParams(DEFAULT_ANGMOM63_PARAMS);
               }}
               aria-label="Reset Topic 6.3 parameters"
-              className="px-2.5 py-2 rounded-lg bg-[#051410] border border-emerald-500/25 text-emerald-200 hover:border-emerald-400/50 transition-colors cursor-pointer"
+              className="px-2.5 py-2 rounded-lg bg-[var(--surface-elevated)] border border-emerald-500/25 text-emerald-200 hover:border-emerald-400/50 transition-colors cursor-pointer"
               title="Reset to default Topic 6.3 configuration"
             >
               <RotateCcw className="w-3.5 h-3.5" />
@@ -334,7 +334,7 @@ export function AngMom63Workbench({ externalViewMode = '3d' }: AngMom63Workbench
                       className={`px-2 py-1.5 rounded-lg border text-left transition-colors cursor-pointer ${
                         active
                           ? 'bg-emerald-500/20 border-emerald-400 text-emerald-50'
-                          : 'bg-[#040d0a] border-emerald-500/20 text-emerald-200/80 hover:border-emerald-400/45'
+                          : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-200/80 hover:border-emerald-400/45'
                       }`}
                     >
                       <div className="text-[10px] font-semibold truncate">{s.label}</div>
@@ -358,7 +358,7 @@ export function AngMom63Workbench({ externalViewMode = '3d' }: AngMom63Workbench
                       rigidAxisOffsetM: 1.0,
                     })
                   }
-                  className="py-1.5 px-2 rounded-lg bg-[#061813] border border-amber-500/30 hover:border-amber-400/60 text-[10px] font-mono text-amber-200 cursor-pointer"
+                  className="py-1.5 px-2 rounded-lg bg-[var(--surface-elevated)] border border-amber-500/30 hover:border-amber-400/60 text-[10px] font-mono text-amber-200 cursor-pointer"
                 >
                   Rim Axis (3× L)
                 </button>
@@ -375,13 +375,13 @@ export function AngMom63Workbench({ externalViewMode = '3d' }: AngMom63Workbench
                       rigidAxisOffsetM: 0.0,
                     })
                   }
-                  className="py-1.5 px-2 rounded-lg bg-[#061813] border border-rose-500/30 hover:border-rose-400/60 text-[10px] font-mono text-rose-200 cursor-pointer"
+                  className="py-1.5 px-2 rounded-lg bg-[var(--surface-elevated)] border border-rose-500/30 hover:border-rose-400/60 text-[10px] font-mono text-rose-200 cursor-pointer"
                 >
                   CW Hoop (−z)
                 </button>
               </div>
 
-              <div className="space-y-2 p-2.5 rounded-lg bg-[#030b09] border border-emerald-500/15">
+              <div className="space-y-2 p-2.5 rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/15">
                 <label className="block space-y-1">
                   <div className="flex justify-between text-[11px] font-mono">
                     <span className="text-emerald-200/90">Axis Offset d (EK 6.3.A.2.i)</span>
@@ -481,7 +481,7 @@ export function AngMom63Workbench({ externalViewMode = '3d' }: AngMom63Workbench
                       particleRefXM: 0.0,
                     })
                   }
-                  className="py-1.5 px-2 rounded-lg bg-[#061813] border border-emerald-500/25 hover:border-emerald-400/60 text-[10px] font-mono text-emerald-200 cursor-pointer"
+                  className="py-1.5 px-2 rounded-lg bg-[var(--surface-elevated)] border border-emerald-500/25 hover:border-emerald-400/60 text-[10px] font-mono text-emerald-200 cursor-pointer"
                 >
                   Offset (+L)
                 </button>
@@ -498,7 +498,7 @@ export function AngMom63Workbench({ externalViewMode = '3d' }: AngMom63Workbench
                       particleRefXM: 0.0,
                     })
                   }
-                  className="py-1.5 px-2 rounded-lg bg-[#061813] border border-amber-500/30 hover:border-amber-400/60 text-[10px] font-mono text-amber-200 cursor-pointer"
+                  className="py-1.5 px-2 rounded-lg bg-[var(--surface-elevated)] border border-amber-500/30 hover:border-amber-400/60 text-[10px] font-mono text-amber-200 cursor-pointer"
                 >
                   On Line (L=0)
                 </button>
@@ -515,7 +515,7 @@ export function AngMom63Workbench({ externalViewMode = '3d' }: AngMom63Workbench
                       particleRefXM: 0.0,
                     })
                   }
-                  className="py-1.5 px-2 rounded-lg bg-[#061813] border border-rose-500/30 hover:border-rose-400/60 text-[10px] font-mono text-rose-200 cursor-pointer"
+                  className="py-1.5 px-2 rounded-lg bg-[var(--surface-elevated)] border border-rose-500/30 hover:border-rose-400/60 text-[10px] font-mono text-rose-200 cursor-pointer"
                 >
                   Flip Pivot (−L)
                 </button>
@@ -533,13 +533,13 @@ export function AngMom63Workbench({ externalViewMode = '3d' }: AngMom63Workbench
                       particleRefXM: 0.0,
                     })
                   }
-                  className="py-1.5 px-2 rounded-lg bg-[#061813] border border-sky-500/30 hover:border-sky-400/60 text-[10px] font-mono text-sky-200 cursor-pointer"
+                  className="py-1.5 px-2 rounded-lg bg-[var(--surface-elevated)] border border-sky-500/30 hover:border-sky-400/60 text-[10px] font-mono text-sky-200 cursor-pointer"
                 >
                   Closest (φ=90°)
                 </button>
               </div>
 
-              <div className="space-y-2 p-2.5 rounded-lg bg-[#030b09] border border-emerald-500/15">
+              <div className="space-y-2 p-2.5 rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/15">
                 <label className="block space-y-1">
                   <div className="flex justify-between text-[11px] font-mono">
                     <span className="text-emerald-200/90">Perpendicular r_⊥</span>
@@ -640,7 +640,7 @@ export function AngMom63Workbench({ externalViewMode = '3d' }: AngMom63Workbench
                       className={`px-2 py-1.5 rounded-lg border text-left transition-colors cursor-pointer ${
                         active
                           ? 'bg-emerald-500/20 border-emerald-400 text-emerald-50'
-                          : 'bg-[#040d0a] border-emerald-500/20 text-emerald-200/80 hover:border-emerald-400/45'
+                          : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-200/80 hover:border-emerald-400/45'
                       }`}
                     >
                       <div className="text-[10px] font-semibold truncate">{prof.label}</div>
@@ -650,7 +650,7 @@ export function AngMom63Workbench({ externalViewMode = '3d' }: AngMom63Workbench
                 })}
               </div>
 
-              <div className="space-y-2 p-2.5 rounded-lg bg-[#030b09] border border-emerald-500/15">
+              <div className="space-y-2 p-2.5 rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/15">
                 <label className="block space-y-1">
                   <div className="flex justify-between text-[11px] font-mono">
                     <span className="text-emerald-200/90">Peak / Base Torque τ₀</span>
@@ -755,7 +755,7 @@ export function AngMom63Workbench({ externalViewMode = '3d' }: AngMom63Workbench
                   className={`w-full py-1.5 rounded-lg border text-[10px] font-mono transition-colors cursor-pointer ${
                     params.showRiemannBars
                       ? 'bg-emerald-500/20 border-emerald-400/60 text-emerald-100'
-                      : 'bg-[#040d0a] border-emerald-500/20 text-emerald-200/65'
+                      : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-200/65'
                   }`}
                 >
                   {params.showRiemannBars ? 'Riemann Bars: Visible' : 'Riemann Bars: Hidden'}
@@ -783,7 +783,7 @@ export function AngMom63Workbench({ externalViewMode = '3d' }: AngMom63Workbench
                       compDurationS: 4,
                     })
                   }
-                  className="py-1.5 px-1.5 rounded-lg bg-[#061813] border border-emerald-500/25 hover:border-emerald-400/60 text-[10px] font-mono text-emerald-200 cursor-pointer"
+                  className="py-1.5 px-1.5 rounded-lg bg-[var(--surface-elevated)] border border-emerald-500/25 hover:border-emerald-400/60 text-[10px] font-mono text-emerald-200 cursor-pointer"
                 >
                   Rect vs Tri
                 </button>
@@ -799,7 +799,7 @@ export function AngMom63Workbench({ externalViewMode = '3d' }: AngMom63Workbench
                       compDurationS: 4,
                     })
                   }
-                  className="py-1.5 px-1.5 rounded-lg bg-[#061813] border border-sky-500/30 hover:border-sky-400/60 text-[10px] font-mono text-sky-200 cursor-pointer"
+                  className="py-1.5 px-1.5 rounded-lg bg-[var(--surface-elevated)] border border-sky-500/30 hover:border-sky-400/60 text-[10px] font-mono text-sky-200 cursor-pointer"
                 >
                   Equal J
                 </button>
@@ -815,13 +815,13 @@ export function AngMom63Workbench({ externalViewMode = '3d' }: AngMom63Workbench
                       compDurationS: 4,
                     })
                   }
-                  className="py-1.5 px-1.5 rounded-lg bg-[#061813] border border-amber-500/30 hover:border-amber-400/60 text-[10px] font-mono text-amber-200 cursor-pointer"
+                  className="py-1.5 px-1.5 rounded-lg bg-[var(--surface-elevated)] border border-amber-500/30 hover:border-amber-400/60 text-[10px] font-mono text-amber-200 cursor-pointer"
                 >
                   Zero ΔL
                 </button>
               </div>
 
-              <div className="space-y-2 p-2.5 rounded-lg bg-[#030b09] border border-emerald-500/15">
+              <div className="space-y-2 p-2.5 rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/15">
                 <div className="space-y-1">
                   <label
                     htmlFor="angmom63-schedule-a"
@@ -836,7 +836,7 @@ export function AngMom63Workbench({ externalViewMode = '3d' }: AngMom63Workbench
                     onChange={(e) =>
                       updateParam('compScheduleA', e.target.value as ComparisonScheduleId)
                     }
-                    className="w-full px-2 py-1.5 rounded-md bg-[#061813] border border-sky-500/35 text-[11px] font-mono text-sky-100 focus:outline-none focus:border-sky-400 cursor-pointer"
+                    className="w-full px-2 py-1.5 rounded-md bg-[var(--surface-elevated)] border border-sky-500/35 text-[11px] font-mono text-sky-100 focus:outline-none focus:border-sky-400 cursor-pointer"
                   >
                     {COMPARISON_SCHEDULES.map((s) => (
                       <option key={s.id} value={s.id}>
@@ -860,7 +860,7 @@ export function AngMom63Workbench({ externalViewMode = '3d' }: AngMom63Workbench
                     onChange={(e) =>
                       updateParam('compScheduleB', e.target.value as ComparisonScheduleId)
                     }
-                    className="w-full px-2 py-1.5 rounded-md bg-[#061813] border border-amber-500/35 text-[11px] font-mono text-amber-100 focus:outline-none focus:border-amber-400 cursor-pointer"
+                    className="w-full px-2 py-1.5 rounded-md bg-[var(--surface-elevated)] border border-amber-500/35 text-[11px] font-mono text-amber-100 focus:outline-none focus:border-amber-400 cursor-pointer"
                   >
                     {COMPARISON_SCHEDULES.map((s) => (
                       <option key={s.id} value={s.id}>
@@ -925,7 +925,7 @@ export function AngMom63Workbench({ externalViewMode = '3d' }: AngMom63Workbench
                 className={`py-1 rounded border text-[10px] font-mono cursor-pointer ${
                   params.showVectors
                     ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-100'
-                    : 'bg-[#040d0a] border-emerald-500/15 text-emerald-200/55'
+                    : 'bg-[var(--surface-canvas)] border-emerald-500/15 text-emerald-200/55'
                 }`}
               >
                 Vectors
@@ -937,7 +937,7 @@ export function AngMom63Workbench({ externalViewMode = '3d' }: AngMom63Workbench
                 className={`py-1 rounded border text-[10px] font-mono cursor-pointer ${
                   params.showLeverArm
                     ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-100'
-                    : 'bg-[#040d0a] border-emerald-500/15 text-emerald-200/55'
+                    : 'bg-[var(--surface-canvas)] border-emerald-500/15 text-emerald-200/55'
                 }`}
               >
                 r_⊥ Arm
@@ -949,7 +949,7 @@ export function AngMom63Workbench({ externalViewMode = '3d' }: AngMom63Workbench
                 className={`py-1 rounded border text-[10px] font-mono cursor-pointer ${
                   params.showColumns
                     ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-100'
-                    : 'bg-[#040d0a] border-emerald-500/15 text-emerald-200/55'
+                    : 'bg-[var(--surface-canvas)] border-emerald-500/15 text-emerald-200/55'
                 }`}
               >
                 Columns
@@ -969,7 +969,7 @@ export function AngMom63Workbench({ externalViewMode = '3d' }: AngMom63Workbench
       {/* Bottom Insight Strip */}
       <div
         data-testid="angmom63-bottom-insight"
-        className="fixed bottom-3 left-1/2 -translate-x-1/2 z-20 max-w-[760px] px-4 py-1.5 rounded-lg bg-[#04100d]/95 border border-emerald-500/25 shadow-xl text-[11px] text-emerald-100/95 text-center truncate"
+        className="fixed bottom-3 left-1/2 -translate-x-1/2 z-20 max-w-[760px] px-4 py-1.5 rounded-lg bg-[var(--surface-elevated)]/95 border border-emerald-500/25 shadow-xl text-[11px] text-emerald-100/95 text-center truncate"
       >
         {bottomInsight}
       </div>
@@ -980,8 +980,8 @@ export function AngMom63Workbench({ externalViewMode = '3d' }: AngMom63Workbench
           data-testid="angmom63-ced-modal"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
         >
-          <div className="w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-2xl bg-[#04110e] border border-emerald-400/35 shadow-2xl text-emerald-50">
-            <div className="sticky top-0 flex items-center justify-between px-5 py-3.5 bg-[#030c0a] border-b border-emerald-500/25">
+          <div className="w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-2xl bg-[var(--surface-elevated)] border border-emerald-400/35 shadow-2xl text-emerald-50">
+            <div className="sticky top-0 flex items-center justify-between px-5 py-3.5 bg-[var(--surface-canvas)] border-b border-emerald-500/25">
               <div>
                 <div className="text-[10px] font-mono uppercase tracking-[0.16em] text-emerald-400">
                   AP Physics C: Mechanics · Unit 6 (CED pp. 113–114)
@@ -1002,7 +1002,7 @@ export function AngMom63Workbench({ externalViewMode = '3d' }: AngMom63Workbench
             </div>
 
             <div className="p-5 space-y-4 text-xs leading-relaxed">
-              <div className="p-3 rounded-xl bg-[#061914] border border-emerald-500/25 flex items-center justify-between gap-3 flex-wrap">
+              <div className="p-3 rounded-xl bg-[var(--surface-elevated)] border border-emerald-500/25 flex items-center justify-between gap-3 flex-wrap">
                 <div>
                   <div className="text-[10px] font-mono uppercase text-emerald-300">
                     Core Course Equations

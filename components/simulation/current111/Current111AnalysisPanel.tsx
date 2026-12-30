@@ -200,10 +200,10 @@ export function Current111AnalysisPanel({
   return (
     <aside
       data-testid="current111-analysis-panel"
-      className="fixed right-4 top-[68px] bottom-14 w-[352px] z-20 flex flex-col rounded-xl bg-[#071122]/95 border border-sky-500/25 shadow-2xl overflow-hidden text-slate-100"
+      className="fixed right-4 top-[68px] bottom-14 w-[352px] z-20 flex flex-col rounded-xl bg-[var(--surface-elevated)]/95 border border-sky-500/25 shadow-2xl overflow-hidden text-slate-100"
     >
       {/* Header & 4 Exact AP CED Skill Tabs (1.A, 2.A, 2.D, 3.B) */}
-      <div className="px-3 pt-3 pb-2 border-b border-sky-500/20 bg-[#050c1a] space-y-2">
+      <div className="px-3 pt-3 pb-2 border-b border-sky-500/20 bg-[var(--surface-canvas)] space-y-2">
         <div className="flex items-center justify-between">
           <span className="text-[10px] font-mono font-bold uppercase tracking-[0.14em] text-sky-300">
             AP CED Suggested Skills
@@ -223,7 +223,7 @@ export function Current111AnalysisPanel({
                 className={`flex flex-col items-center justify-center py-1.5 px-1 rounded-lg border text-[10px] font-mono transition-colors cursor-pointer ${
                   active
                     ? 'bg-sky-500/22 border-sky-400 text-sky-50 font-bold'
-                    : 'bg-[#081326] border-sky-500/20 text-sky-200/75 hover:border-sky-400/50 hover:text-sky-50'
+                    : 'bg-[var(--surface-elevated)] border-sky-500/20 text-sky-200/75 hover:border-sky-400/50 hover:text-sky-50'
                 }`}
               >
                 <span className="flex items-center gap-1">
@@ -251,7 +251,7 @@ export function Current111AnalysisPanel({
             </div>
 
             {/* Live Quantitative SVG Plot */}
-            <div className="p-2 rounded-lg bg-[#040a16] border border-sky-500/20">
+            <div className="p-2 rounded-lg bg-[var(--surface-canvas)] border border-sky-500/20">
               <svg viewBox="0 0 304 148" className="w-full h-auto block">
                 <line x1={36} y1={14} x2={36} y2={122} stroke="#1e3a5f" strokeWidth="1" />
                 <line x1={36} y1={122} x2={290} y2={122} stroke="#1e3a5f" strokeWidth="1" />
@@ -309,14 +309,14 @@ export function Current111AnalysisPanel({
                   {chart1A.xLabel}
                 </text>
               </svg>
-              <div className="mt-1.5 px-2 py-1 rounded bg-[#071429] border border-sky-500/20 text-[10px] font-mono text-amber-300 tabular-nums">
+              <div className="mt-1.5 px-2 py-1 rounded bg-[var(--surface-elevated)] border border-sky-500/20 text-[10px] font-mono text-amber-300 tabular-nums">
                 {chart1A.callout}
               </div>
             </div>
 
             {/* Mode-Specific Structured Data Table (Skill 1.A) */}
             {params.mode === 'microscopic_drift' && (
-              <div className="p-2.5 rounded-lg bg-[#040a16] border border-sky-500/20 space-y-2">
+              <div className="p-2.5 rounded-lg bg-[var(--surface-canvas)] border border-sky-500/20 space-y-2">
                 <div className="text-[10px] font-mono uppercase tracking-wider text-sky-300/85">
                   Conductor Transport Table (11.1.A.1–2)
                 </div>
@@ -354,7 +354,7 @@ export function Current111AnalysisPanel({
             )}
 
             {params.mode === 'charge_rate_dqdt' && (
-              <div className="p-2.5 rounded-lg bg-[#040a16] border border-sky-500/20 space-y-1.5 text-[11px] font-mono">
+              <div className="p-2.5 rounded-lg bg-[var(--surface-canvas)] border border-sky-500/20 space-y-1.5 text-[11px] font-mono">
                 <div className="text-[10px] uppercase tracking-wider text-sky-300/85">
                   Instantaneous vs. Average Rate
                 </div>
@@ -380,7 +380,7 @@ export function Current111AnalysisPanel({
             )}
 
             {params.mode === 'nonuniform_density' && (
-              <div className="p-2.5 rounded-lg bg-[#040a16] border border-sky-500/20 space-y-1.5 text-[11px] font-mono">
+              <div className="p-2.5 rounded-lg bg-[var(--surface-canvas)] border border-sky-500/20 space-y-1.5 text-[11px] font-mono">
                 <div className="text-[10px] uppercase tracking-wider text-sky-300/85">
                   Annular Flux Element dI = J(r) · 2πr cos φ dr
                 </div>
@@ -406,7 +406,7 @@ export function Current111AnalysisPanel({
             )}
 
             {params.mode === 'scalar_junction_step' && (
-              <div className="p-2.5 rounded-lg bg-[#040a16] border border-sky-500/20 space-y-1.5 text-[11px] font-mono">
+              <div className="p-2.5 rounded-lg bg-[var(--surface-canvas)] border border-sky-500/20 space-y-1.5 text-[11px] font-mono">
                 <div className="text-[10px] uppercase tracking-wider text-sky-300/85">
                   Series Step Comparison (R₁ → R₂)
                 </div>
@@ -450,7 +450,7 @@ export function Current111AnalysisPanel({
               {skill2A.steps.map((s) => (
                 <div
                   key={s.stepNum}
-                  className="p-2.5 rounded-lg bg-[#040a16] border border-sky-500/20 space-y-1"
+                  className="p-2.5 rounded-lg bg-[var(--surface-canvas)] border border-sky-500/20 space-y-1"
                 >
                   <div className="flex items-center gap-1.5 text-[11px] font-semibold text-sky-200">
                     <span className="w-4 h-4 rounded-full bg-sky-500/20 border border-sky-400/40 text-[10px] font-mono flex items-center justify-center text-sky-200">
@@ -458,7 +458,7 @@ export function Current111AnalysisPanel({
                     </span>
                     {s.title}
                   </div>
-                  <div className="px-2 py-1 rounded bg-[#071429] border border-sky-500/15 font-mono text-[11px] text-amber-200">
+                  <div className="px-2 py-1 rounded bg-[var(--surface-elevated)] border border-sky-500/15 font-mono text-[11px] text-amber-200">
                     {s.equation}
                   </div>
                   <p className="text-[10px] text-slate-300/85 leading-snug">{s.explanation}</p>
@@ -499,7 +499,7 @@ export function Current111AnalysisPanel({
               return (
                 <div
                   key={ch.id}
-                  className="p-2.5 rounded-lg bg-[#040a16] border border-sky-500/20 space-y-2"
+                  className="p-2.5 rounded-lg bg-[var(--surface-canvas)] border border-sky-500/20 space-y-2"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[10px] font-mono text-amber-300">{ch.formulaHint}</span>
@@ -530,7 +530,7 @@ export function Current111AnalysisPanel({
                               ? 'bg-emerald-500/25 border-emerald-400 text-emerald-100 font-bold'
                               : showWrong
                                 ? 'bg-rose-500/25 border-rose-400 text-rose-100'
-                                : 'bg-[#081326] border-sky-500/20 text-slate-200 hover:border-sky-400/50'
+                                : 'bg-[var(--surface-elevated)] border-sky-500/20 text-slate-200 hover:border-sky-400/50'
                           }`}
                         >
                           {opt.label}
@@ -580,7 +580,7 @@ export function Current111AnalysisPanel({
               return (
                 <div
                   key={claim.id}
-                  className="p-2.5 rounded-lg bg-[#040a16] border border-sky-500/20 space-y-2"
+                  className="p-2.5 rounded-lg bg-[var(--surface-canvas)] border border-sky-500/20 space-y-2"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[10px] font-mono text-sky-300">{claim.ekTag}</span>
@@ -605,7 +605,7 @@ export function Current111AnalysisPanel({
                           ? claim.isSupported
                             ? 'bg-emerald-500/25 border-emerald-400 text-emerald-100 font-bold'
                             : 'bg-rose-500/25 border-rose-400 text-rose-100'
-                          : 'bg-[#081326] border-sky-500/20 text-slate-200 hover:border-sky-400/50'
+                          : 'bg-[var(--surface-elevated)] border-sky-500/20 text-slate-200 hover:border-sky-400/50'
                       }`}
                     >
                       Support Claim
@@ -620,7 +620,7 @@ export function Current111AnalysisPanel({
                           ? !claim.isSupported
                             ? 'bg-emerald-500/25 border-emerald-400 text-emerald-100 font-bold'
                             : 'bg-rose-500/25 border-rose-400 text-rose-100'
-                          : 'bg-[#081326] border-sky-500/20 text-slate-200 hover:border-sky-400/50'
+                          : 'bg-[var(--surface-elevated)] border-sky-500/20 text-slate-200 hover:border-sky-400/50'
                       }`}
                     >
                       Refute Claim

@@ -145,9 +145,9 @@ export const Energy93AnalysisPanel: React.FC<Energy93AnalysisPanelProps> = ({
   }, [evaluation.energyCurve, evaluation.curveCurrentX]);
 
   return (
-    <aside className="pointer-events-auto absolute top-20 right-3 bottom-16 z-20 w-[348px] max-w-[calc(100vw-24px)] flex flex-col rounded-2xl border border-sky-400/25 bg-[#050d1e]/95 shadow-2xl overflow-hidden">
+    <aside className="pointer-events-auto absolute top-20 right-3 bottom-16 z-20 w-[348px] max-w-[calc(100vw-24px)] flex flex-col rounded-2xl border border-sky-400/25 bg-[var(--surface-elevated)]/95 shadow-2xl overflow-hidden">
       {/* 5-Skill AP Tab Bar (1.A · 2.C · 2.D · 3.A · 3.C) */}
-      <div className="grid grid-cols-5 border-b border-sky-400/20 bg-[#07132a] shrink-0">
+      <div className="grid grid-cols-5 border-b border-sky-400/20 bg-[var(--surface-elevated)] shrink-0">
         {TABS.map(tab => {
           const Icon = tab.icon;
           const active = activeTab === tab.id;
@@ -172,7 +172,7 @@ export const Energy93AnalysisPanel: React.FC<Energy93AnalysisPanelProps> = ({
       </div>
 
       {/* Live Conservation Telemetry Strip */}
-      <div className="grid grid-cols-3 gap-1.5 px-3 py-2 border-b border-sky-400/15 bg-[#061126] shrink-0">
+      <div className="grid grid-cols-3 gap-1.5 px-3 py-2 border-b border-sky-400/15 bg-[var(--surface-elevated)] shrink-0">
         <div className="rounded-lg border border-emerald-400/25 bg-emerald-950/25 px-2 py-1">
           <div className="text-[9px] font-bold uppercase text-emerald-400">Kinetic K</div>
           <div className="text-xs font-mono font-bold text-emerald-200">
@@ -202,7 +202,7 @@ export const Energy93AnalysisPanel: React.FC<Energy93AnalysisPanelProps> = ({
         {/* ============================================================ */}
         {activeTab === 'charts' && (
           <div className="space-y-3">
-            <div className="rounded-xl border border-sky-400/20 bg-[#07142b] p-2.5 space-y-2">
+            <div className="rounded-xl border border-sky-400/20 bg-[var(--surface-elevated)] p-2.5 space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-sky-300">
                   1.A · Energy vs. {evaluation.curveXLabel}
@@ -217,7 +217,7 @@ export const Energy93AnalysisPanel: React.FC<Energy93AnalysisPanelProps> = ({
               {chartSvg && (
                 <svg
                   viewBox={`0 0 ${chartSvg.W} ${chartSvg.H}`}
-                  className="w-full h-[132px] rounded-lg bg-[#040a17] border border-slate-800"
+                  className="w-full h-[132px] rounded-lg bg-[var(--surface-canvas)] border border-slate-800"
                 >
                   {/* Zero energy axis */}
                   <line
@@ -308,7 +308,7 @@ export const Energy93AnalysisPanel: React.FC<Energy93AnalysisPanelProps> = ({
                 </svg>
               )}
 
-              <div className="flex items-center justify-between text-[10.5px] font-mono bg-[#040b1a] rounded-lg px-2.5 py-1.5 border border-sky-400/15">
+              <div className="flex items-center justify-between text-[10.5px] font-mono bg-[var(--surface-canvas)] rounded-lg px-2.5 py-1.5 border border-sky-400/15">
                 <span className="text-rose-300">
                   ΔU_E = {evaluation.activeDeltaUMJ >= 0 ? '+' : ''}
                   {evaluation.activeDeltaUMJ.toFixed(2)} mJ
@@ -322,7 +322,7 @@ export const Energy93AnalysisPanel: React.FC<Energy93AnalysisPanelProps> = ({
             </div>
 
             {/* Skill 1.A Quantitative Energy State Table */}
-            <div className="rounded-xl border border-sky-400/20 bg-[#07142b] p-2.5 space-y-2">
+            <div className="rounded-xl border border-sky-400/20 bg-[var(--surface-elevated)] p-2.5 space-y-2">
               <div className="text-[10px] font-bold uppercase tracking-wider text-sky-300">
                 1.A · Energy Conservation State Table
               </div>
@@ -373,7 +373,7 @@ export const Energy93AnalysisPanel: React.FC<Energy93AnalysisPanelProps> = ({
         {/* ============================================================ */}
         {activeTab === 'compare' && (
           <div className="space-y-2.5">
-            <div className="rounded-xl border border-sky-400/25 bg-[#07142b] p-2.5">
+            <div className="rounded-xl border border-sky-400/25 bg-[var(--surface-elevated)] p-2.5">
               <div className="text-[10px] font-bold uppercase tracking-wider text-sky-300 mb-0.5">
                 2.C · Side-by-Side Scenario Comparison
               </div>
@@ -385,7 +385,7 @@ export const Energy93AnalysisPanel: React.FC<Energy93AnalysisPanelProps> = ({
             {evaluation.comparisons.map(item => (
               <div
                 key={item.metric}
-                className="rounded-xl border border-slate-700/70 bg-[#071328] p-2.5 space-y-1.5"
+                className="rounded-xl border border-slate-700/70 bg-[var(--surface-elevated)] p-2.5 space-y-1.5"
               >
                 <div className="flex items-center justify-between">
                   <span className="font-bold text-slate-100 text-[11px]">
@@ -397,11 +397,11 @@ export const Energy93AnalysisPanel: React.FC<Energy93AnalysisPanelProps> = ({
                   </span>
                 </div>
                 <div className="grid grid-cols-2 gap-1.5 text-[10.5px] font-mono">
-                  <div className="rounded-lg bg-[#040b1a] px-2 py-1 border border-slate-800">
+                  <div className="rounded-lg bg-[var(--surface-canvas)] px-2 py-1 border border-slate-800">
                     <div className="text-[9px] text-slate-400 font-sans">{item.scenarioALabel}</div>
                     <div className="text-sky-200 font-semibold">{item.valueA}</div>
                   </div>
-                  <div className="rounded-lg bg-[#040b1a] px-2 py-1 border border-slate-800">
+                  <div className="rounded-lg bg-[var(--surface-canvas)] px-2 py-1 border border-slate-800">
                     <div className="text-[9px] text-slate-400 font-sans">{item.scenarioBLabel}</div>
                     <div className="text-emerald-200 font-semibold">{item.valueB}</div>
                   </div>
@@ -432,7 +432,7 @@ export const Energy93AnalysisPanel: React.FC<Energy93AnalysisPanelProps> = ({
         {/* ============================================================ */}
         {activeTab === 'predict' && (
           <div className="space-y-3">
-            <div className="rounded-xl border border-sky-400/25 bg-[#07142b] p-3 space-y-2.5">
+            <div className="rounded-xl border border-sky-400/25 bg-[var(--surface-elevated)] p-3 space-y-2.5">
               <div className="text-[10px] font-bold uppercase tracking-wider text-sky-300">
                 2.D · Predict Factor Changes from Functional Dependence
               </div>
@@ -477,7 +477,7 @@ export const Energy93AnalysisPanel: React.FC<Energy93AnalysisPanelProps> = ({
                         className={`py-1 rounded-lg border text-[10.5px] font-mono font-bold transition-colors ${
                           row.value === opt
                             ? 'border-sky-400 bg-sky-500/25 text-sky-100'
-                            : 'border-slate-700/80 bg-[#040b1a] text-slate-400 hover:text-slate-200'
+                            : 'border-slate-700/80 bg-[var(--surface-canvas)] text-slate-400 hover:text-slate-200'
                         }`}
                       >
                         {opt}×
@@ -514,7 +514,7 @@ export const Energy93AnalysisPanel: React.FC<Energy93AnalysisPanelProps> = ({
               </div>
             </div>
 
-            <div className="rounded-xl border border-sky-400/20 bg-[#071328] p-2.5 text-[11px] text-slate-200 leading-relaxed">
+            <div className="rounded-xl border border-sky-400/20 bg-[var(--surface-elevated)] p-2.5 text-[11px] text-slate-200 leading-relaxed">
               {scalingResult.summary}
             </div>
           </div>
@@ -542,7 +542,7 @@ export const Energy93AnalysisPanel: React.FC<Energy93AnalysisPanelProps> = ({
                     className={`py-1.5 px-2 rounded-lg border text-[10px] font-bold text-left transition-colors ${
                       selectedLabId === proc.id
                         ? 'border-sky-400 bg-sky-500/20 text-sky-100'
-                        : 'border-slate-700/80 bg-[#071328] text-slate-300 hover:border-sky-400/40'
+                        : 'border-slate-700/80 bg-[var(--surface-elevated)] text-slate-300 hover:border-sky-400/40'
                     }`}
                   >
                     {proc.id === 'measure_q_over_m' ? 'Measure q / m' : 'Verify Turning Pt'}
@@ -551,12 +551,12 @@ export const Energy93AnalysisPanel: React.FC<Energy93AnalysisPanelProps> = ({
               </div>
             </div>
 
-            <div className="rounded-xl border border-sky-400/20 bg-[#07142b] p-2.5 space-y-1.5">
+            <div className="rounded-xl border border-sky-400/20 bg-[var(--surface-elevated)] p-2.5 space-y-1.5">
               <div className="text-[11px] font-bold text-slate-100">{activeLab.title}</div>
               <p className="text-[10.5px] text-slate-300 leading-relaxed">
                 {activeLab.researchQuestion}
               </p>
-              <div className="rounded-lg bg-[#040b1a] border border-slate-800 px-2 py-1.5 text-[10px] font-mono text-sky-200">
+              <div className="rounded-lg bg-[var(--surface-canvas)] border border-slate-800 px-2 py-1.5 text-[10px] font-mono text-sky-200">
                 Linearize: plot <strong>{activeLab.linearPlotY}</strong> vs.{' '}
                 <strong>{activeLab.linearPlotX}</strong> → {activeLab.expectedSlope}
               </div>
@@ -580,7 +580,7 @@ export const Energy93AnalysisPanel: React.FC<Energy93AnalysisPanelProps> = ({
                     className={`w-full text-left rounded-xl border p-2 transition-colors ${
                       checked
                         ? 'border-sky-400/60 bg-sky-500/15 text-slate-100'
-                        : 'border-slate-700/70 bg-[#071328] text-slate-300'
+                        : 'border-slate-700/70 bg-[var(--surface-elevated)] text-slate-300'
                     }`}
                   >
                     <div className="flex items-start gap-2">
@@ -655,7 +655,7 @@ export const Energy93AnalysisPanel: React.FC<Energy93AnalysisPanelProps> = ({
               return (
                 <div
                   key={card.id}
-                  className="rounded-xl border border-slate-700/80 bg-[#071328] p-2.5 space-y-2"
+                  className="rounded-xl border border-slate-700/80 bg-[var(--surface-elevated)] p-2.5 space-y-2"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[9.5px] font-mono font-bold text-sky-400">
@@ -676,7 +676,7 @@ export const Energy93AnalysisPanel: React.FC<Energy93AnalysisPanelProps> = ({
                   <p className="text-[11px] text-slate-200 leading-snug">{card.statement}</p>
 
                   {revealed && (
-                    <div className="rounded-lg border border-sky-400/20 bg-[#040b1a] p-2 text-[10.5px] text-slate-300 leading-relaxed">
+                    <div className="rounded-lg border border-sky-400/20 bg-[var(--surface-canvas)] p-2 text-[10.5px] text-slate-300 leading-relaxed">
                       {card.evidence}
                     </div>
                   )}

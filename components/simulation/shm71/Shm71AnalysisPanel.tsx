@@ -129,10 +129,10 @@ export function Shm71AnalysisPanel({
   return (
     <aside
       aria-label="Topic 7.1 AP Physics C Skills Analysis Panel"
-      className="fixed right-4 top-[68px] bottom-14 w-[356px] z-20 flex flex-col rounded-xl bg-[#04100d]/95 border border-emerald-500/25 shadow-2xl overflow-hidden text-emerald-50"
+      className="fixed right-4 top-[68px] bottom-14 w-[356px] z-20 flex flex-col rounded-xl bg-[var(--surface-elevated)]/95 border border-emerald-500/25 shadow-2xl overflow-hidden text-emerald-50"
     >
       {/* Panel Header */}
-      <div className="px-3.5 py-2.5 border-b border-emerald-500/20 bg-[#051510] flex items-center justify-between">
+      <div className="px-3.5 py-2.5 border-b border-emerald-500/20 bg-[var(--surface-elevated)] flex items-center justify-between">
         <div className="flex items-center gap-1.5">
           <Activity className="w-3.5 h-3.5 text-emerald-400" />
           <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-300">
@@ -143,7 +143,7 @@ export function Shm71AnalysisPanel({
       </div>
 
       {/* Exact 4 CED Suggested Skill Tabs */}
-      <div className="grid grid-cols-4 gap-1 p-2 border-b border-emerald-500/20 bg-[#04120e]">
+      <div className="grid grid-cols-4 gap-1 p-2 border-b border-emerald-500/20 bg-[var(--surface-elevated)]">
         {[
           { id: '1A' as const, label: '1.A Charts', icon: <LineChart className="w-3 h-3" /> },
           { id: '2C' as const, label: '2.C Comp', icon: <GitCompare className="w-3 h-3" /> },
@@ -159,7 +159,7 @@ export function Shm71AnalysisPanel({
               className={`flex items-center justify-center gap-1 py-1.5 px-1 rounded-lg text-[10.5px] font-bold border transition-colors ${
                 active
                   ? 'bg-emerald-500/25 border-emerald-400 text-emerald-50'
-                  : 'bg-[#040d0a] border-emerald-500/20 text-emerald-200/70 hover:border-emerald-400/45'
+                  : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-200/70 hover:border-emerald-400/45'
               }`}
             >
               {tab.icon}
@@ -185,7 +185,7 @@ export function Shm71AnalysisPanel({
             </div>
 
             {/* Graph 1: F_x vs Δx Linearity Signature */}
-            <div className="rounded-lg border border-emerald-500/20 bg-[#030b09] p-2.5 space-y-1.5">
+            <div className="rounded-lg border border-emerald-500/20 bg-[var(--surface-canvas)] p-2.5 space-y-1.5">
               <div className="flex items-center justify-between text-[10.5px]">
                 <span className="font-bold text-emerald-300">Restoring Force F_x vs. Δx</span>
                 <span className="font-mono text-[10px] text-slate-400">Dashed = Ideal SHM (−kΔx)</span>
@@ -238,7 +238,7 @@ export function Shm71AnalysisPanel({
             </div>
 
             {/* Graph 2: Displacement Waveform x(t) vs Ideal SHM Cosine */}
-            <div className="rounded-lg border border-emerald-500/20 bg-[#030b09] p-2.5 space-y-1.5">
+            <div className="rounded-lg border border-emerald-500/20 bg-[var(--surface-canvas)] p-2.5 space-y-1.5">
               <div className="flex items-center justify-between text-[10.5px]">
                 <span className="font-bold text-sky-300">Waveform Δx(t) vs. Ideal SHM</span>
                 <span className="font-mono text-[10px] text-slate-400">
@@ -277,24 +277,24 @@ export function Shm71AnalysisPanel({
             </div>
 
             {/* Live Tabular Representation (Skill 1.A Table) */}
-            <div className="rounded-lg border border-emerald-500/20 bg-[#030b09] p-2.5 space-y-1.5">
+            <div className="rounded-lg border border-emerald-500/20 bg-[var(--surface-canvas)] p-2.5 space-y-1.5">
               <div className="text-[10.5px] font-bold text-emerald-300 uppercase tracking-wider">
                 Live Vector & State Table (Skill 1.A)
               </div>
               <div className="grid grid-cols-2 gap-1.5 font-mono text-[10.5px]">
-                <div className="p-1.5 rounded bg-[#051410] border border-emerald-500/15 flex justify-between">
+                <div className="p-1.5 rounded bg-[var(--surface-elevated)] border border-emerald-500/15 flex justify-between">
                   <span className="text-emerald-300">Δx:</span>
                   <span>{liveSnap.dx >= 0 ? '+' : ''}{liveSnap.dx.toFixed(2)} m</span>
                 </div>
-                <div className="p-1.5 rounded bg-[#051410] border border-rose-500/15 flex justify-between">
+                <div className="p-1.5 rounded bg-[var(--surface-elevated)] border border-rose-500/15 flex justify-between">
                   <span className="text-rose-300">F_net:</span>
                   <span>{liveSnap.fNet >= 0 ? '+' : ''}{liveSnap.fNet.toFixed(1)} N</span>
                 </div>
-                <div className="p-1.5 rounded bg-[#051410] border border-sky-500/15 flex justify-between">
+                <div className="p-1.5 rounded bg-[var(--surface-elevated)] border border-sky-500/15 flex justify-between">
                   <span className="text-sky-300">v_x:</span>
                   <span>{liveSnap.v >= 0 ? '+' : ''}{liveSnap.v.toFixed(2)} m/s</span>
                 </div>
-                <div className="p-1.5 rounded bg-[#051410] border border-amber-500/15 flex justify-between">
+                <div className="p-1.5 rounded bg-[var(--surface-elevated)] border border-amber-500/15 flex justify-between">
                   <span className="text-amber-300">a_x:</span>
                   <span>{liveSnap.a >= 0 ? '+' : ''}{liveSnap.a.toFixed(1)} m/s²</span>
                 </div>
@@ -315,7 +315,7 @@ export function Shm71AnalysisPanel({
         {activeTab === '2C' && (
           <>
             {/* Part A: Compare Two Locations Within One Oscillation */}
-            <div className="rounded-lg border border-emerald-500/25 bg-[#030b09] p-2.5 space-y-2">
+            <div className="rounded-lg border border-emerald-500/25 bg-[var(--surface-canvas)] p-2.5 space-y-2">
               <div className="text-[10.5px] font-bold uppercase tracking-wider text-emerald-300">
                 1. Compare Two Locations in One Cycle
               </div>
@@ -325,7 +325,7 @@ export function Shm71AnalysisPanel({
                   <select
                     value={params.compareLocA}
                     onChange={(e) => onUpdateParam('compareLocA', e.target.value as LandmarkKey)}
-                    className="w-full rounded-md bg-[#04120e] border border-amber-400/35 px-2 py-1 text-[10.5px] text-emerald-50"
+                    className="w-full rounded-md bg-[var(--surface-elevated)] border border-amber-400/35 px-2 py-1 text-[10.5px] text-emerald-50"
                   >
                     {LANDMARK_OPTIONS.map((opt) => (
                       <option key={opt.key} value={opt.key}>{opt.label}</option>
@@ -337,7 +337,7 @@ export function Shm71AnalysisPanel({
                   <select
                     value={params.compareLocB}
                     onChange={(e) => onUpdateParam('compareLocB', e.target.value as LandmarkKey)}
-                    className="w-full rounded-md bg-[#04120e] border border-sky-400/35 px-2 py-1 text-[10.5px] text-emerald-50"
+                    className="w-full rounded-md bg-[var(--surface-elevated)] border border-sky-400/35 px-2 py-1 text-[10.5px] text-emerald-50"
                   >
                     {LANDMARK_OPTIONS.map((opt) => (
                       <option key={opt.key} value={opt.key}>{opt.label}</option>
@@ -388,7 +388,7 @@ export function Shm71AnalysisPanel({
             </div>
 
             {/* Part B: Compare Two Scenarios Side-by-Side (Amplitude & Stiffness Scaling) */}
-            <div className="rounded-lg border border-emerald-500/25 bg-[#030b09] p-2.5 space-y-2">
+            <div className="rounded-lg border border-emerald-500/25 bg-[var(--surface-canvas)] p-2.5 space-y-2">
               <div className="text-[10.5px] font-bold uppercase tracking-wider text-sky-300">
                 2. Compare Two Scenarios (A & k Scaling)
               </div>
@@ -427,15 +427,15 @@ export function Shm71AnalysisPanel({
               </div>
 
               <div className="grid grid-cols-3 gap-1.5 font-mono text-[10px]">
-                <div className="p-1.5 rounded bg-[#051410] border border-emerald-500/15 text-center">
+                <div className="p-1.5 rounded bg-[var(--surface-elevated)] border border-emerald-500/15 text-center">
                   <div className="text-slate-400">F_max (B/A)</div>
                   <div className="text-rose-300 font-bold text-xs">{result.comparison.fMaxRatioBtoA.toFixed(2)}×</div>
                 </div>
-                <div className="p-1.5 rounded bg-[#051410] border border-emerald-500/15 text-center">
+                <div className="p-1.5 rounded bg-[var(--surface-elevated)] border border-emerald-500/15 text-center">
                   <div className="text-slate-400">a_max (B/A)</div>
                   <div className="text-amber-300 font-bold text-xs">{result.comparison.aMaxRatioBtoA.toFixed(2)}×</div>
                 </div>
-                <div className="p-1.5 rounded bg-[#051410] border border-emerald-500/15 text-center">
+                <div className="p-1.5 rounded bg-[var(--surface-elevated)] border border-emerald-500/15 text-center">
                   <div className="text-slate-400">Period T_B/T_A</div>
                   <div className="text-emerald-300 font-bold text-xs">
                     {result.comparison.periodRatioBtoA !== null ? `${result.comparison.periodRatioBtoA.toFixed(2)}×` : 'N/A'}
@@ -443,7 +443,7 @@ export function Shm71AnalysisPanel({
                 </div>
               </div>
 
-              <div className="text-[10.5px] text-slate-300 bg-[#051510] p-2 rounded border border-emerald-500/20 leading-relaxed">
+              <div className="text-[10.5px] text-slate-300 bg-[var(--surface-elevated)] p-2 rounded border border-emerald-500/20 leading-relaxed">
                 <span className="text-emerald-300 font-bold">Period-Amplitude Check:</span>{' '}
                 {result.criteria.amplitudeDependsOnA}
               </div>
@@ -457,7 +457,7 @@ export function Shm71AnalysisPanel({
         {activeTab === '3B' && (
           <>
             {/* 4-Gate SHM Definition Matrix */}
-            <div className="rounded-lg border border-emerald-500/25 bg-[#030b09] p-2.5 space-y-1.5">
+            <div className="rounded-lg border border-emerald-500/25 bg-[var(--surface-canvas)] p-2.5 space-y-1.5">
               <div className="text-[10.5px] font-bold uppercase tracking-wider text-emerald-300">
                 CED Topic 7.1 Definition Checklist
               </div>
@@ -485,7 +485,7 @@ export function Shm71AnalysisPanel({
               ].map((gate) => (
                 <div
                   key={gate.code}
-                  className="flex items-center justify-between gap-2 px-2 py-1 rounded bg-[#051410] border border-emerald-500/15"
+                  className="flex items-center justify-between gap-2 px-2 py-1 rounded bg-[var(--surface-elevated)] border border-emerald-500/15"
                 >
                   <div className="flex items-center gap-1.5">
                     {gate.pass ? (
@@ -504,7 +504,7 @@ export function Shm71AnalysisPanel({
             </div>
 
             {/* Interactive Skill 3.B Claim Practice */}
-            <div className="rounded-lg border border-emerald-500/25 bg-[#030b09] p-2.5 space-y-2">
+            <div className="rounded-lg border border-emerald-500/25 bg-[var(--surface-canvas)] p-2.5 space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-[10.5px] font-bold uppercase tracking-wider text-amber-300">
                   Skill 3.B Claim Practice ({q3bIdx + 1}/{SKILL_3B_QUESTIONS.length})
@@ -521,7 +521,7 @@ export function Shm71AnalysisPanel({
                       className={`w-5 h-5 rounded text-[10px] font-mono font-bold border ${
                         idx === q3bIdx
                           ? 'bg-emerald-500/30 border-emerald-400 text-emerald-100'
-                          : 'bg-[#040d0a] border-emerald-500/20 text-slate-400'
+                          : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-slate-400'
                       }`}
                     >
                       {idx + 1}
@@ -548,12 +548,12 @@ export function Shm71AnalysisPanel({
                   const isCorrect = idx === q3b.correctIndex;
                   const style =
                     q3bSelected === null
-                      ? 'bg-[#051410] border-emerald-500/20 hover:border-emerald-400/50 text-slate-200'
+                      ? 'bg-[var(--surface-elevated)] border-emerald-500/20 hover:border-emerald-400/50 text-slate-200'
                       : isCorrect
                         ? 'bg-emerald-500/25 border-emerald-400 text-emerald-100'
                         : chosen
                           ? 'bg-rose-500/25 border-rose-400 text-rose-100'
-                          : 'bg-[#040d0a] border-emerald-500/10 text-slate-500';
+                          : 'bg-[var(--surface-canvas)] border-emerald-500/10 text-slate-500';
                   return (
                     <button
                       key={choice}
@@ -569,7 +569,7 @@ export function Shm71AnalysisPanel({
               </div>
 
               {q3bSelected !== null && (
-                <div className="p-2 rounded-lg bg-[#051913] border border-emerald-400/35 text-[10.5px] leading-relaxed">
+                <div className="p-2 rounded-lg bg-[var(--surface-elevated)] border border-emerald-400/35 text-[10.5px] leading-relaxed">
                   <div className="font-mono text-[10px] font-bold text-emerald-300 mb-0.5">
                     {q3bSelected === q3b.correctIndex ? 'Correct Claim!' : 'Review Definition:'} ({q3b.cedRef})
                   </div>
@@ -586,7 +586,7 @@ export function Shm71AnalysisPanel({
         {activeTab === '3C' && (
           <>
             {/* Live Experimental Linearity Evidence Table */}
-            <div className="rounded-lg border border-emerald-500/25 bg-[#030b09] p-2.5 space-y-1.5">
+            <div className="rounded-lg border border-emerald-500/25 bg-[var(--surface-canvas)] p-2.5 space-y-1.5">
               <div className="flex items-center justify-between">
                 <span className="text-[10.5px] font-bold uppercase tracking-wider text-emerald-300">
                   Experimental k_eff = −F_net / Δx Audit
@@ -629,7 +629,7 @@ export function Shm71AnalysisPanel({
                 </tbody>
               </table>
 
-              <div className="p-2 rounded bg-[#051510] border border-emerald-500/20 text-[10.5px] leading-relaxed text-emerald-100/90">
+              <div className="p-2 rounded bg-[var(--surface-elevated)] border border-emerald-500/20 text-[10.5px] leading-relaxed text-emerald-100/90">
                 <span className="font-bold text-emerald-300">Synthesized Justification: </span>
                 {result.criteria.isExactShm
                   ? `Across all nonzero displacements, −F_net/Δx stays constant at ${result.criteria.effectiveK.toFixed(1)} N/m with F_net opposite Δx and ΣF = 0 at Δx = 0 — proving exact SHM (EK 7.1.A.2).`
@@ -642,7 +642,7 @@ export function Shm71AnalysisPanel({
             </div>
 
             {/* Interactive Skill 3.C Justification Practice */}
-            <div className="rounded-lg border border-emerald-500/25 bg-[#030b09] p-2.5 space-y-2">
+            <div className="rounded-lg border border-emerald-500/25 bg-[var(--surface-canvas)] p-2.5 space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-[10.5px] font-bold uppercase tracking-wider text-sky-300">
                   Skill 3.C Evidence Check ({q3cIdx + 1}/{SKILL_3C_QUESTIONS.length})
@@ -659,7 +659,7 @@ export function Shm71AnalysisPanel({
                       className={`w-5 h-5 rounded text-[10px] font-mono font-bold border ${
                         idx === q3cIdx
                           ? 'bg-sky-500/30 border-sky-400 text-sky-100'
-                          : 'bg-[#040d0a] border-emerald-500/20 text-slate-400'
+                          : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-slate-400'
                       }`}
                     >
                       {idx + 1}
@@ -668,7 +668,7 @@ export function Shm71AnalysisPanel({
                 </div>
               </div>
 
-              <div className="p-2 rounded bg-[#051410] border border-sky-400/25 text-[10.5px]">
+              <div className="p-2 rounded bg-[var(--surface-elevated)] border border-sky-400/25 text-[10.5px]">
                 <span className="font-bold text-sky-300">Claim: </span>
                 <span className="text-emerald-50">{q3c.claim}</span>
               </div>
@@ -690,12 +690,12 @@ export function Shm71AnalysisPanel({
                   const isCorrect = idx === q3c.correctIndex;
                   const style =
                     q3cSelected === null
-                      ? 'bg-[#051410] border-emerald-500/20 hover:border-sky-400/50 text-slate-200'
+                      ? 'bg-[var(--surface-elevated)] border-emerald-500/20 hover:border-sky-400/50 text-slate-200'
                       : isCorrect
                         ? 'bg-emerald-500/25 border-emerald-400 text-emerald-100'
                         : chosen
                           ? 'bg-rose-500/25 border-rose-400 text-rose-100'
-                          : 'bg-[#040d0a] border-emerald-500/10 text-slate-500';
+                          : 'bg-[var(--surface-canvas)] border-emerald-500/10 text-slate-500';
                   return (
                     <button
                       key={choice}
@@ -711,7 +711,7 @@ export function Shm71AnalysisPanel({
               </div>
 
               {q3cSelected !== null && (
-                <div className="p-2 rounded-lg bg-[#051913] border border-emerald-400/35 text-[10.5px] leading-relaxed">
+                <div className="p-2 rounded-lg bg-[var(--surface-elevated)] border border-emerald-400/35 text-[10.5px] leading-relaxed">
                   <div className="font-mono text-[10px] font-bold text-emerald-300 mb-0.5">
                     {q3cSelected === q3c.correctIndex ? 'Rigorous Justification!' : 'Stronger Evidence Needed:'} ({q3c.cedRef})
                   </div>

@@ -546,8 +546,8 @@ export const Potential92Viewport: React.FC<Potential92ViewportProps> = ({
 
     const isSoftwareGl = detectSoftwareGl();
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x040914);
-    scene.fog = new THREE.FogExp2(0x040914, 0.02);
+    scene.background = new THREE.Color(0x0a0d14);
+    scene.fog = new THREE.FogExp2(0x0a0d14, 0.02);
 
     const width = Math.max(320, container.clientWidth);
     const height = Math.max(240, container.clientHeight);
@@ -1843,7 +1843,7 @@ export const Potential92Viewport: React.FC<Potential92ViewportProps> = ({
   return (
     <div
       ref={containerRef}
-      className="absolute inset-0 w-full h-full bg-[#040914] select-none"
+      className="absolute inset-0 w-full h-full bg-[var(--surface-canvas)] select-none"
       aria-label="Topic 9.2 Electric Potential Interactive 3D Simulation Viewport"
     />
   );

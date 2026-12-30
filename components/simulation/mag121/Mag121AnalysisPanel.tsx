@@ -59,7 +59,7 @@ export function Mag121AnalysisPanel({
   return (
     <aside
       aria-label="AP Physics C Topic 12.1 Skills Analysis"
-      className="fixed right-3 top-[68px] bottom-14 w-[348px] z-20 flex flex-col rounded-xl bg-[#071122]/95 border border-sky-500/25 shadow-2xl overflow-hidden"
+      className="fixed right-3 top-[68px] bottom-14 w-[348px] z-20 flex flex-col rounded-xl bg-[var(--surface-elevated)]/95 border border-sky-500/25 shadow-2xl overflow-hidden"
     >
       {/* Header */}
       <div className="px-3.5 py-2.5 border-b border-sky-500/20 flex items-center justify-between">
@@ -73,7 +73,7 @@ export function Mag121AnalysisPanel({
       </div>
 
       {/* Exact 4 CED Skill Tabs */}
-      <div role="tablist" aria-label="Topic 12.1 Suggested Skills" className="grid grid-cols-4 gap-1 p-2 border-b border-sky-500/15 bg-[#050c19]">
+      <div role="tablist" aria-label="Topic 12.1 Suggested Skills" className="grid grid-cols-4 gap-1 p-2 border-b border-sky-500/15 bg-[var(--surface-canvas)]">
         {SKILL_TABS.map((tab) => {
           const active = activeTab === tab.id;
           return (
@@ -187,7 +187,7 @@ export function Mag121AnalysisPanel({
                     const probeY = toY(result.probe.bMagMT);
 
                     return (
-                      <svg viewBox="0 0 296 132" className="w-full h-32 rounded bg-[#050c19] border border-slate-800/80">
+                      <svg viewBox="0 0 296 132" className="w-full h-32 rounded bg-[var(--surface-canvas)] border border-slate-800/80">
                         <line x1="34" y1="112" x2="282" y2="112" stroke="#334155" strokeWidth="1" />
                         <line x1="34" y1="16" x2="34" y2="112" stroke="#334155" strokeWidth="1" />
                         <polyline fill="none" stroke="#38bdf8" strokeWidth="2.2" points={axialPts} />
@@ -349,7 +349,7 @@ export function Mag121AnalysisPanel({
                     const curX = toX(params.appliedB0MT);
                     const curY = toY(result.permeability.bInsideMT);
                     return (
-                      <svg viewBox="0 0 296 122" className="w-full h-28 rounded bg-[#050c19] border border-slate-800/80">
+                      <svg viewBox="0 0 296 122" className="w-full h-28 rounded bg-[var(--surface-canvas)] border border-slate-800/80">
                         <line x1="34" y1="104" x2="282" y2="104" stroke="#334155" strokeWidth="1" />
                         <line x1="34" y1="14" x2="34" y2="104" stroke="#334155" strokeWidth="1" />
                         <polyline fill="none" stroke="#f59e0b" strokeWidth="2.2" points={pts} />
@@ -389,7 +389,7 @@ export function Mag121AnalysisPanel({
                       ? toX(result.permeability.spec.curieTempK)
                       : null;
                     return (
-                      <svg viewBox="0 0 296 122" className="w-full h-28 rounded bg-[#050c19] border border-slate-800/80">
+                      <svg viewBox="0 0 296 122" className="w-full h-28 rounded bg-[var(--surface-canvas)] border border-slate-800/80">
                         <line x1="34" y1="104" x2="282" y2="104" stroke="#334155" strokeWidth="1" />
                         <line x1="34" y1="14" x2="34" y2="104" stroke="#334155" strokeWidth="1" />
                         {tcX !== null && (

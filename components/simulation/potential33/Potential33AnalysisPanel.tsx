@@ -132,11 +132,11 @@ export const Potential33AnalysisPanel: React.FC<Potential33AnalysisPanelProps> =
 
   return (
     <aside
-      className="pointer-events-auto flex max-h-[calc(100vh-146px)] w-[346px] flex-col overflow-hidden rounded-2xl border border-emerald-500/25 bg-[#04100d]/95 text-slate-100 shadow-2xl"
+      className="pointer-events-auto flex max-h-[calc(100vh-146px)] w-[346px] flex-col overflow-hidden rounded-2xl border border-emerald-500/25 bg-[var(--surface-elevated)]/95 text-slate-100 shadow-2xl"
       aria-label="Topic 3.3 Potential Energy AP Analysis Panel"
     >
       {/* AP Suggested Skills Tab Header: 1.C, 2.A, 2.B, 3.B */}
-      <div className="grid grid-cols-4 border-b border-emerald-500/20 bg-[#051813] p-1.5 gap-1">
+      <div className="grid grid-cols-4 border-b border-emerald-500/20 bg-[var(--surface-elevated)] p-1.5 gap-1">
         {(
           [
             { id: '1C', label: '1.C', sub: 'Graphs', icon: LineChart },
@@ -175,7 +175,7 @@ export const Potential33AnalysisPanel: React.FC<Potential33AnalysisPanelProps> =
         ================================================================ */}
         {activeTab === '1C' && (
           <>
-            <div className="rounded-xl border border-emerald-500/20 bg-[#061813] p-2.5">
+            <div className="rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-2.5">
               <div className="mb-2 flex items-center justify-between gap-2">
                 <div className="text-[11px] font-semibold text-emerald-200 truncate">
                   {chart.title}
@@ -200,7 +200,7 @@ export const Potential33AnalysisPanel: React.FC<Potential33AnalysisPanelProps> =
 
               <svg
                 viewBox={`0 0 ${W} ${H}`}
-                className="w-full rounded-lg border border-emerald-500/15 bg-[#030c09]"
+                className="w-full rounded-lg border border-emerald-500/15 bg-[var(--surface-canvas)]"
                 role="img"
                 aria-label={chart.title}
               >
@@ -393,7 +393,7 @@ export const Potential33AnalysisPanel: React.FC<Potential33AnalysisPanelProps> =
             </div>
 
             {/* Interactive 1.C Qualitative Sketch Check */}
-            <div className="rounded-xl border border-emerald-500/20 bg-[#061813] p-2.5">
+            <div className="rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-2.5">
               <div className="mb-1 flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-sky-300">
                 <Activity className="h-3.5 w-3.5" />
                 Skill 1.C Graph Feature Check
@@ -417,7 +417,7 @@ export const Potential33AnalysisPanel: React.FC<Potential33AnalysisPanelProps> =
                           ? 'border-emerald-400/70 bg-emerald-500/20 text-emerald-100'
                           : answered && isPicked && !isCorrect
                             ? 'border-rose-400/70 bg-rose-500/20 text-rose-100'
-                            : 'border-emerald-500/20 bg-[#04100d] text-slate-300 hover:border-emerald-400/40'
+                            : 'border-emerald-500/20 bg-[var(--surface-elevated)] text-slate-300 hover:border-emerald-400/40'
                       }`}
                     >
                       {opt}
@@ -426,7 +426,7 @@ export const Potential33AnalysisPanel: React.FC<Potential33AnalysisPanelProps> =
                 })}
               </div>
               {selected1C[active1CDrill.id] !== undefined && (
-                <div className="mt-2 rounded-lg border border-emerald-500/25 bg-[#04120e] p-2 text-[10.5px] leading-snug text-emerald-200">
+                <div className="mt-2 rounded-lg border border-emerald-500/25 bg-[var(--surface-elevated)] p-2 text-[10.5px] leading-snug text-emerald-200">
                   {active1CDrill.explanation}
                 </div>
               )}
@@ -443,12 +443,12 @@ export const Potential33AnalysisPanel: React.FC<Potential33AnalysisPanelProps> =
               {derivations.map(step => (
                 <div
                   key={step.label}
-                  className="rounded-xl border border-emerald-500/20 bg-[#061813] p-2.5"
+                  className="rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-2.5"
                 >
                   <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-300">
                     {step.label}
                   </div>
-                  <div className="mt-1 rounded-md border border-emerald-500/15 bg-[#030c09] px-2 py-1.5 font-mono text-[11px] text-sky-200">
+                  <div className="mt-1 rounded-md border border-emerald-500/15 bg-[var(--surface-canvas)] px-2 py-1.5 font-mono text-[11px] text-sky-200">
                     {step.formula}
                   </div>
                   <p className="mt-1.5 text-[10.5px] leading-snug text-slate-300">{step.detail}</p>
@@ -457,7 +457,7 @@ export const Potential33AnalysisPanel: React.FC<Potential33AnalysisPanelProps> =
             </div>
 
             {/* Interactive 2.A Symbolic Derivation Check */}
-            <div className="rounded-xl border border-emerald-500/20 bg-[#061813] p-2.5">
+            <div className="rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-2.5">
               <div className="mb-1 text-[10px] font-bold uppercase tracking-wider text-amber-300">
                 Skill 2.A Symbolic Derivation Check
               </div>
@@ -480,7 +480,7 @@ export const Potential33AnalysisPanel: React.FC<Potential33AnalysisPanelProps> =
                           ? 'border-emerald-400/70 bg-emerald-500/20 text-emerald-100'
                           : answered && isPicked && !isCorrect
                             ? 'border-rose-400/70 bg-rose-500/20 text-rose-100'
-                            : 'border-emerald-500/20 bg-[#04100d] text-slate-300 hover:border-emerald-400/40'
+                            : 'border-emerald-500/20 bg-[var(--surface-elevated)] text-slate-300 hover:border-emerald-400/40'
                       }`}
                     >
                       {opt}
@@ -489,7 +489,7 @@ export const Potential33AnalysisPanel: React.FC<Potential33AnalysisPanelProps> =
                 })}
               </div>
               {selected2A[active2ADrill.id] !== undefined && (
-                <div className="mt-2 rounded-lg border border-emerald-500/25 bg-[#04120e] p-2 text-[10.5px] leading-snug text-emerald-200">
+                <div className="mt-2 rounded-lg border border-emerald-500/25 bg-[var(--surface-elevated)] p-2 text-[10.5px] leading-snug text-emerald-200">
                   {active2ADrill.explanation}
                 </div>
               )}
@@ -503,7 +503,7 @@ export const Potential33AnalysisPanel: React.FC<Potential33AnalysisPanelProps> =
         {activeTab === '2B' && (
           <>
             {/* Live Quantitative Audit Card */}
-            <div className="rounded-xl border border-emerald-500/25 bg-[#061813] p-2.5">
+            <div className="rounded-xl border border-emerald-500/25 bg-[var(--surface-elevated)] p-2.5">
               <div className="mb-1.5 flex items-center justify-between">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-300">
                   Live Quantitative Readout (SI Units)
@@ -513,28 +513,28 @@ export const Potential33AnalysisPanel: React.FC<Potential33AnalysisPanelProps> =
 
               {params.mode === 'energy_well' && (
                 <div className="grid grid-cols-2 gap-1.5 font-mono text-[10.5px]">
-                  <div className="rounded-lg bg-[#030c09] p-2 border border-emerald-500/15">
+                  <div className="rounded-lg bg-[var(--surface-canvas)] p-2 border border-emerald-500/15">
                     <div className="text-[9px] text-slate-400">U(x) − U(a) = ΔU</div>
                     <div className="text-emerald-300 font-bold">
                       {evaluation.well.deltaUJ >= 0 ? '+' : ''}
                       {evaluation.well.deltaUJ.toFixed(2)} J
                     </div>
                   </div>
-                  <div className="rounded-lg bg-[#030c09] p-2 border border-emerald-500/15">
+                  <div className="rounded-lg bg-[var(--surface-canvas)] p-2 border border-emerald-500/15">
                     <div className="text-[9px] text-slate-400">W_cf = −ΔU</div>
                     <div className="text-sky-300 font-bold">
                       {evaluation.well.workByConservativeJ >= 0 ? '+' : ''}
                       {evaluation.well.workByConservativeJ.toFixed(2)} J
                     </div>
                   </div>
-                  <div className="rounded-lg bg-[#030c09] p-2 border border-emerald-500/15">
+                  <div className="rounded-lg bg-[var(--surface-canvas)] p-2 border border-emerald-500/15">
                     <div className="text-[9px] text-slate-400">F_x = −dU/dx</div>
                     <div className="text-rose-300 font-bold">
                       {evaluation.well.forceXN >= 0 ? '+' : ''}
                       {evaluation.well.forceXN.toFixed(2)} N
                     </div>
                   </div>
-                  <div className="rounded-lg bg-[#030c09] p-2 border border-emerald-500/15">
+                  <div className="rounded-lg bg-[var(--surface-canvas)] p-2 border border-emerald-500/15">
                     <div className="text-[9px] text-slate-400">d²U/dx² (Curvature)</div>
                     <div className="text-amber-300 font-bold">
                       {evaluation.well.d2Udx2 >= 0 ? '+' : ''}
@@ -546,26 +546,26 @@ export const Potential33AnalysisPanel: React.FC<Potential33AnalysisPanelProps> =
 
               {params.mode === 'spring_gravity_ref' && (
                 <div className="grid grid-cols-2 gap-1.5 font-mono text-[10.5px]">
-                  <div className="rounded-lg bg-[#030c09] p-2 border border-emerald-500/15">
+                  <div className="rounded-lg bg-[var(--surface-canvas)] p-2 border border-emerald-500/15">
                     <div className="text-[9px] text-slate-400">U_g(y₂) (Datum y₀)</div>
                     <div className="text-emerald-300 font-bold">
                       {evaluation.springRef.ugCurrentJ.toFixed(1)} J
                     </div>
                   </div>
-                  <div className="rounded-lg bg-[#030c09] p-2 border border-emerald-500/15">
+                  <div className="rounded-lg bg-[var(--surface-canvas)] p-2 border border-emerald-500/15">
                     <div className="text-[9px] text-slate-400">ΔU_g = mgΔy</div>
                     <div className="text-amber-300 font-bold">
                       {evaluation.springRef.deltaUgJ >= 0 ? '+' : ''}
                       {evaluation.springRef.deltaUgJ.toFixed(1)} J
                     </div>
                   </div>
-                  <div className="rounded-lg bg-[#030c09] p-2 border border-emerald-500/15">
+                  <div className="rounded-lg bg-[var(--surface-canvas)] p-2 border border-emerald-500/15">
                     <div className="text-[9px] text-slate-400">U_s = ½k(Δx)²</div>
                     <div className="text-sky-300 font-bold">
                       +{evaluation.springRef.usJ.toFixed(1)} J
                     </div>
                   </div>
-                  <div className="rounded-lg bg-[#030c09] p-2 border border-emerald-500/15">
+                  <div className="rounded-lg bg-[var(--surface-canvas)] p-2 border border-emerald-500/15">
                     <div className="text-[9px] text-slate-400">System Total U</div>
                     <div className="text-rose-300 font-bold">
                       {evaluation.springRef.effectiveSystemUJ.toFixed(1)} J
@@ -576,25 +576,25 @@ export const Potential33AnalysisPanel: React.FC<Potential33AnalysisPanelProps> =
 
               {params.mode === 'universal_gravity' && (
                 <div className="grid grid-cols-2 gap-1.5 font-mono text-[10.5px]">
-                  <div className="rounded-lg bg-[#030c09] p-2 border border-emerald-500/15">
+                  <div className="rounded-lg bg-[var(--surface-canvas)] p-2 border border-emerald-500/15">
                     <div className="text-[9px] text-slate-400">U_g(r) = −GMm/r</div>
                     <div className="text-sky-300 font-bold">
                       {(evaluation.universal.uCurrentMJ / 1000).toFixed(2)} GJ
                     </div>
                   </div>
-                  <div className="rounded-lg bg-[#030c09] p-2 border border-emerald-500/15">
+                  <div className="rounded-lg bg-[var(--surface-canvas)] p-2 border border-emerald-500/15">
                     <div className="text-[9px] text-slate-400">ΔU_exact</div>
                     <div className="text-emerald-300 font-bold">
                       +{(evaluation.universal.deltaUExactMJ / 1000).toFixed(2)} GJ
                     </div>
                   </div>
-                  <div className="rounded-lg bg-[#030c09] p-2 border border-emerald-500/15">
+                  <div className="rounded-lg bg-[var(--surface-canvas)] p-2 border border-emerald-500/15">
                     <div className="text-[9px] text-slate-400">mgh Approx Error</div>
                     <div className="text-rose-300 font-bold">
                       +{evaluation.universal.percentError.toFixed(1)}%
                     </div>
                   </div>
-                  <div className="rounded-lg bg-[#030c09] p-2 border border-emerald-500/15">
+                  <div className="rounded-lg bg-[var(--surface-canvas)] p-2 border border-emerald-500/15">
                     <div className="text-[9px] text-slate-400">v_esc at r</div>
                     <div className="text-amber-300 font-bold">
                       {evaluation.universal.escapeSpeedKms.toFixed(2)} km/s
@@ -605,19 +605,19 @@ export const Potential33AnalysisPanel: React.FC<Potential33AnalysisPanelProps> =
 
               {params.mode === 'multi_body_pairs' && (
                 <div className="grid grid-cols-2 gap-1.5 font-mono text-[10.5px]">
-                  <div className="rounded-lg bg-[#030c09] p-2 border border-emerald-500/15">
+                  <div className="rounded-lg bg-[var(--surface-canvas)] p-2 border border-emerald-500/15">
                     <div className="text-[9px] text-slate-400">Pair U₁₂ (r={evaluation.pairs.r12M.toFixed(1)}m)</div>
                     <div className="text-emerald-300 font-bold">{evaluation.pairs.u12J.toFixed(1)} J</div>
                   </div>
-                  <div className="rounded-lg bg-[#030c09] p-2 border border-emerald-500/15">
+                  <div className="rounded-lg bg-[var(--surface-canvas)] p-2 border border-emerald-500/15">
                     <div className="text-[9px] text-slate-400">Pair U₁₃ (r={evaluation.pairs.r13M.toFixed(1)}m)</div>
                     <div className="text-amber-300 font-bold">{evaluation.pairs.u13J.toFixed(1)} J</div>
                   </div>
-                  <div className="rounded-lg bg-[#030c09] p-2 border border-emerald-500/15">
+                  <div className="rounded-lg bg-[var(--surface-canvas)] p-2 border border-emerald-500/15">
                     <div className="text-[9px] text-slate-400">Pair U₂₃ (r={evaluation.pairs.r23M.toFixed(1)}m)</div>
                     <div className="text-sky-300 font-bold">{evaluation.pairs.u23J.toFixed(1)} J</div>
                   </div>
-                  <div className="rounded-lg bg-[#030c09] p-2 border border-rose-500/30">
+                  <div className="rounded-lg bg-[var(--surface-canvas)] p-2 border border-rose-500/30">
                     <div className="text-[9px] text-slate-400">U_total = ΣU_ij</div>
                     <div className="text-rose-300 font-bold">{evaluation.pairs.uTotalJ.toFixed(1)} J</div>
                   </div>
@@ -626,13 +626,13 @@ export const Potential33AnalysisPanel: React.FC<Potential33AnalysisPanelProps> =
             </div>
 
             {/* Interactive 2.B Quantitative Calculation Check */}
-            <div className="rounded-xl border border-emerald-500/20 bg-[#061813] p-2.5">
+            <div className="rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-2.5">
               <div className="mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-sky-300">
                 <span>Skill 2.B Quantitative Checkpoint</span>
                 <span className="font-mono text-emerald-300">{active2BCheck.ek}</span>
               </div>
               <p className="text-[11px] leading-snug text-slate-200">{active2BCheck.prompt}</p>
-              <div className="my-1.5 rounded bg-[#030c09] px-2 py-1 font-mono text-[10px] text-amber-200">
+              <div className="my-1.5 rounded bg-[var(--surface-canvas)] px-2 py-1 font-mono text-[10px] text-amber-200">
                 Given: {active2BCheck.given}
               </div>
               <div className="grid grid-cols-2 gap-1.5">
@@ -653,7 +653,7 @@ export const Potential33AnalysisPanel: React.FC<Potential33AnalysisPanelProps> =
                           ? 'border-emerald-400/70 bg-emerald-500/20 text-emerald-100'
                           : answered && isPicked && !isCorrect
                             ? 'border-rose-400/70 bg-rose-500/20 text-rose-100'
-                            : 'border-emerald-500/20 bg-[#04100d] text-slate-200 hover:border-emerald-400/45'
+                            : 'border-emerald-500/20 bg-[var(--surface-elevated)] text-slate-200 hover:border-emerald-400/45'
                       }`}
                     >
                       {opt}
@@ -662,7 +662,7 @@ export const Potential33AnalysisPanel: React.FC<Potential33AnalysisPanelProps> =
                 })}
               </div>
               {selected2B[active2BCheck.id] !== undefined && (
-                <div className="mt-2 rounded-lg border border-emerald-500/25 bg-[#04120e] p-2 text-[10.5px] leading-snug text-emerald-200">
+                <div className="mt-2 rounded-lg border border-emerald-500/25 bg-[var(--surface-elevated)] p-2 text-[10.5px] leading-snug text-emerald-200">
                   {active2BCheck.solutionSteps}
                 </div>
               )}
@@ -681,7 +681,7 @@ export const Potential33AnalysisPanel: React.FC<Potential33AnalysisPanelProps> =
               return (
                 <div
                   key={item.id}
-                  className="rounded-xl border border-emerald-500/20 bg-[#061813] p-2.5"
+                  className="rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-2.5"
                 >
                   <div className="mb-1 flex items-center justify-between">
                     <span className="font-mono text-[10px] font-bold text-emerald-300">
@@ -704,7 +704,7 @@ export const Potential33AnalysisPanel: React.FC<Potential33AnalysisPanelProps> =
                         onClick={() =>
                           setRevealedClaims(prev => ({ ...prev, [item.id]: true }))
                         }
-                        className="w-full rounded-lg border border-emerald-500/30 bg-[#04100d] py-1 text-[10.5px] font-semibold text-emerald-200 hover:bg-emerald-950/60"
+                        className="w-full rounded-lg border border-emerald-500/30 bg-[var(--surface-elevated)] py-1 text-[10.5px] font-semibold text-emerald-200 hover:bg-emerald-950/60"
                       >
                         Reveal AP Claim Verdict &amp; Proof
                       </button>

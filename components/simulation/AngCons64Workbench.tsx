@@ -130,7 +130,7 @@ export function AngCons64Workbench({
   return (
     <div
       data-testid="angcons64-workbench"
-      className="relative w-full h-screen overflow-hidden bg-[#040c0a] text-emerald-50 select-none"
+      className="relative w-full h-screen overflow-hidden bg-[var(--surface-canvas)] text-emerald-50 select-none"
     >
       <AngCons64Viewport
         params={params}
@@ -140,7 +140,7 @@ export function AngCons64Workbench({
       />
 
       {/* Top Center Topic 6.4 Badge */}
-      <header className="fixed top-[68px] left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 px-4 py-1.5 rounded-xl bg-[#04100d]/95 border border-emerald-500/30 shadow-xl">
+      <header className="fixed top-[68px] left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 px-4 py-1.5 rounded-xl bg-[var(--surface-elevated)]/95 border border-emerald-500/30 shadow-xl">
         <div className="flex items-center gap-2">
           <Compass className="w-4 h-4 text-emerald-400" />
           <span className="text-[11px] font-mono font-bold uppercase tracking-[0.14em] text-emerald-300 whitespace-nowrap">
@@ -160,16 +160,16 @@ export function AngCons64Workbench({
       </header>
 
       {/* Live Conservation Proof Strip */}
-      <div className="fixed top-[110px] left-1/2 -translate-x-1/2 z-20 px-3.5 py-1 rounded-lg bg-[#04100d]/95 border border-emerald-400/35 shadow-lg text-[11px] font-mono font-semibold text-emerald-300 whitespace-nowrap">
+      <div className="fixed top-[110px] left-1/2 -translate-x-1/2 z-20 px-3.5 py-1 rounded-lg bg-[var(--surface-elevated)]/95 border border-emerald-400/35 shadow-lg text-[11px] font-mono font-semibold text-emerald-300 whitespace-nowrap">
         {liveProofText}
       </div>
 
       {/* Left Controls Dock */}
       <aside
         aria-label="Topic 6.4 Conservation of Angular Momentum Controls"
-        className="fixed left-4 top-[68px] bottom-14 w-[300px] z-20 flex flex-col rounded-xl bg-[#04100d]/95 border border-emerald-500/25 shadow-2xl overflow-hidden text-emerald-50"
+        className="fixed left-4 top-[68px] bottom-14 w-[300px] z-20 flex flex-col rounded-xl bg-[var(--surface-elevated)]/95 border border-emerald-500/25 shadow-2xl overflow-hidden text-emerald-50"
       >
-        <div className="px-3.5 py-2.5 border-b border-emerald-500/20 bg-[#051510] flex items-center justify-between">
+        <div className="px-3.5 py-2.5 border-b border-emerald-500/20 bg-[var(--surface-elevated)] flex items-center justify-between">
           <div className="flex items-center gap-1.5">
             <Disc className="w-3.5 h-3.5 text-emerald-400" />
             <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-300">
@@ -181,7 +181,7 @@ export function AngCons64Workbench({
               type="button"
               onClick={() => updateParam('isPlaying', !params.isPlaying)}
               title={params.isPlaying ? 'Pause' : 'Play'}
-              className="p-1.5 rounded-md bg-[#040d0a] hover:bg-emerald-950/60 border border-emerald-500/25 text-emerald-300 transition-colors"
+              className="p-1.5 rounded-md bg-[var(--surface-canvas)] hover:bg-emerald-950/60 border border-emerald-500/25 text-emerald-300 transition-colors"
             >
               {params.isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
             </button>
@@ -189,7 +189,7 @@ export function AngCons64Workbench({
               type="button"
               onClick={handleReset}
               title="Reset lab & camera"
-              className="p-1.5 rounded-md bg-[#040d0a] hover:bg-emerald-950/60 border border-emerald-500/25 text-emerald-200 transition-colors"
+              className="p-1.5 rounded-md bg-[var(--surface-canvas)] hover:bg-emerald-950/60 border border-emerald-500/25 text-emerald-200 transition-colors"
             >
               <RotateCcw className="w-3.5 h-3.5" />
             </button>
@@ -197,7 +197,7 @@ export function AngCons64Workbench({
         </div>
 
         {/* 4 Interactive Mode Tabs */}
-        <div className="p-2.5 border-b border-emerald-500/20 bg-[#04120e]">
+        <div className="p-2.5 border-b border-emerald-500/20 bg-[var(--surface-elevated)]">
           <div className="grid grid-cols-2 gap-1.5">
             {modeButtons.map((btn) => {
               const active = params.mode === btn.id;
@@ -212,7 +212,7 @@ export function AngCons64Workbench({
                   className={`flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg text-[11px] font-bold border transition-colors ${
                     active
                       ? 'bg-emerald-500/25 border-emerald-400 text-emerald-50 shadow-inner'
-                      : 'bg-[#040d0a] border-emerald-500/20 text-emerald-200/75 hover:border-emerald-400/45 hover:text-emerald-50'
+                      : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-200/75 hover:border-emerald-400/45 hover:text-emerald-50'
                   }`}
                 >
                   {btn.icon}
@@ -279,7 +279,7 @@ export function AngCons64Workbench({
                 <input type="range" min={-3.0} max={3.0} step={0.5} value={params.skaterExtTorqueNm} onChange={(e) => updateParam('skaterExtTorqueNm', Number(e.target.value))} className="w-full accent-rose-400" />
               </div>
 
-              <div className="rounded-lg border border-emerald-500/20 bg-[#030b09] p-2.5 space-y-1 font-mono text-[10.5px]">
+              <div className="rounded-lg border border-emerald-500/20 bg-[var(--surface-canvas)] p-2.5 space-y-1 font-mono text-[10.5px]">
                 <div className="flex justify-between"><span className="text-slate-400 font-sans">Final ω_f:</span><span className="text-sky-300 font-bold">{result.skater.omegaFinalRadS.toFixed(2)} rad/s</span></div>
                 <div className="flex justify-between"><span className="text-slate-400 font-sans">L₀ → L_f:</span><span className="text-emerald-300 font-bold">{result.skater.lInitKgM2S.toFixed(1)} → {result.skater.lFinalKgM2S.toFixed(1)}</span></div>
                 <div className="flex justify-between"><span className="text-slate-400 font-sans">Energy ΔK:</span><span className="text-amber-300 font-bold">{formatSigned(result.skater.deltaKJ, 1)} J</span></div>
@@ -309,7 +309,7 @@ export function AngCons64Workbench({
                           ? opt.id === 'both_disks'
                             ? 'bg-emerald-500/25 border-emerald-400 text-emerald-100'
                             : 'bg-rose-500/25 border-rose-400 text-rose-100'
-                          : 'bg-[#040d0a] border-emerald-500/20 text-slate-400'
+                          : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-slate-400'
                       }`}
                     >
                       {opt.label}
@@ -336,7 +336,7 @@ export function AngCons64Workbench({
                 <input type="range" min={1} max={8} step={0.5} value={params.clutchI2KgM2} onChange={(e) => updateParam('clutchI2KgM2', Number(e.target.value))} className="w-full accent-amber-400" />
               </div>
 
-              <div className="rounded-lg border border-emerald-500/20 bg-[#030b09] p-2.5 space-y-1 font-mono text-[10.5px]">
+              <div className="rounded-lg border border-emerald-500/20 bg-[var(--surface-canvas)] p-2.5 space-y-1 font-mono text-[10.5px]">
                 <div className="flex justify-between"><span className="text-slate-400 font-sans">Locked ω_f:</span><span className="text-emerald-300 font-bold">{formatSigned(result.clutch.omegaFinalRadS, 2)} rad/s</span></div>
                 <div className="flex justify-between"><span className="text-slate-400 font-sans">J₂→₁ / J₁→₂:</span><span className="text-sky-300">{formatSigned(result.clutch.impulseOn1Nms, 1)} / {formatSigned(result.clutch.impulseOn2Nms, 1)}</span></div>
                 <div className="flex justify-between"><span className="text-slate-400 font-sans">Slip Heat Loss:</span><span className="text-amber-300">−{result.clutch.deltaKThermalLossJ.toFixed(1)} J</span></div>
@@ -364,7 +364,7 @@ export function AngCons64Workbench({
                     className={`p-2 rounded-lg border text-left transition-colors ${
                       params.rodSupport === opt.id
                         ? 'bg-emerald-500/25 border-emerald-400 text-emerald-100'
-                        : 'bg-[#040d0a] border-emerald-500/20 text-slate-400'
+                        : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-slate-400'
                     }`}
                   >
                     <div className="text-[11px] font-bold">{opt.label}</div>
@@ -410,7 +410,7 @@ export function AngCons64Workbench({
                 <input type="range" min={0} max={1} step={0.5} value={params.collisionElasticity} onChange={(e) => updateParam('collisionElasticity', Number(e.target.value))} className="w-full accent-amber-400" />
               </div>
 
-              <div className="rounded-lg border border-emerald-500/20 bg-[#030b09] p-2.5 space-y-1 font-mono text-[10.5px]">
+              <div className="rounded-lg border border-emerald-500/20 bg-[var(--surface-canvas)] p-2.5 space-y-1 font-mono text-[10.5px]">
                 <div className="flex justify-between"><span className="text-slate-400 font-sans">Post-Hit ω_f:</span><span className="text-emerald-300 font-bold">{formatSigned(result.dartRod.omegaFinalRadS, 2)} rad/s</span></div>
                 <div className="flex justify-between"><span className="text-slate-400 font-sans">Pivot J_pin:</span><span className={Math.abs(result.dartRod.pivotLinearImpulseNs) < 0.05 ? 'text-emerald-300 font-bold' : 'text-rose-300 font-bold'}>{formatSigned(result.dartRod.pivotLinearImpulseNs, 2)} N·s</span></div>
               </div>
@@ -439,7 +439,7 @@ export function AngCons64Workbench({
                           ? result.turntable.selectedIsConserved
                             ? 'bg-emerald-500/25 border-emerald-400 text-emerald-100'
                             : 'bg-rose-500/25 border-rose-400 text-rose-100'
-                          : 'bg-[#040d0a] border-emerald-500/20 text-slate-400'
+                          : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-slate-400'
                       }`}
                     >
                       {opt.label}
@@ -477,7 +477,7 @@ export function AngCons64Workbench({
                 </div>
               </div>
 
-              <div className="rounded-lg border border-emerald-500/20 bg-[#030b09] p-2.5 space-y-1 font-mono text-[10.5px]">
+              <div className="rounded-lg border border-emerald-500/20 bg-[var(--surface-canvas)] p-2.5 space-y-1 font-mono text-[10.5px]">
                 <div className="flex justify-between"><span className="text-slate-400 font-sans">Turntable ω_f:</span><span className="text-sky-300 font-bold">{formatSigned(result.turntable.omegaFinalRadS, 2)} rad/s</span></div>
                 <div className="flex justify-between"><span className="text-slate-400 font-sans">Selected ΔL:</span><span className={result.turntable.selectedIsConserved ? 'text-emerald-300 font-bold' : 'text-rose-300 font-bold'}>{formatSigned(result.turntable.selectedDeltaLKgM2S, 1)}</span></div>
               </div>
@@ -494,7 +494,7 @@ export function AngCons64Workbench({
                 type="button"
                 onClick={() => updateParam('showLVector', !params.showLVector)}
                 className={`py-1.5 px-2 rounded-md border text-[10.5px] font-bold transition-colors ${
-                  params.showLVector ? 'bg-emerald-500/20 border-emerald-400 text-emerald-100' : 'bg-[#040d0a] border-emerald-500/20 text-slate-400'
+                  params.showLVector ? 'bg-emerald-500/20 border-emerald-400 text-emerald-100' : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-slate-400'
                 }`}
               >
                 L Vector
@@ -503,7 +503,7 @@ export function AngCons64Workbench({
                 type="button"
                 onClick={() => updateParam('showSystemBoundary', !params.showSystemBoundary)}
                 className={`py-1.5 px-2 rounded-md border text-[10.5px] font-bold transition-colors ${
-                  params.showSystemBoundary ? 'bg-sky-500/20 border-sky-400 text-sky-100' : 'bg-[#040d0a] border-emerald-500/20 text-slate-400'
+                  params.showSystemBoundary ? 'bg-sky-500/20 border-sky-400 text-sky-100' : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-slate-400'
                 }`}
               >
                 Sys Boundary
@@ -512,7 +512,7 @@ export function AngCons64Workbench({
                 type="button"
                 onClick={() => updateParam('showLabels', !params.showLabels)}
                 className={`py-1.5 px-2 rounded-md border text-[10.5px] font-bold transition-colors col-span-2 ${
-                  params.showLabels ? 'bg-amber-500/20 border-amber-400 text-amber-100' : 'bg-[#040d0a] border-emerald-500/20 text-slate-400'
+                  params.showLabels ? 'bg-amber-500/20 border-amber-400 text-amber-100' : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-slate-400'
                 }`}
               >
                 3D Floating Telemetry Labels
@@ -530,7 +530,7 @@ export function AngCons64Workbench({
       />
 
       {/* Bottom Key Insight Bar */}
-      <div className="fixed bottom-3 left-1/2 -translate-x-1/2 z-20 max-w-[660px] w-[calc(100%-690px)] min-w-[340px] px-4 py-2 rounded-xl bg-[#04100d]/95 border border-emerald-500/25 shadow-xl text-[11.5px] text-emerald-100 leading-snug text-center">
+      <div className="fixed bottom-3 left-1/2 -translate-x-1/2 z-20 max-w-[660px] w-[calc(100%-690px)] min-w-[340px] px-4 py-2 rounded-xl bg-[var(--surface-elevated)]/95 border border-emerald-500/25 shadow-xl text-[11.5px] text-emerald-100 leading-snug text-center">
         {bottomInsight}
       </div>
 
@@ -542,8 +542,8 @@ export function AngCons64Workbench({
           aria-modal="true"
           aria-label="AP Physics C Mechanics Topic 6.4 Course Requirements"
         >
-          <div className="w-full max-w-2xl max-h-[85vh] flex flex-col rounded-2xl bg-[#04100d] border border-emerald-500/35 shadow-2xl overflow-hidden text-emerald-50">
-            <div className="px-5 py-3.5 border-b border-emerald-500/25 bg-[#061a14] flex items-center justify-between">
+          <div className="w-full max-w-2xl max-h-[85vh] flex flex-col rounded-2xl bg-[var(--surface-elevated)] border border-emerald-500/35 shadow-2xl overflow-hidden text-emerald-50">
+            <div className="px-5 py-3.5 border-b border-emerald-500/25 bg-[var(--surface-elevated)] flex items-center justify-between">
               <div>
                 <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-400">
                   AP Physics C: Mechanics · Unit 6 · Pages 115–116
@@ -555,7 +555,7 @@ export function AngCons64Workbench({
               <button
                 type="button"
                 onClick={() => setShowCedModal(false)}
-                className="p-1.5 rounded-lg bg-[#040d0a] hover:bg-emerald-950 border border-emerald-500/30 text-emerald-200"
+                className="p-1.5 rounded-lg bg-[var(--surface-canvas)] hover:bg-emerald-950 border border-emerald-500/30 text-emerald-200"
                 aria-label="Close CED 6.4 modal"
               >
                 <X className="w-4 h-4" />
@@ -595,10 +595,10 @@ export function AngCons64Workbench({
               </div>
 
               <div className="grid grid-cols-2 gap-2 text-[11px]">
-                <div className="rounded-lg bg-[#030b09] border border-emerald-500/20 p-2"><strong className="text-emerald-300">1.C:</strong> Qualitative sketches of model/system graphs.</div>
-                <div className="rounded-lg bg-[#030b09] border border-emerald-500/20 p-2"><strong className="text-emerald-300">2.B:</strong> Calculate unknown quantities with units.</div>
-                <div className="rounded-lg bg-[#030b09] border border-emerald-500/20 p-2"><strong className="text-emerald-300">3.B:</strong> Apply law or model to make a claim.</div>
-                <div className="rounded-lg bg-[#030b09] border border-emerald-500/20 p-2"><strong className="text-emerald-300">3.C:</strong> Justify claims with data &amp; principles.</div>
+                <div className="rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20 p-2"><strong className="text-emerald-300">1.C:</strong> Qualitative sketches of model/system graphs.</div>
+                <div className="rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20 p-2"><strong className="text-emerald-300">2.B:</strong> Calculate unknown quantities with units.</div>
+                <div className="rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20 p-2"><strong className="text-emerald-300">3.B:</strong> Apply law or model to make a claim.</div>
+                <div className="rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20 p-2"><strong className="text-emerald-300">3.C:</strong> Justify claims with data &amp; principles.</div>
               </div>
             </div>
           </div>

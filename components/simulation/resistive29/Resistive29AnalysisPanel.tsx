@@ -110,7 +110,7 @@ export const Resistive29AnalysisPanel: React.FC<Resistive29AnalysisPanelProps> =
   ];
 
   return (
-    <aside className="fixed right-3 top-[68px] z-20 w-[348px] max-h-[calc(100vh-146px)] bg-[#04100d]/92 border border-emerald-500/25 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-slate-200">
+    <aside className="fixed right-3 top-[68px] z-20 w-[348px] max-h-[calc(100vh-146px)] bg-[var(--surface-elevated)]/92 border border-emerald-500/25 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-slate-200">
       {/* Header + 5 AP Science Practice Tabs */}
       <div className="px-3 pt-2.5 pb-2 border-b border-emerald-500/20 bg-emerald-950/30">
         <div className="flex items-center justify-between mb-2">
@@ -188,7 +188,7 @@ export const Resistive29AnalysisPanel: React.FC<Resistive29AnalysisPanelProps> =
             </div>
 
             {/* Precision SVG Plot */}
-            <div className="rounded-xl bg-[#030a08] border border-emerald-500/20 p-2">
+            <div className="rounded-xl bg-[var(--surface-canvas)] border border-emerald-500/20 p-2">
               <div className="flex items-center justify-between text-[10px] mb-1">
                 <span className="font-semibold text-emerald-300">{chart.title}</span>
                 {chart.curveB && (
@@ -543,7 +543,7 @@ export const Resistive29AnalysisPanel: React.FC<Resistive29AnalysisPanelProps> =
                     EK {step.ekCode}
                   </span>
                 </div>
-                <div className="px-2 py-1.5 rounded-lg bg-[#030a08] border border-white/10 font-mono text-[11px] text-white font-semibold overflow-x-auto">
+                <div className="px-2 py-1.5 rounded-lg bg-[var(--surface-canvas)] border border-white/10 font-mono text-[11px] text-white font-semibold overflow-x-auto">
                   {step.symbolicFormula}
                 </div>
                 <div className="px-2 py-1 rounded-lg bg-emerald-950/35 border border-emerald-500/20 font-mono text-[10px] text-emerald-200">
@@ -738,7 +738,7 @@ export const Resistive29AnalysisPanel: React.FC<Resistive29AnalysisPanelProps> =
 
                 {labAnswers[activeLab.id] !== undefined && (
                   <div className="space-y-1.5 pt-1">
-                    <div className="px-2.5 py-1.5 rounded-lg bg-[#030a08] border border-emerald-500/30 font-mono text-[10.5px] text-emerald-300 font-semibold">
+                    <div className="px-2.5 py-1.5 rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/30 font-mono text-[10.5px] text-emerald-300 font-semibold">
                       {activeLab.linearizationFormula}
                     </div>
                     <p className="text-[10.5px] text-slate-300 leading-relaxed">

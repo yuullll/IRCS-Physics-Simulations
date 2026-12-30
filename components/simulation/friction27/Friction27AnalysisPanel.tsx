@@ -126,7 +126,7 @@ export const Friction27AnalysisPanel: React.FC<Friction27AnalysisPanelProps> = (
   return (
     <aside
       aria-label="Friction Analysis Dock"
-      className="fixed top-[68px] right-3 z-20 w-[348px] max-w-[calc(100vw-24px)] bg-[#071510]/95 border border-emerald-500/25 rounded-2xl shadow-2xl text-slate-100 flex flex-col max-h-[calc(100vh-84px)] overflow-hidden"
+      className="fixed top-[68px] right-3 z-20 w-[348px] max-w-[calc(100vw-24px)] bg-[var(--surface-elevated)]/95 border border-emerald-500/25 rounded-2xl shadow-2xl text-slate-100 flex flex-col max-h-[calc(100vh-84px)] overflow-hidden"
     >
       {/* Header */}
       <button
@@ -155,7 +155,7 @@ export const Friction27AnalysisPanel: React.FC<Friction27AnalysisPanelProps> = (
       {!collapsed && (
         <>
           {/* 5 AP Science Practice Tabs */}
-          <div className="grid grid-cols-5 gap-1 p-1.5 border-b border-white/10 bg-[#040d0a]">
+          <div className="grid grid-cols-5 gap-1 p-1.5 border-b border-white/10 bg-[var(--surface-canvas)]">
             {(
               [
                 { id: 'graphs', label: '1.B', icon: <LineChart className="w-3.5 h-3.5" /> },
@@ -197,7 +197,7 @@ export const Friction27AnalysisPanel: React.FC<Friction27AnalysisPanelProps> = (
                       className={`py-1 px-1 rounded-lg text-[10px] font-mono font-semibold border transition cursor-pointer whitespace-nowrap ${
                         graphKind === opt.id
                           ? 'bg-emerald-400/20 border-emerald-400 text-emerald-200'
-                          : 'bg-[#040d0a] border-white/10 text-slate-400 hover:text-white'
+                          : 'bg-[var(--surface-canvas)] border-white/10 text-slate-400 hover:text-white'
                       }`}
                     >
                       {opt.label}
@@ -205,7 +205,7 @@ export const Friction27AnalysisPanel: React.FC<Friction27AnalysisPanelProps> = (
                   ))}
                 </div>
 
-                <div className="bg-[#040d0a] border border-emerald-500/20 rounded-xl p-2.5 space-y-2">
+                <div className="bg-[var(--surface-canvas)] border border-emerald-500/20 rounded-xl p-2.5 space-y-2">
                   <div className="flex items-center justify-between gap-2">
                     <div className="text-[11px] font-bold text-emerald-300 leading-tight">
                       {graphSpec.title}
@@ -214,7 +214,7 @@ export const Friction27AnalysisPanel: React.FC<Friction27AnalysisPanelProps> = (
 
                   <svg
                     viewBox={`0 0 ${svgW} ${svgH}`}
-                    className="w-full h-auto rounded-lg bg-[#030907] border border-white/5"
+                    className="w-full h-auto rounded-lg bg-[var(--surface-canvas)] border border-white/5"
                     role="img"
                     aria-label={graphSpec.title}
                   >
@@ -457,7 +457,7 @@ export const Friction27AnalysisPanel: React.FC<Friction27AnalysisPanelProps> = (
                 </div>
 
                 {/* Live Quantitative Telemetry Readout */}
-                <div className="bg-[#040d0a] border border-white/10 rounded-xl p-2.5 grid grid-cols-2 gap-2 font-mono text-[11px] tabular-nums">
+                <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2.5 grid grid-cols-2 gap-2 font-mono text-[11px] tabular-nums">
                   {params.mode === 'horizontal_pull' && (
                     <>
                       <div>
@@ -593,7 +593,7 @@ export const Friction27AnalysisPanel: React.FC<Friction27AnalysisPanelProps> = (
                       className={`p-2 rounded-xl text-left border transition cursor-pointer ${
                         selectedPathwayId === d.id
                           ? 'bg-emerald-400/15 border-emerald-400 text-emerald-200'
-                          : 'bg-[#040d0a] border-white/10 text-slate-300 hover:border-white/25'
+                          : 'bg-[var(--surface-canvas)] border-white/10 text-slate-300 hover:border-white/25'
                       }`}
                     >
                       <div className="text-[10px] font-mono text-emerald-400">{d.ekCode}</div>
@@ -604,7 +604,7 @@ export const Friction27AnalysisPanel: React.FC<Friction27AnalysisPanelProps> = (
                   ))}
                 </div>
 
-                <div className="bg-[#040d0a] border border-emerald-500/20 rounded-xl p-3 space-y-2.5">
+                <div className="bg-[var(--surface-canvas)] border border-emerald-500/20 rounded-xl p-3 space-y-2.5">
                   <div className="text-[11px] text-slate-300">
                     <span className="font-bold text-emerald-300">Goal:</span> {activePathway.goal}
                   </div>
@@ -612,7 +612,7 @@ export const Friction27AnalysisPanel: React.FC<Friction27AnalysisPanelProps> = (
                     {activePathway.steps.slice(0, revealedSteps).map((step, idx) => (
                       <div
                         key={idx}
-                        className="p-2.5 rounded-lg bg-[#081a14] border border-emerald-500/20 space-y-1"
+                        className="p-2.5 rounded-lg bg-[var(--surface-elevated)] border border-emerald-500/20 space-y-1"
                       >
                         <div className="text-[10px] font-mono text-emerald-400">{step.title}</div>
                         <div className="font-mono text-[11px] text-white font-bold break-words">
@@ -656,9 +656,9 @@ export const Friction27AnalysisPanel: React.FC<Friction27AnalysisPanelProps> = (
             {/* =============================================================== */}
             {activeTab === 'solve' && (
               <div className="space-y-2.5">
-                <div className="bg-[#040d0a] border border-emerald-500/20 rounded-xl p-3 space-y-2.5">
+                <div className="bg-[var(--surface-canvas)] border border-emerald-500/20 rounded-xl p-3 space-y-2.5">
                   <div className="text-[11px] font-bold text-emerald-300">{solution2B.title}</div>
-                  <div className="text-[10px] font-mono text-slate-300 space-y-0.5 bg-[#081a14] p-2 rounded-lg border border-white/10">
+                  <div className="text-[10px] font-mono text-slate-300 space-y-0.5 bg-[var(--surface-elevated)] p-2 rounded-lg border border-white/10">
                     <div className="text-emerald-400 font-bold">Live Lab Givens:</div>
                     {solution2B.givens.map((g, i) => (
                       <div key={i}>{g}</div>
@@ -668,7 +668,7 @@ export const Friction27AnalysisPanel: React.FC<Friction27AnalysisPanelProps> = (
                     {solution2B.steps.map((st, idx) => (
                       <div
                         key={idx}
-                        className="p-2 rounded-lg bg-[#081a14] border border-white/10 space-y-1"
+                        className="p-2 rounded-lg bg-[var(--surface-elevated)] border border-white/10 space-y-1"
                       >
                         <div className="text-[10px] font-semibold text-sky-300">{st.label}</div>
                         <div className="font-mono text-[11px] text-slate-100 leading-snug break-words">
@@ -697,7 +697,7 @@ export const Friction27AnalysisPanel: React.FC<Friction27AnalysisPanelProps> = (
                       className={`py-1.5 px-2 rounded-xl text-[11px] font-semibold border transition cursor-pointer ${
                         selectedProcId === pr.id
                           ? 'bg-emerald-400/20 border-emerald-400 text-emerald-200'
-                          : 'bg-[#040d0a] border-white/10 text-slate-400 hover:text-white'
+                          : 'bg-[var(--surface-canvas)] border-white/10 text-slate-400 hover:text-white'
                       }`}
                     >
                       {idx === 0 ? 'Lab 1: Find μ_s & μ_k' : 'Lab 2: Test Area'}
@@ -705,7 +705,7 @@ export const Friction27AnalysisPanel: React.FC<Friction27AnalysisPanelProps> = (
                   ))}
                 </div>
 
-                <div className="bg-[#040d0a] border border-emerald-500/20 rounded-xl p-3 space-y-2.5">
+                <div className="bg-[var(--surface-canvas)] border border-emerald-500/20 rounded-xl p-3 space-y-2.5">
                   <div className="text-[11px] font-bold text-white leading-snug">
                     {activeProcedure.question}
                   </div>
@@ -727,7 +727,7 @@ export const Friction27AnalysisPanel: React.FC<Friction27AnalysisPanelProps> = (
                           }
                           className={`w-full text-left p-2 rounded-lg border transition cursor-pointer space-y-1 ${
                             !checked
-                              ? 'bg-[#081a14] border-white/10 hover:border-white/25'
+                              ? 'bg-[var(--surface-elevated)] border-white/10 hover:border-white/25'
                               : st.isEssential
                                 ? 'bg-emerald-500/15 border-emerald-400/50'
                                 : 'bg-rose-500/15 border-rose-400/50'
@@ -772,7 +772,7 @@ export const Friction27AnalysisPanel: React.FC<Friction27AnalysisPanelProps> = (
             {/* =============================================================== */}
             {activeTab === 'claims' && (
               <div className="space-y-2.5">
-                <div className="flex items-center justify-between bg-[#040d0a] border border-emerald-500/20 rounded-xl px-3 py-2">
+                <div className="flex items-center justify-between bg-[var(--surface-canvas)] border border-emerald-500/20 rounded-xl px-3 py-2">
                   <span className="text-[11px] font-semibold text-slate-300">
                     Verified Claims (Skill 3.B)
                   </span>
@@ -787,7 +787,7 @@ export const Friction27AnalysisPanel: React.FC<Friction27AnalysisPanelProps> = (
                   return (
                     <div
                       key={claim.id}
-                      className="bg-[#040d0a] border border-white/10 rounded-xl p-2.5 space-y-2"
+                      className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2.5 space-y-2"
                     >
                       <div className="text-[10px] font-mono text-emerald-400">
                         EK {claim.ekCode}

@@ -113,7 +113,7 @@ export function Mag122Workbench({
   return (
     <div
       data-testid="mag122-workbench"
-      className="relative w-full h-screen overflow-hidden bg-[#060d1b] text-slate-100 select-none"
+      className="relative w-full h-screen overflow-hidden bg-[var(--surface-canvas)] text-slate-100 select-none"
     >
       <Mag122Viewport
         params={params}
@@ -123,7 +123,7 @@ export function Mag122Workbench({
       />
 
       {/* Top-Center Header */}
-      <header className="fixed top-[68px] left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 px-4 py-1.5 rounded-xl bg-[#071122]/95 border border-sky-500/30 shadow-xl">
+      <header className="fixed top-[68px] left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 px-4 py-1.5 rounded-xl bg-[var(--surface-elevated)]/95 border border-sky-500/30 shadow-xl">
         <div className="flex items-center gap-2">
           <Magnet className="w-4 h-4 text-sky-400" />
           <span className="text-[11px] font-mono font-bold uppercase tracking-[0.14em] text-sky-200 whitespace-nowrap">
@@ -143,16 +143,16 @@ export function Mag122Workbench({
       </header>
 
       {/* Live Proof Strip */}
-      <div className="fixed top-[110px] left-1/2 -translate-x-1/2 z-20 px-3.5 py-1 rounded-lg bg-[#071122]/95 border border-sky-400/35 shadow-lg text-[11px] font-mono font-semibold text-sky-200 whitespace-nowrap">
+      <div className="fixed top-[110px] left-1/2 -translate-x-1/2 z-20 px-3.5 py-1 rounded-lg bg-[var(--surface-elevated)]/95 border border-sky-400/35 shadow-lg text-[11px] font-mono font-semibold text-sky-200 whitespace-nowrap">
         {liveProofText}
       </div>
 
       {/* Left Controls Dock */}
       <aside
         aria-label="Topic 12.2 Magnetism and Moving Charges Controls"
-        className="fixed left-4 top-[68px] bottom-14 w-[300px] z-20 flex flex-col rounded-xl bg-[#071122]/95 border border-sky-500/25 shadow-2xl overflow-hidden text-slate-100"
+        className="fixed left-4 top-[68px] bottom-14 w-[300px] z-20 flex flex-col rounded-xl bg-[var(--surface-elevated)]/95 border border-sky-500/25 shadow-2xl overflow-hidden text-slate-100"
       >
-        <div className="px-3.5 py-2.5 border-b border-sky-500/20 bg-[#09172e] flex items-center justify-between">
+        <div className="px-3.5 py-2.5 border-b border-sky-500/20 bg-[var(--surface-elevated)] flex items-center justify-between">
           <div className="flex items-center gap-1.5">
             <Magnet className="w-3.5 h-3.5 text-sky-400" />
             <span className="text-[11px] font-bold uppercase tracking-wider text-sky-200">
@@ -164,7 +164,7 @@ export function Mag122Workbench({
               type="button"
               onClick={() => updateParam('isPlaying', !params.isPlaying)}
               title={params.isPlaying ? 'Pause' : 'Play'}
-              className="p-1.5 rounded-md bg-[#050d1e] hover:bg-sky-950/60 border border-sky-500/25 text-sky-300"
+              className="p-1.5 rounded-md bg-[var(--surface-elevated)] hover:bg-sky-950/60 border border-sky-500/25 text-sky-300"
             >
               {params.isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
             </button>
@@ -172,7 +172,7 @@ export function Mag122Workbench({
               type="button"
               onClick={handleReset}
               title="Reset lab & camera"
-              className="p-1.5 rounded-md bg-[#050d1e] hover:bg-sky-950/60 border border-sky-500/25 text-sky-200"
+              className="p-1.5 rounded-md bg-[var(--surface-elevated)] hover:bg-sky-950/60 border border-sky-500/25 text-sky-200"
             >
               <RotateCcw className="w-3.5 h-3.5" />
             </button>
@@ -180,7 +180,7 @@ export function Mag122Workbench({
         </div>
 
         {/* 4 Interactive Mode Tabs */}
-        <div className="p-2.5 border-b border-sky-500/20 bg-[#071326]">
+        <div className="p-2.5 border-b border-sky-500/20 bg-[var(--surface-elevated)]">
           <div className="grid grid-cols-2 gap-1.5">
             {modeButtons.map((btn) => {
               const active = params.mode === btn.id;
@@ -195,7 +195,7 @@ export function Mag122Workbench({
                   className={`flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg text-[10.5px] font-bold border transition-colors ${
                     active
                       ? 'bg-sky-500/25 border-sky-400 text-sky-50 shadow-inner'
-                      : 'bg-[#050d1e] border-sky-500/20 text-sky-200/75 hover:border-sky-400/45 hover:text-sky-50'
+                      : 'bg-[var(--surface-elevated)] border-sky-500/20 text-sky-200/75 hover:border-sky-400/45 hover:text-sky-50'
                   }`}
                 >
                   {btn.icon}
@@ -293,7 +293,7 @@ export function Mag122Workbench({
                       key={sn.deg}
                       type="button"
                       onClick={() => updateParam('probeAngleDeg', sn.deg)}
-                      className="py-0.5 rounded bg-[#08152c] border border-sky-500/25 text-[9.5px] font-mono text-sky-200 hover:bg-sky-500/20"
+                      className="py-0.5 rounded bg-[var(--surface-elevated)] border border-sky-500/25 text-[9.5px] font-mono text-sky-200 hover:bg-sky-500/20"
                     >
                       {sn.label}
                     </button>
@@ -316,7 +316,7 @@ export function Mag122Workbench({
                   <select
                     value={params.particleA}
                     onChange={(e) => updateParam('particleA', e.target.value as ParticleSpeciesId)}
-                    className="w-full mt-0.5 rounded-md bg-[#08152c] border border-rose-400/35 px-2 py-1 text-[10.5px] text-slate-100"
+                    className="w-full mt-0.5 rounded-md bg-[var(--surface-elevated)] border border-rose-400/35 px-2 py-1 text-[10.5px] text-slate-100"
                   >
                     {SPECIES_IDS.map((sid) => (
                       <option key={sid} value={sid}>
@@ -330,7 +330,7 @@ export function Mag122Workbench({
                   <select
                     value={params.particleB}
                     onChange={(e) => updateParam('particleB', e.target.value as ParticleSpeciesId)}
-                    className="w-full mt-0.5 rounded-md bg-[#08152c] border border-emerald-400/35 px-2 py-1 text-[10.5px] text-slate-100"
+                    className="w-full mt-0.5 rounded-md bg-[var(--surface-elevated)] border border-emerald-400/35 px-2 py-1 text-[10.5px] text-slate-100"
                   >
                     {SPECIES_IDS.map((sid) => (
                       <option key={sid} value={sid}>
@@ -341,7 +341,7 @@ export function Mag122Workbench({
                 </div>
               </div>
 
-              <label className="flex items-center gap-2 px-2 py-1 rounded bg-[#050d1e] border border-sky-500/20 cursor-pointer text-[10.5px]">
+              <label className="flex items-center gap-2 px-2 py-1 rounded bg-[var(--surface-elevated)] border border-sky-500/20 cursor-pointer text-[10.5px]">
                 <input
                   type="checkbox"
                   checked={params.showCompareParticle}
@@ -358,7 +358,7 @@ export function Mag122Workbench({
                   className={`py-1 rounded-md border text-[10px] font-bold ${
                     params.bFieldDirection === 'into'
                       ? 'bg-sky-500/25 border-sky-400 text-sky-50'
-                      : 'bg-[#050d1e] border-sky-500/20 text-slate-400'
+                      : 'bg-[var(--surface-elevated)] border-sky-500/20 text-slate-400'
                   }`}
                 >
                   B⃗ Into Page (⊗ −z)
@@ -369,7 +369,7 @@ export function Mag122Workbench({
                   className={`py-1 rounded-md border text-[10px] font-bold ${
                     params.bFieldDirection === 'out'
                       ? 'bg-sky-500/25 border-sky-400 text-sky-50'
-                      : 'bg-[#050d1e] border-sky-500/20 text-slate-400'
+                      : 'bg-[var(--surface-elevated)] border-sky-500/20 text-slate-400'
                   }`}
                 >
                   B⃗ Out of Page (⊙ +z)
@@ -442,7 +442,7 @@ export function Mag122Workbench({
                   className={`py-1 rounded-md border text-[10.5px] font-bold ${
                     params.selectorChargeSign > 0
                       ? 'bg-rose-500/25 border-rose-400 text-rose-100'
-                      : 'bg-[#050d1e] border-sky-500/20 text-slate-400'
+                      : 'bg-[var(--surface-elevated)] border-sky-500/20 text-slate-400'
                   }`}
                 >
                   Positive (+e)
@@ -453,7 +453,7 @@ export function Mag122Workbench({
                   className={`py-1 rounded-md border text-[10.5px] font-bold ${
                     params.selectorChargeSign < 0
                       ? 'bg-sky-500/25 border-sky-400 text-sky-100'
-                      : 'bg-[#050d1e] border-sky-500/20 text-slate-400'
+                      : 'bg-[var(--surface-elevated)] border-sky-500/20 text-slate-400'
                   }`}
                 >
                   Negative (−e)
@@ -555,7 +555,7 @@ export function Mag122Workbench({
                       className={`py-1.5 px-1.5 rounded-lg border text-[10px] font-bold ${
                         params.hallMaterial === mid
                           ? 'bg-sky-500/25 border-sky-400 text-sky-50'
-                          : 'bg-[#050d1e] border-sky-500/20 text-slate-400'
+                          : 'bg-[var(--surface-elevated)] border-sky-500/20 text-slate-400'
                       }`}
                     >
                       {m.name} ({m.carrierSign > 0 ? '+' : '−'})
@@ -673,7 +673,7 @@ export function Mag122Workbench({
               ].map((t) => (
                 <label
                   key={t.key}
-                  className="flex items-center gap-1.5 px-2 py-1 rounded bg-[#050d1e] border border-sky-500/15 cursor-pointer"
+                  className="flex items-center gap-1.5 px-2 py-1 rounded bg-[var(--surface-elevated)] border border-sky-500/15 cursor-pointer"
                 >
                   <input
                     type="checkbox"
@@ -698,15 +698,15 @@ export function Mag122Workbench({
       />
 
       {/* Bottom Dynamic EK Insight Bar */}
-      <footer className="fixed bottom-2.5 left-1/2 -translate-x-1/2 z-20 max-w-[820px] px-4 py-1.5 rounded-xl bg-[#071122]/95 border border-sky-500/30 shadow-xl text-[11px] text-sky-100 text-center">
+      <footer className="fixed bottom-2.5 left-1/2 -translate-x-1/2 z-20 max-w-[820px] px-4 py-1.5 rounded-xl bg-[var(--surface-elevated)]/95 border border-sky-500/30 shadow-xl text-[11px] text-sky-100 text-center">
         {bottomInsight}
       </footer>
 
       {/* CED 12.2 Course Framework Modal */}
       {showCedModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-          <div className="w-full max-w-xl rounded-2xl bg-[#071326] border border-sky-400/40 shadow-2xl overflow-hidden text-slate-100">
-            <div className="px-5 py-3.5 border-b border-sky-500/25 bg-[#091a34] flex items-center justify-between">
+          <div className="w-full max-w-xl rounded-2xl bg-[var(--surface-elevated)] border border-sky-400/40 shadow-2xl overflow-hidden text-slate-100">
+            <div className="px-5 py-3.5 border-b border-sky-500/25 bg-[var(--surface-elevated)] flex items-center justify-between">
               <div>
                 <div className="text-[10px] font-mono uppercase tracking-widest text-sky-400">
                   AP Physics C: E&amp;M • Unit 12 (Magnetic Fields &amp; Electromagnetism) • CED V.1 pp. 89–90
@@ -718,19 +718,19 @@ export function Mag122Workbench({
               <button
                 type="button"
                 onClick={() => setShowCedModal(false)}
-                className="p-1.5 rounded-lg bg-[#050d1e] border border-sky-500/25 text-sky-200 hover:bg-sky-500/20"
+                className="p-1.5 rounded-lg bg-[var(--surface-elevated)] border border-sky-500/25 text-sky-200 hover:bg-sky-500/20"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
             <div className="p-5 space-y-3 text-xs leading-relaxed">
-              <div className="p-3 rounded-lg bg-[#050d1e] border border-sky-500/25 space-y-1">
+              <div className="p-3 rounded-lg bg-[var(--surface-elevated)] border border-sky-500/25 space-y-1">
                 <div className="font-mono font-bold text-sky-300">LO 12.2.A — Magnetic Field of a Moving Charge</div>
                 <p>
                   <span className="font-mono text-amber-300 font-bold">12.2.A.1.i–iii:</span> A single moving charge produces a magnetic field depending on velocity and distance; direction is perpendicular to both <span className="font-mono">v⃗</span> and <span className="font-mono">r⃗</span> (right-hand rule), and magnitude is maximum when <span className="font-mono">v⃗ ⊥ r⃗</span>.
                 </p>
               </div>
-              <div className="p-3 rounded-lg bg-[#050d1e] border border-sky-500/25 space-y-1.5">
+              <div className="p-3 rounded-lg bg-[var(--surface-elevated)] border border-sky-500/25 space-y-1.5">
                 <div className="font-mono font-bold text-sky-300">LO 12.2.B — Magnetic Force on Moving Charges</div>
                 <p>
                   <span className="font-mono text-amber-300 font-bold">12.2.B.1:</span> Cross-product Lorentz magnetic force: <span className="font-mono text-sky-200">F⃗_B = q(v⃗ × B⃗)</span>.
@@ -742,7 +742,7 @@ export function Mag122Workbench({
                   <span className="font-mono text-amber-300 font-bold">12.2.B.3:</span> The Hall effect creates a transverse potential difference in a conductor due to an external magnetic field component perpendicular to charge motion.
                 </p>
               </div>
-              <div className="p-3 rounded-lg bg-[#050d1e] border border-sky-500/25">
+              <div className="p-3 rounded-lg bg-[var(--surface-elevated)] border border-sky-500/25">
                 <div className="font-mono font-bold text-sky-300 mb-1">Suggested AP Skills</div>
                 <div className="grid grid-cols-2 gap-1.5 text-[11px]">
                   <div><span className="font-mono text-sky-300 font-bold">1.B</span> Quantitative graphs with scales/units</div>

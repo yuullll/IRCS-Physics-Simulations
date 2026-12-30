@@ -348,8 +348,8 @@ export const Power35Viewport: React.FC<Power35ViewportProps> = ({
     const height = container.clientHeight || window.innerHeight;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color('#040c0a');
-    scene.fog = new THREE.FogExp2('#040c0a', 0.015);
+    scene.background = new THREE.Color('#0b0f0e');
+    scene.fog = new THREE.FogExp2('#0b0f0e', 0.015);
 
     const perspCam = new THREE.PerspectiveCamera(40, width / height, 0.1, 120);
     perspCam.position.set(0.05, 2.75, 11.4);

@@ -136,10 +136,10 @@ export function Induct132Workbench({
   return (
     <div
       data-testid="induct132-workbench"
-      className="w-full h-full flex flex-col bg-[#060d1b] text-slate-100 pt-[70px] overflow-hidden select-none"
+      className="w-full h-full flex flex-col bg-[var(--surface-canvas)] text-slate-100 pt-[70px] overflow-hidden select-none"
     >
       {/* Top Workbench Header + Proof Strip */}
-      <header className="shrink-0 px-4 py-2 bg-[#071122]/95 border-b border-sky-500/25 flex flex-wrap items-center justify-between gap-2">
+      <header className="shrink-0 px-4 py-2 bg-[var(--surface-elevated)]/95 border-b border-sky-500/25 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-3 min-w-0">
           <div className="flex items-center gap-2">
             <span className="px-2 py-0.5 rounded-md bg-sky-500/20 border border-sky-400/35 text-[10px] font-mono font-bold text-sky-300">
@@ -149,7 +149,7 @@ export function Induct132Workbench({
               Electromagnetic Induction
             </h1>
           </div>
-          <div className="hidden xl:flex items-center rounded-lg bg-[#050c19] border border-sky-500/25 px-2.5 py-1 text-sky-200 text-xs">
+          <div className="hidden xl:flex items-center rounded-lg bg-[var(--surface-canvas)] border border-sky-500/25 px-2.5 py-1 text-sky-200 text-xs">
             <MathFormula formulaKey="sim-induct132-header" />
           </div>
         </div>
@@ -158,7 +158,7 @@ export function Induct132Workbench({
           {proofPills.map((pill) => (
             <div
               key={pill.label}
-              className="flex items-center gap-1.5 rounded-lg bg-[#050c19] border border-sky-500/20 px-2.5 py-1 text-[11px]"
+              className="flex items-center gap-1.5 rounded-lg bg-[var(--surface-canvas)] border border-sky-500/20 px-2.5 py-1 text-[11px]"
             >
               <span className="text-slate-400"><MathText text={pill.label} />:</span>
               <span className={`font-mono font-semibold tabular-nums ${pill.tone}`}>
@@ -179,7 +179,7 @@ export function Induct132Workbench({
       {/* Main 3-Column Body */}
       <div className="flex-1 min-h-0 flex overflow-hidden">
         {/* LEFT CONTROLS DOCK */}
-        <aside className="w-[300px] shrink-0 h-full overflow-y-auto bg-[#071122]/95 border-r border-sky-500/25 p-3 space-y-3">
+        <aside className="w-[300px] shrink-0 h-full overflow-y-auto bg-[var(--surface-elevated)]/95 border-r border-sky-500/25 p-3 space-y-3">
           {/* Mode Selector */}
           <div className="space-y-1.5">
             <div className="flex items-center justify-between">
@@ -257,7 +257,7 @@ export function Induct132Workbench({
                       className={`rounded-lg py-1.5 text-[10px] font-semibold border transition ${
                         params.waveform === wf.id
                           ? 'bg-cyan-500/20 border-cyan-400/50 text-cyan-100'
-                          : 'bg-[#050c19] border-white/10 text-slate-400 hover:text-slate-200'
+                          : 'bg-[var(--surface-canvas)] border-white/10 text-slate-400 hover:text-slate-200'
                       }`}
                     >
                       {wf.label}
@@ -335,7 +335,7 @@ export function Induct132Workbench({
 
               <label className="block space-y-1">
                 <div className="flex justify-between">
-                  <span className="text-slate-300">Coil Resistance R_Ω</span>
+                  <span className="text-slate-300">Coil Resistance <i>R</i></span>
                   <span className="font-mono text-emerald-300">{params.coilResistanceOhm.toFixed(1)} Ω</span>
                 </div>
                 <input
@@ -367,7 +367,7 @@ export function Induct132Workbench({
                     className={`rounded-lg py-1.5 text-[10.5px] font-semibold border transition ${
                       params.motionalSubMode === sm.id
                         ? 'bg-cyan-500/20 border-cyan-400/50 text-cyan-100'
-                        : 'bg-[#050c19] border-white/10 text-slate-400 hover:text-slate-200'
+                        : 'bg-[var(--surface-canvas)] border-white/10 text-slate-400 hover:text-slate-200'
                     }`}
                   >
                     {sm.label}
@@ -538,7 +538,7 @@ export function Induct132Workbench({
                   <button
                     key={btn.label}
                     onClick={() => updateParam('probeRadiusCm', Number(btn.val.toFixed(1)))}
-                    className="rounded-lg bg-[#050c19] hover:bg-sky-500/15 border border-white/10 py-1 text-[10px] font-mono text-cyan-200 transition"
+                    className="rounded-lg bg-[var(--surface-canvas)] hover:bg-sky-500/15 border border-white/10 py-1 text-[10px] font-mono text-cyan-200 transition"
                   >
                     {btn.label}
                   </button>
@@ -595,7 +595,7 @@ export function Induct132Workbench({
                   <button
                     key={m.label}
                     onClick={() => updateParam('mediumIndexN', m.val)}
-                    className="rounded-lg bg-[#050c19] hover:bg-sky-500/15 border border-white/10 py-1 text-[9.5px] font-mono text-sky-200 transition"
+                    className="rounded-lg bg-[var(--surface-canvas)] hover:bg-sky-500/15 border border-white/10 py-1 text-[9.5px] font-mono text-sky-200 transition"
                   >
                     {m.label}
                   </button>
@@ -615,7 +615,7 @@ export function Induct132Workbench({
                 className={`rounded-lg py-1.5 text-[10.5px] font-medium border transition ${
                   params.showInducedB
                     ? 'bg-amber-500/20 border-amber-400/40 text-amber-200'
-                    : 'bg-[#050c19] border-white/10 text-slate-500'
+                    : 'bg-[var(--surface-canvas)] border-white/10 text-slate-500'
                 }`}
               >
                 <MathText text="Lenz \vec{B}_ind" />
@@ -625,7 +625,7 @@ export function Induct132Workbench({
                 className={`rounded-lg py-1.5 text-[10.5px] font-medium border transition ${
                   params.showLenzArrows
                     ? 'bg-rose-500/20 border-rose-400/40 text-rose-200'
-                    : 'bg-[#050c19] border-white/10 text-slate-500'
+                    : 'bg-[var(--surface-canvas)] border-white/10 text-slate-500'
                 }`}
               >
                 <MathText text="Brake \vec{F}_B" />
@@ -650,7 +650,7 @@ export function Induct132Workbench({
       </div>
 
       {/* BOTTOM DYNAMIC EK INSIGHT BAR */}
-      <footer className="shrink-0 px-4 py-2 bg-[#071122]/95 border-t border-sky-500/25 flex items-center gap-3 text-xs">
+      <footer className="shrink-0 px-4 py-2 bg-[var(--surface-elevated)]/95 border-t border-sky-500/25 flex items-center gap-3 text-xs">
         <span className="shrink-0 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-sky-500/15 border border-sky-400/35 text-[10px] font-mono font-bold text-sky-300">
           <Compass className="w-3 h-3" />
           {result.activeEkBadge}
@@ -661,7 +661,7 @@ export function Induct132Workbench({
       {/* CED 13.2 COURSE REQUIREMENTS MODAL */}
       {showCedModal && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-2xl bg-[#071122] border border-sky-500/35 shadow-2xl p-6 space-y-4 text-xs text-slate-200">
+          <div className="w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-2xl bg-[var(--surface-elevated)] border border-sky-500/35 shadow-2xl p-6 space-y-4 text-xs text-slate-200">
             <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-3">
               <div>
                 <div className="text-[10px] font-mono uppercase tracking-wider text-sky-400">

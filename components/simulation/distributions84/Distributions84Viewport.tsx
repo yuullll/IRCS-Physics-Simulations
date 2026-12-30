@@ -288,8 +288,8 @@ export const Distributions84Viewport: React.FC<Distributions84ViewportProps> = (
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x050811);
-    scene.fog = new THREE.FogExp2(0x050811, 0.022);
+    scene.background = new THREE.Color(0x0a0d14);
+    scene.fog = new THREE.FogExp2(0x0a0d14, 0.022);
 
     // PMREM studio lighting environment
     const pmrem = new THREE.PMREMGenerator(renderer);

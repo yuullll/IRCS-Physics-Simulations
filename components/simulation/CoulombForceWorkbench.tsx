@@ -810,7 +810,7 @@ export const CoulombForceWorkbench: React.FC<CoulombForceWorkbenchProps> = ({ on
 
   return (
     <div
-      className="relative w-full h-full flex flex-col bg-[#050811] text-slate-100 overflow-hidden select-none font-sans"
+      className="relative w-full h-full flex flex-col bg-[var(--surface-canvas)] text-slate-100 overflow-hidden select-none font-sans"
       onMouseMove={handleMouseMoveCanvas}
       onMouseUp={handleMouseUpCanvas}
       onMouseLeave={handleMouseUpCanvas}
@@ -820,7 +820,7 @@ export const CoulombForceWorkbench: React.FC<CoulombForceWorkbenchProps> = ({ on
         {/* Left Interactive 2D Coordinate Grid Stage */}
         <div
           ref={containerRef}
-          className="flex-1 relative bg-gradient-to-b from-[#03060f] to-[#060a17] overflow-hidden"
+          className="flex-1 relative bg-gradient-to-b from-[var(--surface-canvas)] to-[var(--surface-inset)] overflow-hidden"
         >
           {/* Background Dielectric Ambient Visualization */}
           <div
@@ -1308,7 +1308,7 @@ export const CoulombForceWorkbench: React.FC<CoulombForceWorkbenchProps> = ({ on
           {/* Floating Top Canvas Toolbar (Below Global Menu Bar): Mode, Labels & Zoom Controls */}
           <div className="absolute top-16 left-4 right-4 z-20 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
             {/* Left: Standard AP Scope vs Freeform Platform Mode Switcher */}
-            <div className="flex items-center gap-1 bg-[#091124]/90 backdrop-blur-md p-1 rounded-xl border border-white/10 shadow-lg pointer-events-auto">
+            <div className="flex items-center gap-1 bg-[var(--surface-elevated)]/90 backdrop-blur-md p-1 rounded-xl border border-white/10 shadow-lg pointer-events-auto">
               <button
                 onClick={() => {
                   setIsFreeformMode(false);
@@ -1339,7 +1339,7 @@ export const CoulombForceWorkbench: React.FC<CoulombForceWorkbenchProps> = ({ on
             </div>
 
             {/* Center: Canvas 2D Text Badges & Labels Toggle (Charges, Force Names, Radii) */}
-            <div className="flex items-center gap-1 bg-[#091124]/90 backdrop-blur-md px-2 py-1 rounded-xl border border-white/10 shadow-lg text-[11px] pointer-events-auto">
+            <div className="flex items-center gap-1 bg-[var(--surface-elevated)]/90 backdrop-blur-md px-2 py-1 rounded-xl border border-white/10 shadow-lg text-[11px] pointer-events-auto">
               <button
                 onClick={() => setShowCanvasLabels(prev => !prev)}
                 className={`px-2 py-1 rounded-lg font-bold flex items-center gap-1.5 transition ${
@@ -1387,7 +1387,7 @@ export const CoulombForceWorkbench: React.FC<CoulombForceWorkbenchProps> = ({ on
             </div>
 
             {/* Right: 2D Plane Dynamic Zoom & Pan Toolbar */}
-            <div className="flex items-center gap-1 bg-[#091124]/90 backdrop-blur-md px-2 py-1 rounded-xl border border-white/10 shadow-lg text-[11px] pointer-events-auto">
+            <div className="flex items-center gap-1 bg-[var(--surface-elevated)]/90 backdrop-blur-md px-2 py-1 rounded-xl border border-white/10 shadow-lg text-[11px] pointer-events-auto">
               <button
                 onClick={handleZoomOut}
                 className="p-1 rounded-lg hover:bg-white/10 text-slate-300 hover:text-white transition"
@@ -1429,7 +1429,7 @@ export const CoulombForceWorkbench: React.FC<CoulombForceWorkbenchProps> = ({ on
 
           {/* Quick Spawner Bar when in Freeform Platform Mode */}
           {isFreeformMode && (
-            <div className="absolute top-28 left-4 z-20 flex flex-wrap items-center gap-1.5 bg-[#091124]/90 backdrop-blur-md p-1.5 rounded-xl border border-amber-500/30 shadow-xl pointer-events-auto text-[11px]">
+            <div className="absolute top-28 left-4 z-20 flex flex-wrap items-center gap-1.5 bg-[var(--surface-elevated)]/90 backdrop-blur-md p-1.5 rounded-xl border border-amber-500/30 shadow-xl pointer-events-auto text-[11px]">
               <span className="text-[10px] font-mono text-amber-300 font-bold px-1.5 flex items-center gap-1">
                 <Sparkles className="w-3 h-3" />
                 <span>FREEFORM ({charges.length} Charges):</span>
@@ -1477,7 +1477,7 @@ export const CoulombForceWorkbench: React.FC<CoulombForceWorkbenchProps> = ({ on
 
           {/* Bottom Left Canvas Legend & Mode Indicator */}
           <div className="absolute bottom-4 left-4 z-20 flex flex-col gap-2 pointer-events-none">
-            <div className="bg-[#080e22]/90 backdrop-blur-md p-3 rounded-2xl border border-white/10 text-[11px] space-y-1 shadow-xl">
+            <div className="bg-[var(--surface-elevated)]/90 backdrop-blur-md p-3 rounded-2xl border border-white/10 text-[11px] space-y-1 shadow-xl">
               <div className="font-bold text-white flex items-center gap-1.5 text-xs">
                 <Scale className="w-3.5 h-3.5 text-cyan-400" />
                 <span>Coulomb Force Interactions (LO 8.1.A.3)</span>
@@ -1505,10 +1505,10 @@ export const CoulombForceWorkbench: React.FC<CoulombForceWorkbenchProps> = ({ on
         </div>
 
         {/* Right Cockpit Parameter & Telemetry Controls Dock (with top padding for global menu bar) */}
-        <div className="w-96 border-l border-white/10 bg-[#060a16] flex flex-col overflow-y-auto shrink-0 z-20 pt-16">
+        <div className="w-96 border-l border-white/10 bg-[var(--surface-canvas)] flex flex-col overflow-y-auto shrink-0 z-20 pt-16">
           {/* Relocated Scale Mode, High-Symmetry Preset & AP Theory Buttons (Above Laboratory Cockpit) */}
-          <div className="p-3.5 border-b border-white/10 bg-[#070c1a] space-y-2">
-            <div className="grid grid-cols-2 gap-1.5 bg-[#0b1328] p-1 rounded-xl border border-white/10 text-[11px]">
+          <div className="p-3.5 border-b border-white/10 bg-[var(--surface-canvas)] space-y-2">
+            <div className="grid grid-cols-2 gap-1.5 bg-[var(--surface-elevated)] p-1 rounded-xl border border-white/10 text-[11px]">
               <button
                 onClick={() => {
                   setScaleMode('macro');
@@ -1673,7 +1673,7 @@ export const CoulombForceWorkbench: React.FC<CoulombForceWorkbenchProps> = ({ on
           </div>
 
           {/* Laboratory Cockpit Header */}
-          <div className="p-4 border-b border-white/10 bg-[#080e20] flex items-center justify-between">
+          <div className="p-4 border-b border-white/10 bg-[var(--surface-elevated)] flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Sliders className="w-4 h-4 text-cyan-400" />
               <span className="text-xs font-bold text-white uppercase tracking-wider">
@@ -1699,7 +1699,7 @@ export const CoulombForceWorkbench: React.FC<CoulombForceWorkbenchProps> = ({ on
 
           <div className="p-4 space-y-4 text-xs text-slate-300">
             {/* 1. Clicked Plane Point Force Readout & Stored Points */}
-            <div className="p-3.5 rounded-2xl bg-[#091226] border border-cyan-500/30 space-y-3 shadow-lg">
+            <div className="p-3.5 rounded-2xl bg-[var(--surface-elevated)] border border-cyan-500/30 space-y-3 shadow-lg">
               <div className="flex items-center justify-between border-b border-white/10 pb-2">
                 <span className="font-bold text-cyan-300 flex items-center gap-1.5">
                   <Crosshair className="w-3.5 h-3.5" />
@@ -1833,7 +1833,7 @@ export const CoulombForceWorkbench: React.FC<CoulombForceWorkbenchProps> = ({ on
             </div>
 
             {/* 2. Force Vectors on Selected Charge Control (Net & Individual Vector Arrows) */}
-            <div className="p-3.5 rounded-2xl bg-[#091124] border border-white/10 space-y-2.5">
+            <div className="p-3.5 rounded-2xl bg-[var(--surface-elevated)] border border-white/10 space-y-2.5">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-1.5">
                   <Navigation className="w-3.5 h-3.5 text-emerald-400" />
@@ -1883,7 +1883,7 @@ export const CoulombForceWorkbench: React.FC<CoulombForceWorkbenchProps> = ({ on
 
             {/* 3. Selected Charge Inspector + Net Force Magnitude Display */}
             {selectedCharge && (
-              <div className="p-3.5 rounded-2xl bg-[#091124] border border-white/15 space-y-3">
+              <div className="p-3.5 rounded-2xl bg-[var(--surface-elevated)] border border-white/15 space-y-3">
                 <div className="flex items-center justify-between border-b border-white/10 pb-2">
                   <span className="font-bold text-white flex items-center gap-1.5">
                     <span
@@ -2124,7 +2124,7 @@ export const CoulombForceWorkbench: React.FC<CoulombForceWorkbenchProps> = ({ on
             )}
 
             {/* 4. Functional Dependence / Factor-of-Change Predictor (Suggested Skill 2.D & 8.1.A.2) */}
-            <div className="p-3.5 rounded-2xl bg-[#091124] border border-cyan-500/25 space-y-2.5">
+            <div className="p-3.5 rounded-2xl bg-[var(--surface-elevated)] border border-cyan-500/25 space-y-2.5">
               <div className="flex items-center justify-between border-b border-white/10 pb-2">
                 <span className="font-bold text-cyan-300 text-xs">
                   Factor-of-Change Predictor (Skill 2.D)
@@ -2224,7 +2224,7 @@ export const CoulombForceWorkbench: React.FC<CoulombForceWorkbenchProps> = ({ on
               <select
                 value={selectedMediumId}
                 onChange={e => setSelectedMediumId(e.target.value)}
-                className="w-full bg-[#0a1122] border border-white/10 text-white rounded-xl p-2.5 text-xs focus:outline-none focus:border-cyan-400"
+                className="w-full bg-[var(--surface-elevated)] border border-white/10 text-white rounded-xl p-2.5 text-xs focus:outline-none focus:border-cyan-400"
               >
                 {DIELECTRIC_PRESETS.map(m => (
                   <option key={m.id} value={m.id}>
@@ -2235,7 +2235,7 @@ export const CoulombForceWorkbench: React.FC<CoulombForceWorkbenchProps> = ({ on
               </select>
 
               {selectedMediumId === 'custom' && (
-                <div className="p-3 bg-[#0a1122] rounded-xl border border-white/10 space-y-1.5">
+                <div className="p-3 bg-[var(--surface-elevated)] rounded-xl border border-white/10 space-y-1.5">
                   <div className="flex justify-between text-[11px] text-slate-400">
                     <span>Relative Permittivity (κ):</span>
                     <span className="text-cyan-300 font-mono font-bold">
@@ -2255,7 +2255,7 @@ export const CoulombForceWorkbench: React.FC<CoulombForceWorkbenchProps> = ({ on
               )}
 
               {/* Carrier Mobility Classification (8.1.C.4.i & ii) */}
-              <div className="p-2.5 rounded-xl bg-[#0a1122]/80 border border-white/10 space-y-1 text-[11px]">
+              <div className="p-2.5 rounded-xl bg-[var(--surface-elevated)]/80 border border-white/10 space-y-1 text-[11px]">
                 <div className="flex items-center justify-between font-mono text-[10px]">
                   <span className="text-slate-400">Carrier Mobility (8.1.C.4):</span>
                   <span
@@ -2281,7 +2281,7 @@ export const CoulombForceWorkbench: React.FC<CoulombForceWorkbenchProps> = ({ on
             </div>
 
             {/* 6. Macroscopic Contact Forces (8.1.A.4) & Astronomical Neutrality (8.1.B.3) */}
-            <div className="p-3.5 rounded-2xl bg-[#091124] border border-white/10 space-y-2 text-[11px]">
+            <div className="p-3.5 rounded-2xl bg-[var(--surface-elevated)] border border-white/10 space-y-2 text-[11px]">
               <div className="font-bold text-white text-xs">
                 8.1.A.4 &amp; 8.1.B.3: Macroscopic &amp; Cosmic Scales
               </div>
@@ -2308,7 +2308,7 @@ export const CoulombForceWorkbench: React.FC<CoulombForceWorkbenchProps> = ({ on
 
       {/* Slide-Up AP Physics C Topic 8.1 Standards & Theory Drawer */}
       {showDetailsDrawer && (
-        <div className="border-t border-cyan-500/30 bg-[#060a16] p-5 max-h-80 overflow-y-auto shrink-0 z-30 space-y-4 text-xs text-slate-300 animate-fadeIn">
+        <div className="border-t border-cyan-500/30 bg-[var(--surface-canvas)] p-5 max-h-80 overflow-y-auto shrink-0 z-30 space-y-4 text-xs text-slate-300 animate-fadeIn">
           <div className="flex items-center justify-between border-b border-white/10 pb-2">
             <div className="flex items-center space-x-2">
               <span className="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-mono text-[10px] font-bold">

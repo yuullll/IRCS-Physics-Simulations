@@ -463,7 +463,7 @@ export const ScalarsVectorsWorkbench: React.FC<ScalarsVectorsWorkbenchProps> = (
   const currentSignedA1D = currentPhysA1D * signMultiplier;
 
   return (
-    <div className="relative w-full h-full flex flex-col bg-[#040b09] text-slate-100 overflow-hidden select-none font-sans">
+    <div className="relative w-full h-full flex flex-col bg-[var(--surface-canvas)] text-slate-100 overflow-hidden select-none font-sans">
       {/* Main Interactive Stage */}
       <div className="flex-1 flex overflow-hidden relative">
         {/* Left Interactive 2D/3D Coordinate Grid Stage */}
@@ -473,7 +473,7 @@ export const ScalarsVectorsWorkbench: React.FC<ScalarsVectorsWorkbenchProps> = (
           onMouseMove={handleCanvasMouseMove}
           onMouseUp={handleCanvasMouseUp}
           onMouseLeave={handleCanvasMouseUp}
-          className={`flex-1 relative bg-gradient-to-b from-[#030907] to-[#06130f] overflow-hidden ${
+          className={`flex-1 relative bg-gradient-to-b from-[var(--surface-canvas)] to-[var(--surface-inset)] overflow-hidden ${
             is3D ? 'cursor-grab active:cursor-grabbing' : 'cursor-default'
           }`}
         >
@@ -1469,7 +1469,7 @@ export const ScalarsVectorsWorkbench: React.FC<ScalarsVectorsWorkbenchProps> = (
 
           {/* Bottom Left Canvas Legend */}
           <div className="absolute bottom-4 left-4 z-20 flex flex-col gap-2 pointer-events-none">
-            <div className="bg-[#061410]/90 backdrop-blur-md p-3 rounded-2xl border border-emerald-500/20 text-[11px] space-y-1 shadow-xl">
+            <div className="bg-[var(--surface-elevated)]/90 backdrop-blur-md p-3 rounded-2xl border border-emerald-500/20 text-[11px] space-y-1 shadow-xl">
               <div className="font-bold text-white flex items-center gap-1.5 text-xs">
                 <Compass className="w-3.5 h-3.5 text-emerald-400" />
                 <span>Topic 1.1: Scalars &amp; Vectors (LO 1.1.A.1 – 1.1.A.5)</span>
@@ -1518,7 +1518,7 @@ export const ScalarsVectorsWorkbench: React.FC<ScalarsVectorsWorkbenchProps> = (
               )}
             </div>
 
-            <div className="bg-[#061510]/90 backdrop-blur-md px-4 py-1.5 rounded-full border border-emerald-500/25 text-xs text-slate-200 pointer-events-none flex items-center gap-2 shadow-lg">
+            <div className="bg-[var(--surface-elevated)]/90 backdrop-blur-md px-4 py-1.5 rounded-full border border-emerald-500/25 text-xs text-slate-200 pointer-events-none flex items-center gap-2 shadow-lg">
               <Sparkles className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
               <span>
                 {labMode === 'sign_1d'
@@ -1535,11 +1535,11 @@ export const ScalarsVectorsWorkbench: React.FC<ScalarsVectorsWorkbenchProps> = (
         <div
           onMouseDown={e => e.stopPropagation()}
           onTouchStart={e => e.stopPropagation()}
-          className="w-96 border-l border-emerald-500/20 bg-[#050e0b] flex flex-col overflow-y-auto shrink-0 z-20 pt-16 select-text"
+          className="w-96 border-l border-emerald-500/20 bg-[var(--surface-canvas)] flex flex-col overflow-y-auto shrink-0 z-20 pt-16 select-text"
         >
           {/* Sub-Lab Mode Selector & AP Theory Button */}
-          <div className="p-3.5 border-b border-white/10 bg-[#06130f] space-y-2">
-            <div className="grid grid-cols-2 gap-1.5 bg-[#040b08] p-1 rounded-xl border border-white/10 text-[11px]">
+          <div className="p-3.5 border-b border-white/10 bg-[var(--surface-elevated)] space-y-2">
+            <div className="grid grid-cols-2 gap-1.5 bg-[var(--surface-canvas)] p-1 rounded-xl border border-white/10 text-[11px]">
               <button
                 onClick={() => {
                   setLabMode('addition');
@@ -1624,7 +1624,7 @@ export const ScalarsVectorsWorkbench: React.FC<ScalarsVectorsWorkbenchProps> = (
           </div>
 
           {/* Laboratory Cockpit Header */}
-          <div className="p-4 border-b border-white/10 bg-[#071612] flex items-center justify-between">
+          <div className="p-4 border-b border-white/10 bg-[var(--surface-elevated)] flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Sliders className="w-4 h-4 text-emerald-400" />
               <span className="text-xs font-bold text-white uppercase tracking-wider">
@@ -1646,7 +1646,7 @@ export const ScalarsVectorsWorkbench: React.FC<ScalarsVectorsWorkbenchProps> = (
             {labMode === 'addition' && (
               <>
                 {/* Resultant Vector Readout Card (LO 1.1.A.4.i & iii) */}
-                <div className="p-3.5 rounded-2xl bg-[#071a14] border border-amber-500/35 space-y-2.5 shadow-lg">
+                <div className="p-3.5 rounded-2xl bg-[var(--surface-elevated)] border border-amber-500/35 space-y-2.5 shadow-lg">
                   <div className="flex items-center justify-between border-b border-white/10 pb-2">
                     <span className="font-bold text-amber-300 flex items-center gap-1.5">
                       <Layers className="w-3.5 h-3.5" />
@@ -1684,7 +1684,7 @@ export const ScalarsVectorsWorkbench: React.FC<ScalarsVectorsWorkbenchProps> = (
                 </div>
 
                 {/* Display Toggles: Tip-to-Tail vs Origin & Unit Vector vs Mag/Dir */}
-                <div className="p-3 rounded-2xl bg-[#071510] border border-white/10 space-y-2.5">
+                <div className="p-3 rounded-2xl bg-[var(--surface-elevated)] border border-white/10 space-y-2.5">
                   <div className="grid grid-cols-2 gap-1.5 bg-black/40 p-1 rounded-xl border border-white/10 text-[11px]">
                     <button
                       onClick={() => setAdditionPlacement('tip_to_tail')}
@@ -1743,7 +1743,7 @@ export const ScalarsVectorsWorkbench: React.FC<ScalarsVectorsWorkbenchProps> = (
                 </div>
 
                 {/* Vector A Sliders */}
-                <div className="p-3.5 rounded-2xl bg-[#071510] border border-emerald-500/30 space-y-2.5">
+                <div className="p-3.5 rounded-2xl bg-[var(--surface-elevated)] border border-emerald-500/30 space-y-2.5">
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-emerald-300">
                       Vector A ({formatUnitVector(effA, 1)})
@@ -1778,7 +1778,7 @@ export const ScalarsVectorsWorkbench: React.FC<ScalarsVectorsWorkbenchProps> = (
                 </div>
 
                 {/* Vector B Sliders */}
-                <div className="p-3.5 rounded-2xl bg-[#071510] border border-sky-500/30 space-y-2.5">
+                <div className="p-3.5 rounded-2xl bg-[var(--surface-elevated)] border border-sky-500/30 space-y-2.5">
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-sky-300">
                       Vector B ({formatUnitVector(effB, 1)})
@@ -1819,7 +1819,7 @@ export const ScalarsVectorsWorkbench: React.FC<ScalarsVectorsWorkbenchProps> = (
             {/* ================================================================= */}
             {labMode === 'unit_vector' && (
               <>
-                <div className="p-3.5 rounded-2xl bg-[#071a14] border border-amber-400/40 space-y-3 shadow-lg">
+                <div className="p-3.5 rounded-2xl bg-[var(--surface-elevated)] border border-amber-400/40 space-y-3 shadow-lg">
                   <div className="flex items-center justify-between border-b border-white/10 pb-2">
                     <span className="font-bold text-amber-300 flex items-center gap-1.5">
                       <Navigation className="w-3.5 h-3.5" />
@@ -1860,7 +1860,7 @@ export const ScalarsVectorsWorkbench: React.FC<ScalarsVectorsWorkbenchProps> = (
                 </div>
 
                 {/* Sliders for Position Vector r */}
-                <div className="p-3.5 rounded-2xl bg-[#071510] border border-white/10 space-y-2.5">
+                <div className="p-3.5 rounded-2xl bg-[var(--surface-elevated)] border border-white/10 space-y-2.5">
                   <div className="font-bold text-white">Point Coordinates P(x, y{is3D ? ', z' : ''})</div>
                   {(['x', 'y', ...(is3D ? ['z'] : [])] as ('x' | 'y' | 'z')[]).map(axis => (
                     <div key={axis} className="space-y-1">
@@ -1909,7 +1909,7 @@ export const ScalarsVectorsWorkbench: React.FC<ScalarsVectorsWorkbenchProps> = (
             {labMode === 'scalar_vs_vector' && (
               <>
                 {/* Playback & Scrubbing Controls */}
-                <div className="p-3.5 rounded-2xl bg-[#071a14] border border-emerald-500/30 space-y-2.5">
+                <div className="p-3.5 rounded-2xl bg-[var(--surface-elevated)] border border-emerald-500/30 space-y-2.5">
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-emerald-300 flex items-center gap-1.5">
                       <Move className="w-3.5 h-3.5" />
@@ -1938,7 +1938,7 @@ export const ScalarsVectorsWorkbench: React.FC<ScalarsVectorsWorkbenchProps> = (
                 </div>
 
                 {/* Dynamic Waypoints & Turning Points Manager */}
-                <div className="p-3.5 rounded-2xl bg-[#071510] border border-white/10 space-y-3">
+                <div className="p-3.5 rounded-2xl bg-[var(--surface-elevated)] border border-white/10 space-y-3">
                   <div className="flex items-center justify-between border-b border-white/10 pb-2">
                     <span className="font-bold text-white text-xs">Path Waypoints &amp; Turning Points</span>
                     <button
@@ -1989,7 +1989,7 @@ export const ScalarsVectorsWorkbench: React.FC<ScalarsVectorsWorkbenchProps> = (
                     {waypoints.slice(1, -1).map((wp, i) => {
                       const realIdx = i + 1;
                       return (
-                        <div key={`wp-editor-${realIdx}`} className="p-2.5 rounded-xl bg-[#081522] border border-sky-500/20 space-y-1.5">
+                        <div key={`wp-editor-${realIdx}`} className="p-2.5 rounded-xl bg-[var(--surface-elevated)] border border-sky-500/20 space-y-1.5">
                           <div className="flex items-center justify-between text-[11px] font-mono">
                             <span className="text-sky-300 font-bold">Turning Point #{realIdx} (r_{realIdx}):</span>
                             <div className="flex items-center gap-1.5">
@@ -2072,7 +2072,7 @@ export const ScalarsVectorsWorkbench: React.FC<ScalarsVectorsWorkbenchProps> = (
                 </div>
 
                 {/* Scalar Quantities Card (Magnitude Only - LO 1.1.A.1 & 1.1.A.3) */}
-                <div className="p-3.5 rounded-2xl bg-[#071510] border border-slate-500/30 space-y-2">
+                <div className="p-3.5 rounded-2xl bg-[var(--surface-elevated)] border border-slate-500/30 space-y-2">
                   <div className="flex items-center justify-between border-b border-white/10 pb-1.5">
                     <span className="font-bold text-slate-200">
                       SCALARS (Magnitude Only · 1.1.A.3)
@@ -2098,7 +2098,7 @@ export const ScalarsVectorsWorkbench: React.FC<ScalarsVectorsWorkbenchProps> = (
                 </div>
 
                 {/* Vector Quantities Card (Magnitude & Direction - LO 1.1.A.1 & 1.1.A.3) */}
-                <div className="p-3.5 rounded-2xl bg-[#071510] border border-emerald-500/35 space-y-2">
+                <div className="p-3.5 rounded-2xl bg-[var(--surface-elevated)] border border-emerald-500/35 space-y-2">
                   <div className="flex items-center justify-between border-b border-white/10 pb-1.5">
                     <span className="font-bold text-emerald-300">
                       VECTORS (Mag &amp; Direction · 1.1.A.3)
@@ -2142,7 +2142,7 @@ export const ScalarsVectorsWorkbench: React.FC<ScalarsVectorsWorkbenchProps> = (
             {labMode === 'sign_1d' && (
               <>
                 {/* Real-Time Kinematics Particle Launcher Panel */}
-                <div className="p-3.5 rounded-2xl bg-[#071a14] border border-emerald-500/35 space-y-3 shadow-lg">
+                <div className="p-3.5 rounded-2xl bg-[var(--surface-elevated)] border border-emerald-500/35 space-y-3 shadow-lg">
                   <div className="flex items-center justify-between border-b border-white/10 pb-2">
                     <span className="font-bold text-emerald-300 flex items-center gap-1.5 text-xs">
                       <Gauge className="w-3.5 h-3.5 text-emerald-400" />
@@ -2236,7 +2236,7 @@ export const ScalarsVectorsWorkbench: React.FC<ScalarsVectorsWorkbenchProps> = (
                 </div>
 
                 {/* 1D Sign Convention Direction Switcher */}
-                <div className="p-3.5 rounded-2xl bg-[#071510] border border-emerald-500/35 space-y-2.5 shadow-lg">
+                <div className="p-3.5 rounded-2xl bg-[var(--surface-elevated)] border border-emerald-500/35 space-y-2.5 shadow-lg">
                   <div className="flex items-center justify-between border-b border-white/10 pb-1.5">
                     <span className="font-bold text-emerald-300 flex items-center gap-1.5">
                       <ArrowLeftRight className="w-3.5 h-3.5" />
@@ -2267,7 +2267,7 @@ export const ScalarsVectorsWorkbench: React.FC<ScalarsVectorsWorkbenchProps> = (
                 </div>
 
                 {/* Initial 1D Vector Kinematic Parameters */}
-                <div className="p-3.5 rounded-2xl bg-[#071510] border border-white/10 space-y-3">
+                <div className="p-3.5 rounded-2xl bg-[var(--surface-elevated)] border border-white/10 space-y-3">
                   <div className="font-bold text-white text-xs">Initial Kinematic Parameters</div>
 
                   <div className="space-y-1">
@@ -2341,7 +2341,7 @@ export const ScalarsVectorsWorkbench: React.FC<ScalarsVectorsWorkbenchProps> = (
 
       {/* Slide-Up AP Physics C Topic 1.1 Standards & Theory Drawer */}
       {showDetailsDrawer && (
-        <div className="border-t border-emerald-500/30 bg-[#050e0b] p-5 max-h-72 overflow-y-auto shrink-0 z-30 space-y-4 text-xs text-slate-300 animate-fadeIn">
+        <div className="border-t border-emerald-500/30 bg-[var(--surface-canvas)] p-5 max-h-72 overflow-y-auto shrink-0 z-30 space-y-4 text-xs text-slate-300 animate-fadeIn">
           <div className="flex items-center justify-between border-b border-white/10 pb-2">
             <div className="flex items-center space-x-2">
               <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono text-[10px] font-bold">

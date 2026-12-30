@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { ClassSection, UserProfile } from '@/lib/types/lab';
+import { getUnitThemePalette } from '@/lib/ui/unit-selection-data';
 import {
   X,
   Lock,
@@ -74,6 +75,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   const [pendingAdminSuccess, setPendingAdminSuccess] = useState<string | null>(null);
 
   if (!isOpen) return null;
+  const palette = getUnitThemePalette(course);
 
   const handleLoginSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -152,33 +154,45 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md animate-fadeIn">
-      <div className="relative w-full max-w-md bg-slate-900 border border-slate-700/80 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+    <div
+      data-course={course}
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md font-ui"
+    >
+      <div
+        className={`relative w-full max-w-md border rounded-[24px] overflow-hidden flex flex-col max-h-[92vh] backdrop-blur-2xl ${palette.modalPanelClass}`}
+      >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-slate-950/60 shrink-0">
-          <div className="flex items-center space-x-2.5">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center text-white font-bold text-sm shadow-md shadow-cyan-500/20">
+        <div
+          className={`flex items-center justify-between px-6 py-4 border-b shrink-0 ${palette.modalHeaderClass}`}
+        >
+          <div className="flex items-center space-x-3">
+            <div
+              className={`w-9 h-9 rounded-xl border flex items-center justify-center font-display text-lg ${palette.accentPillClass}`}
+            >
               Φ
             </div>
             <div>
-              <h2 className="text-sm font-bold text-white tracking-tight">
+              <h2 className="font-display text-xl text-[color:var(--ink-primary)] tracking-[-0.018em] leading-tight">
                 AP Physics C Cloud Account
               </h2>
-              <p className="text-[11px] text-slate-400">
-                Server-Synced Authentication &amp; Role Access
+              <p className="text-[11px] text-[color:var(--ink-secondary)] mt-0.5">
+                Server-synced authentication &amp; role access
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"
+            className="p-1.5 rounded-xl text-[color:var(--ink-muted)] hover:text-white hover:bg-white/[0.06] transition cursor-pointer"
+            aria-label="Close Sign In"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Strictly 2 Tabs: Log In & Sign Up (No Role Switcher / No Demo Logins) */}
-        <div className="grid grid-cols-2 bg-slate-950/80 p-1 mx-6 mt-4 rounded-xl border border-slate-800 text-xs shrink-0">
+        <div
+          className={`grid grid-cols-2 p-1 mx-6 mt-4 rounded-full border text-xs shrink-0 ${palette.modalInsetClass}`}
+        >
           <button
             type="button"
             onClick={() => {
@@ -186,10 +200,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               setLoginError(null);
               setLoginPendingNotice(null);
             }}
-            className={`py-2 rounded-lg font-semibold flex items-center justify-center space-x-1.5 transition ${
-              activeTab === 'login'
-                ? 'bg-cyan-500 text-slate-950 shadow-md shadow-cyan-500/30'
-                : 'text-slate-400 hover:text-white'
+            className={`py-2 rounded-full flex items-center justify-center space-x-1.5 transition cursor-pointer ${
+              activeTab === 'login' ? palette.activeTabClass : palette.inactiveTabClass
             }`}
           >
             <LogIn className="w-3.5 h-3.5" />
@@ -202,10 +214,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               setSignupError(null);
               setPendingAdminSuccess(null);
             }}
-            className={`py-2 rounded-lg font-semibold flex items-center justify-center space-x-1.5 transition ${
-              activeTab === 'signup'
-                ? 'bg-cyan-500 text-slate-950 shadow-md shadow-cyan-500/30'
-                : 'text-slate-400 hover:text-white'
+            className={`py-2 rounded-full flex items-center justify-center space-x-1.5 transition cursor-pointer ${
+              activeTab === 'signup' ? palette.activeTabClass : palette.inactiveTabClass
             }`}
           >
             <UserPlus className="w-3.5 h-3.5" />
@@ -217,10 +227,10 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         {activeTab === 'login' && (
           <form onSubmit={handleLoginSubmit} className="p-6 space-y-4 text-xs overflow-y-auto">
             {loginPendingNotice && (
-              <div className="p-3 rounded-xl bg-amber-950/50 border border-amber-500/40 text-amber-200 text-[11px] leading-relaxed flex items-start gap-2.5">
-                <Clock className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+              <div className="p-3.5 rounded-2xl bg-[#e2b872]/[0.09] border border-[#e2b872]/30 text-[#f3e3c5] text-[11px] leading-relaxed flex items-start gap-2.5">
+                <Clock className="w-4 h-4 text-[#e2b872] shrink-0 mt-0.5" />
                 <div>
-                  <div className="font-bold text-amber-300 mb-0.5">
+                  <div className="font-semibold text-[#ebcd98] mb-0.5">
                     Pending Super-Admin Approval
                   </div>
                   <span>{loginPendingNotice}</span>
@@ -229,15 +239,15 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             )}
 
             {loginError && (
-              <div className="p-2.5 rounded-xl bg-rose-950/50 border border-rose-800/80 text-rose-300 text-[11px] flex items-center gap-2">
-                <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
+              <div className="p-3 rounded-2xl bg-[#e8917f]/[0.10] border border-[#e8917f]/35 text-[#f0b6a9] text-[11px] flex items-center gap-2">
+                <AlertCircle className="w-4 h-4 text-[#e8917f] shrink-0" />
                 <span>{loginError}</span>
               </div>
             )}
 
             <div className="space-y-1.5">
-              <label className="text-slate-300 font-medium flex items-center gap-1.5">
-                <Mail className="w-3.5 h-3.5 text-cyan-400" />
+              <label className="text-[color:var(--ink-secondary)] font-medium flex items-center gap-1.5">
+                <Mail className={`w-3.5 h-3.5 ${palette.accentTextClass}`} />
                 <span>Email Address or Username</span>
               </label>
               <input
@@ -247,13 +257,13 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 value={loginIdentifier}
                 onChange={e => setLoginIdentifier(e.target.value)}
                 placeholder="Enter your registered email or username"
-                className="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-3 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-cyan-500"
+                className={`w-full border rounded-xl px-3.5 py-2.5 transition ${palette.modalInputClass}`}
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-slate-300 font-medium flex items-center gap-1.5">
-                <Lock className="w-3.5 h-3.5 text-cyan-400" />
+              <label className="text-[color:var(--ink-secondary)] font-medium flex items-center gap-1.5">
+                <Lock className={`w-3.5 h-3.5 ${palette.accentTextClass}`} />
                 <span>Password</span>
               </label>
               <input
@@ -263,20 +273,20 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 value={loginPassword}
                 onChange={e => setLoginPassword(e.target.value)}
                 placeholder="Enter your password"
-                className="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-3 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-cyan-500"
+                className={`w-full border rounded-xl px-3.5 py-2.5 transition ${palette.modalInputClass}`}
               />
             </div>
 
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 disabled:opacity-50 text-slate-950 font-bold transition flex items-center justify-center space-x-1.5 shadow-lg shadow-cyan-500/25"
+              className={`w-full py-2.5 rounded-full disabled:opacity-50 font-semibold transition flex items-center justify-center space-x-1.5 cursor-pointer ${palette.accentSolidClass}`}
             >
               <span>{isSubmitting ? 'Signing In…' : 'Sign In'}</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
 
-            <p className="text-[11px] text-slate-500 text-center pt-1 leading-relaxed">
+            <p className="text-[11px] text-[color:var(--ink-muted)] text-center pt-1 leading-relaxed">
               Each account maintains a single active encrypted cloud session across devices.
             </p>
           </form>
@@ -287,15 +297,15 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           <div className="p-6 overflow-y-auto text-xs">
             {pendingAdminSuccess ? (
               <div className="space-y-4 py-2">
-                <div className="p-4 rounded-2xl bg-amber-950/40 border border-amber-500/40 space-y-2.5">
-                  <div className="flex items-center gap-2 text-amber-300 font-bold text-sm">
-                    <ShieldCheck className="w-5 h-5 text-amber-400" />
+                <div className="p-4 rounded-2xl bg-[#e2b872]/[0.09] border border-[#e2b872]/30 space-y-2.5">
+                  <div className="flex items-center gap-2 text-[#ebcd98] font-medium text-sm">
+                    <ShieldCheck className="w-5 h-5 text-[#e2b872]" />
                     <span>Administrator Request Submitted</span>
                   </div>
-                  <p className="text-slate-200 text-xs leading-relaxed">
+                  <p className="text-[color:var(--ink-primary)] text-xs leading-relaxed">
                     {pendingAdminSuccess}
                   </p>
-                  <p className="text-[11px] text-slate-400 leading-relaxed">
+                  <p className="text-[11px] text-[color:var(--ink-secondary)] leading-relaxed">
                     Once Yul Jiang approves your request in the Super-Admin Control Panel, you can
                     sign in using the username/email and password you just registered.
                   </p>
@@ -303,7 +313,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold transition"
+                  className={`w-full py-2.5 rounded-full font-medium transition cursor-pointer ${palette.secondaryButtonClass}`}
                 >
                   Return to Simulation as Guest
                 </button>
@@ -311,15 +321,15 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             ) : (
               <form onSubmit={handleSignupSubmit} className="space-y-3.5">
                 {signupError && (
-                  <div className="p-2.5 rounded-xl bg-rose-950/50 border border-rose-800/80 text-rose-300 text-[11px] flex items-center gap-2">
-                    <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
+                  <div className="p-3 rounded-2xl bg-[#e8917f]/[0.10] border border-[#e8917f]/35 text-[#f0b6a9] text-[11px] flex items-center gap-2">
+                    <AlertCircle className="w-4 h-4 text-[#e8917f] shrink-0" />
                     <span>{signupError}</span>
                   </div>
                 )}
 
                 {/* Role Selector: Student, Teacher, or Administrator (Requires Approval) */}
                 <div className="space-y-1.5">
-                  <label className="text-slate-300 font-medium">Select Account Role:</label>
+                  <label className="text-[color:var(--ink-secondary)] font-medium">Select Account Role</label>
                   <div className="grid grid-cols-3 gap-2">
                     <button
                       type="button"
@@ -327,15 +337,15 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                         setSignupRole('student');
                         setSignupAvatar('🧑‍🎓');
                       }}
-                      className={`p-2 rounded-xl border text-left transition ${
+                      className={`p-2.5 rounded-2xl border text-left transition cursor-pointer ${
                         signupRole === 'student'
-                          ? 'bg-cyan-950/40 border-cyan-500 text-cyan-300'
-                          : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-white'
+                          ? palette.accentPillClass
+                          : `${palette.modalInsetClass} text-[color:var(--ink-secondary)] hover:text-white hover:border-white/[0.15]`
                       }`}
                     >
                       <div className="text-base">🧑‍🎓</div>
-                      <div className="font-bold text-white text-[11px] mt-0.5">Student</div>
-                      <div className="text-[9px] text-slate-400">Labs &amp; Scenes</div>
+                      <div className="font-semibold text-[color:var(--ink-primary)] text-[11px] mt-0.5">Student</div>
+                      <div className="text-[9.5px] opacity-75">Labs &amp; Scenes</div>
                     </button>
 
                     <button
@@ -344,15 +354,15 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                         setSignupRole('instructor');
                         setSignupAvatar('👨‍🏫');
                       }}
-                      className={`p-2 rounded-xl border text-left transition ${
+                      className={`p-2.5 rounded-2xl border text-left transition cursor-pointer ${
                         signupRole === 'instructor'
-                          ? 'bg-amber-950/40 border-amber-500 text-amber-300'
-                          : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-white'
+                          ? 'bg-[#e2b872]/[0.12] border-[#e2b872]/35 text-[#ebcd98]'
+                          : `${palette.modalInsetClass} text-[color:var(--ink-secondary)] hover:text-white hover:border-white/[0.15]`
                       }`}
                     >
                       <div className="text-base">👨‍🏫</div>
-                      <div className="font-bold text-white text-[11px] mt-0.5">Teacher</div>
-                      <div className="text-[9px] text-slate-400">Class &amp; Grading</div>
+                      <div className="font-semibold text-[color:var(--ink-primary)] text-[11px] mt-0.5">Teacher</div>
+                      <div className="text-[9.5px] opacity-75">Class &amp; Grading</div>
                     </button>
 
                     <button
@@ -361,33 +371,33 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                         setSignupRole('admin');
                         setSignupAvatar('🛡️');
                       }}
-                      className={`p-2 rounded-xl border text-left transition ${
+                      className={`p-2.5 rounded-2xl border text-left transition cursor-pointer ${
                         signupRole === 'admin'
-                          ? 'bg-purple-950/40 border-purple-400 text-purple-300'
-                          : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-white'
+                          ? 'bg-[#b1a6e6]/[0.14] border-[#b1a6e6]/40 text-[#d6cff7]'
+                          : `${palette.modalInsetClass} text-[color:var(--ink-secondary)] hover:text-white hover:border-white/[0.15]`
                       }`}
                     >
                       <div className="text-base">🛡️</div>
-                      <div className="font-bold text-white text-[11px] mt-0.5">Admin</div>
-                      <div className="text-[9px] text-amber-300/90">Needs Approval</div>
+                      <div className="font-semibold text-[color:var(--ink-primary)] text-[11px] mt-0.5">Admin</div>
+                      <div className="text-[9.5px] text-[#ebcd98]/90">Needs Approval</div>
                     </button>
                   </div>
                 </div>
 
                 {signupRole === 'admin' && (
-                  <div className="p-2.5 rounded-xl bg-amber-950/35 border border-amber-500/35 text-amber-200/95 text-[11px] leading-relaxed flex items-start gap-2">
-                    <Clock className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
+                  <div className="p-3 rounded-2xl bg-[#e2b872]/[0.09] border border-[#e2b872]/30 text-[#f3e3c5] text-[11px] leading-relaxed flex items-start gap-2">
+                    <Clock className="w-3.5 h-3.5 text-[#e2b872] shrink-0 mt-0.5" />
                     <span>
-                      Administrator accounts are NOT granted automatically. Your registration will
+                      Administrator accounts are not granted automatically. Your registration will
                       enter a pending queue awaiting approval by Super Administrator{' '}
-                      <strong>Yul Jiang</strong>.
+                      <strong className="text-white">Yul Jiang</strong>.
                     </span>
                   </div>
                 )}
 
                 <div className="space-y-1">
-                  <label className="text-slate-300 font-medium flex items-center gap-1.5">
-                    <User className="w-3.5 h-3.5 text-cyan-400" />
+                  <label className="text-[color:var(--ink-secondary)] font-medium flex items-center gap-1.5">
+                    <User className={`w-3.5 h-3.5 ${palette.accentTextClass}`} />
                     <span>Unique Username / Full Name</span>
                   </label>
                   <input
@@ -398,13 +408,13 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     value={signupUsername}
                     onChange={e => setSignupUsername(e.target.value)}
                     placeholder="e.g. Jordan Smith"
-                    className="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-3 py-2 text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-cyan-500"
+                    className={`w-full border rounded-xl px-3.5 py-2 transition ${palette.modalInputClass}`}
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-slate-300 font-medium flex items-center gap-1.5">
-                    <Mail className="w-3.5 h-3.5 text-cyan-400" />
+                  <label className="text-[color:var(--ink-secondary)] font-medium flex items-center gap-1.5">
+                    <Mail className={`w-3.5 h-3.5 ${palette.accentTextClass}`} />
                     <span>Email Address</span>
                   </label>
                   <input
@@ -413,13 +423,13 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     value={signupEmail}
                     onChange={e => setSignupEmail(e.target.value)}
                     placeholder="name@school.edu"
-                    className="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-3 py-2 text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-cyan-500"
+                    className={`w-full border rounded-xl px-3.5 py-2 transition ${palette.modalInputClass}`}
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-slate-300 font-medium flex items-center gap-1.5">
-                    <Lock className="w-3.5 h-3.5 text-cyan-400" />
+                  <label className="text-[color:var(--ink-secondary)] font-medium flex items-center gap-1.5">
+                    <Lock className={`w-3.5 h-3.5 ${palette.accentTextClass}`} />
                     <span>Password (8+ characters)</span>
                   </label>
                   <input
@@ -430,20 +440,20 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     value={signupPassword}
                     onChange={e => setSignupPassword(e.target.value)}
                     placeholder="Create a strong password"
-                    className="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-3 py-2 text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-cyan-500"
+                    className={`w-full border rounded-xl px-3.5 py-2 transition ${palette.modalInputClass}`}
                   />
                 </div>
 
                 {signupRole !== 'admin' && (
                   <div className="space-y-1.5">
-                    <label className="text-slate-300 font-medium flex items-center gap-1.5">
-                      <BookOpen className="w-3.5 h-3.5 text-cyan-400" />
+                    <label className="text-[color:var(--ink-secondary)] font-medium flex items-center gap-1.5">
+                      <BookOpen className={`w-3.5 h-3.5 ${palette.accentTextClass}`} />
                       <span>Class Section</span>
                     </label>
                     <select
                       value={signupClassId}
                       onChange={e => setSignupClassId(e.target.value)}
-                      className="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-3 py-2 text-white focus:outline-none focus:ring-1 focus:ring-cyan-500"
+                      className={`w-full border rounded-xl px-3.5 py-2 transition ${palette.modalInputClass}`}
                     >
                       {classes.map(c => (
                         <option key={c.id} value={c.id}>
@@ -463,25 +473,25 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                         value={customClassName}
                         onChange={e => setCustomClassName(e.target.value)}
                         placeholder="e.g. AP Physics C: Mechanics (Period 2)"
-                        className="w-full mt-1.5 bg-slate-950 border border-amber-500/40 rounded-xl px-3 py-2 text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-amber-400"
+                        className={`w-full mt-1.5 border rounded-xl px-3.5 py-2 transition ${palette.modalInputClass}`}
                       />
                     )}
                   </div>
                 )}
 
                 {/* Avatar picker */}
-                <div className="space-y-1">
-                  <label className="text-slate-300 font-medium">Choose Avatar:</label>
+                <div className="space-y-1.5">
+                  <label className="text-[color:var(--ink-secondary)] font-medium">Choose Avatar</label>
                   <div className="flex gap-1.5 flex-wrap">
                     {AVATAR_OPTIONS.map(av => (
                       <button
                         key={av}
                         type="button"
                         onClick={() => setSignupAvatar(av)}
-                        className={`w-8 h-8 rounded-lg text-sm flex items-center justify-center border transition ${
+                        className={`w-8 h-8 rounded-xl text-sm flex items-center justify-center border transition cursor-pointer ${
                           signupAvatar === av
-                            ? 'border-cyan-400 bg-cyan-950/60 scale-110 shadow-sm'
-                            : 'border-slate-800 bg-slate-950 hover:bg-slate-800'
+                            ? `${palette.accentPillClass} scale-105`
+                            : `${palette.modalInsetClass} hover:bg-white/[0.06]`
                         }`}
                       >
                         {av}
@@ -493,10 +503,10 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className={`w-full mt-2 py-2.5 rounded-xl font-bold transition flex items-center justify-center space-x-1.5 shadow-lg disabled:opacity-50 ${
+                  className={`w-full mt-2 py-2.5 rounded-full font-semibold transition flex items-center justify-center space-x-1.5 disabled:opacity-50 cursor-pointer ${
                     signupRole === 'admin'
-                      ? 'bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 shadow-amber-500/20'
-                      : 'bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 shadow-cyan-500/25'
+                      ? 'bg-[#e2b872] hover:bg-[#ebcd98] text-[#0b0f0e]'
+                      : palette.accentSolidClass
                   }`}
                 >
                   <span>

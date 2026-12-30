@@ -150,7 +150,7 @@ export function Torque53Workbench({
       : `LO 5.3.B: Unbalanced Στ = ${bal.netTorqueZNm >= 0 ? '+' : ''}${bal.netTorqueZNm.toFixed(1)} N·m (${bal.directionShort}); adjust F_app, angle, or lever arm.`;
 
   return (
-    <div className="relative w-full h-full overflow-hidden bg-[#040c0a] select-none">
+    <div className="relative w-full h-full overflow-hidden bg-[var(--surface-canvas)] select-none">
       {/* Full-Bleed 3D / 2D WebGL Viewport */}
       <Torque53Viewport
         params={params}
@@ -162,7 +162,7 @@ export function Torque53Workbench({
       {/* Top Center Topic 5.3 Equation & CED Badge */}
       <div
         data-testid="torque53-header-badge"
-        className="fixed top-[68px] left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 px-4 py-1.5 rounded-xl bg-[#04100d]/92 border border-emerald-500/30 shadow-xl"
+        className="fixed top-[68px] left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 px-4 py-1.5 rounded-xl bg-[var(--surface-elevated)]/92 border border-emerald-500/30 shadow-xl"
       >
         <div className="flex items-center gap-2">
           <Wrench className="w-4 h-4 text-emerald-400" />
@@ -186,7 +186,7 @@ export function Torque53Workbench({
       {/* Left Controls Dock */}
       <aside
         data-testid="torque53-controls-dock"
-        className="fixed left-4 top-[68px] bottom-14 w-[300px] z-20 flex flex-col rounded-xl bg-[#04100d]/92 border border-emerald-500/25 shadow-2xl overflow-hidden text-emerald-50"
+        className="fixed left-4 top-[68px] bottom-14 w-[300px] z-20 flex flex-col rounded-xl bg-[var(--surface-elevated)]/92 border border-emerald-500/25 shadow-2xl overflow-hidden text-emerald-50"
       >
         <div className="flex-1 overflow-y-auto p-3 space-y-3">
           {/* Mode Selector (2x2) */}
@@ -209,7 +209,7 @@ export function Torque53Workbench({
                     className={`flex items-center gap-1.5 px-2.5 py-2 rounded-lg border text-[11px] font-medium transition-colors ${
                       active
                         ? 'bg-emerald-500/22 border-emerald-400 text-emerald-50 shadow-sm'
-                        : 'bg-[#040d0a] border-emerald-500/20 text-emerald-200/80 hover:border-emerald-400/45 hover:text-emerald-50'
+                        : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-200/80 hover:border-emerald-400/45 hover:text-emerald-50'
                     }`}
                   >
                     <span className="text-emerald-300">{mb.icon}</span>
@@ -222,7 +222,7 @@ export function Torque53Workbench({
 
           {/* Live Telemetry Readouts (2x2 Tabular Grid) */}
           <div className="grid grid-cols-2 gap-1.5">
-            <div className="rounded-lg border border-emerald-500/20 bg-[#04120f] px-2.5 py-1.5">
+            <div className="rounded-lg border border-emerald-500/20 bg-[var(--surface-elevated)] px-2.5 py-1.5">
               <div className="text-[9.5px] font-mono text-emerald-300/80">
                 {params.mode === 'cross_product_3d' ? '|A × B|' : 'Net Torque τ'}
               </div>
@@ -235,7 +235,7 @@ export function Torque53Workbench({
                   : `${evaluation.activeTorqueSignedNm >= 0 ? '+' : ''}${evaluation.activeTorqueSignedNm.toFixed(1)} N·m`}
               </div>
             </div>
-            <div className="rounded-lg border border-emerald-500/20 bg-[#04120f] px-2.5 py-1.5">
+            <div className="rounded-lg border border-emerald-500/20 bg-[var(--surface-elevated)] px-2.5 py-1.5">
               <div className="text-[9.5px] font-mono text-emerald-300/80">
                 {params.mode === 'cross_product_3d' ? 'Unit Normal n̂' : 'Direction (RHR)'}
               </div>
@@ -246,7 +246,7 @@ export function Torque53Workbench({
                 {evaluation.activeDirectionShort}
               </div>
             </div>
-            <div className="rounded-lg border border-emerald-500/20 bg-[#04120f] px-2.5 py-1.5">
+            <div className="rounded-lg border border-emerald-500/20 bg-[var(--surface-elevated)] px-2.5 py-1.5">
               <div className="text-[9.5px] font-mono text-emerald-300/80">
                 {params.mode === 'force_diagram'
                   ? 'Net Force |ΣF|'
@@ -262,7 +262,7 @@ export function Torque53Workbench({
                   : `${evaluation.activeLeverArmM.toFixed(2)} m`}
               </div>
             </div>
-            <div className="rounded-lg border border-emerald-500/20 bg-[#04120f] px-2.5 py-1.5">
+            <div className="rounded-lg border border-emerald-500/20 bg-[var(--surface-elevated)] px-2.5 py-1.5">
               <div className="text-[9.5px] font-mono text-emerald-300/80">
                 {params.mode === 'cross_product_3d'
                   ? 'τ·r & τ·F'
@@ -284,7 +284,7 @@ export function Torque53Workbench({
 
           {/* MODE 1: Wrench & Lever Arm Controls */}
           {params.mode === 'lever_arm' && (
-            <div className="rounded-lg border border-emerald-500/20 bg-[#04120f] p-2.5 space-y-2.5">
+            <div className="rounded-lg border border-emerald-500/20 bg-[var(--surface-elevated)] p-2.5 space-y-2.5">
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-mono uppercase tracking-[0.12em] text-emerald-300/85">
                   Wrench Parameters
@@ -310,7 +310,7 @@ export function Torque53Workbench({
                       setIsPlaying(false);
                       updateParam('wrenchRotationDeg', 0);
                     }}
-                    className="p-1 rounded border border-emerald-500/25 bg-[#040d0a] text-emerald-200 hover:border-emerald-400/55"
+                    className="p-1 rounded border border-emerald-500/25 bg-[var(--surface-canvas)] text-emerald-200 hover:border-emerald-400/55"
                     title="Reset wrench angle"
                   >
                     <RotateCcw className="w-3 h-3" />
@@ -370,21 +370,21 @@ export function Torque53Workbench({
                 <button
                   type="button"
                   onClick={() => handleApplyPreset({ wrenchAngleDeg: 90, wrenchRotationDeg: 0 })}
-                  className="py-1 rounded border border-emerald-500/25 bg-[#040d0a] text-[9.5px] font-mono text-emerald-200 hover:border-emerald-400/55"
+                  className="py-1 rounded border border-emerald-500/25 bg-[var(--surface-canvas)] text-[9.5px] font-mono text-emerald-200 hover:border-emerald-400/55"
                 >
                   90° Max
                 </button>
                 <button
                   type="button"
                   onClick={() => handleApplyPreset({ wrenchAngleDeg: 30, wrenchRotationDeg: 0 })}
-                  className="py-1 rounded border border-emerald-500/25 bg-[#040d0a] text-[9.5px] font-mono text-amber-200 hover:border-amber-400/55"
+                  className="py-1 rounded border border-emerald-500/25 bg-[var(--surface-canvas)] text-[9.5px] font-mono text-amber-200 hover:border-amber-400/55"
                 >
                   30° Half
                 </button>
                 <button
                   type="button"
                   onClick={() => handleApplyPreset({ wrenchAngleDeg: 0, wrenchRotationDeg: 0 })}
-                  className="py-1 rounded border border-emerald-500/25 bg-[#040d0a] text-[9.5px] font-mono text-rose-200 hover:border-rose-400/55"
+                  className="py-1 rounded border border-emerald-500/25 bg-[var(--surface-canvas)] text-[9.5px] font-mono text-rose-200 hover:border-rose-400/55"
                 >
                   0° Radial
                 </button>
@@ -394,7 +394,7 @@ export function Torque53Workbench({
 
           {/* MODE 2: Rigid Force Diagram Controls */}
           {params.mode === 'force_diagram' && (
-            <div className="rounded-lg border border-emerald-500/20 bg-[#04120f] p-2.5 space-y-2.5">
+            <div className="rounded-lg border border-emerald-500/20 bg-[var(--surface-elevated)] p-2.5 space-y-2.5">
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-mono uppercase tracking-[0.12em] text-emerald-300/85">
                   Pivot & Applied Forces
@@ -448,7 +448,7 @@ export function Torque53Workbench({
                       className={`py-1 rounded border text-[10.5px] font-mono font-bold transition-colors ${
                         active
                           ? 'bg-emerald-500/22 border-emerald-400 text-white'
-                          : 'bg-[#040d0a] border-emerald-500/20 text-emerald-200/70'
+                          : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-200/70'
                       }`}
                       style={active ? { borderColor: bf.color, color: bf.color } : undefined}
                     >
@@ -519,7 +519,7 @@ export function Torque53Workbench({
                 className={`w-full py-1.5 px-2 rounded-lg border text-[10.5px] font-mono transition-colors ${
                   params.showPointMassFbd
                     ? 'bg-amber-500/22 border-amber-400 text-amber-100 font-semibold'
-                    : 'bg-[#040d0a] border-emerald-500/25 text-emerald-200 hover:border-emerald-400/50'
+                    : 'bg-[var(--surface-canvas)] border-emerald-500/25 text-emerald-200 hover:border-emerald-400/50'
                 }`}
               >
                 {params.showPointMassFbd
@@ -531,7 +531,7 @@ export function Torque53Workbench({
 
           {/* MODE 3: 3D Cross Product & RHR Controls */}
           {params.mode === 'cross_product_3d' && (
-            <div className="rounded-lg border border-emerald-500/20 bg-[#04120f] p-2.5 space-y-2">
+            <div className="rounded-lg border border-emerald-500/20 bg-[var(--surface-elevated)] p-2.5 space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-mono uppercase tracking-[0.12em] text-emerald-300/85">
                   3D Vector Components
@@ -605,7 +605,7 @@ export function Torque53Workbench({
                       swapCrossOrder: false,
                     })
                   }
-                  className="py-1 rounded border border-emerald-500/25 bg-[#040d0a] text-[9.5px] font-mono text-emerald-200 hover:border-emerald-400/55"
+                  className="py-1 rounded border border-emerald-500/25 bg-[var(--surface-canvas)] text-[9.5px] font-mono text-emerald-200 hover:border-emerald-400/55"
                 >
                   î × ĵ = +k̂
                 </button>
@@ -618,7 +618,7 @@ export function Torque53Workbench({
                       swapCrossOrder: false,
                     })
                   }
-                  className="py-1 rounded border border-emerald-500/25 bg-[#040d0a] text-[9.5px] font-mono text-sky-200 hover:border-sky-400/55"
+                  className="py-1 rounded border border-emerald-500/25 bg-[var(--surface-canvas)] text-[9.5px] font-mono text-sky-200 hover:border-sky-400/55"
                 >
                   3D Tilted Plane
                 </button>
@@ -628,7 +628,7 @@ export function Torque53Workbench({
 
           {/* MODE 4: Pivot & Balance Lab Controls */}
           {params.mode === 'balance_challenge' && (
-            <div className="rounded-lg border border-emerald-500/20 bg-[#04120f] p-2.5 space-y-2">
+            <div className="rounded-lg border border-emerald-500/20 bg-[var(--surface-elevated)] p-2.5 space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-mono uppercase tracking-[0.12em] text-emerald-300/85">
                   Seesaw Balance Lab
@@ -734,7 +734,7 @@ export function Torque53Workbench({
           )}
 
           {/* Visual Guides Toggle Grid */}
-          <div className="rounded-lg border border-emerald-500/20 bg-[#04120f] p-2.5 space-y-1.5">
+          <div className="rounded-lg border border-emerald-500/20 bg-[var(--surface-elevated)] p-2.5 space-y-1.5">
             <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.12em] text-emerald-300/85">
               <Eye className="w-3 h-3" />
               <span>Visual Guides</span>
@@ -746,7 +746,7 @@ export function Torque53Workbench({
                 className={`py-1 px-2 rounded border transition-colors ${
                   params.showForceComponents
                     ? 'bg-emerald-500/20 border-emerald-400/60 text-emerald-100'
-                    : 'bg-[#040d0a] border-emerald-500/20 text-emerald-300/60'
+                    : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-300/60'
                 }`}
               >
                 F_⊥ & F_∥
@@ -757,7 +757,7 @@ export function Torque53Workbench({
                 className={`py-1 px-2 rounded border transition-colors ${
                   params.showLeverArm
                     ? 'bg-amber-500/20 border-amber-400/60 text-amber-100'
-                    : 'bg-[#040d0a] border-emerald-500/20 text-emerald-300/60'
+                    : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-300/60'
                 }`}
               >
                 Lever r_⊥
@@ -768,7 +768,7 @@ export function Torque53Workbench({
                 className={`py-1 px-2 rounded border transition-colors ${
                   params.showTorqueNormal
                     ? 'bg-violet-500/20 border-violet-400/60 text-violet-100'
-                    : 'bg-[#040d0a] border-emerald-500/20 text-emerald-300/60'
+                    : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-300/60'
                 }`}
               >
                 Torque τ
@@ -779,7 +779,7 @@ export function Torque53Workbench({
                 className={`py-1 px-2 rounded border transition-colors ${
                   params.showAngleArc
                     ? 'bg-sky-500/20 border-sky-400/60 text-sky-100'
-                    : 'bg-[#040d0a] border-emerald-500/20 text-emerald-300/60'
+                    : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-300/60'
                 }`}
               >
                 Angle & RHR
@@ -797,7 +797,7 @@ export function Torque53Workbench({
       />
 
       {/* Bottom Key Insight Strip */}
-      <div className="fixed bottom-3 left-1/2 -translate-x-1/2 z-20 max-w-[740px] px-4 py-1.5 rounded-lg bg-[#04100d]/92 border border-emerald-500/25 text-[11px] font-mono text-emerald-100/95 shadow-lg truncate">
+      <div className="fixed bottom-3 left-1/2 -translate-x-1/2 z-20 max-w-[740px] px-4 py-1.5 rounded-lg bg-[var(--surface-elevated)]/92 border border-emerald-500/25 text-[11px] font-mono text-emerald-100/95 shadow-lg truncate">
         {bottomInsight}
       </div>
 
@@ -807,7 +807,7 @@ export function Torque53Workbench({
           data-testid="torque53-ced-modal"
           className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4"
         >
-          <div className="w-full max-w-xl rounded-2xl bg-[#04120f] border border-emerald-500/35 shadow-2xl overflow-hidden text-emerald-50">
+          <div className="w-full max-w-xl rounded-2xl bg-[var(--surface-elevated)] border border-emerald-500/35 shadow-2xl overflow-hidden text-emerald-50">
             <div className="flex items-center justify-between px-5 py-3.5 border-b border-emerald-500/20 bg-emerald-950/50">
               <div>
                 <div className="text-[10px] font-mono uppercase tracking-[0.16em] text-emerald-300">

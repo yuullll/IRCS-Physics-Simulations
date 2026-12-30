@@ -903,7 +903,7 @@ export const CircuitWorkbench: React.FC<CircuitWorkbenchProps> = ({
     const height = container.clientHeight || 600;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x060c18);
+    scene.background = new THREE.Color(0x0a0d14);
 
     const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
     camera.position.set(0, 18, 22);

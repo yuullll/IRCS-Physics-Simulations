@@ -203,7 +203,7 @@ export const ElectricFlux85Workbench: React.FC<ElectricFlux85WorkbenchProps> = (
 
   return (
     <div
-      className="relative w-full h-full bg-[#050811] overflow-hidden select-none"
+      className="relative w-full h-full bg-[var(--surface-canvas)] overflow-hidden select-none"
       data-testid="flux-85-workbench"
       data-scenario={params.scenario}
       data-exact-flux={evaluation.exactFlux.toFixed(2)}
@@ -225,7 +225,7 @@ export const ElectricFlux85Workbench: React.FC<ElectricFlux85WorkbenchProps> = (
       {/* ===================================================================== */}
       <aside
         aria-label="Electric Flux Controls"
-        className="absolute top-20 left-4 z-20 w-80 max-h-[calc(100vh-6.25rem)] overflow-y-auto bg-[#080e1e]/95 border border-sky-500/30 rounded-2xl p-3.5 shadow-2xl flex flex-col space-y-3"
+        className="absolute top-20 left-4 z-20 w-80 max-h-[calc(100vh-6.25rem)] overflow-y-auto bg-[var(--surface-elevated)]/95 border border-sky-500/30 rounded-2xl p-3.5 shadow-2xl flex flex-col space-y-3"
       >
         <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-2">
           <div className="flex items-center gap-2 min-w-0">
@@ -283,7 +283,7 @@ export const ElectricFlux85Workbench: React.FC<ElectricFlux85WorkbenchProps> = (
                       className={`text-left px-2.5 py-2 rounded-xl border transition cursor-pointer flex items-center gap-2 ${
                         active
                           ? 'bg-sky-400 text-slate-950 border-sky-300 font-bold shadow'
-                          : 'bg-[#050811] text-slate-300 border-white/10 hover:border-sky-400/40 hover:text-white'
+                          : 'bg-[var(--surface-canvas)] text-slate-300 border-white/10 hover:border-sky-400/40 hover:text-white'
                       }`}
                     >
                       <span className={active ? 'text-slate-950' : 'text-sky-400'}>{opt.icon}</span>
@@ -304,7 +304,7 @@ export const ElectricFlux85Workbench: React.FC<ElectricFlux85WorkbenchProps> = (
             </div>
 
             {/* Primary Field Strength E₀ */}
-            <div className="bg-[#050811] border border-white/10 rounded-xl p-2.5 space-y-2">
+            <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2.5 space-y-2">
               <div className="flex items-center justify-between text-[11px]">
                 <label htmlFor="flux85-e-slider" className="text-slate-300 font-semibold">
                   Base Field E₀
@@ -329,7 +329,7 @@ export const ElectricFlux85Workbench: React.FC<ElectricFlux85WorkbenchProps> = (
 
             {/* Scenario-Specific Geometry & Orientation Controls */}
             {params.scenario === 'uniform_open' && (
-              <div className="bg-[#050811] border border-white/10 rounded-xl p-2.5 space-y-2.5">
+              <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2.5 space-y-2.5">
                 {/* Shape selector */}
                 <div className="grid grid-cols-2 gap-1">
                   {(
@@ -425,7 +425,7 @@ export const ElectricFlux85Workbench: React.FC<ElectricFlux85WorkbenchProps> = (
             )}
 
             {params.scenario === 'nonuniform_integral' && (
-              <div className="bg-[#050811] border border-white/10 rounded-xl p-2.5 space-y-2.5">
+              <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2.5 space-y-2.5">
                 <div className="space-y-1">
                   <div className="text-[10px] font-mono text-slate-400">Field Profile E_x(y)</div>
                   <div className="grid grid-cols-3 gap-1">
@@ -527,7 +527,7 @@ export const ElectricFlux85Workbench: React.FC<ElectricFlux85WorkbenchProps> = (
             )}
 
             {params.scenario === 'closed_cube' && (
-              <div className="bg-[#050811] border border-white/10 rounded-xl p-2.5 space-y-2.5">
+              <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2.5 space-y-2.5">
                 <div className="grid grid-cols-2 gap-1">
                   <button
                     type="button"
@@ -629,7 +629,7 @@ export const ElectricFlux85Workbench: React.FC<ElectricFlux85WorkbenchProps> = (
             )}
 
             {params.scenario === 'closed_curved' && (
-              <div className="bg-[#050811] border border-white/10 rounded-xl p-2.5 space-y-2.5">
+              <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2.5 space-y-2.5">
                 <div className="grid grid-cols-2 gap-1">
                   <button
                     type="button"
@@ -765,7 +765,7 @@ export const ElectricFlux85Workbench: React.FC<ElectricFlux85WorkbenchProps> = (
                 className={`py-1.5 px-1.5 rounded-xl border text-[10px] font-semibold transition cursor-pointer ${
                   showNormals
                     ? 'bg-amber-500/20 border-amber-400/50 text-amber-200'
-                    : 'bg-[#050811] border-white/10 text-slate-400'
+                    : 'bg-[var(--surface-canvas)] border-white/10 text-slate-400'
                 }`}
               >
                 Area Normal
@@ -776,7 +776,7 @@ export const ElectricFlux85Workbench: React.FC<ElectricFlux85WorkbenchProps> = (
                 className={`py-1.5 px-1.5 rounded-xl border text-[10px] font-semibold transition cursor-pointer ${
                   showProjection
                     ? 'bg-cyan-500/20 border-cyan-400/50 text-cyan-200'
-                    : 'bg-[#050811] border-white/10 text-slate-400'
+                    : 'bg-[var(--surface-canvas)] border-white/10 text-slate-400'
                 }`}
               >
                 Proj. A⊥
@@ -787,7 +787,7 @@ export const ElectricFlux85Workbench: React.FC<ElectricFlux85WorkbenchProps> = (
                 className={`py-1.5 px-1.5 rounded-xl border text-[10px] font-semibold transition cursor-pointer ${
                   showFieldLines
                     ? 'bg-sky-500/20 border-sky-400/50 text-sky-200'
-                    : 'bg-[#050811] border-white/10 text-slate-400'
+                    : 'bg-[var(--surface-canvas)] border-white/10 text-slate-400'
                 }`}
               >
                 E-Field Lines
@@ -802,7 +802,7 @@ export const ElectricFlux85Workbench: React.FC<ElectricFlux85WorkbenchProps> = (
       {/* ===================================================================== */}
       <aside
         aria-label="Electric Flux Analysis and AP Physics C Skills"
-        className="absolute top-20 right-4 z-20 w-[356px] max-h-[calc(100vh-6.25rem)] overflow-y-auto bg-[#080e1e]/95 border border-sky-500/30 rounded-2xl p-3.5 shadow-2xl flex flex-col space-y-3"
+        className="absolute top-20 right-4 z-20 w-[356px] max-h-[calc(100vh-6.25rem)] overflow-y-auto bg-[var(--surface-elevated)]/95 border border-sky-500/30 rounded-2xl p-3.5 shadow-2xl flex flex-col space-y-3"
       >
         <div className="flex items-center justify-between border-b border-white/10 pb-2">
           <div className="flex items-center gap-2">
@@ -845,7 +845,7 @@ export const ElectricFlux85Workbench: React.FC<ElectricFlux85WorkbenchProps> = (
       {/* BOTTOM COMPACT COLOR LEGEND & LIVE MECHANISM HEADLINE                 */}
       {/* ===================================================================== */}
       <div className="absolute bottom-3.5 left-1/2 -translate-x-1/2 z-10 max-w-[680px] pointer-events-none">
-        <div className="bg-[#080e1e]/95 border border-white/10 rounded-2xl px-4 py-2 shadow-xl flex flex-col items-center gap-1">
+        <div className="bg-[var(--surface-elevated)]/95 border border-white/10 rounded-2xl px-4 py-2 shadow-xl flex flex-col items-center gap-1">
           <div className="text-[11px] font-semibold text-slate-100 text-center truncate max-w-[620px]">
             {evaluation.headline}
           </div>
@@ -884,7 +884,7 @@ export const ElectricFlux85Workbench: React.FC<ElectricFlux85WorkbenchProps> = (
           aria-label="AP Physics C Topic 8.5 Course Requirements"
           className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4"
         >
-          <div className="bg-[#080e1e] border border-sky-500/40 rounded-2xl max-w-2xl w-full max-h-[84vh] overflow-y-auto p-5 shadow-2xl space-y-4">
+          <div className="bg-[var(--surface-elevated)] border border-sky-500/40 rounded-2xl max-w-2xl w-full max-h-[84vh] overflow-y-auto p-5 shadow-2xl space-y-4">
             <div className="flex items-start justify-between border-b border-white/10 pb-3">
               <div>
                 <div className="text-[10px] font-mono font-bold text-sky-400 tracking-wider">
@@ -905,14 +905,14 @@ export const ElectricFlux85Workbench: React.FC<ElectricFlux85WorkbenchProps> = (
             </div>
 
             <div className="space-y-3 text-xs text-slate-300 leading-relaxed">
-              <div className="bg-[#050811] border border-white/10 rounded-xl p-3 space-y-1">
+              <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-3 space-y-1">
                 <div className="font-bold text-sky-300 font-mono text-[11px]">
                   Learning Objective 8.5.A
                 </div>
                 <p>Describe the electric flux through an arbitrary area or geometric shape.</p>
               </div>
 
-              <div className="bg-[#050811] border border-white/10 rounded-xl p-3 space-y-2.5">
+              <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-3 space-y-2.5">
                 <div className="font-bold text-sky-300 font-mono text-[11px]">
                   Essential Knowledge
                 </div>

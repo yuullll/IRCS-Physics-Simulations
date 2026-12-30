@@ -114,7 +114,7 @@ export function Mag123Workbench({
   return (
     <div
       data-testid="mag123-workbench"
-      className="relative w-full h-screen overflow-hidden bg-[#060d1b] text-slate-100 select-none"
+      className="relative w-full h-screen overflow-hidden bg-[var(--surface-canvas)] text-slate-100 select-none"
     >
       <Mag123Viewport
         params={params}
@@ -124,7 +124,7 @@ export function Mag123Workbench({
       />
 
       {/* Top-Center Header */}
-      <header className="fixed top-[68px] left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 px-4 py-1.5 rounded-xl bg-[#071122]/95 border border-sky-500/30 shadow-xl">
+      <header className="fixed top-[68px] left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 px-4 py-1.5 rounded-xl bg-[var(--surface-elevated)]/95 border border-sky-500/30 shadow-xl">
         <div className="flex items-center gap-2">
           <Magnet className="w-4 h-4 text-sky-400" />
           <span className="text-[11px] font-mono font-bold uppercase tracking-[0.14em] text-sky-200 whitespace-nowrap">
@@ -144,16 +144,16 @@ export function Mag123Workbench({
       </header>
 
       {/* Live Proof Strip */}
-      <div className="fixed top-[110px] left-1/2 -translate-x-1/2 z-20 px-3.5 py-1 rounded-lg bg-[#071122]/95 border border-sky-400/35 shadow-lg text-[11px] font-mono font-semibold text-sky-200 whitespace-nowrap">
+      <div className="fixed top-[110px] left-1/2 -translate-x-1/2 z-20 px-3.5 py-1 rounded-lg bg-[var(--surface-elevated)]/95 border border-sky-400/35 shadow-lg text-[11px] font-mono font-semibold text-sky-200 whitespace-nowrap">
         {liveProofText}
       </div>
 
       {/* Left Controls Dock */}
       <aside
         aria-label="Topic 12.3 Biot-Savart Controls"
-        className="fixed left-4 top-[68px] bottom-14 w-[300px] z-20 flex flex-col rounded-xl bg-[#071122]/95 border border-sky-500/25 shadow-2xl overflow-hidden text-slate-100"
+        className="fixed left-4 top-[68px] bottom-14 w-[300px] z-20 flex flex-col rounded-xl bg-[var(--surface-elevated)]/95 border border-sky-500/25 shadow-2xl overflow-hidden text-slate-100"
       >
-        <div className="px-3.5 py-2.5 border-b border-sky-500/20 bg-[#09172e] flex items-center justify-between">
+        <div className="px-3.5 py-2.5 border-b border-sky-500/20 bg-[var(--surface-elevated)] flex items-center justify-between">
           <div className="flex items-center gap-1.5">
             <Compass className="w-3.5 h-3.5 text-sky-400" />
             <span className="text-[11px] font-bold uppercase tracking-wider text-sky-200">
@@ -165,7 +165,7 @@ export function Mag123Workbench({
               type="button"
               onClick={() => updateParam('isPlaying', !params.isPlaying)}
               title={params.isPlaying ? 'Pause' : 'Play'}
-              className="p-1.5 rounded-md bg-[#050d1e] hover:bg-sky-950/60 border border-sky-500/25 text-sky-300"
+              className="p-1.5 rounded-md bg-[var(--surface-elevated)] hover:bg-sky-950/60 border border-sky-500/25 text-sky-300"
             >
               {params.isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
             </button>
@@ -173,7 +173,7 @@ export function Mag123Workbench({
               type="button"
               onClick={handleReset}
               title="Reset lab & camera"
-              className="p-1.5 rounded-md bg-[#050d1e] hover:bg-sky-950/60 border border-sky-500/25 text-sky-200"
+              className="p-1.5 rounded-md bg-[var(--surface-elevated)] hover:bg-sky-950/60 border border-sky-500/25 text-sky-200"
             >
               <RotateCcw className="w-3.5 h-3.5" />
             </button>
@@ -181,7 +181,7 @@ export function Mag123Workbench({
         </div>
 
         {/* 4 Interactive Mode Tabs */}
-        <div className="p-2.5 border-b border-sky-500/20 bg-[#071326]">
+        <div className="p-2.5 border-b border-sky-500/20 bg-[var(--surface-elevated)]">
           <div className="grid grid-cols-2 gap-1.5">
             {modeButtons.map((btn) => {
               const active = params.mode === btn.id;
@@ -196,7 +196,7 @@ export function Mag123Workbench({
                   className={`flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg text-[10.5px] font-bold border transition-colors ${
                     active
                       ? 'bg-sky-500/25 border-sky-400 text-sky-50 shadow-inner'
-                      : 'bg-[#050d1e] border-sky-500/20 text-sky-200/75 hover:border-sky-400/45 hover:text-sky-50'
+                      : 'bg-[var(--surface-elevated)] border-sky-500/20 text-sky-200/75 hover:border-sky-400/45 hover:text-sky-50'
                   }`}
                 >
                   {btn.icon}
@@ -221,7 +221,7 @@ export function Mag123Workbench({
             <button
               type="button"
               onClick={() => updateParam('currentReversed', !params.currentReversed)}
-              className="w-full py-1 rounded-md bg-[#08152c] border border-sky-500/25 text-[10px] font-bold text-sky-200 hover:bg-sky-500/20"
+              className="w-full py-1 rounded-md bg-[var(--surface-elevated)] border border-sky-500/25 text-[10px] font-bold text-sky-200 hover:bg-sky-500/20"
             >
               Reverse Current Direction ({params.currentReversed ? 'Flipped' : 'Standard'})
             </button>
@@ -274,7 +274,7 @@ export function Mag123Workbench({
                   className={`py-1 rounded-md border text-[10px] font-bold ${
                     params.arcGeometry === 'single_arc'
                       ? 'bg-sky-500/25 border-sky-400 text-sky-50'
-                      : 'bg-[#050d1e] border-sky-500/20 text-slate-400'
+                      : 'bg-[var(--surface-elevated)] border-sky-500/20 text-slate-400'
                   }`}
                 >
                   Single Arc / Loop
@@ -285,7 +285,7 @@ export function Mag123Workbench({
                   className={`py-1 rounded-md border text-[10px] font-bold ${
                     params.arcGeometry === 'concentric_hairpin'
                       ? 'bg-sky-500/25 border-sky-400 text-sky-50'
-                      : 'bg-[#050d1e] border-sky-500/20 text-slate-400'
+                      : 'bg-[var(--surface-elevated)] border-sky-500/20 text-slate-400'
                   }`}
                 >
                   Dual-Arc Hairpin
@@ -300,7 +300,7 @@ export function Mag123Workbench({
                 <input type="range" min={30} max={360} step={15} value={params.arcAngleDeg} onChange={(e) => updateParam('arcAngleDeg', Number(e.target.value))} className="w-full accent-emerald-400" />
                 <div className="grid grid-cols-4 gap-1 pt-0.5">
                   {[90, 180, 270, 360].map((deg) => (
-                    <button key={deg} type="button" onClick={() => updateParam('arcAngleDeg', deg)} className="py-0.5 rounded bg-[#08152c] border border-sky-500/25 text-[9.5px] font-mono text-sky-200 hover:bg-sky-500/20">
+                    <button key={deg} type="button" onClick={() => updateParam('arcAngleDeg', deg)} className="py-0.5 rounded bg-[var(--surface-elevated)] border border-sky-500/25 text-[9.5px] font-mono text-sky-200 hover:bg-sky-500/20">
                       {deg}°
                     </button>
                   ))}
@@ -336,7 +336,7 @@ export function Mag123Workbench({
                   <span className="font-mono text-emerald-300 font-bold">{params.axialPosXM >= 0 ? '+' : ''}{params.axialPosXM.toFixed(2)} m</span>
                 </div>
                 <input type="range" min={-1.0} max={1.0} step={0.05} value={params.axialPosXM} onChange={(e) => updateParam('axialPosXM', Number(e.target.value))} className="w-full accent-emerald-400" />
-                <button type="button" onClick={() => updateParam('axialPosXM', 0)} className="w-full py-0.5 rounded bg-[#08152c] border border-sky-500/25 text-[9.5px] font-mono text-emerald-200">
+                <button type="button" onClick={() => updateParam('axialPosXM', 0)} className="w-full py-0.5 rounded bg-[var(--surface-elevated)] border border-sky-500/25 text-[9.5px] font-mono text-emerald-200">
                   Snap to Center (x = 0 ⇒ B = μ₀NI / 2R)
                 </button>
               </div>
@@ -377,7 +377,7 @@ export function Mag123Workbench({
                     className={`w-full py-1.5 px-2.5 rounded-lg border text-[10.5px] font-bold text-left ${
                       params.forceScenario === sc.id
                         ? 'bg-sky-500/25 border-sky-400 text-sky-50'
-                        : 'bg-[#050d1e] border-sky-500/20 text-slate-300'
+                        : 'bg-[var(--surface-elevated)] border-sky-500/20 text-slate-300'
                     }`}
                   >
                     {sc.label}
@@ -420,7 +420,7 @@ export function Mag123Workbench({
                       className={`py-1 rounded border text-[10px] font-bold ${
                         params.parallelSameDir
                           ? 'bg-emerald-500/25 border-emerald-400 text-emerald-100'
-                          : 'bg-[#050d1e] border-sky-500/20 text-slate-400'
+                          : 'bg-[var(--surface-elevated)] border-sky-500/20 text-slate-400'
                       }`}
                     >
                       Same Dir (Attract)
@@ -431,7 +431,7 @@ export function Mag123Workbench({
                       className={`py-1 rounded border text-[10px] font-bold ${
                         !params.parallelSameDir
                           ? 'bg-rose-500/25 border-rose-400 text-rose-100'
-                          : 'bg-[#050d1e] border-sky-500/20 text-slate-400'
+                          : 'bg-[var(--surface-elevated)] border-sky-500/20 text-slate-400'
                       }`}
                     >
                       Opposite (Repel)
@@ -464,7 +464,7 @@ export function Mag123Workbench({
                 { key: 'showConcentricCircles' as const, label: 'B Circles', color: 'accent-sky-400' },
                 { key: 'showTwinCancellation' as const, label: 'Twin dB_⊥', color: 'accent-rose-400' },
               ].map((t) => (
-                <label key={t.key} className="flex items-center gap-1.5 px-2 py-1 rounded bg-[#050d1e] border border-sky-500/15 cursor-pointer">
+                <label key={t.key} className="flex items-center gap-1.5 px-2 py-1 rounded bg-[var(--surface-elevated)] border border-sky-500/15 cursor-pointer">
                   <input type="checkbox" checked={params[t.key]} onChange={(e) => updateParam(t.key, e.target.checked)} className={t.color} />
                   <span>{t.label}</span>
                 </label>
@@ -483,15 +483,15 @@ export function Mag123Workbench({
       />
 
       {/* Bottom Dynamic EK Insight Bar */}
-      <footer className="fixed bottom-2.5 left-1/2 -translate-x-1/2 z-20 max-w-[820px] px-4 py-1.5 rounded-xl bg-[#071122]/95 border border-sky-500/30 shadow-xl text-[11px] text-sky-100 text-center">
+      <footer className="fixed bottom-2.5 left-1/2 -translate-x-1/2 z-20 max-w-[820px] px-4 py-1.5 rounded-xl bg-[var(--surface-elevated)]/95 border border-sky-500/30 shadow-xl text-[11px] text-sky-100 text-center">
         {bottomInsight}
       </footer>
 
       {/* CED 12.3 Course Framework Modal */}
       {showCedModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-          <div className="w-full max-w-xl rounded-2xl bg-[#071326] border border-sky-400/40 shadow-2xl overflow-hidden text-slate-100">
-            <div className="px-5 py-3.5 border-b border-sky-500/25 bg-[#091a34] flex items-center justify-between">
+          <div className="w-full max-w-xl rounded-2xl bg-[var(--surface-elevated)] border border-sky-400/40 shadow-2xl overflow-hidden text-slate-100">
+            <div className="px-5 py-3.5 border-b border-sky-500/25 bg-[var(--surface-elevated)] flex items-center justify-between">
               <div>
                 <div className="text-[10px] font-mono uppercase tracking-widest text-sky-400">
                   AP Physics C: E&amp;M • Unit 12 • CED V.1 pp. 91–92
@@ -503,13 +503,13 @@ export function Mag123Workbench({
               <button
                 type="button"
                 onClick={() => setShowCedModal(false)}
-                className="p-1.5 rounded-lg bg-[#050d1e] border border-sky-500/25 text-sky-200 hover:bg-sky-500/20"
+                className="p-1.5 rounded-lg bg-[var(--surface-elevated)] border border-sky-500/25 text-sky-200 hover:bg-sky-500/20"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
             <div className="p-5 space-y-3 text-xs leading-relaxed">
-              <div className="p-3 rounded-lg bg-[#050d1e] border border-sky-500/25 space-y-1">
+              <div className="p-3 rounded-lg bg-[var(--surface-elevated)] border border-sky-500/25 space-y-1">
                 <div className="font-mono font-bold text-sky-300">LO 12.3.A — Field of a Current-Carrying Wire</div>
                 <p>
                   <span className="font-mono text-amber-300 font-bold">12.3.A.1:</span> Biot–Savart law: <span className="font-mono text-sky-200">dB⃗ = (μ₀ / 4π) I (dℓ⃗ × r̂) / r²</span>.
@@ -521,13 +521,13 @@ export function Mag123Workbench({
                   <span className="font-mono text-amber-300 font-bold">12.3.A.3:</span> Center of circular loop: <span className="font-mono text-sky-200">B_center of loop = μ₀ I / (2 R)</span>.
                 </p>
               </div>
-              <div className="p-3 rounded-lg bg-[#050d1e] border border-sky-500/25 space-y-1">
+              <div className="p-3 rounded-lg bg-[var(--surface-elevated)] border border-sky-500/25 space-y-1">
                 <div className="font-mono font-bold text-sky-300">LO 12.3.B — Magnetic Force on Current-Carrying Wires</div>
                 <p>
                   <span className="font-mono text-amber-300 font-bold">12.3.B.1:</span> <span className="font-mono text-sky-200">F⃗_B = ∫ I (dℓ⃗ × B⃗)</span>.
                 </p>
               </div>
-              <div className="p-3 rounded-lg bg-[#050d1e] border border-amber-400/35 space-y-1">
+              <div className="p-3 rounded-lg bg-[var(--surface-elevated)] border border-amber-400/35 space-y-1">
                 <div className="font-mono font-bold text-amber-300">Boundary Statement (CED p. 92)</div>
                 <p>
                   Quantitative Biot–Savart cases: (1) perpendicular bisector of a straight conductor, (2) central axis of a circular loop, and (3) center of a segment of a circular loop.

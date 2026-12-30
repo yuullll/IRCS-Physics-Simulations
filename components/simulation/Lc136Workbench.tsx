@@ -222,10 +222,10 @@ export function Lc136Workbench({
   return (
     <div
       data-testid="lc136-workbench"
-      className="w-full h-full flex flex-col bg-[#060d1b] text-slate-100 pt-[70px] overflow-hidden select-none"
+      className="w-full h-full flex flex-col bg-[var(--surface-canvas)] text-slate-100 pt-[70px] overflow-hidden select-none"
     >
       {/* Unified Single-Row Top Header + Proof Strip (matching 13.1–13.5) */}
-      <header className="shrink-0 px-4 py-2 bg-[#071122]/95 border-b border-sky-500/25 flex flex-wrap items-center justify-between gap-2">
+      <header className="shrink-0 px-4 py-2 bg-[var(--surface-elevated)]/95 border-b border-sky-500/25 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-3 min-w-0">
           <div className="flex items-center gap-2">
             <span className="px-2 py-0.5 rounded-md bg-sky-500/20 border border-sky-400/35 text-[10px] font-mono font-bold text-sky-300">
@@ -235,7 +235,7 @@ export function Lc136Workbench({
               Circuits with Capacitors and Inductors (LC Circuits)
             </h1>
           </div>
-          <div className="hidden xl:flex items-center rounded-lg bg-[#050c19] border border-sky-500/25 px-2.5 py-1 text-sky-200 text-xs">
+          <div className="hidden xl:flex items-center rounded-lg bg-[var(--surface-canvas)] border border-sky-500/25 px-2.5 py-1 text-sky-200 text-xs">
             <MathFormula formulaKey="sim-lc136-header" />
           </div>
         </div>
@@ -244,7 +244,7 @@ export function Lc136Workbench({
           {proofPills.map((pill) => (
             <div
               key={pill.label}
-              className="flex items-center gap-1.5 rounded-lg bg-[#050c19] border border-sky-500/20 px-2.5 py-1 text-[11px]"
+              className="flex items-center gap-1.5 rounded-lg bg-[var(--surface-canvas)] border border-sky-500/20 px-2.5 py-1 text-[11px]"
             >
               <span className="text-slate-400"><MathText text={pill.label} />:</span>
               <span className={`font-mono font-semibold tabular-nums ${pill.tone}`}>{pill.value}</span>
@@ -263,7 +263,7 @@ export function Lc136Workbench({
       {/* Main 3-Column Body */}
       <div className="flex-1 flex min-h-0 overflow-hidden">
         {/* Left Controls Dock */}
-        <aside className="w-[300px] shrink-0 bg-[#071122]/95 border-r border-sky-500/25 overflow-y-auto p-3 space-y-3 text-xs">
+        <aside className="w-[300px] shrink-0 bg-[var(--surface-elevated)]/95 border-r border-sky-500/25 overflow-y-auto p-3 space-y-3 text-xs">
           {/* Mode Selector (matching 13.1–13.5) */}
           <div className="space-y-1.5">
             <div className="flex items-center justify-between">
@@ -316,7 +316,7 @@ export function Lc136Workbench({
           </div>
 
           {/* Playback Speed & Phase Jumpers */}
-          <div className="rounded-xl bg-[#09162c] border border-sky-500/20 p-2.5 space-y-2">
+          <div className="rounded-xl bg-[var(--surface-elevated)] border border-sky-500/20 p-2.5 space-y-2">
             <div className="flex items-center gap-1.5">
               <button
                 onClick={() => setIsPlaying((p) => !p)}
@@ -333,7 +333,7 @@ export function Lc136Workbench({
                   setIsPlaying(false);
                   updateParams({ timeMs: 0 });
                 }}
-                className="rounded-lg bg-[#050c19] hover:bg-sky-500/15 border border-sky-500/25 px-2.5 py-1.5 text-[11px] text-slate-200"
+                className="rounded-lg bg-[var(--surface-canvas)] hover:bg-sky-500/15 border border-sky-500/25 px-2.5 py-1.5 text-[11px] text-slate-200"
               >
                 t = 0
               </button>
@@ -349,7 +349,7 @@ export function Lc136Workbench({
                     className={`px-1.5 py-0.5 rounded font-mono ${
                       playbackSpeed === sp
                         ? 'bg-sky-500/30 text-sky-100 font-bold'
-                        : 'bg-[#050c19] text-slate-400'
+                        : 'bg-[var(--surface-canvas)] text-slate-400'
                     }`}
                   >
                     {sp}×
@@ -400,7 +400,7 @@ export function Lc136Workbench({
                       setIsPlaying(false);
                       updateParams({ timeMs: j.f * refPeriodMs });
                     }}
-                    className="rounded bg-[#050c19] hover:bg-sky-500/20 border border-sky-500/25 py-1 text-[9.5px] font-mono text-sky-200"
+                    className="rounded bg-[var(--surface-canvas)] hover:bg-sky-500/20 border border-sky-500/25 py-1 text-[9.5px] font-mono text-sky-200"
                   >
                     {j.lbl}
                   </button>
@@ -411,7 +411,7 @@ export function Lc136Workbench({
 
           {/* MODE 1: IDEAL LC CONTROLS */}
           {params.mode === 'ideal_lc' && (
-            <div className="rounded-xl bg-[#09162c] border border-sky-500/20 p-2.5 space-y-2.5">
+            <div className="rounded-xl bg-[var(--surface-elevated)] border border-sky-500/20 p-2.5 space-y-2.5">
               <div className="text-[10px] font-bold uppercase tracking-wider text-sky-300">
                 Ideal LC Circuit Parameters
               </div>
@@ -494,7 +494,7 @@ export function Lc136Workbench({
 
           {/* MODE 2: CAPACITOR COMBINATIONS CONTROLS (LO 13.6.A) */}
           {params.mode === 'combo_caps' && liveSummary.combo && (
-            <div className="rounded-xl bg-[#09162c] border border-sky-500/20 p-2.5 space-y-2.5">
+            <div className="rounded-xl bg-[var(--surface-elevated)] border border-sky-500/20 p-2.5 space-y-2.5">
               <div className="text-[10px] font-bold uppercase tracking-wider text-sky-300">
                 Capacitor Network + Single Inductor
               </div>
@@ -507,7 +507,7 @@ export function Lc136Workbench({
                     className={`rounded-lg py-1.5 text-[10px] font-semibold capitalize border transition ${
                       params.comboTopology === top
                         ? 'bg-sky-500/25 border-sky-400 text-sky-100'
-                        : 'bg-[#050c19] border-slate-700 text-slate-400'
+                        : 'bg-[var(--surface-canvas)] border-slate-700 text-slate-400'
                     }`}
                   >
                     {top === 'mixed' ? 'C₁+(C₂∥C₃)' : top}
@@ -598,7 +598,7 @@ export function Lc136Workbench({
               </div>
 
               {/* Equivalent Capacitance & Live Branch Breakdown */}
-              <div className="rounded-lg bg-[#050c19] border border-sky-500/20 p-2 space-y-1">
+              <div className="rounded-lg bg-[var(--surface-canvas)] border border-sky-500/20 p-2 space-y-1">
                 <div className="flex justify-between text-[10px]">
                   <span className="text-slate-400"><MathText text={liveSummary.combo.formulaText} /></span>
                   <span className="font-mono font-bold text-emerald-300">
@@ -626,7 +626,7 @@ export function Lc136Workbench({
           {/* MODE 3: DUAL LC COMPARATOR CONTROLS */}
           {params.mode === 'dual_lc_compare' && (
             <div className="space-y-2.5">
-              <div className="rounded-xl bg-[#09162c] border border-sky-400/35 p-2.5 space-y-2">
+              <div className="rounded-xl bg-[var(--surface-elevated)] border border-sky-400/35 p-2.5 space-y-2">
                 <div className="text-[10px] font-bold uppercase tracking-wider text-sky-300">
                   Circuit A (Sky · Left)
                 </div>
@@ -677,7 +677,7 @@ export function Lc136Workbench({
                 </div>
               </div>
 
-              <div className="rounded-xl bg-[#09162c] border border-amber-400/35 p-2.5 space-y-2">
+              <div className="rounded-xl bg-[var(--surface-elevated)] border border-amber-400/35 p-2.5 space-y-2">
                 <div className="text-[10px] font-bold uppercase tracking-wider text-amber-300">
                   Circuit B (Amber · Right)
                 </div>
@@ -732,7 +732,7 @@ export function Lc136Workbench({
 
           {/* MODE 4: EXPERIMENTAL DESIGN LAB CONTROLS */}
           {params.mode === 'exp_design_lab' && (
-            <div className="rounded-xl bg-[#09162c] border border-sky-500/20 p-2.5 space-y-2.5">
+            <div className="rounded-xl bg-[var(--surface-elevated)] border border-sky-500/20 p-2.5 space-y-2.5">
               <div className="text-[10px] font-bold uppercase tracking-wider text-sky-300">
                 Bench Equipment (Skill 3.A)
               </div>
@@ -748,7 +748,7 @@ export function Lc136Workbench({
                     className={`rounded-lg py-1.5 text-[10px] font-semibold border ${
                       params.mysteryCoilId === cid
                         ? 'bg-sky-500/25 border-sky-400 text-sky-100'
-                        : 'bg-[#050c19] border-slate-700 text-slate-400'
+                        : 'bg-[var(--surface-canvas)] border-slate-700 text-slate-400'
                     }`}
                   >
                     {MYSTERY_COILS_136[cid].label.replace('Mystery ', '')}
@@ -824,7 +824,7 @@ export function Lc136Workbench({
       </div>
 
       {/* Bottom Dynamic EK Insight Bar */}
-      <footer className="shrink-0 px-4 py-2 bg-[#071122]/95 border-t border-sky-500/25 flex items-center gap-3 text-xs">
+      <footer className="shrink-0 px-4 py-2 bg-[var(--surface-elevated)]/95 border-t border-sky-500/25 flex items-center gap-3 text-xs">
         <span className="shrink-0 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-sky-500/15 border border-sky-400/35 text-[10px] font-mono font-bold text-sky-300">
           <Compass className="w-3 h-3" />
           EK 13.6.A
@@ -839,7 +839,7 @@ export function Lc136Workbench({
           onClick={() => setShowCedModal(false)}
         >
           <div
-            className="w-full max-w-xl rounded-2xl bg-[#081326] border border-sky-400/40 shadow-2xl p-5 space-y-3.5 text-xs"
+            className="w-full max-w-xl rounded-2xl bg-[var(--surface-elevated)] border border-sky-400/40 shadow-2xl p-5 space-y-3.5 text-xs"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-3">
@@ -859,7 +859,7 @@ export function Lc136Workbench({
               </button>
             </div>
 
-            <div className="rounded-xl bg-[#050c19] border border-sky-500/25 p-3">
+            <div className="rounded-xl bg-[var(--surface-canvas)] border border-sky-500/25 p-3">
               <div className="text-[10px] font-bold uppercase text-sky-300 mb-1">
                 Learning Objective 13.6.A
               </div>
@@ -869,19 +869,19 @@ export function Lc136Workbench({
             </div>
 
             <div className="space-y-2">
-              <div className="rounded-xl bg-[#050c19] border border-emerald-500/25 p-3">
+              <div className="rounded-xl bg-[var(--surface-canvas)] border border-emerald-500/25 p-3">
                 <div className="font-bold text-emerald-300 text-[10.5px]">EK 13.6.A.1 · Conservation of Energy</div>
                 <p className="text-slate-300 mt-0.5">
                   <MathText text="In circuits containing only a charged capacitor and an inductor (LC circuits), the maximum current in the inductor can be determined using conservation of energy: ½ C V_0² = Q_0²/(2C) = ½ L I_max²." />
                 </p>
               </div>
-              <div className="rounded-xl bg-[#050c19] border border-sky-500/25 p-3">
+              <div className="rounded-xl bg-[var(--surface-canvas)] border border-sky-500/25 p-3">
                 <div className="font-bold text-sky-300 text-[10.5px]">EK 13.6.A.2 · Simple Harmonic Motion Model</div>
                 <p className="text-slate-300 mt-0.5">
                   <MathText text="The time dependence of the charge stored in the capacitor is modeled as simple harmonic motion via the derived differential equation: d²q/dt² = −(1 / LC) q." />
                 </p>
               </div>
-              <div className="rounded-xl bg-[#050c19] border border-amber-500/25 p-3">
+              <div className="rounded-xl bg-[var(--surface-canvas)] border border-amber-500/25 p-3">
                 <div className="font-bold text-amber-300 text-[10.5px]">EK 13.6.A.3 · Angular Frequency</div>
                 <p className="text-slate-300 mt-0.5">
                   <MathText text="Derived directly from the SHM differential equation: ω = 1 / √(LC), with period T = 2π√(LC)." />
@@ -889,7 +889,7 @@ export function Lc136Workbench({
               </div>
             </div>
 
-            <div className="rounded-xl bg-[#050c19] border border-sky-500/20 p-3">
+            <div className="rounded-xl bg-[var(--surface-canvas)] border border-sky-500/20 p-3">
               <div className="text-[10px] font-bold uppercase text-sky-300 mb-1.5">
                 Suggested Skills Mapped to Right Panel Tabs
               </div>
@@ -901,7 +901,7 @@ export function Lc136Workbench({
                   ['3.A', 'Exp. Procedures'],
                   ['3.B', 'Make Claims'],
                 ].map(([code, desc]) => (
-                  <div key={code} className="rounded-lg bg-[#09162c] border border-sky-500/25 p-1.5">
+                  <div key={code} className="rounded-lg bg-[var(--surface-elevated)] border border-sky-500/25 p-1.5">
                     <div className="font-bold text-sky-300">{code}</div>
                     <div className="text-[9px] text-slate-400 mt-0.5 leading-tight">{desc}</div>
                   </div>

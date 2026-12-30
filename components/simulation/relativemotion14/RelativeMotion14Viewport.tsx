@@ -202,8 +202,8 @@ export const RelativeMotion14Viewport: React.FC<RelativeMotion14ViewportProps> =
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x040b09);
-    scene.fog = new THREE.FogExp2(0x040b09, 0.011);
+    scene.background = new THREE.Color(0x0b0f0e);
+    scene.fog = new THREE.FogExp2(0x0b0f0e, 0.011);
 
     const pmremGenerator = new THREE.PMREMGenerator(renderer);
     scene.environment = pmremGenerator.fromScene(new RoomEnvironment(), 0.04).texture;

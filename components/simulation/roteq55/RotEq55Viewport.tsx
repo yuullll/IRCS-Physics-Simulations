@@ -267,8 +267,8 @@ export function RotEq55Viewport({
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color('#040c0a');
-    scene.fog = new THREE.Fog('#040c0a', 18, 42);
+    scene.background = new THREE.Color('#0b0f0e');
+    scene.fog = new THREE.Fog('#0b0f0e', 18, 42);
 
     const pmrem = new THREE.PMREMGenerator(renderer);
     const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;

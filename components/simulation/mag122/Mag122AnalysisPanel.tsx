@@ -48,7 +48,7 @@ export function Mag122AnalysisPanel({
         {qs.map((q, idx) => {
           const sel = selectedAnswers[q.id];
           return (
-            <div key={q.id} className="rounded-lg border border-sky-500/25 bg-[#050d1e] p-2.5 space-y-1.5">
+            <div key={q.id} className="rounded-lg border border-sky-500/25 bg-[var(--surface-elevated)] p-2.5 space-y-1.5">
               <div className="flex items-center justify-between text-[10px]">
                 <span className="font-bold uppercase tracking-wider text-amber-300">
                   Skill {q.skill} Check #{idx + 1}
@@ -69,12 +69,12 @@ export function Mag122AnalysisPanel({
                 {q.choices.map((c, cIdx) => {
                   const style =
                     sel === undefined
-                      ? 'bg-[#08152c] border-sky-500/20 hover:border-sky-400/50 text-slate-200'
+                      ? 'bg-[var(--surface-elevated)] border-sky-500/20 hover:border-sky-400/50 text-slate-200'
                       : cIdx === q.correctIndex
                         ? 'bg-emerald-500/25 border-emerald-400 text-emerald-100'
                         : sel === cIdx
                           ? 'bg-rose-500/25 border-rose-400 text-rose-100'
-                          : 'bg-[#050c19] border-sky-500/10 text-slate-500';
+                          : 'bg-[var(--surface-canvas)] border-sky-500/10 text-slate-500';
                   return (
                     <button
                       key={c}
@@ -89,7 +89,7 @@ export function Mag122AnalysisPanel({
                 })}
               </div>
               {sel !== undefined && (
-                <div className="p-2 rounded bg-[#071a2d] border border-sky-400/40 text-[10.5px] leading-relaxed">
+                <div className="p-2 rounded bg-[var(--surface-elevated)] border border-sky-400/40 text-[10.5px] leading-relaxed">
                   <span className="font-mono font-bold text-sky-300">
                     {sel === q.correctIndex ? 'Correct! ' : 'Review: '}
                   </span>
@@ -153,10 +153,10 @@ export function Mag122AnalysisPanel({
   return (
     <aside
       aria-label="Topic 12.2 AP Physics C Skills Analysis Panel"
-      className="fixed right-4 top-[68px] bottom-14 w-[360px] z-20 flex flex-col rounded-xl bg-[#071122]/95 border border-sky-500/25 shadow-2xl overflow-hidden text-slate-100"
+      className="fixed right-4 top-[68px] bottom-14 w-[360px] z-20 flex flex-col rounded-xl bg-[var(--surface-elevated)]/95 border border-sky-500/25 shadow-2xl overflow-hidden text-slate-100"
     >
       {/* Header */}
-      <div className="px-3.5 py-2.5 border-b border-sky-500/20 bg-[#09172e] flex items-center justify-between">
+      <div className="px-3.5 py-2.5 border-b border-sky-500/20 bg-[var(--surface-elevated)] flex items-center justify-between">
         <div className="flex items-center gap-1.5">
           <Activity className="w-3.5 h-3.5 text-sky-400" />
           <span className="text-[11px] font-bold uppercase tracking-wider text-sky-200">
@@ -167,7 +167,7 @@ export function Mag122AnalysisPanel({
       </div>
 
       {/* Exact 5 CED Suggested Skill Tabs */}
-      <div className="grid grid-cols-5 gap-1 p-1.5 border-b border-sky-500/20 bg-[#071326]">
+      <div className="grid grid-cols-5 gap-1 p-1.5 border-b border-sky-500/20 bg-[var(--surface-elevated)]">
         {[
           { id: '1B' as const, label: '1.B', icon: <LineChart className="w-3 h-3" /> },
           { id: '2A' as const, label: '2.A', icon: <Compass className="w-3 h-3" /> },
@@ -184,7 +184,7 @@ export function Mag122AnalysisPanel({
               className={`flex items-center justify-center gap-1 py-1.5 rounded-lg text-[10.5px] font-bold border transition-colors ${
                 active
                   ? 'bg-sky-500/25 border-sky-400 text-sky-50'
-                  : 'bg-[#050d1e] border-sky-500/20 text-sky-200/70 hover:border-sky-400/45'
+                  : 'bg-[var(--surface-elevated)] border-sky-500/20 text-sky-200/70 hover:border-sky-400/45'
               }`}
             >
               {tab.icon}
@@ -202,7 +202,7 @@ export function Mag122AnalysisPanel({
           <>
             {params.mode === 'moving_charge_field' && (
               <>
-                <div className="rounded-lg border border-sky-500/25 bg-[#050d1e] p-2.5 space-y-1">
+                <div className="rounded-lg border border-sky-500/25 bg-[var(--surface-elevated)] p-2.5 space-y-1">
                   <div className="flex justify-between text-[10.5px]">
                     <span className="font-bold text-sky-300">|B⃗(φ)| vs. Angle φ</span>
                     <span className="font-mono text-[9.5px] text-emerald-300">Peak at 90° (v ⊥ r)</span>
@@ -218,11 +218,11 @@ export function Mag122AnalysisPanel({
                     <text x={mapPhiX(180)} y={gh - 7} textAnchor="end" fill="#94a3b8" fontSize="8" fontFamily="monospace">180°</text>
                   </svg>
                   <div className="grid grid-cols-2 gap-1.5 font-mono text-[10px]">
-                    <div className="p-1.5 rounded bg-[#08152c] border border-sky-500/15">
+                    <div className="p-1.5 rounded bg-[var(--surface-elevated)] border border-sky-500/15">
                       <div className="text-slate-400 font-sans">Orthogonality Proof</div>
                       <div className="text-emerald-300 font-bold">B·v = 0, B·r = 0 ✓</div>
                     </div>
-                    <div className="p-1.5 rounded bg-[#08152c] border border-amber-500/15">
+                    <div className="p-1.5 rounded bg-[var(--surface-elevated)] border border-amber-500/15">
                       <div className="text-slate-400 font-sans">RHR Direction</div>
                       <div className="text-amber-300 font-bold">{mc.directionLabel}</div>
                     </div>
@@ -232,7 +232,7 @@ export function Mag122AnalysisPanel({
             )}
 
             {params.mode === 'lorentz_orbit' && (
-              <div className="rounded-lg border border-sky-500/25 bg-[#050d1e] p-2.5 space-y-1.5">
+              <div className="rounded-lg border border-sky-500/25 bg-[var(--surface-elevated)] p-2.5 space-y-1.5">
                 <div className="flex justify-between text-[10.5px]">
                   <span className="font-bold text-sky-300">Cyclotron Radius r(v) vs. Speed</span>
                   <span className="font-mono text-[9.5px] text-amber-300">r = mv / (|q|B)</span>
@@ -256,7 +256,7 @@ export function Mag122AnalysisPanel({
                   <text x="32" y={gh - 18} textAnchor="end" fill="#94a3b8" fontSize="8" fontFamily="monospace">0</text>
                   <text x={gw - 12} y={gh - 6} textAnchor="end" fill="#94a3b8" fontSize="8" fontFamily="monospace">40×10⁵ m/s</text>
                 </svg>
-                <div className="p-2 rounded bg-[#08152c] border border-emerald-500/25 font-mono text-[10px] flex justify-between">
+                <div className="p-2 rounded bg-[var(--surface-elevated)] border border-emerald-500/25 font-mono text-[10px] flex justify-between">
                   <span className="text-slate-300">Magnetic Power P = F_B · v:</span>
                   <span className="text-emerald-300 font-bold">0.00 W (K = {orb.primary.kineticEnergyKeV.toFixed(1)} keV CONST)</span>
                 </div>
@@ -264,7 +264,7 @@ export function Mag122AnalysisPanel({
             )}
 
             {params.mode === 'crossed_eb_selector' && (
-              <div className="rounded-lg border border-sky-500/25 bg-[#050d1e] p-2.5 space-y-1.5">
+              <div className="rounded-lg border border-sky-500/25 bg-[var(--surface-elevated)] p-2.5 space-y-1.5">
                 <div className="flex justify-between text-[10.5px]">
                   <span className="font-bold text-sky-300">Selector Exit y_exit vs. Speed v</span>
                   <span className="font-mono text-[9.5px] text-emerald-300">Zero at E/B</span>
@@ -286,11 +286,11 @@ export function Mag122AnalysisPanel({
                   <text x={gw - 12} y={selCy - 4} textAnchor="end" fill="#34d399" fontSize="8" fontFamily="monospace">v_sel = {(ceb.vSelectedMS / 1e5).toFixed(1)}×10⁵</text>
                 </svg>
                 <div className="grid grid-cols-2 gap-1.5 font-mono text-[10px]">
-                  <div className="p-1.5 rounded bg-[#08152c] border border-cyan-500/20">
+                  <div className="p-1.5 rounded bg-[var(--surface-elevated)] border border-cyan-500/20">
                     <div className="text-slate-400 font-sans">Electric F_E,y</div>
                     <div className="text-cyan-300 font-bold">{(ceb.fElectricYN * 1e14).toFixed(2)}×10⁻¹⁴ N</div>
                   </div>
-                  <div className="p-1.5 rounded bg-[#08152c] border border-rose-500/20">
+                  <div className="p-1.5 rounded bg-[var(--surface-elevated)] border border-rose-500/20">
                     <div className="text-slate-400 font-sans">Magnetic F_B,y</div>
                     <div className="text-rose-300 font-bold">{(ceb.fMagneticYN * 1e14).toFixed(2)}×10⁻¹⁴ N</div>
                   </div>
@@ -299,7 +299,7 @@ export function Mag122AnalysisPanel({
             )}
 
             {params.mode === 'hall_effect' && (
-              <div className="rounded-lg border border-sky-500/25 bg-[#050d1e] p-2.5 space-y-1.5">
+              <div className="rounded-lg border border-sky-500/25 bg-[var(--surface-elevated)] p-2.5 space-y-1.5">
                 <div className="flex justify-between text-[10.5px]">
                   <span className="font-bold text-sky-300">Signed ΔV_H vs. B_⊥ (Calibration)</span>
                   <span className="font-mono text-[9.5px] text-amber-300">{h.deltaVHallDisplay}</span>
@@ -338,7 +338,7 @@ export function Mag122AnalysisPanel({
         {/* ================================================================ */}
         {activeTab === '2A' && (
           <>
-            <div className="rounded-lg border border-sky-500/25 bg-[#050d1e] p-2.5 space-y-2">
+            <div className="rounded-lg border border-sky-500/25 bg-[var(--surface-elevated)] p-2.5 space-y-2">
               <div className="text-[10.5px] font-bold uppercase tracking-wider text-sky-300">
                 CED Topic 12.2 Symbolic Derivations
               </div>
@@ -358,7 +358,7 @@ export function Mag122AnalysisPanel({
                     className={`py-1 px-2 rounded-md border text-[10px] font-bold ${
                       params.derivationId === d.id
                         ? 'bg-sky-500/25 border-sky-400 text-sky-50'
-                        : 'bg-[#08152c] border-sky-500/20 text-slate-400'
+                        : 'bg-[var(--surface-elevated)] border-sky-500/20 text-slate-400'
                     }`}
                   >
                     {d.label}
@@ -373,7 +373,7 @@ export function Mag122AnalysisPanel({
 
               <div className="space-y-1.5">
                 {activeDeriv.steps.map((st) => (
-                  <div key={st.label} className="p-2 rounded bg-[#08152c] border border-sky-500/15 space-y-0.5">
+                  <div key={st.label} className="p-2 rounded bg-[var(--surface-elevated)] border border-sky-500/15 space-y-0.5">
                     <div className="text-[10px] font-bold text-sky-300">{st.label}</div>
                     <div className="font-mono text-[10.5px] text-amber-200">{st.math}</div>
                     <div className="text-[10px] text-slate-400">{st.note}</div>
@@ -396,7 +396,7 @@ export function Mag122AnalysisPanel({
         {activeTab === '2C' && (
           <>
             {/* Particle A vs Particle B Lorentz Orbit Comparison */}
-            <div className="rounded-lg border border-sky-500/25 bg-[#050d1e] p-2.5 space-y-2">
+            <div className="rounded-lg border border-sky-500/25 bg-[var(--surface-elevated)] p-2.5 space-y-2">
               <div className="text-[10.5px] font-bold uppercase tracking-wider text-sky-300">
                 1. Compare Two Particles in Identical B-Field
               </div>
@@ -435,7 +435,7 @@ export function Mag122AnalysisPanel({
             </div>
 
             {/* Hall Effect Electrons vs Holes Comparison */}
-            <div className="rounded-lg border border-sky-500/25 bg-[#050d1e] p-2.5 space-y-2">
+            <div className="rounded-lg border border-sky-500/25 bg-[var(--surface-elevated)] p-2.5 space-y-2">
               <div className="text-[10.5px] font-bold uppercase tracking-wider text-amber-300">
                 2. Hall Effect: Electrons (e⁻) vs. Holes (+) for Same +x Current I
               </div>
@@ -479,7 +479,7 @@ export function Mag122AnalysisPanel({
         {/* ================================================================ */}
         {activeTab === '3A' && (
           <>
-            <div className="rounded-lg border border-sky-500/25 bg-[#050d1e] p-2.5 space-y-2">
+            <div className="rounded-lg border border-sky-500/25 bg-[var(--surface-elevated)] p-2.5 space-y-2">
               <div className="grid grid-cols-2 gap-1">
                 {(
                   [
@@ -494,7 +494,7 @@ export function Mag122AnalysisPanel({
                     className={`py-1 px-2 rounded-md border text-[10px] font-bold ${
                       params.experimentId === ex.id
                         ? 'bg-sky-500/25 border-sky-400 text-sky-50'
-                        : 'bg-[#08152c] border-sky-500/20 text-slate-400'
+                        : 'bg-[var(--surface-elevated)] border-sky-500/20 text-slate-400'
                     }`}
                   >
                     {ex.label}
@@ -505,7 +505,7 @@ export function Mag122AnalysisPanel({
               <div className="text-[11px] font-bold text-sky-200">{activeExp.title}</div>
               <p className="text-[10.5px] text-slate-300 leading-snug">{activeExp.question}</p>
 
-              <div className="p-2 rounded bg-[#08152c] border border-sky-500/20 font-mono text-[10px] text-amber-200 text-center">
+              <div className="p-2 rounded bg-[var(--surface-elevated)] border border-sky-500/20 font-mono text-[10px] text-amber-200 text-center">
                 {activeExp.linearLaw}
               </div>
 
@@ -533,15 +533,15 @@ export function Mag122AnalysisPanel({
         {/* ================================================================ */}
         {activeTab === '3B' && (
           <>
-            <div className="rounded-lg border border-sky-500/25 bg-[#050d1e] p-2.5 space-y-1.5 text-[10.5px]">
+            <div className="rounded-lg border border-sky-500/25 bg-[var(--surface-elevated)] p-2.5 space-y-1.5 text-[10.5px]">
               <div className="text-[10.5px] font-bold uppercase tracking-wider text-sky-300">
                 Core Topic 12.2 Physical Laws
               </div>
-              <div className="p-1.5 rounded bg-[#08152c] border border-sky-500/15">
+              <div className="p-1.5 rounded bg-[var(--surface-elevated)] border border-sky-500/15">
                 <span className="text-sky-300 font-bold">Moving Charge Source (12.2.A):</span>{' '}
                 B⃗ ∝ q(v⃗ × r̂)/r² peaks when v⃗ ⊥ r⃗ and vanishes along the velocity axis.
               </div>
-              <div className="p-1.5 rounded bg-[#08152c] border border-sky-500/15">
+              <div className="p-1.5 rounded bg-[var(--surface-elevated)] border border-sky-500/15">
                 <span className="text-amber-300 font-bold">Lorentz Superposition (12.2.B.1–2):</span>{' '}
                 F⃗_B = q(v⃗ × B⃗) does zero work; electric & magnetic forces act independently so v = E/B passes straight through regardless of q or m!
               </div>

@@ -7,6 +7,7 @@ import {
   getSimulationBadgeInfo,
   isValidSimulationMode,
 } from '@/lib/catalog/simulation-meta';
+import { getUnitThemePalette } from '@/lib/ui/unit-selection-data';
 import {
   FolderOpen,
   X,
@@ -27,6 +28,7 @@ import {
 interface SavedScenesDrawerProps {
   isOpen: boolean;
   onClose: () => void;
+  course?: 'mechanics' | 'em';
   savedExperiments: SavedExperiment[];
   onSaveCurrentScene: (title: string, description: string) => void;
   onLoadExperiment: (snapshot: SceneSnapshot) => void;
@@ -44,6 +46,7 @@ interface SavedScenesDrawerProps {
 export const SavedScenesDrawer: React.FC<SavedScenesDrawerProps> = ({
   isOpen,
   onClose,
+  course = 'mechanics',
   savedExperiments,
   onSaveCurrentScene,
   onLoadExperiment,
@@ -64,6 +67,8 @@ export const SavedScenesDrawer: React.FC<SavedScenesDrawerProps> = ({
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   if (!isOpen) return null;
+
+  const palette = getUnitThemePalette(course);
 
   const handleCreateSave = (e: React.FormEvent) => {
     e.preventDefault();
@@ -124,40 +129,52 @@ export const SavedScenesDrawer: React.FC<SavedScenesDrawerProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
-      <div className="bg-slate-900 border border-slate-700/80 max-w-3xl w-full rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+    <div
+      data-course={course}
+      className="fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4 font-ui"
+    >
+      <div
+        className={`border max-w-3xl w-full rounded-[24px] overflow-hidden flex flex-col max-h-[85vh] backdrop-blur-2xl ${palette.modalPanelClass}`}
+      >
         {/* Header */}
-        <div className="px-6 py-4 border-b border-slate-800 flex items-center justify-between bg-slate-950/70">
-          <div className="flex items-center space-x-2.5">
-            <FolderOpen className="w-5 h-5 text-cyan-400" />
+        <div
+          className={`px-6 py-4 border-b flex items-center justify-between ${palette.modalHeaderClass}`}
+        >
+          <div className="flex items-center space-x-3">
+            <div className={`w-9 h-9 rounded-xl border flex items-center justify-center ${palette.accentPillClass}`}>
+              <FolderOpen className="w-4 h-4" />
+            </div>
             <div>
-              <h2 className="text-base font-bold text-white tracking-tight">
+              <h2 className="font-display text-xl text-[color:var(--ink-primary)] tracking-[-0.018em] leading-tight">
                 Saved Scenes &amp; Shareable Links
               </h2>
-              <p className="text-xs text-slate-400">
-                Cloud scene persistence across all 73 simulations, shareable URLs, and JSON portability
+              <p className="text-xs text-[color:var(--ink-secondary)] mt-0.5">
+                Cloud snapshots across all 73 simulations, shareable URLs, and portable JSON
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"
+            className="p-1.5 rounded-xl text-[color:var(--ink-muted)] hover:text-white hover:bg-white/[0.06] transition cursor-pointer"
+            aria-label="Close Saved Scenes"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Content Body */}
-        <div className="p-6 overflow-y-auto space-y-6 text-xs text-slate-300">
+        <div className="p-6 overflow-y-auto space-y-5 text-xs text-[color:var(--ink-secondary)]">
           {isGuest && (
-            <div className="p-4 rounded-xl bg-cyan-950/35 border border-cyan-500/35 flex flex-wrap items-center justify-between gap-3">
+            <div
+              className={`p-4 rounded-2xl border flex flex-wrap items-center justify-between gap-3 ${palette.modalInsetClass}`}
+            >
               <div className="flex items-start gap-2.5 max-w-md">
-                <Lock className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
+                <Lock className={`w-4 h-4 shrink-0 mt-0.5 ${palette.accentTextClass}`} />
                 <div>
-                  <div className="font-bold text-white text-xs">
+                  <div className="font-medium text-[color:var(--ink-primary)] text-xs">
                     Guest Session — Cloud Saving Disabled
                   </div>
-                  <p className="text-[11px] text-slate-300 mt-0.5 leading-relaxed">
+                  <p className="text-[11px] text-[color:var(--ink-secondary)] mt-0.5 leading-relaxed">
                     Sign in to save 3D experiments, generate shareable links, and sync auto-saves
                     across devices. Guests can still import or export local JSON files.
                   </p>
@@ -169,7 +186,7 @@ export const SavedScenesDrawer: React.FC<SavedScenesDrawerProps> = ({
                     onClose();
                     onRequireSignIn();
                   }}
-                  className="px-3.5 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 transition"
+                  className={`px-4 py-2 rounded-full font-semibold text-xs flex items-center gap-1.5 transition cursor-pointer ${palette.accentSolidClass}`}
                 >
                   <LogIn className="w-3.5 h-3.5" />
                   <span>Sign In / Sign Up</span>
@@ -179,7 +196,9 @@ export const SavedScenesDrawer: React.FC<SavedScenesDrawerProps> = ({
           )}
 
           {/* Top Actions: Save New, Export, Import */}
-          <div className="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-slate-950 border border-slate-800">
+          <div
+            className={`flex flex-wrap items-center justify-between gap-2 p-3 rounded-2xl border ${palette.modalInsetClass}`}
+          >
             <div className="flex items-center space-x-2">
               {isInSimulation ? (
                 <>
@@ -192,9 +211,9 @@ export const SavedScenesDrawer: React.FC<SavedScenesDrawerProps> = ({
                       }
                       setIsSavingNew(prev => !prev);
                     }}
-                    className="px-3 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 disabled:opacity-40 disabled:cursor-not-allowed text-slate-950 font-semibold transition flex items-center space-x-1.5"
+                    className={`px-3.5 py-1.5 rounded-full disabled:opacity-40 disabled:cursor-not-allowed font-semibold transition flex items-center space-x-1.5 cursor-pointer ${palette.accentSolidClass}`}
                   >
-                    <Plus className="w-4 h-4" />
+                    <Plus className="w-3.5 h-3.5" />
                     <span>Save Current 3D Scene</span>
                   </button>
                   {!isGuest && lastAutoSave && onRestoreAutoSave && (
@@ -203,16 +222,16 @@ export const SavedScenesDrawer: React.FC<SavedScenesDrawerProps> = ({
                         onRestoreAutoSave();
                         onClose();
                       }}
-                      className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center space-x-1.5"
+                      className={`px-3 py-1.5 rounded-full transition flex items-center space-x-1.5 cursor-pointer ${palette.secondaryButtonClass}`}
                       title="Reload state automatically cached from last session"
                     >
-                      <RotateCcw className="w-3.5 h-3.5 text-amber-400" />
+                      <RotateCcw className="w-3.5 h-3.5 text-[color:var(--course-warm)]" />
                       <span>Restore Auto-Save</span>
                     </button>
                   )}
                 </>
               ) : (
-                <span className="text-[11px] text-slate-400 px-1">
+                <span className="text-[11px] text-[color:var(--ink-muted)] px-1.5">
                   Open any simulation to save a new snapshot, or load any saved scene below.
                 </span>
               )}
@@ -222,19 +241,19 @@ export const SavedScenesDrawer: React.FC<SavedScenesDrawerProps> = ({
               {isInSimulation && (
                 <button
                   onClick={onExportCurrentScene}
-                  className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 transition flex items-center space-x-1"
+                  className={`px-3 py-1.5 rounded-full transition flex items-center space-x-1.5 cursor-pointer ${palette.secondaryButtonClass}`}
                   title="Download scene snapshot as a JSON file"
                 >
-                  <Download className="w-3.5 h-3.5 text-cyan-400" />
+                  <Download className={`w-3.5 h-3.5 ${palette.accentTextClass}`} />
                   <span>Export JSON</span>
                 </button>
               )}
               <button
                 onClick={() => fileInputRef.current?.click()}
-                className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 transition flex items-center space-x-1"
+                className={`px-3 py-1.5 rounded-full transition flex items-center space-x-1.5 cursor-pointer ${palette.secondaryButtonClass}`}
                 title="Upload and restore a saved JSON experiment file"
               >
-                <Upload className="w-3.5 h-3.5 text-emerald-400" />
+                <Upload className={`w-3.5 h-3.5 ${palette.accentTextClass}`} />
                 <span>Import JSON</span>
               </button>
               <input
@@ -251,44 +270,44 @@ export const SavedScenesDrawer: React.FC<SavedScenesDrawerProps> = ({
           {isInSimulation && isSavingNew && (
             <form
               onSubmit={handleCreateSave}
-              className="p-4 rounded-xl bg-slate-950 border border-cyan-500/30 space-y-3"
+              className={`p-4 rounded-2xl border space-y-3 ${palette.modalInsetClass}`}
             >
-              <div className="font-semibold text-cyan-400 flex items-center space-x-1.5">
+              <div className={`font-medium flex items-center space-x-1.5 ${palette.accentTextClass}`}>
                 <Plus className="w-4 h-4" />
                 <span>Create Permanent Scene Snapshot</span>
               </div>
               <div>
-                <label className="block text-slate-400 mb-1">Experiment Title *</label>
+                <label className="block text-[color:var(--ink-muted)] mb-1">Experiment Title *</label>
                 <input
                   type="text"
                   placeholder="e.g. Custom Sliders & 2D View Configuration"
                   value={newTitle}
                   onChange={e => setNewTitle(e.target.value)}
-                  className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-slate-200 focus:outline-none focus:border-cyan-500"
+                  className={`w-full border rounded-xl px-3 py-2 text-xs transition ${palette.modalInputClass}`}
                   required
                 />
               </div>
               <div>
-                <label className="block text-slate-400 mb-1">Notes / Description (Optional)</label>
+                <label className="block text-[color:var(--ink-muted)] mb-1">Notes / Description (Optional)</label>
                 <textarea
                   placeholder="e.g. Verified equilibrium condition with custom parameters."
                   value={newDescription}
                   onChange={e => setNewDescription(e.target.value)}
                   rows={2}
-                  className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-slate-200 focus:outline-none focus:border-cyan-500"
+                  className={`w-full border rounded-xl px-3 py-2 text-xs transition ${palette.modalInputClass}`}
                 />
               </div>
               <div className="flex justify-end space-x-2 pt-1">
                 <button
                   type="button"
                   onClick={() => setIsSavingNew(false)}
-                  className="px-3 py-1 rounded-lg text-slate-400 hover:text-white"
+                  className="px-3.5 py-1.5 rounded-full text-[color:var(--ink-secondary)] hover:text-white cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-slate-950 font-semibold"
+                  className={`px-4 py-1.5 rounded-full font-semibold cursor-pointer ${palette.accentSolidClass}`}
                 >
                   Confirm &amp; Save
                 </button>
@@ -298,17 +317,19 @@ export const SavedScenesDrawer: React.FC<SavedScenesDrawerProps> = ({
 
           {/* Saved Experiments List */}
           <div className="space-y-3">
-            <div className="flex items-center justify-between text-slate-400 uppercase font-semibold text-[10px] tracking-wider">
+            <div className="flex items-center justify-between text-[color:var(--ink-muted)] font-tech uppercase text-[10px] tracking-[0.14em]">
               <span>Saved Experiment Versions ({savedExperiments.length})</span>
               <span>Server Cloud Storage</span>
             </div>
 
             {savedExperiments.length === 0 ? (
-              <div className="p-8 text-center bg-slate-950/60 rounded-xl border border-slate-800 text-slate-500 space-y-2">
-                <Layers className="w-8 h-8 mx-auto text-slate-600" />
-                <p>
+              <div
+                className={`p-10 text-center rounded-2xl border text-[color:var(--ink-muted)] space-y-2.5 ${palette.modalInsetClass}`}
+              >
+                <Layers className="w-7 h-7 mx-auto opacity-50" />
+                <p className="max-w-sm mx-auto leading-relaxed">
                   {isInSimulation
-                    ? 'No saved snapshots yet. Click "Save Current 3D Scene" to bookmark your simulation state!'
+                    ? 'No saved snapshots yet. Click "Save Current 3D Scene" to bookmark your simulation state.'
                     : 'No saved scenes yet. Open any simulation and save a snapshot to access it from anywhere.'}
                 </p>
               </div>
@@ -323,23 +344,25 @@ export const SavedScenesDrawer: React.FC<SavedScenesDrawerProps> = ({
                   return (
                     <div
                       key={exp.id}
-                      className="p-3.5 rounded-xl bg-slate-950 border border-slate-800/90 hover:border-slate-700 transition flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 group"
+                      className={`p-3.5 rounded-2xl border hover:border-white/[0.15] transition flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 group ${palette.modalInsetClass}`}
                     >
                       <div className="space-y-1.5 min-w-0 flex-1">
                         <div className="flex items-center flex-wrap gap-2">
-                          <span className="font-bold text-white text-sm truncate">{exp.title}</span>
+                          <span className="font-medium text-[color:var(--ink-primary)] text-sm truncate">
+                            {exp.title}
+                          </span>
                           <span
-                            className={`text-[10px] px-2 py-0.5 rounded-md font-mono font-semibold ${badge.badgeClass}`}
+                            className={`text-[10px] px-2 py-0.5 rounded-md font-tech font-medium ${badge.badgeClass}`}
                           >
                             {badge.fullLabel}
                           </span>
                         </div>
                         {exp.description && (
-                          <p className="text-slate-400 text-[11px] line-clamp-1">
+                          <p className="text-[color:var(--ink-secondary)] text-[11px] line-clamp-1">
                             {exp.description}
                           </p>
                         )}
-                        <div className="flex items-center flex-wrap gap-x-2.5 gap-y-1 text-[10px] text-slate-500 font-mono">
+                        <div className="flex items-center flex-wrap gap-x-2.5 gap-y-1 text-[10px] text-[color:var(--ink-muted)] font-tech">
                           <span className="flex items-center space-x-1">
                             <Clock className="w-3 h-3" />
                             <span>{new Date(exp.updatedAt).toLocaleDateString()}</span>
@@ -353,10 +376,10 @@ export const SavedScenesDrawer: React.FC<SavedScenesDrawerProps> = ({
                         {exp.shareCode && (
                           <button
                             onClick={() => void handleShareScene(exp)}
-                            className={`px-2.5 py-1.5 rounded-lg border font-semibold transition flex items-center space-x-1 ${
+                            className={`px-3 py-1.5 rounded-full border font-medium transition flex items-center space-x-1 cursor-pointer ${
                               isCopied
-                                ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
-                                : 'bg-white/5 hover:bg-white/10 text-slate-200 border-white/15'
+                                ? palette.accentPillClass
+                                : palette.secondaryButtonClass
                             }`}
                             title="Copy shareable scene link to clipboard"
                           >
@@ -367,7 +390,7 @@ export const SavedScenesDrawer: React.FC<SavedScenesDrawerProps> = ({
                               </>
                             ) : (
                               <>
-                                <Share2 className="w-3 h-3 text-sky-400" />
+                                <Share2 className={`w-3 h-3 ${palette.accentTextClass}`} />
                                 <span>Share</span>
                               </>
                             )}
@@ -378,7 +401,7 @@ export const SavedScenesDrawer: React.FC<SavedScenesDrawerProps> = ({
                             onLoadExperiment(snap);
                             onClose();
                           }}
-                          className="px-3 py-1.5 rounded-lg bg-cyan-600/20 hover:bg-cyan-600/30 text-cyan-300 border border-cyan-500/40 font-semibold transition flex items-center space-x-1"
+                          className={`px-3.5 py-1.5 rounded-full font-semibold transition flex items-center space-x-1 cursor-pointer ${palette.accentSolidClass}`}
                           title="Jump to this simulation and restore its exact configuration"
                         >
                           <Play className="w-3 h-3 fill-current" />
@@ -386,7 +409,7 @@ export const SavedScenesDrawer: React.FC<SavedScenesDrawerProps> = ({
                         </button>
                         <button
                           onClick={() => onDeleteExperiment(exp.id)}
-                          className="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-slate-900 transition"
+                          className="p-1.5 rounded-full text-[color:var(--ink-muted)] hover:text-[#f0b6a9] hover:bg-[#e8917f]/[0.12] transition cursor-pointer"
                           title="Permanently delete snapshot and retire its share link"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -401,13 +424,15 @@ export const SavedScenesDrawer: React.FC<SavedScenesDrawerProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-3 border-t border-slate-800 bg-slate-950/80 flex items-center justify-between text-[11px] text-slate-400">
+        <div
+          className={`px-6 py-3 border-t flex items-center justify-between text-[11px] text-[color:var(--ink-muted)] ${palette.modalHeaderClass}`}
+        >
           <span>
             Preserves simulation parameters, sub-modes, 2D/3D view mode, and 3D camera framing.
           </span>
           <button
             onClick={onClose}
-            className="px-4 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition"
+            className={`px-4 py-1.5 rounded-full text-xs font-medium transition cursor-pointer ${palette.secondaryButtonClass}`}
           >
             Close
           </button>

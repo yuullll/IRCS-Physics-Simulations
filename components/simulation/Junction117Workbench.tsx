@@ -110,7 +110,7 @@ export default function Junction117Workbench({
   };
 
   return (
-    <div className="relative w-full h-screen bg-[#060d1b] text-slate-100 overflow-hidden select-none">
+    <div className="relative w-full h-screen bg-[var(--surface-canvas)] text-slate-100 overflow-hidden select-none">
       {/* Full-viewport 3D / 2D WebGL Canvas */}
       <div className="absolute inset-0 z-0">
         <Junction117Viewport
@@ -123,7 +123,7 @@ export default function Junction117Workbench({
 
       {/* Top Center Topic Formula & CED Pill */}
       <div className="fixed top-[68px] left-1/2 -translate-x-1/2 z-20 pointer-events-auto">
-        <div className="flex items-center gap-3 px-4 py-1.5 rounded-xl bg-[#071122]/95 border border-sky-500/30 shadow-xl">
+        <div className="flex items-center gap-3 px-4 py-1.5 rounded-xl bg-[var(--surface-elevated)]/95 border border-sky-500/30 shadow-xl">
           <div className="flex items-center gap-1.5 text-xs font-bold text-sky-200 whitespace-nowrap">
             <Activity className="w-3.5 h-3.5 text-sky-400" />
             <span>Topic 11.7 · Kirchhoff’s Junction Rule</span>
@@ -144,7 +144,7 @@ export default function Junction117Workbench({
       {/* Left Controls Dock */}
       <aside
         aria-label="Kirchhoff's Junction Rule Controls"
-        className="fixed left-3 top-[68px] bottom-14 w-[300px] z-20 flex flex-col rounded-xl bg-[#071122]/95 border border-sky-500/25 shadow-2xl overflow-hidden"
+        className="fixed left-3 top-[68px] bottom-14 w-[300px] z-20 flex flex-col rounded-xl bg-[var(--surface-elevated)]/95 border border-sky-500/25 shadow-2xl overflow-hidden"
       >
         {/* Dock Header */}
         <div className="px-3.5 py-2.5 border-b border-sky-500/20 flex items-center justify-between">
@@ -601,7 +601,7 @@ export default function Junction117Workbench({
 
       {/* Bottom Live Physics Insight Strip */}
       <div className="fixed bottom-3 left-1/2 -translate-x-1/2 z-20 max-w-[700px] w-[calc(100vw-690px)] min-w-[320px] pointer-events-auto">
-        <div className="rounded-xl bg-[#071122]/95 border border-sky-500/25 px-4 py-2 text-[11px] text-slate-200 text-center shadow-xl">
+        <div className="rounded-xl bg-[var(--surface-elevated)]/95 border border-sky-500/25 px-4 py-2 text-[11px] text-slate-200 text-center shadow-xl">
           {result.insightBanner}
         </div>
       </div>
@@ -614,7 +614,7 @@ export default function Junction117Workbench({
           aria-label="AP Physics C Topic 11.7 Course Requirements"
           className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4"
         >
-          <div className="w-full max-w-2xl rounded-2xl bg-[#071122] border border-sky-500/35 shadow-2xl overflow-hidden">
+          <div className="w-full max-w-2xl rounded-2xl bg-[var(--surface-elevated)] border border-sky-500/35 shadow-2xl overflow-hidden">
             <div className="flex items-center justify-between px-5 py-3.5 border-b border-sky-500/20">
               <div>
                 <div className="text-[10px] font-bold uppercase tracking-wider text-sky-400">

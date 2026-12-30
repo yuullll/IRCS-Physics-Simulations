@@ -649,8 +649,8 @@ export function TorqueWork62Viewport({
     const height = Math.max(container.clientHeight, 480);
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x040c0a);
-    scene.fog = new THREE.FogExp2(0x040c0a, 0.021);
+    scene.background = new THREE.Color(0x0b0f0e);
+    scene.fog = new THREE.FogExp2(0x0b0f0e, 0.021);
 
     const renderer = new THREE.WebGLRenderer({
       antialias: !isSoftwareGl,

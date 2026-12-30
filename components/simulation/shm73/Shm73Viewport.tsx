@@ -990,8 +990,8 @@ export default function Shm73Viewport({
     }
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color('#040d0c');
-    scene.fog = new THREE.Fog('#040d0c', 18, 34);
+    scene.background = new THREE.Color('#0b0f0e');
+    scene.fog = new THREE.Fog('#0b0f0e', 18, 34);
 
     const width = container.clientWidth || 1000;
     const height = container.clientHeight || 700;
@@ -1236,7 +1236,7 @@ export default function Shm73Viewport({
   return (
     <div
       ref={containerRef}
-      className="relative h-full w-full overflow-hidden bg-[#040d0c]"
+      className="relative h-full w-full overflow-hidden bg-[var(--surface-canvas)]"
       aria-label="Interactive 3D Representing and Analyzing SHM Laboratory"
     />
   );

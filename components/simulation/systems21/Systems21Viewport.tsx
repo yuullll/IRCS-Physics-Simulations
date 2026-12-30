@@ -326,8 +326,8 @@ export const Systems21Viewport: React.FC<Systems21ViewportProps> = props => {
     const height = container.clientHeight || 800;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x040b09);
-    scene.fog = new THREE.FogExp2(0x040b09, 0.026);
+    scene.background = new THREE.Color(0x0b0f0e);
+    scene.fog = new THREE.FogExp2(0x0b0f0e, 0.026);
 
     const perspCamera = new THREE.PerspectiveCamera(42, width / height, 0.1, 120);
     perspCamera.position.set(2.4, 3.3, 7.6);

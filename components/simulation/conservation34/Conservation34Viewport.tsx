@@ -360,8 +360,8 @@ export const Conservation34Viewport: React.FC<Conservation34ViewportProps> = ({
     const height = container.clientHeight || window.innerHeight;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color('#040c0a');
-    scene.fog = new THREE.FogExp2('#040c0a', 0.0155);
+    scene.background = new THREE.Color('#0b0f0e');
+    scene.fog = new THREE.FogExp2('#0b0f0e', 0.0155);
 
     const perspCam = new THREE.PerspectiveCamera(40, width / height, 0.1, 120);
     perspCam.position.set(0.05, 2.7, 11.2);

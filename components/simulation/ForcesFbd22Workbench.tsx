@@ -219,7 +219,7 @@ export const ForcesFbd22Workbench: React.FC<ForcesFbd22WorkbenchProps> = ({
   const activeBuilderSpec = getBuilderScenario(params.builderScenario);
 
   return (
-    <div className="relative w-full h-full bg-[#040b09] overflow-hidden select-none">
+    <div className="relative w-full h-full bg-[var(--surface-canvas)] overflow-hidden select-none">
       {/* 3D / 2D Interactive WebGL Stage */}
       <Forces22Viewport
         params={params}
@@ -230,7 +230,7 @@ export const ForcesFbd22Workbench: React.FC<ForcesFbd22WorkbenchProps> = ({
 
       {/* Centered Top HUD Readout Pill (Clean, non-overlapping below top nav) */}
       <div className="pointer-events-none fixed top-20 left-1/2 -translate-x-1/2 z-20 max-w-[560px]">
-        <div className="bg-[#061410]/95 border border-emerald-500/35 rounded-xl px-4 py-1.5 shadow-2xl text-center">
+        <div className="bg-[var(--surface-elevated)]/95 border border-emerald-500/35 rounded-xl px-4 py-1.5 shadow-2xl text-center">
           <div className="text-[10px] font-mono tracking-wide text-emerald-300 truncate">
             {evaluation.hudTopTitle}
           </div>
@@ -245,7 +245,7 @@ export const ForcesFbd22Workbench: React.FC<ForcesFbd22WorkbenchProps> = ({
       {/* ===================================================================== */}
       <aside
         aria-label="Forces and Free-Body Diagrams Controls"
-        className="absolute top-20 left-4 z-20 w-80 max-h-[calc(100vh-6.5rem)] flex flex-col bg-[#061410]/95 border border-emerald-500/30 rounded-2xl shadow-2xl overflow-hidden"
+        className="absolute top-20 left-4 z-20 w-80 max-h-[calc(100vh-6.5rem)] flex flex-col bg-[var(--surface-elevated)]/95 border border-emerald-500/30 rounded-2xl shadow-2xl overflow-hidden"
       >
         <div className="flex items-center justify-between px-4 py-3 border-b border-emerald-500/20">
           <div className="flex items-center gap-2 min-w-0">
@@ -302,7 +302,7 @@ export const ForcesFbd22Workbench: React.FC<ForcesFbd22WorkbenchProps> = ({
                       className={`p-2 rounded-xl border text-left transition flex items-center gap-2 cursor-pointer ${
                         active
                           ? 'bg-emerald-400 text-slate-950 border-emerald-300 font-bold shadow-lg shadow-emerald-500/15'
-                          : 'bg-[#040d0a] border-emerald-500/20 text-slate-200 hover:border-emerald-400/50'
+                          : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-slate-200 hover:border-emerald-400/50'
                       }`}
                     >
                       <span className="shrink-0">{m.icon}</span>
@@ -327,7 +327,7 @@ export const ForcesFbd22Workbench: React.FC<ForcesFbd22WorkbenchProps> = ({
             {/* ============================================================= */}
             {params.mode === 'incline_axes' && (
               <>
-                <div className="bg-[#040d0a] border border-emerald-500/20 rounded-xl p-2.5 space-y-2">
+                <div className="bg-[var(--surface-canvas)] border border-emerald-500/20 rounded-xl p-2.5 space-y-2">
                   <div className="text-[10px] font-semibold text-emerald-300">
                     Coordinate Axes Orientation (2.2.B.4)
                   </div>
@@ -345,7 +345,7 @@ export const ForcesFbd22Workbench: React.FC<ForcesFbd22WorkbenchProps> = ({
                         className={`py-1.5 px-1 rounded-lg text-[10px] font-semibold transition cursor-pointer whitespace-nowrap ${
                           params.axisAlignment === ax.id
                             ? 'bg-emerald-400 text-slate-950 font-bold'
-                            : 'bg-[#071812] text-slate-300 hover:text-white border border-emerald-500/15'
+                            : 'bg-[var(--surface-elevated)] text-slate-300 hover:text-white border border-emerald-500/15'
                         }`}
                       >
                         {ax.label}
@@ -376,7 +376,7 @@ export const ForcesFbd22Workbench: React.FC<ForcesFbd22WorkbenchProps> = ({
                   )}
                 </div>
 
-                <div className="bg-[#040d0a] border border-emerald-500/20 rounded-xl p-2.5 space-y-2.5">
+                <div className="bg-[var(--surface-canvas)] border border-emerald-500/20 rounded-xl p-2.5 space-y-2.5">
                   <div>
                     <div className="flex justify-between text-[10.5px] mb-1">
                       <span className="text-slate-300">Incline Angle θ</span>
@@ -473,7 +473,7 @@ export const ForcesFbd22Workbench: React.FC<ForcesFbd22WorkbenchProps> = ({
             {/* ============================================================= */}
             {params.mode === 'collinear_sidebyside' && (
               <>
-                <div className="bg-[#040d0a] border border-emerald-500/20 rounded-xl p-2.5 space-y-2">
+                <div className="bg-[var(--surface-canvas)] border border-emerald-500/20 rounded-xl p-2.5 space-y-2">
                   <div className="text-[10px] font-semibold text-emerald-300">
                     Same-Direction Force Presets (Boundary Rule)
                   </div>
@@ -493,7 +493,7 @@ export const ForcesFbd22Workbench: React.FC<ForcesFbd22WorkbenchProps> = ({
                         className={`py-1.5 px-2.5 rounded-lg text-[10.5px] text-left font-semibold transition cursor-pointer ${
                           params.collinearPreset === pr.id
                             ? 'bg-emerald-400 text-slate-950 font-bold'
-                            : 'bg-[#071812] text-slate-300 hover:text-white border border-emerald-500/15'
+                            : 'bg-[var(--surface-elevated)] text-slate-300 hover:text-white border border-emerald-500/15'
                         }`}
                       >
                         {pr.label}
@@ -502,7 +502,7 @@ export const ForcesFbd22Workbench: React.FC<ForcesFbd22WorkbenchProps> = ({
                   </div>
                 </div>
 
-                <div className="bg-[#040d0a] border border-emerald-500/20 rounded-xl p-2.5 space-y-2.5">
+                <div className="bg-[var(--surface-canvas)] border border-emerald-500/20 rounded-xl p-2.5 space-y-2.5">
                   <div>
                     <div className="flex justify-between text-[10.5px] mb-1">
                       <span className="text-slate-300">Object Mass m</span>
@@ -578,7 +578,7 @@ export const ForcesFbd22Workbench: React.FC<ForcesFbd22WorkbenchProps> = ({
             {/* ============================================================= */}
             {params.mode === 'interaction_system' && (
               <>
-                <div className="bg-[#040d0a] border border-emerald-500/20 rounded-xl p-2.5 space-y-2">
+                <div className="bg-[var(--surface-canvas)] border border-emerald-500/20 rounded-xl p-2.5 space-y-2">
                   <div className="text-[10px] font-semibold text-emerald-300">
                     Choose FBD System Boundary (2.2.A.1.ii)
                   </div>
@@ -596,7 +596,7 @@ export const ForcesFbd22Workbench: React.FC<ForcesFbd22WorkbenchProps> = ({
                         className={`py-1.5 px-1.5 rounded-lg text-[10px] font-semibold transition cursor-pointer whitespace-nowrap ${
                           params.systemSelection === sys.id
                             ? 'bg-emerald-400 text-slate-950 font-bold'
-                            : 'bg-[#071812] text-slate-300 hover:text-white border border-emerald-500/15'
+                            : 'bg-[var(--surface-elevated)] text-slate-300 hover:text-white border border-emerald-500/15'
                         }`}
                       >
                         {sys.label}
@@ -605,7 +605,7 @@ export const ForcesFbd22Workbench: React.FC<ForcesFbd22WorkbenchProps> = ({
                   </div>
                 </div>
 
-                <div className="bg-[#040d0a] border border-emerald-500/20 rounded-xl p-2.5 space-y-2.5">
+                <div className="bg-[var(--surface-canvas)] border border-emerald-500/20 rounded-xl p-2.5 space-y-2.5">
                   <div>
                     <div className="flex justify-between text-[10.5px] mb-1">
                       <span className="text-slate-300">Applied Push F_app</span>
@@ -677,7 +677,7 @@ export const ForcesFbd22Workbench: React.FC<ForcesFbd22WorkbenchProps> = ({
                     className={`w-full py-1.5 px-2.5 rounded-lg border text-[10.5px] font-semibold transition cursor-pointer ${
                       params.showMicroContact
                         ? 'bg-sky-500/20 border-sky-400 text-sky-200'
-                        : 'bg-[#071812] border-emerald-500/20 text-slate-300 hover:text-white'
+                        : 'bg-[var(--surface-elevated)] border-emerald-500/20 text-slate-300 hover:text-white'
                     }`}
                   >
                     {params.showMicroContact
@@ -693,7 +693,7 @@ export const ForcesFbd22Workbench: React.FC<ForcesFbd22WorkbenchProps> = ({
             {/* ============================================================= */}
             {params.mode === 'fbd_builder' && (
               <>
-                <div className="bg-[#040d0a] border border-emerald-500/20 rounded-xl p-2.5 space-y-2">
+                <div className="bg-[var(--surface-canvas)] border border-emerald-500/20 rounded-xl p-2.5 space-y-2">
                   <div className="text-[10px] font-semibold text-emerald-300">
                     AP Exam FBD Challenge
                   </div>
@@ -705,7 +705,7 @@ export const ForcesFbd22Workbench: React.FC<ForcesFbd22WorkbenchProps> = ({
                         className={`py-1.5 px-2 rounded-lg text-[10px] font-semibold transition cursor-pointer truncate ${
                           params.builderScenario === sc.id
                             ? 'bg-emerald-400 text-slate-950 font-bold'
-                            : 'bg-[#071812] text-slate-300 hover:text-white border border-emerald-500/15'
+                            : 'bg-[var(--surface-elevated)] text-slate-300 hover:text-white border border-emerald-500/15'
                         }`}
                       >
                         {sc.shortTitle}
@@ -717,7 +717,7 @@ export const ForcesFbd22Workbench: React.FC<ForcesFbd22WorkbenchProps> = ({
                   </p>
                 </div>
 
-                <div className="bg-[#040d0a] border border-emerald-500/20 rounded-xl p-2.5 space-y-1.5">
+                <div className="bg-[var(--surface-canvas)] border border-emerald-500/20 rounded-xl p-2.5 space-y-1.5">
                   <div className="text-[10px] font-semibold text-slate-300 mb-1">
                     Toggle Vectors on COM Dot:
                   </div>
@@ -735,7 +735,7 @@ export const ForcesFbd22Workbench: React.FC<ForcesFbd22WorkbenchProps> = ({
                             ? 'bg-rose-500/20 border-rose-400 text-rose-100'
                             : isOn
                             ? 'bg-emerald-500/20 border-emerald-400 text-emerald-100 font-semibold'
-                            : 'bg-[#071812] border-emerald-500/15 text-slate-300 hover:border-emerald-400/40'
+                            : 'bg-[var(--surface-elevated)] border-emerald-500/15 text-slate-300 hover:border-emerald-400/40'
                         }`}
                       >
                         <span className="truncate">
@@ -814,7 +814,7 @@ export const ForcesFbd22Workbench: React.FC<ForcesFbd22WorkbenchProps> = ({
                 className={`py-1.5 px-2 rounded-lg border text-[10.5px] font-semibold transition cursor-pointer ${
                   params.showFbdDotOnly
                     ? 'bg-emerald-500/20 border-emerald-400 text-emerald-200'
-                    : 'bg-[#040d0a] border-emerald-500/20 text-slate-300 hover:text-white'
+                    : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-slate-300 hover:text-white'
                 }`}
               >
                 {params.showFbdDotOnly ? 'COM Dot Only ✓' : 'COM Dot Only'}
@@ -830,7 +830,7 @@ export const ForcesFbd22Workbench: React.FC<ForcesFbd22WorkbenchProps> = ({
                   className={`py-1.5 px-2 rounded-lg border text-[10.5px] font-semibold transition cursor-pointer ${
                     params.showScratchpadComponents
                       ? 'bg-violet-500/20 border-violet-400 text-violet-200'
-                      : 'bg-[#040d0a] border-emerald-500/20 text-slate-300 hover:text-white'
+                      : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-slate-300 hover:text-white'
                   }`}
                 >
                   {params.showScratchpadComponents ? 'Scratchpad ✓' : 'Off-Exam Comp.'}
@@ -838,7 +838,7 @@ export const ForcesFbd22Workbench: React.FC<ForcesFbd22WorkbenchProps> = ({
               ) : (
                 <button
                   onClick={handleReset}
-                  className="py-1.5 px-2 rounded-lg border bg-[#040d0a] border-emerald-500/20 text-slate-300 hover:text-white text-[10.5px] font-semibold transition cursor-pointer"
+                  className="py-1.5 px-2 rounded-lg border bg-[var(--surface-canvas)] border-emerald-500/20 text-slate-300 hover:text-white text-[10.5px] font-semibold transition cursor-pointer"
                 >
                   Reset View
                 </button>
@@ -863,7 +863,7 @@ export const ForcesFbd22Workbench: React.FC<ForcesFbd22WorkbenchProps> = ({
       {/* BOTTOM COMPACT LEGEND BAR                                             */}
       {/* ===================================================================== */}
       <div className="pointer-events-none fixed bottom-4 left-1/2 -translate-x-1/2 z-10 max-w-[680px]">
-        <div className="bg-[#061410]/95 border border-emerald-500/25 rounded-xl px-4 py-1.5 text-center shadow-xl">
+        <div className="bg-[var(--surface-elevated)]/95 border border-emerald-500/25 rounded-xl px-4 py-1.5 text-center shadow-xl">
           <div className="text-[11px] font-semibold text-slate-100 truncate">
             {evaluation.headlineSummary}
           </div>
@@ -885,7 +885,7 @@ export const ForcesFbd22Workbench: React.FC<ForcesFbd22WorkbenchProps> = ({
             role="dialog"
             aria-modal="true"
             aria-label="AP Physics C Topic 2.2 Forces and Free-Body Diagrams Requirements"
-            className="w-full max-w-2xl max-h-[85vh] overflow-y-auto bg-[#061410] border border-emerald-500/40 rounded-2xl p-5 shadow-2xl space-y-4 text-xs text-slate-200"
+            className="w-full max-w-2xl max-h-[85vh] overflow-y-auto bg-[var(--surface-elevated)] border border-emerald-500/40 rounded-2xl p-5 shadow-2xl space-y-4 text-xs text-slate-200"
           >
             <div className="flex items-start justify-between border-b border-emerald-500/20 pb-3">
               <div>
@@ -905,7 +905,7 @@ export const ForcesFbd22Workbench: React.FC<ForcesFbd22WorkbenchProps> = ({
               </button>
             </div>
 
-            <div className="space-y-2.5 bg-[#040d0a] border border-emerald-500/20 rounded-xl p-3.5">
+            <div className="space-y-2.5 bg-[var(--surface-canvas)] border border-emerald-500/20 rounded-xl p-3.5">
               <div className="font-bold text-emerald-300">
                 LO 2.2.A — Describe a force as an interaction between two objects or systems
               </div>
@@ -927,7 +927,7 @@ export const ForcesFbd22Workbench: React.FC<ForcesFbd22WorkbenchProps> = ({
               </p>
             </div>
 
-            <div className="space-y-2.5 bg-[#040d0a] border border-emerald-500/20 rounded-xl p-3.5">
+            <div className="space-y-2.5 bg-[var(--surface-canvas)] border border-emerald-500/20 rounded-xl p-3.5">
               <div className="font-bold text-emerald-300">
                 LO 2.2.B — Describe the forces exerted on an object or system using a free-body
                 diagram

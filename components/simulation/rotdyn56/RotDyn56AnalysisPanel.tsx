@@ -101,10 +101,10 @@ export function RotDyn56AnalysisPanel({
   return (
     <aside
       data-testid="rotdyn56-analysis-panel"
-      className="fixed right-4 top-[68px] bottom-14 w-[352px] z-20 flex flex-col rounded-xl bg-[#04100d]/95 border border-emerald-500/25 shadow-2xl overflow-hidden text-emerald-50"
+      className="fixed right-4 top-[68px] bottom-14 w-[352px] z-20 flex flex-col rounded-xl bg-[var(--surface-elevated)]/95 border border-emerald-500/25 shadow-2xl overflow-hidden text-emerald-50"
     >
       {/* Header */}
-      <div className="px-3 py-2 border-b border-emerald-500/20 flex items-center justify-between bg-[#030c0a]">
+      <div className="px-3 py-2 border-b border-emerald-500/20 flex items-center justify-between bg-[var(--surface-canvas)]">
         <span className="text-[10px] font-mono font-bold uppercase tracking-[0.14em] text-emerald-300">
           AP CED Suggested Skills
         </span>
@@ -112,7 +112,7 @@ export function RotDyn56AnalysisPanel({
       </div>
 
       {/* 5-Skill Tab Switcher (1.B, 2.A, 2.D, 3.A, 3.C) */}
-      <div className="grid grid-cols-5 gap-1 p-1.5 border-b border-emerald-500/20 bg-[#030b09]">
+      <div className="grid grid-cols-5 gap-1 p-1.5 border-b border-emerald-500/20 bg-[var(--surface-canvas)]">
         {SKILL_TABS.map((t) => {
           const active = activeTab === t.id;
           return (
@@ -124,7 +124,7 @@ export function RotDyn56AnalysisPanel({
               className={`flex flex-col items-center justify-center py-1.5 px-1 rounded-md border text-[9.5px] font-mono transition-colors cursor-pointer ${
                 active
                   ? 'bg-emerald-500/22 border-emerald-400 text-emerald-50 shadow-sm'
-                  : 'bg-[#04100d] border-emerald-500/15 text-emerald-200/75 hover:border-emerald-400/45 hover:text-emerald-100'
+                  : 'bg-[var(--surface-elevated)] border-emerald-500/15 text-emerald-200/75 hover:border-emerald-400/45 hover:text-emerald-100'
               }`}
             >
               <div className="flex items-center gap-0.5 font-bold">
@@ -163,7 +163,7 @@ export function RotDyn56AnalysisPanel({
                   className={`py-1 rounded border text-[10px] font-mono cursor-pointer ${
                     graphVariant === 'primary'
                       ? 'bg-emerald-500/22 border-emerald-400 text-emerald-100'
-                      : 'bg-[#030b09] border-emerald-500/20 text-emerald-200/75'
+                      : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-200/75'
                   }`}
                 >
                   ω(t) vs. Time t
@@ -175,7 +175,7 @@ export function RotDyn56AnalysisPanel({
                   className={`py-1 rounded border text-[10px] font-mono cursor-pointer ${
                     graphVariant === 'linearized'
                       ? 'bg-sky-500/22 border-sky-400 text-sky-100'
-                      : 'bg-[#030b09] border-emerald-500/20 text-emerald-200/75'
+                      : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-200/75'
                   }`}
                 >
                   Linearized α vs. Στ
@@ -184,7 +184,7 @@ export function RotDyn56AnalysisPanel({
             )}
 
             {/* Quantitative SVG Coordinate Plot */}
-            <div className="rounded-lg bg-[#030a08] border border-emerald-500/20 p-2">
+            <div className="rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20 p-2">
               <svg
                 viewBox={`0 0 ${svgChart.w} ${svgChart.h}`}
                 className="w-full h-auto block"
@@ -358,7 +358,7 @@ export function RotDyn56AnalysisPanel({
             </div>
 
             {/* Interactive Trial Logger (Skill 1.B Plotting Data) */}
-            <div className="rounded-lg border border-emerald-500/20 bg-[#030b09] p-2.5 space-y-2">
+            <div className="rounded-lg border border-emerald-500/20 bg-[var(--surface-canvas)] p-2.5 space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-300">
                   Experimental Data Log ({recordedTrials.length} trials)
@@ -434,7 +434,7 @@ export function RotDyn56AnalysisPanel({
               {skill2A.steps.map((st) => (
                 <div
                   key={st.stepNumber}
-                  className="rounded-lg border border-emerald-500/20 bg-[#04120f] p-2.5 space-y-1"
+                  className="rounded-lg border border-emerald-500/20 bg-[var(--surface-elevated)] p-2.5 space-y-1"
                 >
                   <div className="flex items-center gap-1.5">
                     <span className="w-4 h-4 rounded-full bg-emerald-500/25 border border-emerald-400/50 text-[9.5px] font-mono font-bold text-emerald-200 flex items-center justify-center shrink-0">
@@ -442,7 +442,7 @@ export function RotDyn56AnalysisPanel({
                     </span>
                     <span className="text-[11px] font-semibold text-emerald-100">{st.title}</span>
                   </div>
-                  <div className="rounded bg-[#020907] border border-emerald-500/20 px-2 py-1 text-[11px] font-mono text-amber-200 break-words">
+                  <div className="rounded bg-[var(--surface-canvas)] border border-emerald-500/20 px-2 py-1 text-[11px] font-mono text-amber-200 break-words">
                     {st.symbolic}
                   </div>
                   <p className="text-[10.5px] text-emerald-200/80 leading-snug">{st.explanation}</p>
@@ -484,7 +484,7 @@ export function RotDyn56AnalysisPanel({
                 return (
                   <div
                     key={sc.id}
-                    className="rounded-lg border border-emerald-500/20 bg-[#04120f] p-2.5 space-y-2"
+                    className="rounded-lg border border-emerald-500/20 bg-[var(--surface-elevated)] p-2.5 space-y-2"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-[9.5px] font-mono text-amber-300">{sc.relation}</span>
@@ -514,7 +514,7 @@ export function RotDyn56AnalysisPanel({
                                 ? opt.id === sc.correctOptionId
                                   ? 'bg-emerald-500/25 border-emerald-400 text-emerald-100'
                                   : 'bg-rose-500/25 border-rose-400 text-rose-100'
-                                : 'bg-[#030b09] border-emerald-500/20 text-emerald-200/80 hover:border-emerald-400/50'
+                                : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-200/80 hover:border-emerald-400/50'
                             }`}
                           >
                             {opt.label}
@@ -560,7 +560,7 @@ export function RotDyn56AnalysisPanel({
             {skill3A.map((proc) => (
               <div
                 key={proc.id}
-                className="rounded-lg border border-emerald-500/25 bg-[#04120f] p-2.5 space-y-2"
+                className="rounded-lg border border-emerald-500/25 bg-[var(--surface-elevated)] p-2.5 space-y-2"
               >
                 <div className="flex items-start justify-between gap-2">
                   <p className="text-[11px] font-semibold text-white leading-snug">
@@ -576,7 +576,7 @@ export function RotDyn56AnalysisPanel({
                   </button>
                 </div>
 
-                <div className="space-y-1 text-[10px] bg-[#020907] rounded p-2 border border-emerald-500/15">
+                <div className="space-y-1 text-[10px] bg-[var(--surface-canvas)] rounded p-2 border border-emerald-500/15">
                   <div>
                     <span className="font-mono text-sky-300">IV: </span>
                     <span className="text-emerald-100/90">{proc.independentVar}</span>
@@ -625,7 +625,7 @@ export function RotDyn56AnalysisPanel({
                 return (
                   <div
                     key={item.id}
-                    className="rounded-lg border border-emerald-500/20 bg-[#04120f] p-2.5 space-y-2"
+                    className="rounded-lg border border-emerald-500/20 bg-[var(--surface-elevated)] p-2.5 space-y-2"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-[9.5px] font-mono text-emerald-300">{item.ekRef}</span>
@@ -648,7 +648,7 @@ export function RotDyn56AnalysisPanel({
                         className={`py-1 rounded border text-[10px] font-mono cursor-pointer ${
                           chosen === 'supported'
                             ? 'bg-emerald-500/25 border-emerald-400 text-emerald-100'
-                            : 'bg-[#030b09] border-emerald-500/20 text-emerald-200/80 hover:border-emerald-400/50'
+                            : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-200/80 hover:border-emerald-400/50'
                         }`}
                       >
                         Support Claim
@@ -661,7 +661,7 @@ export function RotDyn56AnalysisPanel({
                         className={`py-1 rounded border text-[10px] font-mono cursor-pointer ${
                           chosen === 'refuted'
                             ? 'bg-rose-500/25 border-rose-400 text-rose-100'
-                            : 'bg-[#030b09] border-emerald-500/20 text-emerald-200/80 hover:border-rose-400/50'
+                            : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-200/80 hover:border-rose-400/50'
                         }`}
                       >
                         Refute Claim

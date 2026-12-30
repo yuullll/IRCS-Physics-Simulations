@@ -580,8 +580,8 @@ export const Gravity26Viewport: React.FC<Gravity26ViewportProps> = ({
     const height = container.clientHeight || window.innerHeight;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x040d0a);
-    scene.fog = new THREE.FogExp2(0x040d0a, 0.018);
+    scene.background = new THREE.Color(0x0b0f0e);
+    scene.fog = new THREE.FogExp2(0x0b0f0e, 0.018);
 
     const renderer = new THREE.WebGLRenderer({
       antialias: !isSoftwareGl,

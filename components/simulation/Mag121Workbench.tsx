@@ -110,7 +110,7 @@ export default function Mag121Workbench({
   };
 
   return (
-    <div className="relative w-full h-screen bg-[#060d1b] text-slate-100 overflow-hidden select-none">
+    <div className="relative w-full h-screen bg-[var(--surface-canvas)] text-slate-100 overflow-hidden select-none">
       {/* Full-viewport 3D / 2D WebGL Canvas */}
       <div className="absolute inset-0 z-0">
         <Mag121Viewport
@@ -124,7 +124,7 @@ export default function Mag121Workbench({
 
       {/* Top Center Topic Formula & CED Pill */}
       <div className="fixed top-[68px] left-1/2 -translate-x-1/2 z-20 pointer-events-auto">
-        <div className="flex items-center gap-3 px-4 py-1.5 rounded-xl bg-[#071122]/95 border border-sky-500/30 shadow-xl">
+        <div className="flex items-center gap-3 px-4 py-1.5 rounded-xl bg-[var(--surface-elevated)]/95 border border-sky-500/30 shadow-xl">
           <div className="flex items-center gap-1.5 text-xs font-bold text-sky-200 whitespace-nowrap">
             <Magnet className="w-3.5 h-3.5 text-sky-400" />
             <span>Topic 12.1 · Magnetic Fields</span>
@@ -145,7 +145,7 @@ export default function Mag121Workbench({
       {/* Left Controls Dock */}
       <aside
         aria-label="Magnetic Fields Lab Controls"
-        className="fixed left-3 top-[68px] bottom-14 w-[300px] z-20 flex flex-col rounded-xl bg-[#071122]/95 border border-sky-500/25 shadow-2xl overflow-hidden"
+        className="fixed left-3 top-[68px] bottom-14 w-[300px] z-20 flex flex-col rounded-xl bg-[var(--surface-elevated)]/95 border border-sky-500/25 shadow-2xl overflow-hidden"
       >
         {/* Dock Header */}
         <div className="px-3.5 py-2.5 border-b border-sky-500/20 flex items-center justify-between">
@@ -896,7 +896,7 @@ export default function Mag121Workbench({
 
       {/* Bottom Live Essential Knowledge Insight Bar */}
       <div className="fixed bottom-2.5 left-1/2 -translate-x-1/2 z-20 max-w-[740px] w-[calc(100vw-680px)] min-w-[360px]">
-        <div className="px-4 py-2 rounded-xl bg-[#071122]/95 border border-sky-500/30 shadow-xl flex items-center gap-3 text-xs">
+        <div className="px-4 py-2 rounded-xl bg-[var(--surface-elevated)]/95 border border-sky-500/30 shadow-xl flex items-center gap-3 text-xs">
           <span className="px-2 py-0.5 rounded bg-sky-500/20 border border-sky-400/40 text-[10px] font-mono font-bold text-sky-200 whitespace-nowrap">
             {result.activeEkTag}
           </span>
@@ -912,7 +912,7 @@ export default function Mag121Workbench({
           aria-labelledby="ced-121-modal-title"
           className="fixed inset-0 z-50 bg-slate-950/80 flex items-center justify-center p-4"
         >
-          <div className="w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-2xl bg-[#081326] border border-sky-400/40 shadow-2xl p-5 space-y-4">
+          <div className="w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-2xl bg-[var(--surface-elevated)] border border-sky-400/40 shadow-2xl p-5 space-y-4">
             <div className="flex items-start justify-between gap-4 border-b border-sky-500/20 pb-3">
               <div>
                 <div className="text-[11px] font-mono font-bold text-sky-400">

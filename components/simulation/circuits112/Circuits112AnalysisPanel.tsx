@@ -179,7 +179,7 @@ function LiveCedSchematicSvg({
   return (
     <svg
       viewBox="0 0 308 156"
-      className="w-full h-[156px] rounded-lg bg-[#050c1a] border border-sky-500/20"
+      className="w-full h-[156px] rounded-lg bg-[var(--surface-canvas)] border border-sky-500/20"
       role="img"
       aria-label="Live AP Physics C Circuit Schematic"
     >
@@ -679,10 +679,10 @@ export function Circuits112AnalysisPanel({
   return (
     <aside
       aria-label="Topic 11.2 AP Skills Analysis Panel"
-      className="fixed right-4 top-[68px] bottom-14 w-[352px] z-20 flex flex-col rounded-xl bg-[#071122]/95 border border-sky-500/25 shadow-2xl overflow-hidden text-slate-100"
+      className="fixed right-4 top-[68px] bottom-14 w-[352px] z-20 flex flex-col rounded-xl bg-[var(--surface-elevated)]/95 border border-sky-500/25 shadow-2xl overflow-hidden text-slate-100"
     >
       {/* Header + 4 AP CED Topic 11.2 Suggested Skills Tabs */}
-      <div className="px-3.5 pt-3 pb-2.5 border-b border-sky-500/20 bg-[#08152a]">
+      <div className="px-3.5 pt-3 pb-2.5 border-b border-sky-500/20 bg-[var(--surface-elevated)]">
         <div className="flex items-center justify-between mb-2">
           <span className="text-[10px] font-bold uppercase tracking-wider text-sky-400">
             AP Physics C · Topic 11.2 Skills

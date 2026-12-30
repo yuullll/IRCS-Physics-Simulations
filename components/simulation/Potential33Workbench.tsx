@@ -264,7 +264,7 @@ export const Potential33Workbench: React.FC<Potential33WorkbenchProps> = ({
   };
 
   return (
-    <div className="relative h-screen w-screen overflow-hidden bg-[#040c0a] text-slate-100">
+    <div className="relative h-screen w-screen overflow-hidden bg-[var(--surface-canvas)] text-slate-100">
       {/* Full-Bleed Interactive 3D/2D WebGL Stage */}
       <Potential33Viewport
         params={params}
@@ -274,7 +274,7 @@ export const Potential33Workbench: React.FC<Potential33WorkbenchProps> = ({
 
       {/* Top-Center AP Topic Header Badge (positioned cleanly below global nav pods) */}
       <div className="pointer-events-none fixed left-1/2 top-[68px] z-20 -translate-x-1/2">
-        <div className="pointer-events-auto flex items-center gap-3 rounded-2xl border border-emerald-500/30 bg-[#04100d]/95 px-4 py-1.5 shadow-2xl">
+        <div className="pointer-events-auto flex items-center gap-3 rounded-2xl border border-emerald-500/30 bg-[var(--surface-elevated)]/95 px-4 py-1.5 shadow-2xl">
           <div className="flex items-center gap-2">
             <span className="rounded-md border border-emerald-400/40 bg-emerald-500/20 px-1.5 py-0.5 font-mono text-[10px] font-bold text-emerald-300">
               3.3 Potential Energy
@@ -298,11 +298,11 @@ export const Potential33Workbench: React.FC<Potential33WorkbenchProps> = ({
       {/* Left Floating Controls Dock */}
       <div className="pointer-events-none fixed bottom-16 left-4 top-[74px] z-20 flex flex-col justify-start">
         <section
-          className="pointer-events-auto flex max-h-full w-[304px] flex-col overflow-hidden rounded-2xl border border-emerald-500/25 bg-[#04100d]/95 shadow-2xl"
+          className="pointer-events-auto flex max-h-full w-[304px] flex-col overflow-hidden rounded-2xl border border-emerald-500/25 bg-[var(--surface-elevated)]/95 shadow-2xl"
           aria-label="Topic 3.3 Potential Energy Controls"
         >
           {/* 2x2 Mode Selector */}
-          <div className="grid grid-cols-2 gap-1.5 border-b border-emerald-500/20 bg-[#051813] p-2">
+          <div className="grid grid-cols-2 gap-1.5 border-b border-emerald-500/20 bg-[var(--surface-elevated)] p-2">
             {(
               [
                 { id: 'energy_well', label: 'U(x) Well', sub: 'F = −dU/dx', icon: Activity },
@@ -321,7 +321,7 @@ export const Potential33Workbench: React.FC<Potential33WorkbenchProps> = ({
                   className={`flex flex-col items-start rounded-xl border px-2.5 py-1.5 text-left transition-colors ${
                     active
                       ? 'border-emerald-400/60 bg-emerald-500/20 text-emerald-100'
-                      : 'border-emerald-500/15 bg-[#04100d] text-slate-400 hover:border-emerald-500/35 hover:text-slate-200'
+                      : 'border-emerald-500/15 bg-[var(--surface-elevated)] text-slate-400 hover:border-emerald-500/35 hover:text-slate-200'
                   }`}
                 >
                   <div className="flex items-center gap-1.5 text-[11px] font-bold">
@@ -351,7 +351,7 @@ export const Potential33Workbench: React.FC<Potential33WorkbenchProps> = ({
             <button
               type="button"
               onClick={handleReset}
-              className="flex items-center justify-center gap-1 rounded-lg border border-emerald-500/25 bg-[#061813] px-2.5 py-1.5 text-xs font-semibold text-slate-200 hover:border-emerald-400/45"
+              className="flex items-center justify-center gap-1 rounded-lg border border-emerald-500/25 bg-[var(--surface-elevated)] px-2.5 py-1.5 text-xs font-semibold text-slate-200 hover:border-emerald-400/45"
               title="Reset current mode"
             >
               <RotateCcw className="h-3.5 w-3.5" />
@@ -400,7 +400,7 @@ export const Potential33Workbench: React.FC<Potential33WorkbenchProps> = ({
                         className={`rounded-lg border px-2 py-1 text-[10.5px] font-semibold transition-colors ${
                           params.curveId === c.id
                             ? 'border-emerald-400/60 bg-emerald-500/20 text-emerald-100'
-                            : 'border-emerald-500/20 bg-[#061813] text-slate-400 hover:text-slate-200'
+                            : 'border-emerald-500/20 bg-[var(--surface-elevated)] text-slate-400 hover:text-slate-200'
                         }`}
                       >
                         {c.label}
@@ -410,7 +410,7 @@ export const Potential33Workbench: React.FC<Potential33WorkbenchProps> = ({
                 </div>
 
                 {/* Equilibrium Snap + Nudge Lab (3.3.A.6.i–iv) */}
-                <div className="rounded-xl border border-emerald-500/20 bg-[#061813] p-2">
+                <div className="rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-2">
                   <div className="mb-1.5 text-[10px] font-bold uppercase tracking-wider text-sky-300">
                     Equilibrium Stability Test (3.3.A.6)
                   </div>
@@ -538,27 +538,27 @@ export const Potential33Workbench: React.FC<Potential33WorkbenchProps> = ({
 
                 {/* Telemetry */}
                 <div className="grid grid-cols-2 gap-1.5 font-mono text-[10.5px]">
-                  <div className="rounded-lg border border-emerald-500/20 bg-[#061813] p-2">
+                  <div className="rounded-lg border border-emerald-500/20 bg-[var(--surface-elevated)] p-2">
                     <div className="text-[9px] text-slate-400">U(x)</div>
                     <div className="font-bold text-emerald-300">
                       {evaluation.well.uJ.toFixed(2)} J
                     </div>
                   </div>
-                  <div className="rounded-lg border border-rose-500/25 bg-[#061813] p-2">
+                  <div className="rounded-lg border border-rose-500/25 bg-[var(--surface-elevated)] p-2">
                     <div className="text-[9px] text-slate-400">F_x = −dU/dx</div>
                     <div className="font-bold text-rose-300">
                       {evaluation.well.forceXN >= 0 ? '+' : ''}
                       {evaluation.well.forceXN.toFixed(2)} N
                     </div>
                   </div>
-                  <div className="rounded-lg border border-amber-500/20 bg-[#061813] p-2">
+                  <div className="rounded-lg border border-amber-500/20 bg-[var(--surface-elevated)] p-2">
                     <div className="text-[9px] text-slate-400">Slope dU/dx</div>
                     <div className="font-bold text-amber-300">
                       {evaluation.well.dUdx >= 0 ? '+' : ''}
                       {evaluation.well.dUdx.toFixed(2)} N
                     </div>
                   </div>
-                  <div className="rounded-lg border border-sky-500/20 bg-[#061813] p-2">
+                  <div className="rounded-lg border border-sky-500/20 bg-[var(--surface-elevated)] p-2">
                     <div className="text-[9px] text-slate-400">Kinetic K</div>
                     <div className="font-bold text-sky-300">
                       {evaluation.well.kineticEnergyJ.toFixed(2)} J
@@ -572,7 +572,7 @@ export const Potential33Workbench: React.FC<Potential33WorkbenchProps> = ({
             {params.mode === 'spring_gravity_ref' && (
               <>
                 {/* System Boundary Selector (3.3.A.1) */}
-                <div className="rounded-xl border border-emerald-500/20 bg-[#061813] p-2">
+                <div className="rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-2">
                   <div className="mb-1.5 text-[10px] font-bold uppercase tracking-wider text-emerald-300">
                     System Definition (3.3.A.1)
                   </div>
@@ -585,7 +585,7 @@ export const Potential33Workbench: React.FC<Potential33WorkbenchProps> = ({
                       className={`rounded-md border px-2 py-1 text-[10px] font-semibold ${
                         params.systemIncludesFields
                           ? 'border-emerald-400/60 bg-emerald-500/20 text-emerald-100'
-                          : 'border-emerald-500/20 bg-[#04100d] text-slate-400'
+                          : 'border-emerald-500/20 bg-[var(--surface-elevated)] text-slate-400'
                       }`}
                     >
                       Block+Spring+Earth
@@ -598,7 +598,7 @@ export const Potential33Workbench: React.FC<Potential33WorkbenchProps> = ({
                       className={`rounded-md border px-2 py-1 text-[10px] font-semibold ${
                         !params.systemIncludesFields
                           ? 'border-rose-400/60 bg-rose-500/20 text-rose-100'
-                          : 'border-emerald-500/20 bg-[#04100d] text-slate-400'
+                          : 'border-emerald-500/20 bg-[var(--surface-elevated)] text-slate-400'
                       }`}
                     >
                       Block Only (U=0)
@@ -742,26 +742,26 @@ export const Potential33Workbench: React.FC<Potential33WorkbenchProps> = ({
 
                 {/* Telemetry */}
                 <div className="grid grid-cols-2 gap-1.5 font-mono text-[10.5px]">
-                  <div className="rounded-lg border border-emerald-500/20 bg-[#061813] p-2">
+                  <div className="rounded-lg border border-emerald-500/20 bg-[var(--surface-elevated)] p-2">
                     <div className="text-[9px] text-slate-400">U_g(y₂)</div>
                     <div className="font-bold text-emerald-300">
                       {evaluation.springRef.ugCurrentJ.toFixed(1)} J
                     </div>
                   </div>
-                  <div className="rounded-lg border border-amber-500/25 bg-[#061813] p-2">
+                  <div className="rounded-lg border border-amber-500/25 bg-[var(--surface-elevated)] p-2">
                     <div className="text-[9px] text-slate-400">ΔU_g (Invariant)</div>
                     <div className="font-bold text-amber-300">
                       {evaluation.springRef.deltaUgJ >= 0 ? '+' : ''}
                       {evaluation.springRef.deltaUgJ.toFixed(1)} J
                     </div>
                   </div>
-                  <div className="rounded-lg border border-sky-500/20 bg-[#061813] p-2">
+                  <div className="rounded-lg border border-sky-500/20 bg-[var(--surface-elevated)] p-2">
                     <div className="text-[9px] text-slate-400">U_s = ½k(Δx)²</div>
                     <div className="font-bold text-sky-300">
                       +{evaluation.springRef.usJ.toFixed(1)} J
                     </div>
                   </div>
-                  <div className="rounded-lg border border-rose-500/20 bg-[#061813] p-2">
+                  <div className="rounded-lg border border-rose-500/20 bg-[var(--surface-elevated)] p-2">
                     <div className="text-[9px] text-slate-400">Effective U_sys</div>
                     <div className="font-bold text-rose-300">
                       {evaluation.springRef.effectiveSystemUJ.toFixed(1)} J
@@ -788,7 +788,7 @@ export const Potential33Workbench: React.FC<Potential33WorkbenchProps> = ({
                         setIsPlaying(false);
                         setParams(prev => ({ ...prev, altitudeRatio: preset.ratio }));
                       }}
-                      className="rounded-lg border border-emerald-500/25 bg-[#061813] px-2 py-1 text-[10px] font-semibold text-slate-200 hover:border-sky-400/50"
+                      className="rounded-lg border border-emerald-500/25 bg-[var(--surface-elevated)] px-2 py-1 text-[10px] font-semibold text-slate-200 hover:border-sky-400/50"
                     >
                       {preset.label}
                     </button>
@@ -892,25 +892,25 @@ export const Potential33Workbench: React.FC<Potential33WorkbenchProps> = ({
 
                 {/* Telemetry */}
                 <div className="grid grid-cols-2 gap-1.5 font-mono text-[10.5px]">
-                  <div className="rounded-lg border border-sky-500/20 bg-[#061813] p-2">
+                  <div className="rounded-lg border border-sky-500/20 bg-[var(--surface-elevated)] p-2">
                     <div className="text-[9px] text-slate-400">U_g(r)</div>
                     <div className="font-bold text-sky-300">
                       {(evaluation.universal.uCurrentMJ / 1000).toFixed(2)} GJ
                     </div>
                   </div>
-                  <div className="rounded-lg border border-emerald-500/20 bg-[#061813] p-2">
+                  <div className="rounded-lg border border-emerald-500/20 bg-[var(--surface-elevated)] p-2">
                     <div className="text-[9px] text-slate-400">ΔU_exact</div>
                     <div className="font-bold text-emerald-300">
                       +{(evaluation.universal.deltaUExactMJ / 1000).toFixed(2)} GJ
                     </div>
                   </div>
-                  <div className="rounded-lg border border-amber-500/20 bg-[#061813] p-2">
+                  <div className="rounded-lg border border-amber-500/20 bg-[var(--surface-elevated)] p-2">
                     <div className="text-[9px] text-slate-400">ΔU_mgh</div>
                     <div className="font-bold text-amber-300">
                       +{(evaluation.universal.deltaUNearSurfaceMJ / 1000).toFixed(2)} GJ
                     </div>
                   </div>
-                  <div className="rounded-lg border border-rose-500/25 bg-[#061813] p-2">
+                  <div className="rounded-lg border border-rose-500/25 bg-[var(--surface-elevated)] p-2">
                     <div className="text-[9px] text-slate-400">mgh Overest.</div>
                     <div className="font-bold text-rose-300">
                       +{evaluation.universal.percentError.toFixed(1)}%
@@ -935,7 +935,7 @@ export const Potential33Workbench: React.FC<Potential33WorkbenchProps> = ({
                         pairApexYM: 4.33,
                       }));
                     }}
-                    className="rounded-lg border border-emerald-500/25 bg-[#061813] px-1.5 py-1 text-[10px] font-semibold text-slate-200 hover:border-emerald-400/50"
+                    className="rounded-lg border border-emerald-500/25 bg-[var(--surface-elevated)] px-1.5 py-1 text-[10px] font-semibold text-slate-200 hover:border-emerald-400/50"
                   >
                     Equilateral
                   </button>
@@ -950,7 +950,7 @@ export const Potential33Workbench: React.FC<Potential33WorkbenchProps> = ({
                         pairApexYM: 2.2,
                       }));
                     }}
-                    className="rounded-lg border border-emerald-500/25 bg-[#061813] px-1.5 py-1 text-[10px] font-semibold text-slate-200 hover:border-emerald-400/50"
+                    className="rounded-lg border border-emerald-500/25 bg-[var(--surface-elevated)] px-1.5 py-1 text-[10px] font-semibold text-slate-200 hover:border-emerald-400/50"
                   >
                     Wide Flat
                   </button>
@@ -965,7 +965,7 @@ export const Potential33Workbench: React.FC<Potential33WorkbenchProps> = ({
                         pairApexYM: 2.6,
                       }));
                     }}
-                    className="rounded-lg border border-emerald-500/25 bg-[#061813] px-1.5 py-1 text-[10px] font-semibold text-slate-200 hover:border-emerald-400/50"
+                    className="rounded-lg border border-emerald-500/25 bg-[var(--surface-elevated)] px-1.5 py-1 text-[10px] font-semibold text-slate-200 hover:border-emerald-400/50"
                   >
                     Tight Trio
                   </button>
@@ -1077,25 +1077,25 @@ export const Potential33Workbench: React.FC<Potential33WorkbenchProps> = ({
 
                 {/* Telemetry */}
                 <div className="grid grid-cols-2 gap-1.5 font-mono text-[10.5px]">
-                  <div className="rounded-lg border border-emerald-500/20 bg-[#061813] p-2">
+                  <div className="rounded-lg border border-emerald-500/20 bg-[var(--surface-elevated)] p-2">
                     <div className="text-[9px] text-slate-400">U₁₂</div>
                     <div className="font-bold text-emerald-300">
                       {evaluation.pairs.u12J.toFixed(0)} J
                     </div>
                   </div>
-                  <div className="rounded-lg border border-amber-500/20 bg-[#061813] p-2">
+                  <div className="rounded-lg border border-amber-500/20 bg-[var(--surface-elevated)] p-2">
                     <div className="text-[9px] text-slate-400">U₁₃</div>
                     <div className="font-bold text-amber-300">
                       {evaluation.pairs.u13J.toFixed(0)} J
                     </div>
                   </div>
-                  <div className="rounded-lg border border-sky-500/20 bg-[#061813] p-2">
+                  <div className="rounded-lg border border-sky-500/20 bg-[var(--surface-elevated)] p-2">
                     <div className="text-[9px] text-slate-400">U₂₃</div>
                     <div className="font-bold text-sky-300">
                       {evaluation.pairs.u23J.toFixed(0)} J
                     </div>
                   </div>
-                  <div className="rounded-lg border border-rose-500/30 bg-[#061813] p-2">
+                  <div className="rounded-lg border border-rose-500/30 bg-[var(--surface-elevated)] p-2">
                     <div className="text-[9px] text-slate-400">ΣU (3 pairs)</div>
                     <div className="font-bold text-rose-300">
                       {evaluation.pairs.uTotalJ.toFixed(0)} J
@@ -1129,7 +1129,7 @@ export const Potential33Workbench: React.FC<Potential33WorkbenchProps> = ({
                     className={`rounded-lg border px-2 py-1 text-[10px] font-semibold transition-colors ${
                       params[item.key]
                         ? 'border-emerald-400/50 bg-emerald-500/15 text-emerald-200'
-                        : 'border-slate-700/70 bg-[#06120f] text-slate-500'
+                        : 'border-slate-700/70 bg-[var(--surface-elevated)] text-slate-500'
                     }`}
                   >
                     {item.label}
@@ -1155,7 +1155,7 @@ export const Potential33Workbench: React.FC<Potential33WorkbenchProps> = ({
 
       {/* Bottom Key Physics Insight Bar */}
       <div className="pointer-events-none fixed bottom-3 left-1/2 z-20 w-[min(760px,calc(100vw-32px))] -translate-x-1/2">
-        <div className="pointer-events-auto flex items-center gap-2.5 rounded-xl border border-emerald-500/25 bg-[#04100d]/95 px-3.5 py-2 shadow-xl">
+        <div className="pointer-events-auto flex items-center gap-2.5 rounded-xl border border-emerald-500/25 bg-[var(--surface-elevated)]/95 px-3.5 py-2 shadow-xl">
           <Compass className="h-4 w-4 shrink-0 text-emerald-400" />
           <p className="text-xs leading-snug text-slate-200">{evaluation.headlineInsight}</p>
         </div>
@@ -1169,8 +1169,8 @@ export const Potential33Workbench: React.FC<Potential33WorkbenchProps> = ({
           aria-modal="true"
           aria-label="AP Physics C Mechanics Topic 3.3 Course Requirements"
         >
-          <div className="max-h-[85vh] w-full max-w-2xl overflow-hidden rounded-2xl border border-emerald-500/35 bg-[#051410] shadow-2xl flex flex-col">
-            <div className="flex items-center justify-between border-b border-emerald-500/25 bg-[#061c16] px-5 py-3.5">
+          <div className="max-h-[85vh] w-full max-w-2xl overflow-hidden rounded-2xl border border-emerald-500/35 bg-[var(--surface-elevated)] shadow-2xl flex flex-col">
+            <div className="flex items-center justify-between border-b border-emerald-500/25 bg-[var(--surface-elevated)] px-5 py-3.5">
               <div className="flex items-center gap-2.5">
                 <Layers className="h-5 w-5 text-emerald-400" />
                 <div>
@@ -1193,7 +1193,7 @@ export const Potential33Workbench: React.FC<Potential33WorkbenchProps> = ({
             </div>
 
             <div className="flex-1 space-y-3 overflow-y-auto p-5 text-xs text-slate-200 custom-scrollbar">
-              <div className="rounded-xl border border-emerald-500/25 bg-[#04100d] p-3">
+              <div className="rounded-xl border border-emerald-500/25 bg-[var(--surface-elevated)] p-3">
                 <div className="font-bold text-emerald-300 mb-1">
                   Learning Objective 3.3.A
                 </div>
@@ -1215,7 +1215,7 @@ export const Potential33Workbench: React.FC<Potential33WorkbenchProps> = ({
               </div>
 
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                <div className="rounded-xl border border-emerald-500/20 bg-[#04100d] p-3">
+                <div className="rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-3">
                   <div className="font-mono text-[11px] font-bold text-emerald-300">
                     3.3.A.1 – 3.3.A.3 · System, Scalar &amp; Zero Datum
                   </div>
@@ -1226,7 +1226,7 @@ export const Potential33Workbench: React.FC<Potential33WorkbenchProps> = ({
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-emerald-500/20 bg-[#04100d] p-3">
+                <div className="rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-3">
                   <div className="font-mono text-[11px] font-bold text-emerald-300">
                     3.3.A.4 – 3.3.A.5 · Calculus Link
                   </div>
@@ -1240,7 +1240,7 @@ export const Potential33Workbench: React.FC<Potential33WorkbenchProps> = ({
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-emerald-500/20 bg-[#04100d] p-3">
+                <div className="rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-3">
                   <div className="font-mono text-[11px] font-bold text-emerald-300">
                     3.3.A.6 · Stable &amp; Unstable Equilibria
                   </div>
@@ -1251,7 +1251,7 @@ export const Potential33Workbench: React.FC<Potential33WorkbenchProps> = ({
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-emerald-500/20 bg-[#04100d] p-3">
+                <div className="rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-3">
                   <div className="font-mono text-[11px] font-bold text-emerald-300">
                     3.3.A.7 – 3.3.A.8 · Standard Systems &amp; Pairs
                   </div>

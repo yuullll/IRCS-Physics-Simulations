@@ -63,7 +63,7 @@ export function Torque53AnalysisPanel({
     const isCorrect = chosen === q.correctIndex;
 
     return (
-      <div className="rounded-lg border border-emerald-500/25 bg-[#04120f] p-2.5 space-y-2">
+      <div className="rounded-lg border border-emerald-500/25 bg-[var(--surface-elevated)] p-2.5 space-y-2">
         <div className="flex items-center justify-between">
           <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-300 font-bold">
             AP Skill {skill} Check
@@ -89,14 +89,14 @@ export function Torque53AnalysisPanel({
             const isPicked = chosen === idx;
             const isRightChoice = idx === q.correctIndex;
             let style =
-              'bg-[#040d0a] border-emerald-500/20 text-emerald-100/85 hover:border-emerald-400/50';
+              'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-100/85 hover:border-emerald-400/50';
             if (isAnswered) {
               if (isRightChoice) {
                 style = 'bg-emerald-500/20 border-emerald-400 text-emerald-50';
               } else if (isPicked) {
                 style = 'bg-rose-500/20 border-rose-400 text-rose-100';
               } else {
-                style = 'bg-[#040d0a] border-emerald-500/10 text-emerald-200/45';
+                style = 'bg-[var(--surface-canvas)] border-emerald-500/10 text-emerald-200/45';
               }
             }
             return (
@@ -123,7 +123,7 @@ export function Torque53AnalysisPanel({
   return (
     <aside
       data-testid="torque53-analysis-panel"
-      className="fixed right-4 top-[68px] bottom-14 w-[348px] z-20 flex flex-col rounded-xl bg-[#04100d]/92 border border-emerald-500/25 shadow-2xl overflow-hidden text-emerald-50"
+      className="fixed right-4 top-[68px] bottom-14 w-[348px] z-20 flex flex-col rounded-xl bg-[var(--surface-elevated)]/92 border border-emerald-500/25 shadow-2xl overflow-hidden text-emerald-50"
     >
       {/* Skill Tabs Header (Exact 4 Topic 5.3 CED Suggested Skills: 1.A, 2.B, 2.C, 3.C) */}
       <div className="p-2 border-b border-emerald-500/20 bg-emerald-950/35">
@@ -139,7 +139,7 @@ export function Torque53AnalysisPanel({
                 className={`flex flex-col items-center justify-center py-1.5 px-1 rounded-lg border text-[10px] font-mono transition-colors ${
                   active
                     ? 'bg-emerald-500/24 border-emerald-400 text-emerald-50 font-bold'
-                    : 'bg-[#040d0a] border-emerald-500/15 text-emerald-300/75 hover:border-emerald-400/45'
+                    : 'bg-[var(--surface-canvas)] border-emerald-500/15 text-emerald-300/75 hover:border-emerald-400/45'
                 }`}
               >
                 <div className="flex items-center gap-1">
@@ -158,7 +158,7 @@ export function Torque53AnalysisPanel({
         {/* TAB 1.A — Diagrams, Tables & Schematics */}
         {activeTab === '1A' && (
           <>
-            <div className="rounded-lg border border-emerald-500/20 bg-[#04120f] p-2.5 space-y-2">
+            <div className="rounded-lg border border-emerald-500/20 bg-[var(--surface-elevated)] p-2.5 space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-mono uppercase tracking-[0.12em] text-emerald-300 font-bold">
                   1.A • Force Diagram Table
@@ -218,7 +218,7 @@ export function Torque53AnalysisPanel({
             </div>
 
             {/* Dual-Method Visual Key */}
-            <div className="rounded-lg border border-emerald-500/20 bg-[#04120f] p-2.5 space-y-1.5">
+            <div className="rounded-lg border border-emerald-500/20 bg-[var(--surface-elevated)] p-2.5 space-y-1.5">
               <div className="text-[10px] font-mono uppercase tracking-[0.12em] text-emerald-300/90">
                 Diagram Color Key
               </div>
@@ -249,7 +249,7 @@ export function Torque53AnalysisPanel({
         {/* TAB 2.B — Calculate Unknown Quantity with Units */}
         {activeTab === '2B' && (
           <>
-            <div className="rounded-lg border border-emerald-500/20 bg-[#04120f] p-2.5 space-y-2.5">
+            <div className="rounded-lg border border-emerald-500/20 bg-[var(--surface-elevated)] p-2.5 space-y-2.5">
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-mono uppercase tracking-[0.12em] text-emerald-300 font-bold">
                   2.B • Stepwise Torque Pathway
@@ -261,7 +261,7 @@ export function Torque53AnalysisPanel({
                 {steps2B.map((step, idx) => (
                   <div
                     key={idx}
-                    className="rounded-lg border border-emerald-500/15 bg-[#040d0a] p-2 space-y-1"
+                    className="rounded-lg border border-emerald-500/15 bg-[var(--surface-canvas)] p-2 space-y-1"
                   >
                     <div className="text-[10px] font-semibold text-emerald-200">
                       {step.stepTitle}
@@ -285,7 +285,7 @@ export function Torque53AnalysisPanel({
         {/* TAB 2.C — Compare Physical Quantities */}
         {activeTab === '2C' && (
           <>
-            <div className="rounded-lg border border-emerald-500/20 bg-[#04120f] p-2.5 space-y-2">
+            <div className="rounded-lg border border-emerald-500/20 bg-[var(--surface-elevated)] p-2.5 space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-mono uppercase tracking-[0.12em] text-emerald-300 font-bold">
                   2.C • Torque Magnitude Comparison
@@ -299,7 +299,7 @@ export function Torque53AnalysisPanel({
                   return (
                     <div
                       key={idx}
-                      className="rounded-lg border border-emerald-500/15 bg-[#040d0a] p-2 space-y-1"
+                      className="rounded-lg border border-emerald-500/15 bg-[var(--surface-canvas)] p-2 space-y-1"
                     >
                       <div className="flex items-center justify-between gap-2 text-[10.5px]">
                         <span className="font-semibold text-emerald-100 truncate">
@@ -335,7 +335,7 @@ export function Torque53AnalysisPanel({
         {/* TAB 3.C — Justify or Support a Claim with Evidence */}
         {activeTab === '3C' && (
           <div className="space-y-2.5">
-            <div className="rounded-lg border border-emerald-500/20 bg-[#04120f] px-2.5 py-2">
+            <div className="rounded-lg border border-emerald-500/20 bg-[var(--surface-elevated)] px-2.5 py-2">
               <div className="text-[10px] font-mono uppercase tracking-[0.12em] text-emerald-300 font-bold">
                 3.C • Claim & Physical Principle Evaluation
               </div>
@@ -350,7 +350,7 @@ export function Torque53AnalysisPanel({
               return (
                 <div
                   key={card.id}
-                  className="rounded-lg border border-emerald-500/20 bg-[#04120f] p-2.5 space-y-2"
+                  className="rounded-lg border border-emerald-500/20 bg-[var(--surface-elevated)] p-2.5 space-y-2"
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-[9.5px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 font-bold">
@@ -379,7 +379,7 @@ export function Torque53AnalysisPanel({
                           ? card.correctVerdict === 'supported'
                             ? 'bg-emerald-500/25 border-emerald-400 text-emerald-100 font-bold'
                             : 'bg-rose-500/25 border-rose-400 text-rose-100 font-bold'
-                          : 'bg-[#040d0a] border-emerald-500/20 text-emerald-200/80 hover:border-emerald-400/45'
+                          : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-200/80 hover:border-emerald-400/45'
                       }`}
                     >
                       Supported
@@ -394,7 +394,7 @@ export function Torque53AnalysisPanel({
                           ? card.correctVerdict === 'refuted'
                             ? 'bg-emerald-500/25 border-emerald-400 text-emerald-100 font-bold'
                             : 'bg-rose-500/25 border-rose-400 text-rose-100 font-bold'
-                          : 'bg-[#040d0a] border-emerald-500/20 text-emerald-200/80 hover:border-emerald-400/45'
+                          : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-200/80 hover:border-emerald-400/45'
                       }`}
                     >
                       Refuted

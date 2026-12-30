@@ -210,7 +210,7 @@ export const Capacitors103Workbench: React.FC<Capacitors103WorkbenchProps> = ({
   return (
     <div
       data-testid="capacitors103-workbench"
-      className="relative w-full h-screen overflow-hidden bg-[#040914] text-slate-100 select-none"
+      className="relative w-full h-screen overflow-hidden bg-[var(--surface-canvas)] text-slate-100 select-none"
     >
       {/* Full-Bleed 3D / 2D Interactive Capacitor Stage */}
       <div className="absolute inset-0 z-0">
@@ -223,7 +223,7 @@ export const Capacitors103Workbench: React.FC<Capacitors103WorkbenchProps> = ({
       </div>
 
       {/* Top-Center Formula & CED 10.3 Reference Pill */}
-      <div className="fixed top-[72px] left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 px-4 py-1.5 rounded-full bg-[#061124]/92 border border-sky-400/25 shadow-xl">
+      <div className="fixed top-[72px] left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 px-4 py-1.5 rounded-full bg-[var(--surface-elevated)]/92 border border-sky-400/25 shadow-xl">
         <span className="px-2 py-0.5 rounded-md bg-sky-500/20 border border-sky-400/40 text-[10px] font-bold tracking-wider text-sky-300 whitespace-nowrap">
           TOPIC 10.3
         </span>
@@ -244,8 +244,8 @@ export const Capacitors103Workbench: React.FC<Capacitors103WorkbenchProps> = ({
       </div>
 
       {/* Left Control Dock */}
-      <aside className="fixed top-[72px] left-4 bottom-16 z-20 w-[304px] flex flex-col rounded-2xl bg-[#061124]/95 border border-sky-400/25 shadow-2xl overflow-hidden">
-        <div className="px-3.5 py-2.5 border-b border-sky-400/15 bg-[#040c1b] flex items-center gap-2">
+      <aside className="fixed top-[72px] left-4 bottom-16 z-20 w-[304px] flex flex-col rounded-2xl bg-[var(--surface-elevated)]/95 border border-sky-400/25 shadow-2xl overflow-hidden">
+        <div className="px-3.5 py-2.5 border-b border-sky-400/15 bg-[var(--surface-canvas)] flex items-center gap-2">
           <Sliders className="w-4 h-4 text-sky-400 shrink-0" />
           <div className="min-w-0">
             <div className="text-xs font-bold text-slate-100 leading-tight">10.3 Capacitors Lab</div>
@@ -271,7 +271,7 @@ export const Capacitors103Workbench: React.FC<Capacitors103WorkbenchProps> = ({
                   className={`flex flex-col items-start gap-0.5 px-2.5 py-2 rounded-xl border text-left transition-colors ${
                     active
                       ? 'bg-sky-500/18 border-sky-400/60 text-sky-100'
-                      : 'bg-[#040c1b] border-slate-800 text-slate-400 hover:border-slate-700 hover:text-slate-200'
+                      : 'bg-[var(--surface-canvas)] border-slate-800 text-slate-400 hover:border-slate-700 hover:text-slate-200'
                   }`}
                 >
                   <div className="flex items-center gap-1.5 text-[11px] font-bold">
@@ -300,7 +300,7 @@ export const Capacitors103Workbench: React.FC<Capacitors103WorkbenchProps> = ({
                   className={`py-1.5 px-2 rounded-lg border text-[10.5px] font-bold transition-colors ${
                     params.constraint === 'battery_const_v'
                       ? 'bg-sky-500/20 border-sky-400/60 text-sky-100'
-                      : 'bg-[#040c1b] border-slate-800 text-slate-400 hover:text-slate-200'
+                      : 'bg-[var(--surface-canvas)] border-slate-800 text-slate-400 hover:text-slate-200'
                   }`}
                 >
                   Battery (ΔV const)
@@ -317,7 +317,7 @@ export const Capacitors103Workbench: React.FC<Capacitors103WorkbenchProps> = ({
                   className={`py-1.5 px-2 rounded-lg border text-[10.5px] font-bold transition-colors ${
                     params.constraint === 'isolated_const_q'
                       ? 'bg-amber-500/20 border-amber-400/60 text-amber-100'
-                      : 'bg-[#040c1b] border-slate-800 text-slate-400 hover:text-slate-200'
+                      : 'bg-[var(--surface-canvas)] border-slate-800 text-slate-400 hover:text-slate-200'
                   }`}
                 >
                   Isolated (Q const)
@@ -339,7 +339,7 @@ export const Capacitors103Workbench: React.FC<Capacitors103WorkbenchProps> = ({
                     className={`py-1 px-1 rounded-md border text-[9.5px] font-semibold whitespace-nowrap ${
                       Math.abs(params.dielectricKappa - mat.k) < 0.05
                         ? 'bg-sky-500/20 border-sky-400/60 text-sky-100'
-                        : 'bg-[#040c1b] border-slate-800 text-slate-400 hover:text-slate-200'
+                        : 'bg-[var(--surface-canvas)] border-slate-800 text-slate-400 hover:text-slate-200'
                     }`}
                   >
                     {mat.label}
@@ -452,7 +452,7 @@ export const Capacitors103Workbench: React.FC<Capacitors103WorkbenchProps> = ({
                         className={`py-1.5 px-2 rounded-lg border text-[10.5px] font-semibold transition-colors ${
                           on
                             ? 'bg-sky-500/20 border-sky-400/50 text-sky-100'
-                            : 'bg-[#040c1b] border-slate-800 text-slate-400 hover:text-slate-200'
+                            : 'bg-[var(--surface-canvas)] border-slate-800 text-slate-400 hover:text-slate-200'
                         }`}
                       >
                         {ov.label}
@@ -482,7 +482,7 @@ export const Capacitors103Workbench: React.FC<Capacitors103WorkbenchProps> = ({
                     className={`py-1.5 px-1.5 rounded-lg border text-[10px] font-bold whitespace-nowrap ${
                       params.particleId === p.id
                         ? 'bg-sky-500/20 border-sky-400/60 text-sky-100'
-                        : 'bg-[#040c1b] border-slate-800 text-slate-400 hover:text-slate-200'
+                        : 'bg-[var(--surface-canvas)] border-slate-800 text-slate-400 hover:text-slate-200'
                     }`}
                   >
                     {p.label}
@@ -586,7 +586,7 @@ export const Capacitors103Workbench: React.FC<Capacitors103WorkbenchProps> = ({
                   className={`py-1.5 px-2 rounded-lg border text-[10.5px] font-bold ${
                     params.energySubMode === 'charging_integral'
                       ? 'bg-amber-500/20 border-amber-400/60 text-amber-100'
-                      : 'bg-[#040c1b] border-slate-800 text-slate-400 hover:text-slate-200'
+                      : 'bg-[var(--surface-canvas)] border-slate-800 text-slate-400 hover:text-slate-200'
                   }`}
                 >
                   Charging ∫V dq
@@ -597,7 +597,7 @@ export const Capacitors103Workbench: React.FC<Capacitors103WorkbenchProps> = ({
                   className={`py-1.5 px-2 rounded-lg border text-[10.5px] font-bold ${
                     params.energySubMode === 'plate_pull'
                       ? 'bg-emerald-500/20 border-emerald-400/60 text-emerald-100'
-                      : 'bg-[#040c1b] border-slate-800 text-slate-400 hover:text-slate-200'
+                      : 'bg-[var(--surface-canvas)] border-slate-800 text-slate-400 hover:text-slate-200'
                   }`}
                 >
                   Mechanical Pull
@@ -629,7 +629,7 @@ export const Capacitors103Workbench: React.FC<Capacitors103WorkbenchProps> = ({
                       className={`py-1.5 px-2 rounded-lg border text-[10px] font-bold ${
                         params.energyConstraint === 'isolated_const_q'
                           ? 'bg-amber-500/20 border-amber-400/60 text-amber-100'
-                          : 'bg-[#040c1b] border-slate-800 text-slate-400 hover:text-slate-200'
+                          : 'bg-[var(--surface-canvas)] border-slate-800 text-slate-400 hover:text-slate-200'
                       }`}
                     >
                       Isolated (Q const)
@@ -640,7 +640,7 @@ export const Capacitors103Workbench: React.FC<Capacitors103WorkbenchProps> = ({
                       className={`py-1.5 px-2 rounded-lg border text-[10px] font-bold ${
                         params.energyConstraint === 'battery_const_v'
                           ? 'bg-sky-500/20 border-sky-400/60 text-sky-100'
-                          : 'bg-[#040c1b] border-slate-800 text-slate-400 hover:text-slate-200'
+                          : 'bg-[var(--surface-canvas)] border-slate-800 text-slate-400 hover:text-slate-200'
                       }`}
                     >
                       Battery (ΔV const)
@@ -717,7 +717,7 @@ export const Capacitors103Workbench: React.FC<Capacitors103WorkbenchProps> = ({
                     className={`py-1.5 px-1.5 rounded-lg border text-[10px] font-bold whitespace-nowrap ${
                       params.geometryId === g.id
                         ? 'bg-sky-500/20 border-sky-400/60 text-sky-100'
-                        : 'bg-[#040c1b] border-slate-800 text-slate-400 hover:text-slate-200'
+                        : 'bg-[var(--surface-canvas)] border-slate-800 text-slate-400 hover:text-slate-200'
                     }`}
                   >
                     {g.label}
@@ -820,7 +820,7 @@ export const Capacitors103Workbench: React.FC<Capacitors103WorkbenchProps> = ({
         </div>
 
         {/* Bottom Playback Controls */}
-        <div className="px-3.5 py-2.5 border-t border-sky-400/15 bg-[#040c1b] grid grid-cols-3 gap-2">
+        <div className="px-3.5 py-2.5 border-t border-sky-400/15 bg-[var(--surface-canvas)] grid grid-cols-3 gap-2">
           <button
             type="button"
             onClick={handlePlayToggle}
@@ -862,7 +862,7 @@ export const Capacitors103Workbench: React.FC<Capacitors103WorkbenchProps> = ({
       />
 
       {/* Bottom Live Insight Bar */}
-      <div className="fixed bottom-3 left-1/2 -translate-x-1/2 z-20 max-w-[740px] px-4 py-1.5 rounded-full bg-[#061124]/92 border border-sky-400/25 shadow-xl flex items-center gap-2 text-[11px] text-slate-200">
+      <div className="fixed bottom-3 left-1/2 -translate-x-1/2 z-20 max-w-[740px] px-4 py-1.5 rounded-full bg-[var(--surface-elevated)]/92 border border-sky-400/25 shadow-xl flex items-center gap-2 text-[11px] text-slate-200">
         <Info className="w-3.5 h-3.5 text-sky-400 shrink-0" />
         <span className="truncate">{evaluation.insightSummary}</span>
       </div>
@@ -870,8 +870,8 @@ export const Capacitors103Workbench: React.FC<Capacitors103WorkbenchProps> = ({
       {/* CED 10.3 Course Requirements Modal */}
       {showCedModal && (
         <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
-          <div className="w-full max-w-2xl rounded-2xl bg-[#071329] border border-sky-400/35 shadow-2xl overflow-hidden">
-            <div className="px-5 py-3.5 border-b border-sky-400/20 flex items-center justify-between bg-[#040c1b]">
+          <div className="w-full max-w-2xl rounded-2xl bg-[var(--surface-elevated)] border border-sky-400/35 shadow-2xl overflow-hidden">
+            <div className="px-5 py-3.5 border-b border-sky-400/20 flex items-center justify-between bg-[var(--surface-canvas)]">
               <div className="flex items-center gap-2">
                 <Info className="w-4 h-4 text-sky-400" />
                 <h2 className="text-sm font-bold text-slate-100">
@@ -889,7 +889,7 @@ export const Capacitors103Workbench: React.FC<Capacitors103WorkbenchProps> = ({
             </div>
 
             <div className="p-5 space-y-4 text-xs text-slate-200">
-              <div className="rounded-xl bg-[#040d1e] border border-sky-400/20 p-3.5 space-y-1">
+              <div className="rounded-xl bg-[var(--surface-elevated)] border border-sky-400/20 p-3.5 space-y-1">
                 <div className="text-[10px] font-bold uppercase tracking-wider text-sky-300">
                   Learning Objective 10.3.A
                 </div>
@@ -899,19 +899,19 @@ export const Capacitors103Workbench: React.FC<Capacitors103WorkbenchProps> = ({
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                <div className="rounded-xl bg-[#040d1e] border border-slate-800 p-3 space-y-1">
+                <div className="rounded-xl bg-[var(--surface-elevated)] border border-slate-800 p-3 space-y-1">
                   <div className="font-mono text-[10px] font-bold text-sky-300">10.3.A.1–2</div>
                   <p className="text-slate-300 leading-relaxed">
                     Equal and opposite plate charges (±Q) define C = Q/ΔV = κε₀A/d, depending solely on geometry and dielectric material.
                   </p>
                 </div>
-                <div className="rounded-xl bg-[#040d1e] border border-slate-800 p-3 space-y-1">
+                <div className="rounded-xl bg-[var(--surface-elevated)] border border-slate-800 p-3 space-y-1">
                   <div className="font-mono text-[10px] font-bold text-emerald-300">10.3.A.3</div>
                   <p className="text-slate-300 leading-relaxed">
                     Uniform interior field E = Q/(ε₀A) (except near edges) gives charged particles constant acceleration and parabolic projectile motion.
                   </p>
                 </div>
-                <div className="rounded-xl bg-[#040d1e] border border-slate-800 p-3 space-y-1">
+                <div className="rounded-xl bg-[var(--surface-elevated)] border border-slate-800 p-3 space-y-1">
                   <div className="font-mono text-[10px] font-bold text-amber-300">10.3.A.4–5</div>
                   <p className="text-slate-300 leading-relaxed">
                     Stored energy U_C = ½QΔV equals the external work required to separate charge on the capacitor plates.

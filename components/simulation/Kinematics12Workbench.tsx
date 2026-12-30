@@ -174,7 +174,7 @@ export const Kinematics12Workbench: React.FC<Kinematics12WorkbenchProps> = ({
   };
 
   return (
-    <div className="relative w-full h-full bg-[#040b09] text-slate-100 overflow-hidden select-none">
+    <div className="relative w-full h-full bg-[var(--surface-canvas)] text-slate-100 overflow-hidden select-none">
       {/* ===================================================================== */}
       {/* 3D / 2D WEBGL LABORATORY VIEWPORT (FULL SCREEN UNDERLAY)              */}
       {/* ===================================================================== */}
@@ -205,7 +205,7 @@ export const Kinematics12Workbench: React.FC<Kinematics12WorkbenchProps> = ({
         aria-label="Topic 1.2 simulation controls"
         className={`absolute top-20 left-4 z-20 ${
           isLeftCollapsed ? 'w-64' : 'w-80 max-h-[calc(100vh-5.75rem)] overflow-y-auto'
-        } bg-[#071612]/95 border border-emerald-500/30 rounded-2xl p-3 flex flex-col space-y-2 shadow-2xl transition-all duration-200`}
+        } bg-[var(--surface-elevated)]/95 border border-emerald-500/30 rounded-2xl p-3 flex flex-col space-y-2 shadow-2xl transition-all duration-200`}
       >
         <div className="flex items-center justify-between border-b border-white/10 pb-2 gap-2">
           <div className="flex items-center gap-2 min-w-0">
@@ -252,7 +252,7 @@ export const Kinematics12Workbench: React.FC<Kinematics12WorkbenchProps> = ({
                 id="k12-scenario-select"
                 value={scenario}
                 onChange={e => handleSelectScenario(e.target.value as MotionScenarioId)}
-                className="w-full bg-[#040b09] border border-emerald-500/35 text-slate-100 text-xs rounded-xl p-2 focus:border-emerald-400 focus:outline-none cursor-pointer"
+                className="w-full bg-[var(--surface-canvas)] border border-emerald-500/35 text-slate-100 text-xs rounded-xl p-2 focus:border-emerald-400 focus:outline-none cursor-pointer"
               >
                 {MOTION_SCENARIOS.map(sc => (
                   <option key={sc.id} value={sc.id}>
@@ -269,7 +269,7 @@ export const Kinematics12Workbench: React.FC<Kinematics12WorkbenchProps> = ({
             </div>
 
             {/* Object Model Toggle (EK 1.2.A.1) */}
-            <div className="bg-[#040b09]/90 p-2.5 rounded-xl border border-white/10 space-y-1.5">
+            <div className="bg-[var(--surface-canvas)]/90 p-2.5 rounded-xl border border-white/10 space-y-1.5">
               <div className="flex items-center justify-between text-[11px]">
                 <span className="font-bold text-white">Object Model (EK 1.2.A.1)</span>
                 <span className="font-mono text-[10px] text-sky-300">
@@ -314,7 +314,7 @@ export const Kinematics12Workbench: React.FC<Kinematics12WorkbenchProps> = ({
             </div>
 
             {/* Playback & Timeline Scrubber */}
-            <div className="bg-[#040b09]/90 p-2.5 rounded-xl border border-white/10 space-y-2 text-xs">
+            <div className="bg-[var(--surface-canvas)]/90 p-2.5 rounded-xl border border-white/10 space-y-2 text-xs">
               <div className="flex items-center justify-between">
                 <span className="font-bold text-white flex items-center gap-1.5 text-[11px]">
                   <Clock className="w-3.5 h-3.5 text-emerald-400" />
@@ -372,7 +372,7 @@ export const Kinematics12Workbench: React.FC<Kinematics12WorkbenchProps> = ({
             </div>
 
             {/* Interval [t1, t1 + Δt] Secant -> Tangent Limit Explorer */}
-            <div className="bg-[#040b09]/90 p-2.5 rounded-xl border border-amber-500/30 space-y-2 text-xs">
+            <div className="bg-[var(--surface-canvas)]/90 p-2.5 rounded-xl border border-amber-500/30 space-y-2 text-xs">
               <div className="flex items-center justify-between">
                 <span className="font-bold text-white text-[11px]">
                   Calculus Interval [t₁, t₂] (1.2.B–C)
@@ -437,7 +437,7 @@ export const Kinematics12Workbench: React.FC<Kinematics12WorkbenchProps> = ({
             </div>
 
             {/* Scenario-Specific Motion Parameters */}
-            <div className="bg-[#040b09]/90 p-2.5 rounded-xl border border-white/10 space-y-1.5 text-[11px]">
+            <div className="bg-[var(--surface-canvas)]/90 p-2.5 rounded-xl border border-white/10 space-y-1.5 text-[11px]">
               <div className="font-bold text-white">Scenario Parameters</div>
               {(scenario === 'cubic_turnaround' || scenario === 'custom_poly') && (
                 <>
@@ -551,7 +551,7 @@ export const Kinematics12Workbench: React.FC<Kinematics12WorkbenchProps> = ({
             </div>
 
             {/* 3D Vector Overlays + Camera Toggle */}
-            <div className="bg-[#040b09]/90 p-2.5 rounded-xl border border-white/10 space-y-1.5 text-[11px]">
+            <div className="bg-[var(--surface-canvas)]/90 p-2.5 rounded-xl border border-white/10 space-y-1.5 text-[11px]">
               <div className="flex items-center justify-between font-bold text-white pb-0.5">
                 <span className="flex items-center gap-1.5">
                   <Eye className="w-3.5 h-3.5 text-emerald-400" />
@@ -609,7 +609,7 @@ export const Kinematics12Workbench: React.FC<Kinematics12WorkbenchProps> = ({
         aria-label="Quantitative kinematics graphs and calculus analysis"
         className={`absolute top-20 right-4 z-20 ${
           isRightCollapsed ? 'w-72' : 'w-[25rem] max-h-[calc(100vh-6.25rem)] overflow-y-auto'
-        } bg-[#071612]/95 border border-emerald-500/30 rounded-2xl p-3.5 flex flex-col space-y-3 shadow-2xl transition-all duration-200`}
+        } bg-[var(--surface-elevated)]/95 border border-emerald-500/30 rounded-2xl p-3.5 flex flex-col space-y-3 shadow-2xl transition-all duration-200`}
       >
         <div className="flex items-center justify-between border-b border-white/10 pb-2">
           <div className="flex items-center gap-2">
@@ -651,7 +651,7 @@ export const Kinematics12Workbench: React.FC<Kinematics12WorkbenchProps> = ({
       {/* ===================================================================== */}
       {/* BOTTOM-CENTER COMPACT VECTOR LEGEND (UNOBSTRUCTED VIEWPORT)           */}
       {/* ===================================================================== */}
-      <div className="pointer-events-none fixed bottom-4 left-1/2 -translate-x-1/2 z-10 hidden lg:flex items-center gap-3 px-4 py-2 rounded-2xl bg-[#071612]/95 border border-emerald-500/30 text-[11px] font-mono shadow-xl">
+      <div className="pointer-events-none fixed bottom-4 left-1/2 -translate-x-1/2 z-10 hidden lg:flex items-center gap-3 px-4 py-2 rounded-2xl bg-[var(--surface-elevated)]/95 border border-emerald-500/30 text-[11px] font-mono shadow-xl">
         <span className="flex items-center gap-1.5 text-sky-300">
           <span className="w-2.5 h-2.5 rounded-full bg-sky-400" />
           t₁ ({effectiveT1.toFixed(1)}s)
@@ -696,7 +696,7 @@ export const Kinematics12Workbench: React.FC<Kinematics12WorkbenchProps> = ({
           aria-labelledby="ced-1-2-modal-title"
           className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4"
         >
-          <div className="w-full max-w-2xl max-h-[88vh] overflow-y-auto bg-[#071612] border border-emerald-500/40 rounded-3xl p-6 space-y-5 shadow-2xl">
+          <div className="w-full max-w-2xl max-h-[88vh] overflow-y-auto bg-[var(--surface-elevated)] border border-emerald-500/40 rounded-3xl p-6 space-y-5 shadow-2xl">
             <div className="flex items-start justify-between border-b border-white/10 pb-4">
               <div>
                 <div className="text-[11px] font-mono text-emerald-400 uppercase tracking-wider">

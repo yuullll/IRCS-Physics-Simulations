@@ -54,7 +54,7 @@ export const Systems21AnalysisPanel: React.FC<Systems21AnalysisPanelProps> = ({
   return (
     <aside
       aria-label="Systems and Center of Mass Analysis"
-      className="absolute top-20 right-4 z-20 w-[356px] max-h-[calc(100vh-6.25rem)] overflow-y-auto bg-[#061410]/95 border border-emerald-500/30 rounded-2xl p-3.5 shadow-2xl flex flex-col space-y-3"
+      className="absolute top-20 right-4 z-20 w-[356px] max-h-[calc(100vh-6.25rem)] overflow-y-auto bg-[var(--surface-elevated)]/95 border border-emerald-500/30 rounded-2xl p-3.5 shadow-2xl flex flex-col space-y-3"
     >
       {/* Header */}
       <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-2">
@@ -86,7 +86,7 @@ export const Systems21AnalysisPanel: React.FC<Systems21AnalysisPanelProps> = ({
       {!isCollapsed && (
         <>
           {/* 4 AP Suggested Skill Tabs */}
-          <div className="grid grid-cols-4 gap-1 bg-[#040b09] p-1 rounded-xl border border-white/10">
+          <div className="grid grid-cols-4 gap-1 bg-[var(--surface-canvas)] p-1 rounded-xl border border-white/10">
             {(
               [
                 { id: 'diagram', label: '1.A Chart', icon: <Activity className="w-3 h-3" /> },
@@ -121,14 +121,14 @@ export const Systems21AnalysisPanel: React.FC<Systems21AnalysisPanelProps> = ({
             <div className="space-y-2.5">
               {/* 3 Tabular KPI Metrics */}
               <div className="grid grid-cols-3 gap-1.5">
-                <div className="bg-[#040b09] border border-white/10 rounded-xl p-2">
+                <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2">
                   <div className="text-[9.5px] font-mono text-slate-400">Total Mass M</div>
                   <div className="text-sm font-mono font-bold text-emerald-300 tabular-nums mt-0.5">
                     {evaluation.totalMassKg.toFixed(2)}
                   </div>
                   <div className="text-[9px] font-mono text-slate-500">kg</div>
                 </div>
-                <div className="bg-[#040b09] border border-white/10 rounded-xl p-2">
+                <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2">
                   <div className="text-[9.5px] font-mono text-slate-400">x_cm</div>
                   <div className="text-sm font-mono font-bold text-amber-300 tabular-nums mt-0.5">
                     {evaluation.xComM >= 0 ? '+' : ''}
@@ -136,7 +136,7 @@ export const Systems21AnalysisPanel: React.FC<Systems21AnalysisPanelProps> = ({
                   </div>
                   <div className="text-[9px] font-mono text-slate-500">meters</div>
                 </div>
-                <div className="bg-[#040b09] border border-white/10 rounded-xl p-2">
+                <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2">
                   <div className="text-[9.5px] font-mono text-slate-400">y_cm</div>
                   <div className="text-sm font-mono font-bold text-sky-300 tabular-nums mt-0.5">
                     {evaluation.yComM >= 0 ? '+' : ''}
@@ -147,7 +147,7 @@ export const Systems21AnalysisPanel: React.FC<Systems21AnalysisPanelProps> = ({
               </div>
 
               {/* Live Bounded 1.A SVG Chart */}
-              <div className="bg-[#040b09] border border-white/10 rounded-xl p-2.5 space-y-1.5">
+              <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2.5 space-y-1.5">
                 <div className="flex items-center justify-between text-[10px] font-mono">
                   <span className="text-slate-300 font-semibold truncate">{chart.yLabel}</span>
                   <span className="text-emerald-400 shrink-0">1.A</span>
@@ -245,7 +245,7 @@ export const Systems21AnalysisPanel: React.FC<Systems21AnalysisPanelProps> = ({
               </div>
 
               {/* Essential Knowledge Callout */}
-              <div className="bg-[#040b09] border border-emerald-500/25 rounded-xl p-2.5 text-[11px] text-slate-300 leading-relaxed">
+              <div className="bg-[var(--surface-canvas)] border border-emerald-500/25 rounded-xl p-2.5 text-[11px] text-slate-300 leading-relaxed">
                 <div className="text-[10px] font-mono text-emerald-400 font-bold mb-1">
                   AP Physics C · Essential Knowledge
                 </div>
@@ -259,7 +259,7 @@ export const Systems21AnalysisPanel: React.FC<Systems21AnalysisPanelProps> = ({
           {/* =============================================================== */}
           {activeTab === 'solve' && (
             <div className="space-y-2.5">
-              <div className="bg-[#040b09] border border-white/10 rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+              <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl px-3 py-2 flex items-center justify-between gap-2">
                 <span className="text-[10px] font-mono text-slate-400 shrink-0">
                   {params.mode === 'continuous_rod' ? 'Continuous COM:' : 'Discrete COM:'}
                 </span>
@@ -273,7 +273,7 @@ export const Systems21AnalysisPanel: React.FC<Systems21AnalysisPanelProps> = ({
                 {evaluation.solveSteps.map(step => (
                   <div
                     key={step.step}
-                    className="bg-[#040b09] border border-white/10 rounded-xl p-2.5 space-y-1"
+                    className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2.5 space-y-1"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-[11px] font-bold text-white leading-tight">
@@ -286,7 +286,7 @@ export const Systems21AnalysisPanel: React.FC<Systems21AnalysisPanelProps> = ({
                         {step.ekRef}
                       </span>
                     </div>
-                    <div className="px-2 py-1 rounded-lg bg-[#081a14] border border-white/5 text-[10.5px] font-mono text-emerald-200">
+                    <div className="px-2 py-1 rounded-lg bg-[var(--surface-elevated)] border border-white/5 text-[10.5px] font-mono text-emerald-200">
                       {step.formula}
                     </div>
                     <div className="text-[10px] font-mono text-slate-300 tabular-nums">
@@ -319,7 +319,7 @@ export const Systems21AnalysisPanel: React.FC<Systems21AnalysisPanelProps> = ({
               </div>
 
               {records.length > 0 && (
-                <div className="bg-[#040b09] border border-white/10 rounded-xl p-2 space-y-1">
+                <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2 space-y-1">
                   <div className="flex items-center justify-between text-[10px] font-mono text-slate-400 border-b border-white/10 pb-1">
                     <span>2.B Calculation Log ({records.length})</span>
                     <span>r_cm &amp; M</span>
@@ -355,7 +355,7 @@ export const Systems21AnalysisPanel: React.FC<Systems21AnalysisPanelProps> = ({
           {/* =============================================================== */}
           {activeTab === 'compare' && (
             <div className="space-y-2.5">
-              <div className="bg-[#040b09] border border-white/10 rounded-xl p-2.5 space-y-2">
+              <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2.5 space-y-2">
                 <div className="text-[10.5px] font-mono font-bold text-emerald-300">
                   {evaluation.compareHeadline}
                 </div>
@@ -363,17 +363,17 @@ export const Systems21AnalysisPanel: React.FC<Systems21AnalysisPanelProps> = ({
                   {evaluation.compareRows.map(row => (
                     <div
                       key={row.label}
-                      className="bg-[#081a14] border border-white/5 rounded-lg p-2 space-y-1"
+                      className="bg-[var(--surface-elevated)] border border-white/5 rounded-lg p-2 space-y-1"
                     >
                       <div className="flex items-center justify-between text-[10px] font-mono">
                         <span className="text-slate-300 font-semibold">{row.label}</span>
                         <span className="text-amber-300 font-bold">{row.deltaNote}</span>
                       </div>
                       <div className="grid grid-cols-2 gap-1.5 text-[10px] font-mono tabular-nums">
-                        <div className="bg-[#040b09] px-2 py-1 rounded border border-emerald-500/25 text-emerald-200 truncate">
+                        <div className="bg-[var(--surface-canvas)] px-2 py-1 rounded border border-emerald-500/25 text-emerald-200 truncate">
                           {row.scenarioA}
                         </div>
-                        <div className="bg-[#040b09] px-2 py-1 rounded border border-white/10 text-slate-300 truncate">
+                        <div className="bg-[var(--surface-canvas)] px-2 py-1 rounded border border-white/10 text-slate-300 truncate">
                           {row.scenarioB}
                         </div>
                       </div>
@@ -383,7 +383,7 @@ export const Systems21AnalysisPanel: React.FC<Systems21AnalysisPanelProps> = ({
               </div>
 
               {/* Symmetry & Material Location Audit */}
-              <div className="bg-[#040b09] border border-white/10 rounded-xl p-2.5 space-y-1.5 text-[11px]">
+              <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2.5 space-y-1.5 text-[11px]">
                 <div className="flex items-center justify-between text-[10px] font-mono">
                   <span className="text-slate-400">Symmetry Check (2.1.B.1)</span>
                   <span
@@ -428,7 +428,7 @@ export const Systems21AnalysisPanel: React.FC<Systems21AnalysisPanelProps> = ({
                   return (
                     <div
                       key={q.id}
-                      className="bg-[#040b09] border border-white/10 rounded-xl p-2.5 space-y-2"
+                      className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2.5 space-y-2"
                     >
                       <div className="flex items-center justify-between text-[9.5px] font-mono">
                         <span className="text-emerald-400 font-bold">
@@ -452,7 +452,7 @@ export const Systems21AnalysisPanel: React.FC<Systems21AnalysisPanelProps> = ({
                                   ? 'bg-emerald-500/20 border-emerald-400/60 text-emerald-100 font-semibold'
                                   : showWrong
                                   ? 'bg-rose-500/20 border-rose-400/60 text-rose-100'
-                                  : 'bg-[#081a14] border-white/10 text-slate-300 hover:border-emerald-400/40'
+                                  : 'bg-[var(--surface-elevated)] border-white/10 text-slate-300 hover:border-emerald-400/40'
                               }`}
                             >
                               <span className="font-mono font-bold uppercase shrink-0 mt-0.5">

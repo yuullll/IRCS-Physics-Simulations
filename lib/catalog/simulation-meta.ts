@@ -36,11 +36,11 @@ export interface SimulationBadgeInfo {
 }
 
 const ACCENT_BADGE_CLASSES: Record<'cyan' | 'amber' | 'emerald' | 'rose' | 'sky', string> = {
-  emerald: 'bg-emerald-950/80 text-emerald-300 border border-emerald-500/40',
-  cyan: 'bg-cyan-950/80 text-cyan-300 border border-cyan-500/40',
-  sky: 'bg-sky-950/80 text-sky-300 border border-sky-500/40',
-  amber: 'bg-amber-950/80 text-amber-300 border border-amber-500/40',
-  rose: 'bg-rose-950/80 text-rose-300 border border-rose-500/40',
+  emerald: 'bg-[#7fd1b9]/[0.09] text-[#b2e6d6] border border-[#7fd1b9]/25',
+  cyan: 'bg-[#8db3f7]/[0.09] text-[#bcd2fb] border border-[#8db3f7]/25',
+  sky: 'bg-[#8db3f7]/[0.09] text-[#bcd2fb] border border-[#8db3f7]/25',
+  amber: 'bg-[#e2b872]/[0.10] text-[#ebcd98] border border-[#e2b872]/25',
+  rose: 'bg-[#e8917f]/[0.10] text-[#f0b6a9] border border-[#e8917f]/25',
 };
 
 const SIMULATION_BADGE_MAP = new Map<PhysicsSimulationMode, SimulationBadgeInfo>();

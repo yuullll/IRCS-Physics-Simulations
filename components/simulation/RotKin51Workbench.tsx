@@ -130,7 +130,7 @@ export function RotKin51Workbench({
   const o = evaluation.orbital;
 
   return (
-    <div className="relative w-full h-full overflow-hidden bg-[#040c0a] select-none">
+    <div className="relative w-full h-full overflow-hidden bg-[var(--surface-canvas)] select-none">
       {/* Full-Bleed Three.js Viewport */}
       <div className="absolute inset-0 z-0">
         <RotKin51Viewport
@@ -143,7 +143,7 @@ export function RotKin51Workbench({
       {/* Top-Center Topic 5.1 Formula & CED Badge */}
       <div
         data-testid="rotkin51-header-badge"
-        className="fixed top-[68px] left-1/2 -translate-x-1/2 z-20 flex items-center gap-2.5 px-3.5 py-1.5 rounded-xl border border-emerald-500/30 bg-[#04100d]/92 shadow-lg"
+        className="fixed top-[68px] left-1/2 -translate-x-1/2 z-20 flex items-center gap-2.5 px-3.5 py-1.5 rounded-xl border border-emerald-500/30 bg-[var(--surface-elevated)]/92 shadow-lg"
       >
         <span className="text-[11px] font-semibold uppercase tracking-wider text-emerald-300">
           Topic 5.1
@@ -164,9 +164,9 @@ export function RotKin51Workbench({
       {/* Left Floating Controls Dock */}
       <aside
         data-testid="rotkin51-controls-dock"
-        className="fixed left-3 top-[68px] z-20 w-[300px] max-h-[calc(100vh-146px)] flex flex-col rounded-2xl border border-emerald-500/25 bg-[#04100d]/92 shadow-2xl overflow-hidden text-slate-100"
+        className="fixed left-3 top-[68px] z-20 w-[300px] max-h-[calc(100vh-146px)] flex flex-col rounded-2xl border border-emerald-500/25 bg-[var(--surface-elevated)]/92 shadow-2xl overflow-hidden text-slate-100"
       >
-        <div className="px-3 pt-2.5 pb-2 border-b border-emerald-500/20 bg-[#051813]/90">
+        <div className="px-3 pt-2.5 pb-2 border-b border-emerald-500/20 bg-[var(--surface-elevated)]/90">
           <div className="flex items-center justify-between mb-1.5">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-emerald-300">
               Rotational Kinematics Lab
@@ -187,7 +187,7 @@ export function RotKin51Workbench({
                   className={`flex items-center gap-1.5 px-2 py-1.5 rounded-lg border text-[11px] font-semibold transition-colors cursor-pointer ${
                     active
                       ? 'bg-emerald-500/20 border-emerald-400/60 text-emerald-200'
-                      : 'bg-[#04120f] border-emerald-500/15 text-slate-400 hover:text-slate-200 hover:border-emerald-500/35'
+                      : 'bg-[var(--surface-elevated)] border-emerald-500/15 text-slate-400 hover:text-slate-200 hover:border-emerald-500/35'
                   }`}
                 >
                   {mb.icon}
@@ -201,7 +201,7 @@ export function RotKin51Workbench({
         {/* Scrollable Controls Body */}
         <div className="flex-1 overflow-y-auto px-3 py-2.5 space-y-2.5">
           {/* CW / CCW Positive Sign Convention Toggle (EK 5.1.A.1.ii & Boundary Statement) */}
-          <div className="rounded-xl border border-emerald-500/20 bg-[#051713] p-2 space-y-1.5">
+          <div className="rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-2 space-y-1.5">
             <div className="flex items-center justify-between">
               <span className="text-[10px] font-semibold text-emerald-300 flex items-center gap-1">
                 <Compass className="w-3 h-3" />
@@ -216,7 +216,7 @@ export function RotKin51Workbench({
                 className={`flex items-center justify-center gap-1 py-1 rounded-lg border text-[10px] font-semibold transition-colors cursor-pointer ${
                   params.signConvention === 'ccw_pos'
                     ? 'bg-emerald-500/20 border-emerald-400/60 text-emerald-200'
-                    : 'bg-[#04100d] border-emerald-500/15 text-slate-400 hover:text-slate-200'
+                    : 'bg-[var(--surface-elevated)] border-emerald-500/15 text-slate-400 hover:text-slate-200'
                 }`}
               >
                 <RotateCcw className="w-3 h-3" />
@@ -229,7 +229,7 @@ export function RotKin51Workbench({
                 className={`flex items-center justify-center gap-1 py-1 rounded-lg border text-[10px] font-semibold transition-colors cursor-pointer ${
                   params.signConvention === 'cw_pos'
                     ? 'bg-amber-500/20 border-amber-400/60 text-amber-200'
-                    : 'bg-[#04100d] border-emerald-500/15 text-slate-400 hover:text-slate-200'
+                    : 'bg-[var(--surface-elevated)] border-emerald-500/15 text-slate-400 hover:text-slate-200'
                 }`}
               >
                 <RotateCw className="w-3 h-3" />
@@ -239,7 +239,7 @@ export function RotKin51Workbench({
           </div>
 
           {/* Playback & Time Scrubber */}
-          <div className="rounded-xl border border-emerald-500/20 bg-[#051713] p-2 space-y-1.5">
+          <div className="rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-2 space-y-1.5">
             <div className="flex items-center gap-1.5">
               <button
                 type="button"
@@ -254,7 +254,7 @@ export function RotKin51Workbench({
                 type="button"
                 data-testid="rotkin51-reset-btn"
                 onClick={handleReset}
-                className="px-2.5 py-1.5 rounded-lg bg-[#04100d] border border-emerald-500/25 text-slate-300 text-[11px] font-semibold hover:text-white cursor-pointer"
+                className="px-2.5 py-1.5 rounded-lg bg-[var(--surface-elevated)] border border-emerald-500/25 text-slate-300 text-[11px] font-semibold hover:text-white cursor-pointer"
                 title="Reset t = 0"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
@@ -295,7 +295,7 @@ export function RotKin51Workbench({
 
           {/* 2×2 Live Tabular Telemetry Tiles */}
           <div className="grid grid-cols-2 gap-1.5 font-mono tabular-nums">
-            <div className="rounded-xl border border-emerald-500/20 bg-[#051713] px-2 py-1.5">
+            <div className="rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] px-2 py-1.5">
               <div className="text-[9px] text-slate-400 font-sans">Angular Disp. Δθ</div>
               <div className="text-[12px] font-semibold text-emerald-300">
                 {k.deltaThetaSignedRad >= 0 ? '+' : ''}
@@ -306,7 +306,7 @@ export function RotKin51Workbench({
               </div>
             </div>
 
-            <div className="rounded-xl border border-sky-500/20 bg-[#051713] px-2 py-1.5">
+            <div className="rounded-xl border border-sky-500/20 bg-[var(--surface-elevated)] px-2 py-1.5">
               <div className="text-[9px] text-slate-400 font-sans">Angular Vel. ω</div>
               <div className="text-[12px] font-semibold text-sky-300">
                 {k.omegaSignedRadS >= 0 ? '+' : ''}
@@ -317,7 +317,7 @@ export function RotKin51Workbench({
               </div>
             </div>
 
-            <div className="rounded-xl border border-amber-500/20 bg-[#051713] px-2 py-1.5">
+            <div className="rounded-xl border border-amber-500/20 bg-[var(--surface-elevated)] px-2 py-1.5">
               <div className="text-[9px] text-slate-400 font-sans">Angular Acc. α</div>
               <div className="text-[12px] font-semibold text-amber-300">
                 {k.alphaSignedRadS2 >= 0 ? '+' : ''}
@@ -329,7 +329,7 @@ export function RotKin51Workbench({
             </div>
 
             {params.mode === 'earth_sun_model' ? (
-              <div className="rounded-xl border border-emerald-500/20 bg-[#051713] px-2 py-1.5">
+              <div className="rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] px-2 py-1.5">
                 <div className="text-[9px] text-slate-400 font-sans">Model Check</div>
                 <div
                   className={`text-[11px] font-semibold font-sans leading-tight ${
@@ -343,7 +343,7 @@ export function RotKin51Workbench({
                 </div>
               </div>
             ) : (
-              <div className="rounded-xl border border-emerald-500/20 bg-[#051713] px-2 py-1.5">
+              <div className="rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] px-2 py-1.5">
                 <div className="text-[9px] text-slate-400 font-sans">Linear v_A / v_B</div>
                 <div className="text-[11px] font-semibold text-emerald-200">
                   {k.points[0].speedMs.toFixed(1)} / {k.points[1].speedMs.toFixed(1)} m/s
@@ -357,7 +357,7 @@ export function RotKin51Workbench({
 
           {/* MODE-SPECIFIC PARAMETERS */}
           {(params.mode === 'rigid_wheel' || params.mode === 'constant_alpha') && (
-            <div className="rounded-xl border border-emerald-500/20 bg-[#051713] p-2.5 space-y-2">
+            <div className="rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-2.5 space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-semibold uppercase tracking-wide text-emerald-300">
                   Constant-α Presets
@@ -386,7 +386,7 @@ export function RotKin51Workbench({
                     key={pr.label}
                     type="button"
                     onClick={() => handleApplyPreset(pr.preset)}
-                    className="px-2 py-1 rounded-md border border-emerald-500/20 bg-[#04100d] text-[10px] text-slate-300 hover:border-emerald-400/50 hover:text-emerald-200 cursor-pointer"
+                    className="px-2 py-1 rounded-md border border-emerald-500/20 bg-[var(--surface-elevated)] text-[10px] text-slate-300 hover:border-emerald-400/50 hover:text-emerald-200 cursor-pointer"
                   >
                     {pr.label}
                   </button>
@@ -464,7 +464,7 @@ export function RotKin51Workbench({
           )}
 
           {params.mode === 'calculus_kinematics' && (
-            <div className="rounded-xl border border-emerald-500/20 bg-[#051713] p-2.5 space-y-2">
+            <div className="rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-2.5 space-y-2">
               <div className="text-[10px] font-semibold uppercase tracking-wide text-emerald-300">
                 Non-Constant α(t) Profile (EK 5.1.A.2–3)
               </div>
@@ -483,7 +483,7 @@ export function RotKin51Workbench({
                     className={`py-1 px-1.5 rounded-md border text-[10px] font-semibold cursor-pointer ${
                       params.calcProfile === prof.id
                         ? 'border-emerald-400/60 bg-emerald-500/20 text-emerald-200'
-                        : 'border-emerald-500/15 bg-[#04100d] text-slate-400 hover:text-slate-200'
+                        : 'border-emerald-500/15 bg-[var(--surface-elevated)] text-slate-400 hover:text-slate-200'
                     }`}
                   >
                     {prof.label}
@@ -524,7 +524,7 @@ export function RotKin51Workbench({
           )}
 
           {params.mode === 'earth_sun_model' && (
-            <div className="rounded-xl border border-emerald-500/20 bg-[#051713] p-2.5 space-y-2">
+            <div className="rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-2.5 space-y-2">
               <div className="text-[10px] font-semibold uppercase tracking-wide text-emerald-300">
                 Object Model vs. Rigid System (5.1.A.1.iii)
               </div>
@@ -538,7 +538,7 @@ export function RotKin51Workbench({
                       spinOmegaRadS: 2.5,
                     })
                   }
-                  className="px-2 py-1 rounded-md border border-emerald-500/25 bg-[#04100d] text-[10px] text-emerald-200 hover:border-emerald-400 cursor-pointer"
+                  className="px-2 py-1 rounded-md border border-emerald-500/25 bg-[var(--surface-elevated)] text-[10px] text-emerald-200 hover:border-emerald-400 cursor-pointer"
                 >
                   Earth–Sun (Object)
                 </button>
@@ -551,7 +551,7 @@ export function RotKin51Workbench({
                       spinOmegaRadS: 4.5,
                     })
                   }
-                  className="px-2 py-1 rounded-md border border-amber-500/25 bg-[#04100d] text-[10px] text-amber-200 hover:border-amber-400 cursor-pointer"
+                  className="px-2 py-1 rounded-md border border-amber-500/25 bg-[var(--surface-elevated)] text-[10px] text-amber-200 hover:border-amber-400 cursor-pointer"
                 >
                   Close Rotor (Rigid)
                 </button>
@@ -605,7 +605,7 @@ export function RotKin51Workbench({
           )}
 
           {/* Visual Overlays */}
-          <div className="rounded-xl border border-emerald-500/20 bg-[#051713] p-2 space-y-1">
+          <div className="rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-2 space-y-1">
             <div className="text-[10px] font-semibold text-slate-300 flex items-center gap-1">
               <Eye className="w-3 h-3 text-emerald-300" />
               Visual Guides
@@ -625,7 +625,7 @@ export function RotKin51Workbench({
                   className={`px-2 py-1 rounded-md border text-[10px] font-medium transition-colors cursor-pointer ${
                     params[ov.key]
                       ? 'border-emerald-400/50 bg-emerald-500/20 text-emerald-200'
-                      : 'border-slate-700 bg-[#04100d] text-slate-400'
+                      : 'border-slate-700 bg-[var(--surface-elevated)] text-slate-400'
                   }`}
                 >
                   {ov.label}
@@ -646,7 +646,7 @@ export function RotKin51Workbench({
       />
 
       {/* Bottom Key Insight & Color Legend Strip */}
-      <div className="fixed bottom-3 left-1/2 -translate-x-1/2 z-20 max-w-[min(680px,calc(100vw-680px))] px-3.5 py-2 rounded-xl border border-emerald-500/25 bg-[#04100d]/92 shadow-xl">
+      <div className="fixed bottom-3 left-1/2 -translate-x-1/2 z-20 max-w-[min(680px,calc(100vw-680px))] px-3.5 py-2 rounded-xl border border-emerald-500/25 bg-[var(--surface-elevated)]/92 shadow-xl">
         <p className="text-[11px] text-slate-200 leading-snug text-center">
           {evaluation.keyInsight}
         </p>
@@ -658,7 +658,7 @@ export function RotKin51Workbench({
           data-testid="rotkin51-ced-modal"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
         >
-          <div className="w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-2xl border border-emerald-500/35 bg-[#04120f] p-5 shadow-2xl text-slate-100 space-y-3">
+          <div className="w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-2xl border border-emerald-500/35 bg-[var(--surface-elevated)] p-5 shadow-2xl text-slate-100 space-y-3">
             <div className="flex items-start justify-between gap-3 border-b border-emerald-500/20 pb-3">
               <div>
                 <div className="text-[11px] font-semibold uppercase tracking-wider text-emerald-300">
@@ -670,14 +670,14 @@ export function RotKin51Workbench({
                 type="button"
                 data-testid="rotkin51-ced-close"
                 onClick={() => setShowCedModal(false)}
-                className="p-1.5 rounded-lg border border-emerald-500/25 bg-[#061c17] text-slate-300 hover:text-white cursor-pointer"
+                className="p-1.5 rounded-lg border border-emerald-500/25 bg-[var(--surface-elevated)] text-slate-300 hover:text-white cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             <div className="space-y-2 text-xs leading-relaxed">
-              <div className="rounded-xl border border-emerald-500/25 bg-[#061a15] p-3">
+              <div className="rounded-xl border border-emerald-500/25 bg-[var(--surface-elevated)] p-3">
                 <div className="font-semibold text-emerald-300 mb-1">Learning Objective 5.1.A</div>
                 <p className="text-slate-200">
                   Describe the rotation of a system with respect to time using angular displacement,
@@ -685,7 +685,7 @@ export function RotKin51Workbench({
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3 rounded-xl border border-emerald-500/20 bg-[#051511] px-3 py-2">
+              <div className="flex flex-wrap items-center gap-3 rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] px-3 py-2">
                 <MathFormula formulaKey="sim-rotkin51-def" className="text-emerald-200 text-xs" />
                 <span className="text-slate-600">|</span>
                 <MathFormula formulaKey="sim-rotkin51-const" className="text-sky-200 text-xs" />

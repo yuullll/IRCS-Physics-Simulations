@@ -70,7 +70,7 @@ export const Distributions84AnalysisPanel: React.FC<Distributions84AnalysisPanel
   return (
     <div className="flex flex-col space-y-3">
       {/* 4 AP Physics C Skill Tabs */}
-      <div className="grid grid-cols-4 gap-1 bg-[#050811] p-1 rounded-xl border border-white/10">
+      <div className="grid grid-cols-4 gap-1 bg-[var(--surface-canvas)] p-1 rounded-xl border border-white/10">
         {(
           [
             { id: 'graphs', label: '1.C Graphs', icon: Activity },
@@ -104,7 +104,7 @@ export const Distributions84AnalysisPanel: React.FC<Distributions84AnalysisPanel
         <div className="space-y-2.5">
           {/* Live Numerical Field Telemetry */}
           <div className="grid grid-cols-3 gap-1.5">
-            <div className="bg-[#050811] border border-sky-500/25 rounded-xl p-2">
+            <div className="bg-[var(--surface-canvas)] border border-sky-500/25 rounded-xl p-2">
               <div className="text-[9px] font-mono text-slate-400 uppercase">Exact ∫ E</div>
               <div className="text-sm font-mono font-bold text-sky-300 mt-0.5">
                 {evaluation.exactE.x >= 0 ? '+' : ''}
@@ -112,7 +112,7 @@ export const Distributions84AnalysisPanel: React.FC<Distributions84AnalysisPanel
               </div>
               <div className="text-[9px] font-mono text-slate-500">kN/C</div>
             </div>
-            <div className="bg-[#050811] border border-amber-500/25 rounded-xl p-2">
+            <div className="bg-[var(--surface-canvas)] border border-amber-500/25 rounded-xl p-2">
               <div className="text-[9px] font-mono text-slate-400 uppercase">
                 Sum (N={params.segmentsN})
               </div>
@@ -134,7 +134,7 @@ export const Distributions84AnalysisPanel: React.FC<Distributions84AnalysisPanel
           </div>
 
           {/* Interactive Profile SVG Plot */}
-          <div className="bg-[#050811] border border-white/10 rounded-xl p-2.5 space-y-1.5">
+          <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2.5 space-y-1.5">
             <div className="flex items-center justify-between text-[10px]">
               <span className="font-bold text-slate-200">
                 1.C Profile: {graphLayout.yLabel} vs {graphLayout.xLabel.split(' ')[0]}
@@ -146,7 +146,7 @@ export const Distributions84AnalysisPanel: React.FC<Distributions84AnalysisPanel
 
             <svg
               viewBox={`0 0 ${graphLayout.width} ${graphLayout.height}`}
-              className="w-full h-[166px] rounded-lg bg-[#03060d] border border-white/5"
+              className="w-full h-[166px] rounded-lg bg-[var(--surface-canvas)] border border-white/5"
               role="img"
               aria-label={`Electric field graph ${graphLayout.yLabel} versus ${graphLayout.xLabel}`}
             >
@@ -287,7 +287,7 @@ export const Distributions84AnalysisPanel: React.FC<Distributions84AnalysisPanel
           </div>
 
           {/* Symmetry Explanation Card (EK 8.4.A.2) */}
-          <div className="bg-[#050811] border border-sky-500/20 rounded-xl p-2.5 space-y-1">
+          <div className="bg-[var(--surface-canvas)] border border-sky-500/20 rounded-xl p-2.5 space-y-1">
             <div className="flex items-center justify-between">
               <span className="text-[10px] font-bold text-sky-300 uppercase tracking-wider">
                 EK 8.4.A.2 Symmetry Principle
@@ -315,7 +315,7 @@ export const Distributions84AnalysisPanel: React.FC<Distributions84AnalysisPanel
           {derivationSteps.map(step => (
             <div
               key={step.stepNumber}
-              className="bg-[#050811] border border-white/10 rounded-xl p-2.5 space-y-1"
+              className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2.5 space-y-1"
             >
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-1.5">
@@ -328,7 +328,7 @@ export const Distributions84AnalysisPanel: React.FC<Distributions84AnalysisPanel
                   {step.ekRef}
                 </span>
               </div>
-              <div className="font-mono text-[10.5px] text-amber-200 bg-[#080f20] px-2 py-1 rounded-lg border border-white/5 break-words">
+              <div className="font-mono text-[10.5px] text-amber-200 bg-[var(--surface-elevated)] px-2 py-1 rounded-lg border border-white/5 break-words">
                 {step.symbolic}
               </div>
               <div className="text-[10px] font-mono text-slate-400">{step.liveSubstitution}</div>
@@ -341,7 +341,7 @@ export const Distributions84AnalysisPanel: React.FC<Distributions84AnalysisPanel
       {activeTab === 'compare' && (
         <div className="space-y-2.5">
           <div className="grid grid-cols-2 gap-2">
-            <div className="bg-[#050811] border border-white/10 rounded-xl p-2.5">
+            <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2.5">
               <div className="text-[9.5px] font-mono text-slate-400 uppercase">
                 Ratio E / E_point
               </div>
@@ -352,7 +352,7 @@ export const Distributions84AnalysisPanel: React.FC<Distributions84AnalysisPanel
                 Point ref: {evaluation.pointChargeRefMag.toFixed(1)} kN/C
               </div>
             </div>
-            <div className="bg-[#050811] border border-white/10 rounded-xl p-2.5">
+            <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2.5">
               <div className="text-[9.5px] font-mono text-slate-400 uppercase">
                 Symmetry Check
               </div>
@@ -386,7 +386,7 @@ export const Distributions84AnalysisPanel: React.FC<Distributions84AnalysisPanel
             )}
           </div>
 
-          <div className="bg-[#050811] border border-white/10 rounded-xl overflow-hidden">
+          <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl overflow-hidden">
             <div className="px-2.5 py-1.5 border-b border-white/10 flex items-center justify-between text-[10px] font-mono text-slate-400">
               <span>2.C Comparison Log ({records.length})</span>
               <span>Exact vs Point Ref</span>
@@ -446,7 +446,7 @@ export const Distributions84AnalysisPanel: React.FC<Distributions84AnalysisPanel
             return (
               <div
                 key={claim.id}
-                className="bg-[#050811] border border-white/10 rounded-xl p-2.5 space-y-2"
+                className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2.5 space-y-2"
               >
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] font-mono font-bold text-sky-300">
@@ -464,7 +464,7 @@ export const Distributions84AnalysisPanel: React.FC<Distributions84AnalysisPanel
                     const isSelected = chosen === opt.id;
                     const optIsRight = opt.id === claim.correctOptionId;
                     let cls =
-                      'bg-[#0a1124] border-white/10 text-slate-300 hover:border-sky-400/50 hover:text-white';
+                      'bg-[var(--surface-elevated)] border-white/10 text-slate-300 hover:border-sky-400/50 hover:text-white';
                     if (isSelected && optIsRight) {
                       cls = 'bg-emerald-500/20 border-emerald-400 text-emerald-200 font-semibold';
                     } else if (isSelected && !optIsRight) {

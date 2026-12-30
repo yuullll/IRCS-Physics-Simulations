@@ -12,6 +12,7 @@ import {
   UserRole,
   formatRoleLabel,
 } from '@/lib/types/lab';
+import { getUnitThemePalette } from '@/lib/ui/unit-selection-data';
 import {
   GraduationCap,
   X,
@@ -105,6 +106,7 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
   initialTab = 'roster',
 }) => {
   const isMech = course === 'mechanics';
+  const palette = getUnitThemePalette(course);
   const [activeTab, setActiveTab] = useState<'submissions' | 'roster' | 'assignments'>(initialTab);
   const [selectedSubmissionId, setSelectedSubmissionId] = useState<string | null>(
     submissions.length > 0 ? submissions[0].id : null
@@ -199,27 +201,31 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
     currentUser.role !== 'super_admin'
   ) {
     return (
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fadeIn select-none">
+      <div
+        data-course={course}
+        data-sim-surface="true"
+        className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md select-none font-ui"
+      >
         <div
-          className={`relative w-full max-w-md ${
-            isMech ? 'bg-[#050f0c] border border-emerald-500/30' : 'bg-[#080e1e] border border-rose-500/30'
-          } rounded-3xl p-6 shadow-2xl text-center space-y-4`}
+          className={`relative w-full max-w-md border rounded-[24px] p-6 backdrop-blur-2xl text-center space-y-4 ${palette.modalPanelClass}`}
         >
-          <div className="w-14 h-14 rounded-2xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center mx-auto text-rose-400">
-            <ShieldAlert className="w-7 h-7" />
+          <div className="w-12 h-12 rounded-2xl bg-rose-500/12 border border-rose-500/25 flex items-center justify-center mx-auto text-rose-400">
+            <ShieldAlert className="w-6 h-6" />
           </div>
           <div>
-            <h3 className="text-lg font-bold text-white tracking-tight">Access Denied: Instructor Only</h3>
-            <p className="text-xs text-slate-300 mt-1 leading-relaxed">
+            <h3 className="font-display text-xl font-normal tracking-[-0.015em] text-[var(--ink-primary)]">
+              Instructor Access Required
+            </h3>
+            <p className="text-xs text-[var(--ink-secondary)] mt-1.5 leading-relaxed">
               Guest and student accounts do not have authorization to access the class portal, view student rosters, or manage submissions.
             </p>
           </div>
-          <div className="p-3 bg-white/[0.03] border border-white/10 rounded-2xl text-[11px] text-slate-400">
-            Current role: <span className="text-white font-semibold">{currentUser.name}</span> ({formatRoleLabel(currentUser.role)})
+          <div className={`p-3 rounded-2xl border text-[11px] text-[var(--ink-secondary)] ${palette.modalInsetClass}`}>
+            Current role: <span className="text-[var(--ink-primary)] font-semibold">{currentUser.name}</span> ({formatRoleLabel(currentUser.role)})
           </div>
           <button
             onClick={onClose}
-            className="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-xs transition"
+            className={`w-full py-2.5 rounded-full font-semibold text-xs transition ${palette.secondaryButtonClass}`}
           >
             Close &amp; Return to Simulation
           </button>
@@ -419,75 +425,53 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
   }
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xl flex items-center justify-center p-4">
+    <div
+      data-course={course}
+      data-sim-surface="true"
+      className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xl flex items-center justify-center p-4 font-ui"
+    >
       <div
-        className={`${
-          isMech ? 'bg-[#050f0c] border-emerald-500/30' : 'bg-[#080d1a] border-sky-500/30'
-        } border max-w-6xl w-full rounded-2xl shadow-2xl overflow-hidden flex flex-col h-[90vh] transition-colors`}
+        className={`border max-w-6xl w-full rounded-[24px] backdrop-blur-2xl overflow-hidden flex flex-col h-[90vh] transition-colors ${palette.modalPanelClass}`}
       >
         {/* Header */}
         <div
-          className={`px-6 py-4 border-b ${
-            isMech ? 'bg-[#020806] border-emerald-500/20' : 'bg-[#050811] border-white/10'
-          } flex flex-wrap items-center justify-between gap-4 shrink-0`}
+          className={`px-6 py-4 border-b flex flex-wrap items-center justify-between gap-4 shrink-0 ${palette.modalHeaderClass}`}
         >
           <div className="flex items-center space-x-3.5">
-            <div
-              className={`p-2.5 rounded-xl border ${
-                isMech
-                  ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400'
-                  : 'bg-amber-500/10 border-amber-500/30 text-amber-400'
-              }`}
-            >
+            <div className="p-2.5 rounded-xl border bg-white/[0.03] border-white/[0.08] text-[var(--course-warm)]">
               <GraduationCap className="w-5 h-5" />
             </div>
             <div>
-              <div className="flex items-center space-x-2.5">
-                <h2 className="text-base font-bold text-white tracking-tight">
-                  Instructor Class Administration &amp; Lab Management
+              <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+                <h2 className="font-display text-xl font-normal tracking-[-0.015em] text-[var(--ink-primary)]">
+                  Class Panel &amp; Lab Administration
                 </h2>
-                <span
-                  className={`text-xs font-mono ${
-                    isMech ? 'text-emerald-400/90' : 'text-amber-300/90'
-                  }`}
-                >
-                  · {currentUser.className || (isMech ? 'AP Physics C: Mechanics' : 'AP Physics C: E&M')}
+                <span className={`text-xs font-tech ${palette.accentTextClass}`}>
+                  {currentUser.className || (isMech ? 'AP Physics C: Mechanics' : 'AP Physics C: E&M')}
                 </span>
               </div>
-              <p className="text-xs text-slate-400">
-                Assign laboratories with custom descriptions, grade student submissions with dialogue comments, and manage class roster
+              <p className="text-xs text-[var(--ink-secondary)] mt-0.5">
+                Manage class rosters, expiring join codes, targeted lab assignments, and student grading
               </p>
             </div>
           </div>
 
           {/* Mode Switcher Tabs + Export */}
-          <div className="flex items-center space-x-2.5">
-            <div
-              className={`flex items-center p-1 rounded-xl border ${
-                isMech ? 'bg-[#081711] border-emerald-500/20' : 'bg-[#0c1428] border-white/10'
-              }`}
-            >
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="flex items-center p-1 rounded-full border bg-[var(--surface-canvas)]/75 border-white/[0.07]">
               <button
                 onClick={() => setActiveTab('roster')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center space-x-1.5 ${
-                  activeTab === 'roster'
-                    ? isMech
-                      ? 'bg-emerald-500 text-slate-950 font-bold shadow-sm'
-                      : 'bg-amber-500 text-slate-950 font-bold shadow-sm'
-                    : 'text-slate-300 hover:text-white'
+                className={`px-3.5 py-1.5 rounded-full text-xs transition flex items-center space-x-1.5 ${
+                  activeTab === 'roster' ? palette.activeTabClass : palette.inactiveTabClass
                 }`}
               >
                 <Users className="w-3.5 h-3.5" />
-                <span>Class Roster ({students.length})</span>
+                <span>Roster ({students.length})</span>
               </button>
               <button
                 onClick={() => setActiveTab('submissions')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center space-x-1.5 ${
-                  activeTab === 'submissions'
-                    ? isMech
-                      ? 'bg-emerald-500 text-slate-950 font-bold shadow-sm'
-                      : 'bg-amber-500 text-slate-950 font-bold shadow-sm'
-                    : 'text-slate-300 hover:text-white'
+                className={`px-3.5 py-1.5 rounded-full text-xs transition flex items-center space-x-1.5 ${
+                  activeTab === 'submissions' ? palette.activeTabClass : palette.inactiveTabClass
                 }`}
               >
                 <ClipboardList className="w-3.5 h-3.5" />
@@ -495,12 +479,8 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
               </button>
               <button
                 onClick={() => setActiveTab('assignments')}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center space-x-1.5 ${
-                  activeTab === 'assignments'
-                    ? isMech
-                      ? 'bg-emerald-500 text-slate-950 font-bold shadow-sm'
-                      : 'bg-amber-500 text-slate-950 font-bold shadow-sm'
-                    : 'text-slate-300 hover:text-white'
+                className={`px-3.5 py-1.5 rounded-full text-xs transition flex items-center space-x-1.5 ${
+                  activeTab === 'assignments' ? palette.activeTabClass : palette.inactiveTabClass
                 }`}
               >
                 <BookOpen className="w-3.5 h-3.5" />
@@ -510,20 +490,16 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
 
             <button
               onClick={onExportCSV}
-              className={`px-3 py-1.5 rounded-xl border transition flex items-center space-x-1.5 text-xs font-semibold ${
-                isMech
-                  ? 'bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
-                  : 'bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
-              }`}
+              className={`px-3.5 py-1.5 rounded-full transition flex items-center space-x-1.5 text-xs font-medium ${palette.secondaryButtonClass}`}
               title="Export complete grading spreadsheet in CSV format"
             >
-              <FileSpreadsheet className="w-4 h-4 text-emerald-400" />
+              <FileSpreadsheet className={`w-3.5 h-3.5 ${palette.accentTextClass}`} />
               <span>Export CSV</span>
             </button>
 
             <button
               onClick={onClose}
-              className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/5 transition"
+              className="p-2 rounded-full text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-white/[0.06] transition"
             >
               <X className="w-5 h-5" />
             </button>
@@ -539,60 +515,42 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
               {/* Metrics */}
               <div className="lg:col-span-5 grid grid-cols-3 gap-3">
-                <div
-                  className={`p-4 rounded-xl border flex flex-col justify-between ${
-                    isMech ? 'bg-[#081711] border-emerald-500/20' : 'bg-[#0c1326] border-white/10'
-                  }`}
-                >
-                  <span className="text-[11px] text-slate-400">Enrolled Students</span>
-                  <span className="text-2xl font-bold font-mono text-white mt-1">
+                <div className={`p-4 rounded-2xl border flex flex-col justify-between ${palette.modalInsetClass}`}>
+                  <span className="text-[11px] text-[var(--ink-secondary)]">Enrolled Students</span>
+                  <span className="text-2xl font-semibold font-tech tabular-nums text-[var(--ink-primary)] mt-1">
                     {students.length}
                   </span>
-                  <span className={`text-[10px] mt-1 ${isMech ? 'text-emerald-400' : 'text-sky-400'}`}>
-                    Active Section
+                  <span className={`text-[10px] mt-1 ${palette.accentTextClass}`}>
+                    Active section
                   </span>
                 </div>
-                <div
-                  className={`p-4 rounded-xl border flex flex-col justify-between ${
-                    isMech ? 'bg-[#081711] border-emerald-500/20' : 'bg-[#0c1326] border-white/10'
-                  }`}
-                >
-                  <span className="text-[11px] text-slate-400">Lab Reports In</span>
-                  <span
-                    className={`text-2xl font-bold font-mono mt-1 ${
-                      isMech ? 'text-emerald-400' : 'text-amber-400'
-                    }`}
-                  >
+                <div className={`p-4 rounded-2xl border flex flex-col justify-between ${palette.modalInsetClass}`}>
+                  <span className="text-[11px] text-[var(--ink-secondary)]">Lab Reports In</span>
+                  <span className="text-2xl font-semibold font-tech tabular-nums text-[var(--course-warm)] mt-1">
                     {submissions.length}/{Math.max(students.length, 1)}
                   </span>
-                  <span className="text-[10px] text-slate-400 mt-1">Submitted</span>
+                  <span className="text-[10px] text-[var(--ink-muted)] mt-1">Submitted</span>
                 </div>
-                <div
-                  className={`p-4 rounded-xl border flex flex-col justify-between ${
-                    isMech ? 'bg-[#081711] border-emerald-500/20' : 'bg-[#0c1326] border-white/10'
-                  }`}
-                >
-                  <span className="text-[11px] text-slate-400">Mean Score</span>
-                  <span className="text-2xl font-bold font-mono text-emerald-400 mt-1">
+                <div className={`p-4 rounded-2xl border flex flex-col justify-between ${palette.modalInsetClass}`}>
+                  <span className="text-[11px] text-[var(--ink-secondary)]">Mean Score</span>
+                  <span className={`text-2xl font-semibold font-tech tabular-nums mt-1 ${palette.accentTextClass}`}>
                     {classAvg}
                   </span>
-                  <span className="text-[10px] text-slate-400 mt-1">Out of 100 pts</span>
+                  <span className="text-[10px] text-[var(--ink-muted)] mt-1">Out of 100 pts</span>
                 </div>
               </div>
 
               {/* Enroll New Student Form */}
               <form
                 onSubmit={handleEnrollSubmit}
-                className={`lg:col-span-7 p-4 rounded-xl border flex flex-col justify-between space-y-3 ${
-                  isMech ? 'bg-[#081711] border-emerald-500/20' : 'bg-[#0c1326] border-white/10'
-                }`}
+                className={`lg:col-span-7 p-4 rounded-2xl border flex flex-col justify-between space-y-3 ${palette.modalInsetClass}`}
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                    <UserPlus className={`w-4 h-4 ${isMech ? 'text-emerald-400' : 'text-sky-400'}`} />
+                  <span className="text-xs font-semibold text-[var(--ink-primary)] flex items-center gap-1.5">
+                    <UserPlus className={`w-4 h-4 ${palette.accentTextClass}`} />
                     <span>Enroll Student into Class Roster</span>
                   </span>
-                  <span className="text-[11px] text-slate-400 font-mono">Instant Provisioning</span>
+                  <span className="text-[11px] text-[var(--ink-muted)] font-tech">Direct enrollment</span>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-12 gap-2">
                   <input
@@ -600,22 +558,14 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
                     placeholder="Name (for new student)"
                     value={newStudentName}
                     onChange={e => setNewStudentName(e.target.value)}
-                    className={`sm:col-span-3 rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none border ${
-                      isMech
-                        ? 'bg-[#030a07] border-emerald-500/30 focus:border-emerald-400'
-                        : 'bg-[#060a14] border-white/10 focus:border-sky-400'
-                    }`}
+                    className={`sm:col-span-3 rounded-xl px-2.5 py-2 text-xs border ${palette.modalInputClass}`}
                   />
                   <input
                     type="email"
                     placeholder="student@school.edu *"
                     value={newStudentEmail}
                     onChange={e => setNewStudentEmail(e.target.value)}
-                    className={`sm:col-span-4 rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none border ${
-                      isMech
-                        ? 'bg-[#030a07] border-emerald-500/30 focus:border-emerald-400'
-                        : 'bg-[#060a14] border-white/10 focus:border-sky-400'
-                    }`}
+                    className={`sm:col-span-4 rounded-xl px-2.5 py-2 text-xs border ${palette.modalInputClass}`}
                     required
                   />
                   <input
@@ -623,19 +573,11 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
                     placeholder="Init Pass (if new)"
                     value={newStudentPassword}
                     onChange={e => setNewStudentPassword(e.target.value)}
-                    className={`sm:col-span-3 rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none border ${
-                      isMech
-                        ? 'bg-[#030a07] border-emerald-500/30 focus:border-emerald-400'
-                        : 'bg-[#060a14] border-white/10 focus:border-sky-400'
-                    }`}
+                    className={`sm:col-span-3 rounded-xl px-2.5 py-2 text-xs border ${palette.modalInputClass}`}
                   />
                   <button
                     type="submit"
-                    className={`sm:col-span-2 px-2.5 py-2 rounded-lg font-bold text-xs transition flex items-center justify-center gap-1 shadow-sm ${
-                      isMech
-                        ? 'bg-emerald-500 hover:bg-emerald-400 text-slate-950'
-                        : 'bg-sky-500 hover:bg-sky-400 text-slate-950'
-                    }`}
+                    className={`sm:col-span-2 px-2.5 py-2 rounded-full font-semibold text-xs transition flex items-center justify-center gap-1 ${palette.accentSolidClass}`}
                   >
                     <UserPlus className="w-3.5 h-3.5" />
                     <span>Enroll</span>
@@ -646,20 +588,16 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
 
             {/* Expiring Class Join Codes Panel */}
             {onCreateInviteCode && (
-              <div
-                className={`p-4 rounded-xl border space-y-3 ${
-                  isMech ? 'bg-[#081711] border-emerald-500/25' : 'bg-[#0c1326] border-sky-500/25'
-                }`}
-              >
+              <div className={`p-4 rounded-2xl border space-y-3 ${palette.modalInsetClass}`}>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <KeyRound className={`w-4 h-4 ${isMech ? 'text-emerald-400' : 'text-sky-400'}`} />
-                    <span className="text-xs font-bold text-white">
-                      Expiring Class Join Codes ({inviteCodes.length} Active)
+                    <KeyRound className={`w-4 h-4 ${palette.accentTextClass}`} />
+                    <span className="text-xs font-semibold text-[var(--ink-primary)]">
+                      Expiring Class Join Codes ({inviteCodes.length} active)
                     </span>
                   </div>
                   <div className="flex items-center gap-1.5 text-[10px]">
-                    <span className="text-slate-400">Quick Expiry:</span>
+                    <span className="text-[var(--ink-muted)]">Quick expiry:</span>
                     {[
                       { label: '+24h', ms: 24 * 3600_000 },
                       { label: '+7d', ms: 7 * 24 * 3600_000 },
@@ -673,7 +611,7 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
                             toLocalDateTimeInput(new Date(Date.now() + preset.ms))
                           )
                         }
-                        className="px-2 py-0.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 font-mono"
+                        className={`px-2.5 py-0.5 rounded-full font-tech transition ${palette.secondaryButtonClass}`}
                       >
                         {preset.label}
                       </button>
@@ -685,7 +623,7 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
                   <select
                     value={inviteClassId || defaultClassId}
                     onChange={e => setInviteClassId(e.target.value)}
-                    className="sm:col-span-4 rounded-lg px-2.5 py-2 text-xs text-white bg-black/50 border border-white/10 focus:outline-none focus:border-sky-400"
+                    className={`sm:col-span-4 rounded-xl px-2.5 py-2 text-xs border ${palette.modalInputClass}`}
                   >
                     {(myClasses.length > 0 ? myClasses : classes).map(c => (
                       <option key={c.id} value={c.id}>
@@ -698,16 +636,12 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
                     required
                     value={inviteExpiresLocal}
                     onChange={e => setInviteExpiresLocal(e.target.value)}
-                    className="sm:col-span-5 rounded-lg px-2.5 py-2 text-xs text-white bg-black/50 border border-white/10 focus:outline-none focus:border-sky-400 font-mono"
+                    className={`sm:col-span-5 rounded-xl px-2.5 py-2 text-xs border font-tech ${palette.modalInputClass}`}
                   />
                   <button
                     type="submit"
                     disabled={inviteBusy || !(inviteClassId || defaultClassId)}
-                    className={`sm:col-span-3 px-3 py-2 rounded-lg font-bold text-xs transition flex items-center justify-center gap-1.5 disabled:opacity-50 ${
-                      isMech
-                        ? 'bg-emerald-500 hover:bg-emerald-400 text-slate-950'
-                        : 'bg-sky-500 hover:bg-sky-400 text-slate-950'
-                    }`}
+                    className={`sm:col-span-3 px-3 py-2 rounded-full font-semibold text-xs transition flex items-center justify-center gap-1.5 disabled:opacity-50 ${palette.accentSolidClass}`}
                   >
                     <KeyRound className="w-3.5 h-3.5" />
                     <span>{inviteBusy ? 'Generating…' : 'Generate Code'}</span>
@@ -719,13 +653,13 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
                     {inviteCodes.map(ic => (
                       <div
                         key={ic.id}
-                        className="px-3 py-2 rounded-xl bg-black/40 border border-white/10 flex items-center justify-between gap-2 text-xs"
+                        className="px-3 py-2 rounded-xl bg-[var(--surface-canvas)]/70 border border-white/[0.07] flex items-center justify-between gap-2 text-xs"
                       >
                         <div className="min-w-0">
-                          <div className="font-mono font-bold text-emerald-300 tracking-wider">
+                          <div className={`font-tech font-semibold tracking-wider ${palette.accentTextClass}`}>
                             {ic.code}
                           </div>
-                          <div className="text-[10px] text-slate-400 truncate">
+                          <div className="text-[10px] text-[var(--ink-muted)] truncate">
                             {ic.className} · Expires {new Date(ic.expiresAt).toLocaleString()}
                           </div>
                         </div>
@@ -733,7 +667,7 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
                           <button
                             type="button"
                             onClick={() => void handleCopyInviteCode(ic.id, ic.code)}
-                            className="px-2 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 text-[10px] font-semibold flex items-center gap-1"
+                            className={`px-2.5 py-1 rounded-full text-[10px] font-medium flex items-center gap-1 transition ${palette.secondaryButtonClass}`}
                             title="Copy join code"
                           >
                             {copiedCodeId === ic.id ? (
@@ -752,7 +686,7 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
                             <button
                               type="button"
                               onClick={() => void onDeleteInviteCode(ic.id)}
-                              className="p-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400"
+                              className="p-1.5 rounded-full bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 transition"
                               title="Revoke and permanently delete join code"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
@@ -769,35 +703,24 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
             {/* Search Filter */}
             <div className="flex items-center justify-between gap-4">
               <div className="relative w-80">
-                <Search className="w-4 h-4 text-slate-500 absolute left-3 top-2.5" />
+                <Search className="w-4 h-4 text-[var(--ink-muted)] absolute left-3 top-2.5" />
                 <input
                   type="text"
                   placeholder="Search students by name or email..."
                   value={searchQuery}
                   onChange={e => setSearchQuery(e.target.value)}
-                  className={`w-full rounded-xl pl-9 pr-3 py-2 text-xs text-slate-200 focus:outline-none border ${
-                    isMech
-                      ? 'bg-[#081711] border-emerald-500/20 focus:border-emerald-400'
-                      : 'bg-[#0c1326] border-white/10 focus:border-sky-400'
-                  }`}
+                  className={`w-full rounded-full pl-9 pr-3.5 py-2 text-xs border ${palette.modalInputClass}`}
                 />
               </div>
-              <span className="text-xs text-slate-400">
+              <span className="text-xs text-[var(--ink-muted)]">
                 Showing {filteredStudents.length} of {students.length} enrolled students
               </span>
             </div>
 
             {/* Student Roster Table */}
-            <div
-              className={`rounded-2xl border overflow-hidden ${
-                isMech ? 'bg-[#081711]/90 border-emerald-500/20' : 'bg-[#0c1326]/90 border-white/10'
-              }`}
-            >
+            <div className={`rounded-2xl border overflow-hidden ${palette.modalInsetClass}`}>
               <table className="w-full text-left text-xs">
-                <thead
-                  className={`uppercase text-[10px] tracking-wider border-b ${
-                    isMech ? 'bg-[#030a07] text-slate-400 border-emerald-500/20' : 'bg-[#060a14] text-slate-400 border-white/10'
-                  }`}
+                <thead className="text-[11px] font-medium border-b bg-[var(--surface-canvas)]/70 text-[var(--ink-muted)] border-white/[0.07]"
                 >
                   <tr>
                     <th className="py-3.5 px-4">Student</th>
@@ -994,37 +917,33 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
               {/* Left Column: Form to Assign or Update Lab */}
               <div className="lg:col-span-5 space-y-4">
-                <div
-                  className={`p-5 rounded-2xl border ${
-                    isMech ? 'bg-[#081711] border-emerald-500/30' : 'bg-[#0c1326] border-sky-500/30'
-                  }`}
-                >
+                <div className={`p-5 rounded-2xl border ${palette.modalInsetClass}`}>
                   <div className="flex items-center justify-between gap-2 mb-3">
                     <div className="flex items-center space-x-2.5">
-                      <PlusCircle className={`w-5 h-5 ${isMech ? 'text-emerald-400' : 'text-sky-400'}`} />
-                      <h3 className="text-sm font-bold text-white tracking-tight">
+                      <PlusCircle className={`w-5 h-5 ${palette.accentTextClass}`} />
+                      <h3 className="font-display text-lg font-normal tracking-[-0.015em] text-[var(--ink-primary)]">
                         {editingAssignmentId
                           ? 'Edit Assigned Lab Report'
-                          : 'Assign New Laboratory Investigation'}
+                          : 'Assign New Laboratory'}
                       </h3>
                     </div>
                     {editingAssignmentId && (
                       <button
                         type="button"
                         onClick={resetAssignmentForm}
-                        className="text-[11px] px-2 py-1 rounded-lg bg-white/10 text-slate-300 hover:text-white"
+                        className={`text-[11px] px-2.5 py-1 rounded-full transition ${palette.secondaryButtonClass}`}
                       >
                         Cancel Edit
                       </button>
                     )}
                   </div>
-                  <p className="text-xs text-slate-400 mb-4">
+                  <p className="text-xs text-[var(--ink-secondary)] mb-4">
                     Target an entire class section or specific selected students. Only assigned recipients see the report.
                   </p>
 
                   <form onSubmit={handleCreateAssignmentSubmit} className="space-y-3 text-xs">
                     <div>
-                      <label className="block text-slate-300 font-semibold mb-1">
+                      <label className="block text-[var(--ink-secondary)] font-medium mb-1">
                         Lab Title *
                       </label>
                       <input
@@ -1032,47 +951,43 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
                         value={newAssignTitle}
                         onChange={e => setNewAssignTitle(e.target.value)}
                         placeholder="e.g. Lab 01: Rotational Inertia & Torque"
-                        className={`w-full rounded-xl px-3 py-2 text-white border focus:outline-none ${
-                          isMech
-                            ? 'bg-[#030a07] border-emerald-500/30 focus:border-emerald-400'
-                            : 'bg-[#050811] border-white/10 focus:border-sky-400'
-                        }`}
+                        className={`w-full rounded-xl px-3 py-2 border ${palette.modalInputClass}`}
                         required
                       />
                     </div>
 
                     <div className="grid grid-cols-2 gap-2.5">
                       <div>
-                        <label className="block text-slate-300 font-semibold mb-1">Subtitle</label>
+                        <label className="block text-[var(--ink-secondary)] font-medium mb-1">Subtitle</label>
                         <input
                           type="text"
                           value={newAssignSubtitle}
                           onChange={e => setNewAssignSubtitle(e.target.value)}
                           placeholder="Optional subtitle"
-                          className="w-full rounded-xl px-3 py-2 text-white bg-black/50 border border-white/10 focus:outline-none focus:border-sky-400"
+                          className={`w-full rounded-xl px-3 py-2 border ${palette.modalInputClass}`}
                         />
                       </div>
                       <div>
-                        <label className="block text-slate-300 font-semibold mb-1">Topic</label>
+                        <label className="block text-[var(--ink-secondary)] font-medium mb-1">Topic</label>
                         <input
                           type="text"
                           value={newAssignTopic}
                           onChange={e => setNewAssignTopic(e.target.value)}
                           placeholder="e.g. Unit 9 Electric Potential"
-                          className="w-full rounded-xl px-3 py-2 text-white bg-black/50 border border-white/10 focus:outline-none focus:border-sky-400"
+                          className={`w-full rounded-xl px-3 py-2 border ${palette.modalInputClass}`}
                         />
                       </div>
                     </div>
 
                     <div className="grid grid-cols-2 gap-2.5">
                       <div>
-                        <label className="block text-slate-300 font-semibold mb-1">
+                        <label className="block text-[var(--ink-secondary)] font-medium mb-1">
                           Curriculum Course *
                         </label>
                         <select
                           value={newAssignCourse}
                           onChange={e => setNewAssignCourse(e.target.value as 'mechanics' | 'em')}
-                          className="w-full rounded-xl px-3 py-2 text-white bg-black/50 border border-white/10 focus:outline-none focus:border-sky-400"
+                          className={`w-full rounded-xl px-3 py-2 border ${palette.modalInputClass}`}
                         >
                           <option value="mechanics">Mechanics (AP C)</option>
                           <option value="em">Electricity &amp; Magnetism (AP C)</option>
@@ -1080,29 +995,29 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
                       </div>
 
                       <div>
-                        <label className="block text-slate-300 font-semibold mb-1">
+                        <label className="block text-[var(--ink-secondary)] font-medium mb-1">
                           Due Date *
                         </label>
                         <input
                           type="date"
                           value={newAssignDueDate}
                           onChange={e => setNewAssignDueDate(e.target.value)}
-                          className="w-full rounded-xl px-3 py-2 text-white bg-black/50 border border-white/10 focus:outline-none focus:border-sky-400"
+                          className={`w-full rounded-xl px-3 py-2 border font-tech ${palette.modalInputClass}`}
                           required
                         />
                       </div>
                     </div>
 
                     {/* Target Class & Recipients */}
-                    <div className="p-3 rounded-xl bg-black/40 border border-white/10 space-y-2.5">
+                    <div className="p-3 rounded-xl bg-[var(--surface-canvas)]/70 border border-white/[0.07] space-y-2.5">
                       <div>
-                        <label className="block text-slate-300 font-semibold mb-1">
+                        <label className="block text-[var(--ink-secondary)] font-medium mb-1">
                           Target Class Section *
                         </label>
                         <select
                           value={assignClassId || defaultClassId}
                           onChange={e => setAssignClassId(e.target.value)}
-                          className="w-full rounded-lg px-2.5 py-1.5 text-white bg-black/60 border border-white/15 focus:outline-none focus:border-sky-400"
+                          className={`w-full rounded-xl px-2.5 py-1.5 border ${palette.modalInputClass}`}
                         >
                           {(myClasses.length > 0 ? myClasses : classes).map(c => (
                             <option key={c.id} value={c.id}>
@@ -1116,10 +1031,10 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
                         <button
                           type="button"
                           onClick={() => setAssignTargetScope('class')}
-                          className={`py-1.5 px-2.5 rounded-lg border text-[11px] font-semibold transition ${
+                          className={`py-1.5 px-2.5 rounded-full border text-[11px] font-medium transition ${
                             assignTargetScope === 'class'
-                              ? 'bg-emerald-500/20 border-emerald-400 text-emerald-200'
-                              : 'bg-white/5 border-white/10 text-slate-400'
+                              ? palette.accentPillClass
+                              : 'bg-white/[0.02] border-white/[0.07] text-[var(--ink-muted)]'
                           }`}
                         >
                           All Students in Class
@@ -1127,10 +1042,10 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
                         <button
                           type="button"
                           onClick={() => setAssignTargetScope('users')}
-                          className={`py-1.5 px-2.5 rounded-lg border text-[11px] font-semibold transition ${
+                          className={`py-1.5 px-2.5 rounded-full border text-[11px] font-medium transition ${
                             assignTargetScope === 'users'
-                              ? 'bg-sky-500/20 border-sky-400 text-sky-200'
-                              : 'bg-white/5 border-white/10 text-slate-400'
+                              ? palette.accentPillClass
+                              : 'bg-white/[0.02] border-white/[0.07] text-[var(--ink-muted)]'
                           }`}
                         >
                           Specific Students ({assignTargetUserIds.length})
@@ -1138,9 +1053,9 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
                       </div>
 
                       {assignTargetScope === 'users' && (
-                        <div className="max-h-32 overflow-y-auto space-y-1 p-2 rounded-lg bg-black/50 border border-white/10">
+                        <div className="max-h-32 overflow-y-auto space-y-1 p-2 rounded-xl bg-[var(--surface-canvas)] border border-white/[0.07]">
                           {students.length === 0 ? (
-                            <div className="text-[11px] text-slate-500 text-center py-2">
+                            <div className="text-[11px] text-[var(--ink-muted)] text-center py-2">
                               No enrolled students in your class roster yet.
                             </div>
                           ) : (
@@ -1149,16 +1064,16 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
                               .map(s => (
                                 <label
                                   key={s.id}
-                                  className="flex items-center gap-2 px-2 py-1 rounded hover:bg-white/5 cursor-pointer text-[11px]"
+                                  className="flex items-center gap-2 px-2 py-1 rounded hover:bg-white/[0.04] cursor-pointer text-[11px]"
                                 >
                                   <input
                                     type="checkbox"
                                     checked={assignTargetUserIds.includes(s.id)}
                                     onChange={() => toggleTargetStudent(s.id)}
-                                    className="accent-sky-400"
+                                    className="accent-[var(--course-accent)]"
                                   />
-                                  <span className="text-white font-medium">{s.name}</span>
-                                  <span className="text-slate-500 font-mono text-[10px]">
+                                  <span className="text-[var(--ink-primary)] font-medium">{s.name}</span>
+                                  <span className="text-[var(--ink-muted)] font-tech text-[10px]">
                                     ({s.email})
                                   </span>
                                 </label>
@@ -1169,7 +1084,7 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
                     </div>
 
                     <div>
-                      <label className="block text-slate-300 font-semibold mb-1">
+                      <label className="block text-[var(--ink-secondary)] font-medium mb-1">
                         Instructor Description &amp; Lab Guidelines *
                       </label>
                       <textarea
@@ -1177,66 +1092,66 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
                         value={newAssignDesc}
                         onChange={e => setNewAssignDesc(e.target.value)}
                         placeholder="State experimental instructions, calculus requirements, and deliverables..."
-                        className="w-full rounded-xl p-2.5 text-white bg-black/50 border border-white/10 focus:outline-none focus:border-sky-400"
+                        className={`w-full rounded-xl p-2.5 border ${palette.modalInputClass}`}
                         required
                       />
                     </div>
 
                     <div>
-                      <label className="block text-slate-300 font-semibold mb-1">
+                      <label className="block text-[var(--ink-secondary)] font-medium mb-1">
                         Core Objectives (one per line)
                       </label>
                       <textarea
                         rows={2}
                         value={newAssignObjectives}
                         onChange={e => setNewAssignObjectives(e.target.value)}
-                        className="w-full rounded-xl p-2.5 text-white font-mono text-[11px] bg-black/50 border border-white/10 focus:outline-none focus:border-sky-400"
+                        className={`w-full rounded-xl p-2.5 font-tech text-[11px] border ${palette.modalInputClass}`}
                       />
                     </div>
 
                     <div className="grid grid-cols-4 gap-2 text-[10px]">
                       <div>
-                        <label className="text-slate-400 block mb-0.5">Hyp. Pts</label>
+                        <label className="text-[var(--ink-muted)] block mb-0.5">Hyp. Pts</label>
                         <input
                           type="number"
                           min={0}
                           max={100}
                           value={rubricHyp}
                           onChange={e => setRubricHyp(Number(e.target.value) || 0)}
-                          className="w-full px-2 py-1 rounded-lg bg-black/50 border border-white/10 text-white font-mono"
+                          className={`w-full px-2 py-1 rounded-lg border font-tech ${palette.modalInputClass}`}
                         />
                       </div>
                       <div>
-                        <label className="text-slate-400 block mb-0.5">Data Pts</label>
+                        <label className="text-[var(--ink-muted)] block mb-0.5">Data Pts</label>
                         <input
                           type="number"
                           min={0}
                           max={100}
                           value={rubricData}
                           onChange={e => setRubricData(Number(e.target.value) || 0)}
-                          className="w-full px-2 py-1 rounded-lg bg-black/50 border border-white/10 text-white font-mono"
+                          className={`w-full px-2 py-1 rounded-lg border font-tech ${palette.modalInputClass}`}
                         />
                       </div>
                       <div>
-                        <label className="text-slate-400 block mb-0.5">Analysis</label>
+                        <label className="text-[var(--ink-muted)] block mb-0.5">Analysis</label>
                         <input
                           type="number"
                           min={0}
                           max={100}
                           value={rubricAnalysis}
                           onChange={e => setRubricAnalysis(Number(e.target.value) || 0)}
-                          className="w-full px-2 py-1 rounded-lg bg-black/50 border border-white/10 text-white font-mono"
+                          className={`w-full px-2 py-1 rounded-lg border font-tech ${palette.modalInputClass}`}
                         />
                       </div>
                       <div>
-                        <label className="text-slate-400 block mb-0.5">Explain</label>
+                        <label className="text-[var(--ink-muted)] block mb-0.5">Explain</label>
                         <input
                           type="number"
                           min={0}
                           max={100}
                           value={rubricExplain}
                           onChange={e => setRubricExplain(Number(e.target.value) || 0)}
-                          className="w-full px-2 py-1 rounded-lg bg-black/50 border border-white/10 text-white font-mono"
+                          className={`w-full px-2 py-1 rounded-lg border font-tech ${palette.modalInputClass}`}
                         />
                       </div>
                     </div>
@@ -1246,11 +1161,7 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
                       disabled={
                         assignTargetScope === 'users' && assignTargetUserIds.length === 0
                       }
-                      className={`w-full py-2.5 rounded-xl font-bold transition flex items-center justify-center space-x-2 shadow-lg disabled:opacity-45 ${
-                        isMech
-                          ? 'bg-emerald-500 hover:bg-emerald-400 text-slate-950'
-                          : 'bg-sky-500 hover:bg-sky-400 text-slate-950'
-                      }`}
+                      className={`w-full py-2.5 rounded-full font-semibold transition flex items-center justify-center space-x-2 disabled:opacity-45 ${palette.accentSolidClass}`}
                     >
                       <PlusCircle className="w-4 h-4" />
                       <span>
@@ -1268,17 +1179,17 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
               {/* Right Column: Existing Assigned Labs List */}
               <div className="lg:col-span-7 space-y-4">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                    <Layers className={`w-4 h-4 ${isMech ? 'text-emerald-400' : 'text-sky-400'}`} />
+                  <h3 className="font-display text-lg font-normal tracking-[-0.015em] text-[var(--ink-primary)] flex items-center gap-2">
+                    <Layers className={`w-4 h-4 ${palette.accentTextClass}`} />
                     <span>Active Assigned Investigations ({assignments.length})</span>
                   </h3>
-                  <span className="text-xs text-slate-400">
-                    Edit recipients/details or permanently delete any assignment
+                  <span className="text-xs text-[var(--ink-muted)]">
+                    Edit recipients or delete any assignment
                   </span>
                 </div>
 
                 {assignments.length === 0 ? (
-                  <div className="p-10 rounded-2xl bg-black/30 border border-white/10 text-center text-slate-500 text-xs">
+                  <div className={`p-10 rounded-2xl border text-center text-[var(--ink-muted)] text-xs ${palette.modalInsetClass}`}>
                     No lab reports assigned yet. Use the form on the left to assign a lab to your class or selected students.
                   </div>
                 ) : (
@@ -1290,10 +1201,8 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
                           key={a.id}
                           className={`p-4 rounded-2xl border transition ${
                             editingAssignmentId === a.id
-                              ? 'bg-amber-950/20 border-amber-400/50'
-                              : isMech
-                              ? 'bg-[#081711] border-emerald-500/30'
-                              : 'bg-[#0c1326] border-sky-500/30'
+                              ? 'bg-[#e2b872]/[0.07] border-[#e2b872]/35'
+                              : palette.modalInsetClass
                           }`}
                         >
                           <div className="flex flex-wrap items-start justify-between gap-2 mb-2">
@@ -1423,50 +1332,30 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
         {activeTab === 'submissions' && (
           <div className="flex-1 flex overflow-hidden">
             {/* Left Column: Submissions List */}
-            <div
-              className={`w-80 border-r flex flex-col shrink-0 ${
-                isMech ? 'border-emerald-500/20 bg-[#030a07]' : 'border-white/10 bg-[#060a14]'
-              }`}
-            >
+            <div className="w-80 border-r border-white/[0.07] bg-[var(--surface-inset)]/80 flex flex-col shrink-0">
               {/* Filter Submissions */}
-              <div
-                className={`p-3.5 border-b space-y-2 ${
-                  isMech ? 'border-emerald-500/20' : 'border-white/10'
-                }`}
-              >
-                <div className="flex gap-1 bg-black/40 p-1 rounded-xl border border-white/10">
+              <div className="p-3.5 border-b border-white/[0.07] space-y-2">
+                <div className="flex gap-1 bg-[var(--surface-canvas)]/80 p-1 rounded-full border border-white/[0.07]">
                   <button
                     onClick={() => setFilterStatus('all')}
-                    className={`flex-1 py-1 rounded-lg text-[10px] font-semibold transition ${
-                      filterStatus === 'all'
-                        ? isMech
-                          ? 'bg-emerald-500 text-slate-950 font-bold'
-                          : 'bg-amber-500 text-slate-950 font-bold'
-                        : 'text-slate-400 hover:text-white'
+                    className={`flex-1 py-1 rounded-full text-[11px] transition ${
+                      filterStatus === 'all' ? palette.activeTabClass : palette.inactiveTabClass
                     }`}
                   >
                     All ({submissions.length})
                   </button>
                   <button
                     onClick={() => setFilterStatus('submitted')}
-                    className={`flex-1 py-1 rounded-lg text-[10px] font-semibold transition ${
-                      filterStatus === 'submitted'
-                        ? isMech
-                          ? 'bg-emerald-500 text-slate-950 font-bold'
-                          : 'bg-amber-500 text-slate-950 font-bold'
-                        : 'text-slate-400 hover:text-white'
+                    className={`flex-1 py-1 rounded-full text-[11px] transition ${
+                      filterStatus === 'submitted' ? palette.activeTabClass : palette.inactiveTabClass
                     }`}
                   >
                     Pending
                   </button>
                   <button
                     onClick={() => setFilterStatus('graded')}
-                    className={`flex-1 py-1 rounded-lg text-[10px] font-semibold transition ${
-                      filterStatus === 'graded'
-                        ? isMech
-                          ? 'bg-emerald-500 text-slate-950 font-bold'
-                          : 'bg-amber-500 text-slate-950 font-bold'
-                        : 'text-slate-400 hover:text-white'
+                    className={`flex-1 py-1 rounded-full text-[11px] transition ${
+                      filterStatus === 'graded' ? palette.activeTabClass : palette.inactiveTabClass
                     }`}
                   >
                     Graded
@@ -1475,9 +1364,9 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
               </div>
 
               {/* Submissions List Items */}
-              <div className="flex-1 overflow-y-auto divide-y divide-white/5">
+              <div className="flex-1 overflow-y-auto divide-y divide-white/[0.06]">
                 {filteredSubmissions.length === 0 ? (
-                  <div className="p-6 text-center text-slate-500 text-xs">
+                  <div className="p-6 text-center text-[var(--ink-muted)] text-xs">
                     No student submissions found matching the criteria.
                   </div>
                 ) : (
@@ -1489,30 +1378,28 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
                         onClick={() => setSelectedSubmissionId(sub.id)}
                         className={`w-full p-4 text-left transition flex items-center justify-between ${
                           isSelected
-                            ? isMech
-                              ? 'bg-emerald-500/15 border-l-4 border-emerald-400'
-                              : 'bg-sky-500/15 border-l-4 border-sky-400'
+                            ? 'bg-white/[0.05] border-l-2 border-[var(--course-accent)]'
                             : 'hover:bg-white/[0.02]'
                         }`}
                       >
                         <div className="min-w-0 pr-2">
-                          <div className="font-semibold text-white text-xs truncate flex items-center space-x-1.5">
+                          <div className="font-semibold text-[var(--ink-primary)] text-xs truncate flex items-center space-x-1.5">
                             <span>{sub.studentName}</span>
                             {sub.status === 'graded' && sub.grade !== undefined && (
-                              <span className="text-[10px] text-emerald-400 font-mono font-bold">
+                              <span className={`text-[10px] font-tech font-semibold ${palette.accentTextClass}`}>
                                 ({sub.grade}/100)
                               </span>
                             )}
                           </div>
-                          <div className="text-[11px] text-slate-400 truncate mt-0.5">
+                          <div className="text-[11px] text-[var(--ink-secondary)] truncate mt-0.5">
                             {sub.assignmentTitle}
                           </div>
-                          <div className="text-[10px] text-slate-500 mt-1 flex items-center gap-1.5 font-mono">
+                          <div className="text-[10px] text-[var(--ink-muted)] mt-1 flex items-center gap-1.5 font-tech">
                             <Clock className="w-3 h-3" />
                             {new Date(sub.submittedAt || '').toLocaleDateString()}
                           </div>
                         </div>
-                        <ChevronRight className="w-4 h-4 text-slate-500 shrink-0" />
+                        <ChevronRight className="w-4 h-4 text-[var(--ink-muted)] shrink-0" />
                       </button>
                     );
                   })
@@ -1522,20 +1409,16 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
 
             {/* Right Column: Detailed Review & Grade Form */}
             {selectedSub ? (
-              <div className="flex-1 overflow-y-auto p-6 space-y-6 text-xs text-slate-300">
-                <div
-                  className={`p-4 rounded-xl border flex flex-wrap items-center justify-between gap-3 ${
-                    isMech ? 'bg-[#081711] border-emerald-500/20' : 'bg-[#0c1326] border-white/10'
-                  }`}
-                >
+              <div className="flex-1 overflow-y-auto p-6 space-y-6 text-xs text-[var(--ink-secondary)]">
+                <div className={`p-4 rounded-2xl border flex flex-wrap items-center justify-between gap-3 ${palette.modalInsetClass}`}>
                   <div>
-                    <h3 className="text-base font-bold text-white flex items-center space-x-2">
+                    <h3 className="font-display text-lg font-normal text-[var(--ink-primary)] flex items-baseline space-x-2">
                       <span>{selectedSub.studentName}</span>
-                      <span className="text-xs font-normal text-slate-400">
+                      <span className="text-xs font-tech text-[var(--ink-muted)]">
                         ({selectedSub.studentEmail})
                       </span>
                     </h3>
-                    <div className="text-[11px] text-slate-400 flex items-center space-x-2 mt-0.5">
+                    <div className="text-[11px] text-[var(--ink-secondary)] flex items-center space-x-2 mt-0.5">
                       <span>{selectedSub.assignmentTitle}</span>
                       <span>·</span>
                       <span>
@@ -1550,7 +1433,7 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
                         onClick={() =>
                           onResetStudentSubmission(selectedSub.id, selectedSub.studentName)
                         }
-                        className="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 font-medium transition flex items-center space-x-1.5"
+                        className={`px-3.5 py-2 rounded-full font-medium transition flex items-center space-x-1.5 ${palette.secondaryButtonClass}`}
                       >
                         <RefreshCw className="w-3.5 h-3.5" />
                         <span>Reset Submission</span>
@@ -1565,61 +1448,37 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
                           );
                           onClose();
                         }}
-                        className={`px-3.5 py-2 rounded-xl font-bold transition flex items-center space-x-1.5 shadow-md ${
-                          isMech
-                            ? 'bg-emerald-500 hover:bg-emerald-400 text-slate-950'
-                            : 'bg-sky-500 hover:bg-sky-400 text-slate-950'
-                        }`}
+                        className={`px-4 py-2 rounded-full font-semibold transition flex items-center space-x-1.5 ${palette.accentSolidClass}`}
                       >
-                        <RotateCcw className="w-4 h-4" />
-                        <span>Restore Student 3D Scene</span>
+                        <RotateCcw className="w-3.5 h-3.5" />
+                        <span>Restore Student Scene</span>
                       </button>
                     )}
                   </div>
                 </div>
 
                 <div className="space-y-1.5">
-                  <span className="font-semibold text-slate-200 uppercase tracking-wide text-[11px]">
-                    Student Hypothesis:
+                  <span className="font-medium text-[var(--ink-primary)] text-xs">
+                    Student Hypothesis
                   </span>
-                  <p
-                    className={`p-3.5 rounded-xl border text-slate-300 leading-relaxed font-mono ${
-                      isMech
-                        ? 'bg-[#030a07] border-emerald-500/20'
-                        : 'bg-[#050811] border-white/10'
-                    }`}
-                  >
+                  <p className={`p-3.5 rounded-xl border text-[var(--ink-secondary)] leading-relaxed font-tech ${palette.modalInsetClass}`}>
                     {selectedSub.hypothesis}
                   </p>
                 </div>
 
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <span className="font-semibold text-slate-200 uppercase tracking-wide text-[11px]">
-                      Recorded Trials &amp; Percent Error Table:
+                    <span className="font-medium text-[var(--ink-primary)] text-xs">
+                      Recorded Trials &amp; Percent Error Table
                     </span>
-                    <span
-                      className={`text-[10px] font-mono ${
-                        isMech ? 'text-emerald-400' : 'text-sky-400'
-                      }`}
-                    >
+                    <span className={`text-[10px] font-tech ${palette.accentTextClass}`}>
                       {selectedSub.dataTable?.length || 0} Recorded Points
                     </span>
                   </div>
 
-                  <div
-                    className={`overflow-x-auto rounded-xl border ${
-                      isMech ? 'border-emerald-500/20' : 'border-white/10'
-                    }`}
-                  >
-                    <table className="w-full text-left font-mono text-[11px]">
-                      <thead
-                        className={`uppercase text-[10px] border-b ${
-                          isMech
-                            ? 'bg-[#030a07] text-slate-400 border-emerald-500/20'
-                            : 'bg-[#050811] text-slate-400 border-white/10'
-                        }`}
-                      >
+                  <div className="overflow-x-auto rounded-xl border border-white/[0.07]">
+                    <table className="w-full text-left font-tech text-[11px]">
+                      <thead className="text-[10px] border-b bg-[var(--surface-canvas)]/75 text-[var(--ink-muted)] border-white/[0.07]">
                         <tr>
                           <th className="py-2.5 px-3">Trial</th>
                           <th className="py-2.5 px-3">Distance r (m)</th>
@@ -1629,30 +1488,18 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
                           <th className="py-2.5 px-3">% Error</th>
                         </tr>
                       </thead>
-                      <tbody
-                        className={`divide-y divide-white/5 ${
-                          isMech ? 'bg-[#081711]/50' : 'bg-[#0c1326]/50'
-                        }`}
-                      >
+                      <tbody className="divide-y divide-white/[0.05] bg-[var(--surface-inset)]/60">
                         {selectedSub.dataTable?.map((r, i) => (
                           <tr key={i} className="hover:bg-white/[0.02]">
-                            <td className="py-2 px-3 font-bold text-slate-400">#{r.trial}</td>
-                            <td
-                              className={`py-2 px-3 ${
-                                isMech ? 'text-emerald-300' : 'text-sky-300'
-                              }`}
-                            >
+                            <td className="py-2 px-3 font-semibold text-[var(--ink-muted)]">#{r.trial}</td>
+                            <td className={`py-2 px-3 ${palette.accentTextClass}`}>
                               {r.distanceR.toFixed(2)}
                             </td>
-                            <td className="py-2 px-3 text-slate-400">{r.rSquared.toFixed(2)}</td>
-                            <td
-                              className={`py-2 px-3 font-bold ${
-                                isMech ? 'text-teal-300' : 'text-amber-300'
-                              }`}
-                            >
+                            <td className="py-2 px-3 text-[var(--ink-muted)]">{r.rSquared.toFixed(2)}</td>
+                            <td className="py-2 px-3 font-semibold text-[var(--course-warm)]">
                               {r.measuredForce.toFixed(2)}
                             </td>
-                            <td className="py-2 px-3 text-slate-400">
+                            <td className="py-2 px-3 text-[var(--ink-muted)]">
                               {r.calculatedForce.toFixed(2)}
                             </td>
                             <td className="py-2 px-3">
@@ -1672,54 +1519,38 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
                 </div>
 
                 <div className="space-y-1.5">
-                  <span className="font-semibold text-slate-200 uppercase tracking-wide text-[11px]">
-                    Physical Analysis &amp; Calculus Explanation:
+                  <span className="font-medium text-[var(--ink-primary)] text-xs">
+                    Physical Analysis &amp; Calculus Explanation
                   </span>
-                  <p
-                    className={`p-3.5 rounded-xl border text-slate-300 leading-relaxed ${
-                      isMech
-                        ? 'bg-[#030a07] border-emerald-500/20'
-                        : 'bg-[#050811] border-white/10'
-                    }`}
-                  >
+                  <p className={`p-3.5 rounded-xl border text-[var(--ink-secondary)] leading-relaxed ${palette.modalInsetClass}`}>
                     {selectedSub.analysisExplanation}
                   </p>
                 </div>
 
                 <div className="space-y-1.5">
-                  <span className="font-semibold text-slate-200 uppercase tracking-wide text-[11px]">
-                    Student Conclusion:
+                  <span className="font-medium text-[var(--ink-primary)] text-xs">
+                    Student Conclusion
                   </span>
-                  <p
-                    className={`p-3.5 rounded-xl border text-slate-300 leading-relaxed ${
-                      isMech
-                        ? 'bg-[#030a07] border-emerald-500/20'
-                        : 'bg-[#050811] border-white/10'
-                    }`}
-                  >
+                  <p className={`p-3.5 rounded-xl border text-[var(--ink-secondary)] leading-relaxed ${palette.modalInsetClass}`}>
                     {selectedSub.conclusion}
                   </p>
                 </div>
 
                 {/* Pedagogical Discussion Dialogue Section */}
-                <div
-                  className={`p-4 rounded-xl border space-y-3 ${
-                    isMech ? 'bg-[#081711] border-emerald-500/25' : 'bg-[#0c1326] border-white/10'
-                  }`}
-                >
-                  <div className="flex items-center justify-between border-b border-white/10 pb-2">
-                    <span className="font-bold text-white flex items-center gap-1.5 text-xs">
-                      <MessageSquare className={`w-4 h-4 ${isMech ? 'text-emerald-400' : 'text-sky-400'}`} />
+                <div className={`p-4 rounded-2xl border space-y-3 ${palette.modalInsetClass}`}>
+                  <div className="flex items-center justify-between border-b border-white/[0.07] pb-2">
+                    <span className="font-semibold text-[var(--ink-primary)] flex items-center gap-1.5 text-xs">
+                      <MessageSquare className={`w-4 h-4 ${palette.accentTextClass}`} />
                       <span>Dialogue &amp; Submission Comments</span>
                     </span>
-                    <span className="text-[10px] text-slate-400">
-                      Collaborative feedback thread between Student &amp; Instructor
+                    <span className="text-[10px] text-[var(--ink-muted)]">
+                      Feedback thread between student &amp; instructor
                     </span>
                   </div>
 
                   <div className="space-y-2 max-h-56 overflow-y-auto pr-1">
                     {displayComments.length === 0 ? (
-                      <div className="p-3 bg-black/30 rounded-xl text-center text-slate-500 text-[11px]">
+                      <div className="p-3 bg-[var(--surface-canvas)]/60 rounded-xl text-center text-[var(--ink-muted)] text-[11px]">
                         No comments recorded yet on this submission. Add comments below to engage with the student.
                       </div>
                     ) : (
@@ -1730,32 +1561,28 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
                             key={c.id}
                             className={`p-2.5 rounded-xl border text-xs leading-relaxed ${
                               isStudent
-                                ? isMech
-                                  ? 'bg-emerald-950/20 border-emerald-500/20 ml-2'
-                                  : 'bg-sky-950/20 border-sky-500/20 ml-2'
-                                : 'bg-black/40 border-white/10 mr-2'
+                                ? 'bg-white/[0.03] border-white/[0.08] ml-2'
+                                : 'bg-[var(--surface-canvas)]/70 border-white/[0.07] mr-2'
                             }`}
                           >
                             <div className="flex items-center justify-between text-[10px] mb-1">
-                              <span className="font-bold text-white flex items-center gap-1.5">
+                              <span className="font-semibold text-[var(--ink-primary)] flex items-center gap-1.5">
                                 <span>{c.authorName}</span>
                                 <span
-                                  className={`px-1.5 py-0.2 rounded font-normal uppercase text-[9px] ${
+                                  className={`px-1.5 py-0.2 rounded-full font-normal text-[9px] ${
                                     isStudent
-                                      ? isMech
-                                        ? 'bg-emerald-500/20 text-emerald-300'
-                                        : 'bg-sky-500/20 text-sky-300'
-                                      : 'bg-amber-500/20 text-amber-300'
+                                      ? palette.accentPillClass
+                                      : 'bg-amber-500/15 text-amber-300'
                                   }`}
                                 >
                                   {isStudent ? 'Student' : 'Instructor'}
                                 </span>
                               </span>
-                              <span className="text-slate-500 font-mono">
+                              <span className="text-[var(--ink-muted)] font-tech">
                                 {new Date(c.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                               </span>
                             </div>
-                            <p className="text-slate-300">{c.text}</p>
+                            <p className="text-[var(--ink-secondary)]">{c.text}</p>
                           </div>
                         );
                       })
@@ -1769,20 +1596,12 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
                       value={instructorReplyText}
                       onChange={e => setInstructorReplyText(e.target.value)}
                       placeholder="Add an instructor feedback comment..."
-                      className={`flex-1 rounded-xl px-3 py-2 text-xs text-white border focus:outline-none ${
-                        isMech
-                          ? 'bg-[#030a07] border-emerald-500/30 focus:border-emerald-400'
-                          : 'bg-[#050811] border-white/10 focus:border-sky-400'
-                      }`}
+                      className={`flex-1 rounded-full px-3.5 py-2 text-xs border ${palette.modalInputClass}`}
                     />
                     <button
                       type="submit"
                       disabled={!instructorReplyText.trim()}
-                      className={`px-3.5 py-2 rounded-xl font-bold transition flex items-center space-x-1.5 text-xs disabled:opacity-40 ${
-                        isMech
-                          ? 'bg-emerald-500 hover:bg-emerald-400 text-slate-950'
-                          : 'bg-sky-500 hover:bg-sky-400 text-slate-950'
-                      }`}
+                      className={`px-4 py-2 rounded-full font-semibold transition flex items-center space-x-1.5 text-xs disabled:opacity-40 ${palette.accentSolidClass}`}
                     >
                       <Send className="w-3.5 h-3.5" />
                       <span>Post</span>
@@ -1793,27 +1612,21 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
                 {/* Grading Form */}
                 <form
                   onSubmit={handleSaveGrade}
-                  className={`p-4 rounded-xl border space-y-3 ${
-                    isMech ? 'bg-[#081711] border-emerald-500/30' : 'bg-[#0c1326] border-amber-500/30'
-                  }`}
+                  className={`p-4 rounded-2xl border space-y-3 ${palette.modalInsetClass}`}
                 >
-                  <div className="flex items-center justify-between border-b border-white/10 pb-2">
-                    <div
-                      className={`flex items-center space-x-2 font-bold text-sm ${
-                        isMech ? 'text-emerald-400' : 'text-amber-400'
-                      }`}
-                    >
+                  <div className="flex items-center justify-between border-b border-white/[0.07] pb-2">
+                    <div className="flex items-center space-x-2 font-semibold text-sm text-[var(--course-warm)]">
                       <Award className="w-4 h-4" />
                       <span>Grading &amp; Pedagogical Feedback</span>
                     </div>
-                    <span className="text-[10px] text-slate-400">
-                      Graded by: {currentUser.name}
+                    <span className="text-[10px] text-[var(--ink-muted)]">
+                      Graded by {currentUser.name}
                     </span>
                   </div>
 
                   <div className="grid grid-cols-4 gap-3 items-center">
                     <div className="col-span-1">
-                      <label className="block text-slate-400 text-[11px] mb-1">
+                      <label className="block text-[var(--ink-secondary)] text-[11px] mb-1">
                         Score (0-100) *
                       </label>
                       <input
@@ -1822,16 +1635,12 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
                         max="100"
                         value={gradeInput}
                         onChange={e => setGradeInput(parseInt(e.target.value) || 0)}
-                        className={`w-full rounded-lg px-3 py-1.5 text-base font-bold font-mono focus:outline-none border ${
-                          isMech
-                            ? 'bg-[#030a07] border-emerald-500/30 text-emerald-400 focus:border-emerald-400'
-                            : 'bg-[#050811] border-white/10 text-amber-400 focus:border-amber-500'
-                        }`}
+                        className={`w-full rounded-xl px-3 py-1.5 text-base font-semibold font-tech border ${palette.modalInputClass}`}
                         required
                       />
                     </div>
                     <div className="col-span-3">
-                      <label className="block text-slate-400 text-[11px] mb-1">
+                      <label className="block text-[var(--ink-secondary)] text-[11px] mb-1">
                         Instructor Feedback / Comments *
                       </label>
                       <textarea
@@ -1839,11 +1648,7 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
                         value={feedbackInput}
                         onChange={e => setFeedbackInput(e.target.value)}
                         placeholder="Provide targeted feedback on hypothesis, calculus grounding, or % error analysis..."
-                        className={`w-full rounded-lg p-2 text-slate-200 focus:outline-none border ${
-                          isMech
-                            ? 'bg-[#030a07] border-emerald-500/30 focus:border-emerald-400'
-                            : 'bg-[#050811] border-white/10 focus:border-emerald-400'
-                        }`}
+                        className={`w-full rounded-xl p-2 border ${palette.modalInputClass}`}
                         required
                       />
                     </div>
@@ -1852,11 +1657,7 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
                   <div className="flex justify-end pt-1">
                     <button
                       type="submit"
-                      className={`px-4 py-2 rounded-xl font-bold transition flex items-center space-x-1.5 shadow-md ${
-                        isMech
-                          ? 'bg-emerald-500 hover:bg-emerald-400 text-slate-950'
-                          : 'bg-amber-500 hover:bg-amber-400 text-slate-950'
-                      }`}
+                      className={`px-5 py-2 rounded-full font-semibold transition flex items-center space-x-1.5 ${palette.accentSolidClass}`}
                     >
                       <UserCheck className="w-4 h-4" />
                       <span>Record Grade &amp; Comments</span>
@@ -1865,7 +1666,7 @@ export const InstructorDashboardModal: React.FC<InstructorDashboardModalProps> =
                 </form>
               </div>
             ) : (
-              <div className="flex-1 flex items-center justify-center text-slate-500 text-xs">
+              <div className="flex-1 flex items-center justify-center text-[var(--ink-muted)] text-xs">
                 Select a student submission on the left to inspect their work.
               </div>
             )}

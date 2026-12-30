@@ -129,11 +129,11 @@ export const Conservation34AnalysisPanel: React.FC<Conservation34AnalysisPanelPr
 
   return (
     <aside
-      className="pointer-events-auto flex max-h-[calc(100vh-146px)] w-[346px] flex-col overflow-hidden rounded-2xl border border-emerald-500/25 bg-[#04100d]/95 text-slate-100 shadow-2xl"
+      className="pointer-events-auto flex max-h-[calc(100vh-146px)] w-[346px] flex-col overflow-hidden rounded-2xl border border-emerald-500/25 bg-[var(--surface-elevated)]/95 text-slate-100 shadow-2xl"
       aria-label="Topic 3.4 Conservation of Energy AP Analysis Panel"
     >
       {/* AP Suggested Skills Tab Header: 1.B, 2.A, 2.C, 3.A, 3.B */}
-      <div className="grid grid-cols-5 border-b border-emerald-500/20 bg-[#051813] p-1.5 gap-1">
+      <div className="grid grid-cols-5 border-b border-emerald-500/20 bg-[var(--surface-elevated)] p-1.5 gap-1">
         {(
           [
             { id: '1B', label: '1.B', sub: 'Graph', icon: LineChart },
@@ -173,7 +173,7 @@ export const Conservation34AnalysisPanel: React.FC<Conservation34AnalysisPanelPr
         ================================================================ */}
         {activeTab === '1B' && (
           <>
-            <div className="rounded-xl border border-emerald-500/20 bg-[#061813] p-2.5">
+            <div className="rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-2.5">
               <div className="mb-2 flex items-center justify-between gap-2">
                 <div className="text-[11px] font-semibold text-emerald-200 truncate">
                   {chart.title}
@@ -204,7 +204,7 @@ export const Conservation34AnalysisPanel: React.FC<Conservation34AnalysisPanelPr
 
               <svg
                 viewBox={`0 0 ${W} ${H}`}
-                className="w-full rounded-lg border border-emerald-500/15 bg-[#030c09]"
+                className="w-full rounded-lg border border-emerald-500/15 bg-[var(--surface-canvas)]"
                 role="img"
                 aria-label={chart.title}
               >
@@ -358,7 +358,7 @@ export const Conservation34AnalysisPanel: React.FC<Conservation34AnalysisPanelPr
             </div>
 
             {/* Interactive 1.B Quantitative Graph Check */}
-            <div className="rounded-xl border border-emerald-500/20 bg-[#061813] p-2.5">
+            <div className="rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-2.5">
               <div className="mb-1 flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-sky-300">
                 <Activity className="h-3.5 w-3.5" />
                 Skill 1.B Quantitative Graph Check
@@ -382,7 +382,7 @@ export const Conservation34AnalysisPanel: React.FC<Conservation34AnalysisPanelPr
                           ? 'border-emerald-400/70 bg-emerald-500/20 text-emerald-100'
                           : answered && isPicked && !isCorrect
                             ? 'border-rose-400/70 bg-rose-500/20 text-rose-100'
-                            : 'border-emerald-500/20 bg-[#04100d] text-slate-300 hover:border-emerald-400/40'
+                            : 'border-emerald-500/20 bg-[var(--surface-elevated)] text-slate-300 hover:border-emerald-400/40'
                       }`}
                     >
                       {opt}
@@ -391,7 +391,7 @@ export const Conservation34AnalysisPanel: React.FC<Conservation34AnalysisPanelPr
                 })}
               </div>
               {selected1B[active1BDrill.id] !== undefined && (
-                <div className="mt-2 rounded-lg border border-emerald-500/25 bg-[#04120e] p-2 text-[10.5px] leading-snug text-emerald-200">
+                <div className="mt-2 rounded-lg border border-emerald-500/25 bg-[var(--surface-elevated)] p-2 text-[10.5px] leading-snug text-emerald-200">
                   {active1BDrill.explanation}
                 </div>
               )}
@@ -408,12 +408,12 @@ export const Conservation34AnalysisPanel: React.FC<Conservation34AnalysisPanelPr
               {derivations.map(step => (
                 <div
                   key={step.label}
-                  className="rounded-xl border border-emerald-500/20 bg-[#061813] p-2.5"
+                  className="rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-2.5"
                 >
                   <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-300">
                     {step.label}
                   </div>
-                  <div className="mt-1 rounded-md border border-emerald-500/15 bg-[#030c09] px-2 py-1.5 font-mono text-[11px] text-sky-200">
+                  <div className="mt-1 rounded-md border border-emerald-500/15 bg-[var(--surface-canvas)] px-2 py-1.5 font-mono text-[11px] text-sky-200">
                     {step.formula}
                   </div>
                   <p className="mt-1.5 text-[10.5px] leading-snug text-slate-300">{step.detail}</p>
@@ -421,7 +421,7 @@ export const Conservation34AnalysisPanel: React.FC<Conservation34AnalysisPanelPr
               ))}
             </div>
 
-            <div className="rounded-xl border border-emerald-500/20 bg-[#061813] p-2.5">
+            <div className="rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-2.5">
               <div className="mb-1 text-[10px] font-bold uppercase tracking-wider text-amber-300">
                 Skill 2.A Symbolic Derivation Check
               </div>
@@ -444,7 +444,7 @@ export const Conservation34AnalysisPanel: React.FC<Conservation34AnalysisPanelPr
                           ? 'border-emerald-400/70 bg-emerald-500/20 text-emerald-100'
                           : answered && isPicked && !isCorrect
                             ? 'border-rose-400/70 bg-rose-500/20 text-rose-100'
-                            : 'border-emerald-500/20 bg-[#04100d] text-slate-300 hover:border-emerald-400/40'
+                            : 'border-emerald-500/20 bg-[var(--surface-elevated)] text-slate-300 hover:border-emerald-400/40'
                       }`}
                     >
                       {opt}
@@ -453,7 +453,7 @@ export const Conservation34AnalysisPanel: React.FC<Conservation34AnalysisPanelPr
                 })}
               </div>
               {selected2A[active2ADrill.id] !== undefined && (
-                <div className="mt-2 rounded-lg border border-emerald-500/25 bg-[#04120e] p-2 text-[10.5px] leading-snug text-emerald-200">
+                <div className="mt-2 rounded-lg border border-emerald-500/25 bg-[var(--surface-elevated)] p-2 text-[10.5px] leading-snug text-emerald-200">
                   {active2ADrill.explanation}
                 </div>
               )}
@@ -466,7 +466,7 @@ export const Conservation34AnalysisPanel: React.FC<Conservation34AnalysisPanelPr
         ================================================================ */}
         {activeTab === '2C' && (
           <>
-            <div className="rounded-xl border border-emerald-500/25 bg-[#061813] p-2.5">
+            <div className="rounded-xl border border-emerald-500/25 bg-[var(--surface-elevated)] p-2.5">
               <div className="mb-2 flex items-center justify-between">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-300">
                   Live Two-State Comparison
@@ -474,9 +474,9 @@ export const Conservation34AnalysisPanel: React.FC<Conservation34AnalysisPanelPr
                 <span className="font-mono text-[10px] text-sky-300">Skill 2.C</span>
               </div>
 
-              <div className="overflow-hidden rounded-lg border border-emerald-500/20 bg-[#030c09]">
+              <div className="overflow-hidden rounded-lg border border-emerald-500/20 bg-[var(--surface-canvas)]">
                 <table className="w-full text-left font-mono text-[10px]">
-                  <thead className="border-b border-emerald-500/20 bg-[#051813] text-slate-400">
+                  <thead className="border-b border-emerald-500/20 bg-[var(--surface-elevated)] text-slate-400">
                     <tr>
                       <th className="px-2 py-1.5 font-semibold">Quantity</th>
                       <th className="px-1.5 py-1.5 font-semibold text-emerald-300">
@@ -509,7 +509,7 @@ export const Conservation34AnalysisPanel: React.FC<Conservation34AnalysisPanelPr
               </div>
             </div>
 
-            <div className="rounded-xl border border-emerald-500/20 bg-[#061813] p-2.5">
+            <div className="rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-2.5">
               <div className="mb-1 text-[10px] font-bold uppercase tracking-wider text-sky-300">
                 Skill 2.C Comparison Checkpoint
               </div>
@@ -532,7 +532,7 @@ export const Conservation34AnalysisPanel: React.FC<Conservation34AnalysisPanelPr
                           ? 'border-emerald-400/70 bg-emerald-500/20 text-emerald-100'
                           : answered && isPicked && !isCorrect
                             ? 'border-rose-400/70 bg-rose-500/20 text-rose-100'
-                            : 'border-emerald-500/20 bg-[#04100d] text-slate-300 hover:border-emerald-400/40'
+                            : 'border-emerald-500/20 bg-[var(--surface-elevated)] text-slate-300 hover:border-emerald-400/40'
                       }`}
                     >
                       {opt}
@@ -541,7 +541,7 @@ export const Conservation34AnalysisPanel: React.FC<Conservation34AnalysisPanelPr
                 })}
               </div>
               {selected2C[active2CDrill.id] !== undefined && (
-                <div className="mt-2 rounded-lg border border-emerald-500/25 bg-[#04120e] p-2 text-[10.5px] leading-snug text-emerald-200">
+                <div className="mt-2 rounded-lg border border-emerald-500/25 bg-[var(--surface-elevated)] p-2 text-[10.5px] leading-snug text-emerald-200">
                   {active2CDrill.explanation}
                 </div>
               )}
@@ -554,7 +554,7 @@ export const Conservation34AnalysisPanel: React.FC<Conservation34AnalysisPanelPr
         ================================================================ */}
         {activeTab === '3A' && (
           <div className="space-y-2.5">
-            <div className="rounded-xl border border-emerald-500/25 bg-[#061813] p-2.5">
+            <div className="rounded-xl border border-emerald-500/25 bg-[var(--surface-elevated)] p-2.5">
               <div className="mb-1 flex items-center justify-between">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-300">
                   AP Lab Procedure Designer
@@ -566,7 +566,7 @@ export const Conservation34AnalysisPanel: React.FC<Conservation34AnalysisPanelPr
               </p>
 
               <div className="mt-2 space-y-1.5 text-[10.5px]">
-                <div className="rounded-lg border border-emerald-500/15 bg-[#030c09] p-2">
+                <div className="rounded-lg border border-emerald-500/15 bg-[var(--surface-canvas)] p-2">
                   <div className="text-[9.5px] font-bold uppercase tracking-wider text-sky-300">
                     Equipment &amp; Sensors
                   </div>
@@ -577,7 +577,7 @@ export const Conservation34AnalysisPanel: React.FC<Conservation34AnalysisPanelPr
                   </ul>
                 </div>
 
-                <div className="rounded-lg border border-emerald-500/15 bg-[#030c09] p-2">
+                <div className="rounded-lg border border-emerald-500/15 bg-[var(--surface-canvas)] p-2">
                   <div className="text-[9.5px] font-bold uppercase tracking-wider text-amber-300">
                     Measurement Protocol
                   </div>
@@ -586,7 +586,7 @@ export const Conservation34AnalysisPanel: React.FC<Conservation34AnalysisPanelPr
               </div>
             </div>
 
-            <div className="rounded-xl border border-emerald-500/20 bg-[#061813] p-2.5">
+            <div className="rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-2.5">
               <div className="mb-1 text-[10px] font-bold uppercase tracking-wider text-amber-300">
                 Data Analysis &amp; Linearization Check
               </div>
@@ -611,7 +611,7 @@ export const Conservation34AnalysisPanel: React.FC<Conservation34AnalysisPanelPr
                           ? 'border-emerald-400/70 bg-emerald-500/20 text-emerald-100'
                           : answered && isPicked && !isCorrect
                             ? 'border-rose-400/70 bg-rose-500/20 text-rose-100'
-                            : 'border-emerald-500/20 bg-[#04100d] text-slate-300 hover:border-emerald-400/40'
+                            : 'border-emerald-500/20 bg-[var(--surface-elevated)] text-slate-300 hover:border-emerald-400/40'
                       }`}
                     >
                       {opt}
@@ -620,7 +620,7 @@ export const Conservation34AnalysisPanel: React.FC<Conservation34AnalysisPanelPr
                 })}
               </div>
               {selected3A[active3AProcedure.id] !== undefined && (
-                <div className="mt-2 rounded-lg border border-emerald-500/25 bg-[#04120e] p-2 text-[10.5px] leading-snug text-emerald-200">
+                <div className="mt-2 rounded-lg border border-emerald-500/25 bg-[var(--surface-elevated)] p-2 text-[10.5px] leading-snug text-emerald-200">
                   {active3AProcedure.explanation}
                 </div>
               )}
@@ -639,7 +639,7 @@ export const Conservation34AnalysisPanel: React.FC<Conservation34AnalysisPanelPr
               return (
                 <div
                   key={item.id}
-                  className="rounded-xl border border-emerald-500/20 bg-[#061813] p-2.5"
+                  className="rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-2.5"
                 >
                   <div className="mb-1 flex items-center justify-between">
                     <span className="font-mono text-[10px] font-bold text-emerald-300">
@@ -662,7 +662,7 @@ export const Conservation34AnalysisPanel: React.FC<Conservation34AnalysisPanelPr
                         onClick={() =>
                           setRevealedClaims(prev => ({ ...prev, [item.id]: true }))
                         }
-                        className="w-full rounded-lg border border-emerald-500/30 bg-[#04100d] py-1 text-[10.5px] font-semibold text-emerald-200 hover:bg-emerald-950/60"
+                        className="w-full rounded-lg border border-emerald-500/30 bg-[var(--surface-elevated)] py-1 text-[10.5px] font-semibold text-emerald-200 hover:bg-emerald-950/60"
                       >
                         Reveal AP Claim Verdict &amp; Proof
                       </button>

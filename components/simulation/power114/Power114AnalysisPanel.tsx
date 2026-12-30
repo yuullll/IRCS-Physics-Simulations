@@ -43,7 +43,7 @@ function CircuitSchematic1A({
     const s = result.single;
     const isConstV = s.constraint === 'constant_v';
     return (
-      <svg viewBox="0 0 312 108" className="w-full h-auto rounded-lg bg-[#050c1a] border border-sky-500/20">
+      <svg viewBox="0 0 312 108" className="w-full h-auto rounded-lg bg-[var(--surface-canvas)] border border-sky-500/20">
         {/* Outer loop */}
         <path
           d="M 48 34 V 18 H 264 V 88 H 48 V 72"
@@ -99,7 +99,7 @@ function CircuitSchematic1A({
     if (params.bulbTopology === 'series') {
       const [b1, b2] = a.bulbs;
       return (
-        <svg viewBox="0 0 312 108" className="w-full h-auto rounded-lg bg-[#050c1a] border border-sky-500/20">
+        <svg viewBox="0 0 312 108" className="w-full h-auto rounded-lg bg-[var(--surface-canvas)] border border-sky-500/20">
           <path d="M 42 40 V 20 H 274 V 88 H 42 V 64" fill="none" stroke="#38bdf8" strokeWidth="2" />
           <line x1="28" y1="44" x2="56" y2="44" stroke="#fbbf24" strokeWidth="2.5" />
           <line x1="35" y1="54" x2="49" y2="54" stroke="#94a3b8" strokeWidth="2" />
@@ -134,7 +134,7 @@ function CircuitSchematic1A({
     if (params.bulbTopology === 'parallel') {
       const [b1, b2] = a.bulbs;
       return (
-        <svg viewBox="0 0 312 108" className="w-full h-auto rounded-lg bg-[#050c1a] border border-sky-500/20">
+        <svg viewBox="0 0 312 108" className="w-full h-auto rounded-lg bg-[var(--surface-canvas)] border border-sky-500/20">
           <path d="M 40 42 V 20 H 254 V 88 H 40 V 62" fill="none" stroke="#38bdf8" strokeWidth="2" />
           <line x1="158" y1="20" x2="158" y2="88" stroke="#38bdf8" strokeWidth="2" />
           <line x1="26" y1="45" x2="54" y2="45" stroke="#fbbf24" strokeWidth="2.5" />
@@ -161,7 +161,7 @@ function CircuitSchematic1A({
 
     const [b1, b2, b3] = a.bulbs;
     return (
-      <svg viewBox="0 0 312 108" className="w-full h-auto rounded-lg bg-[#050c1a] border border-sky-500/20">
+      <svg viewBox="0 0 312 108" className="w-full h-auto rounded-lg bg-[var(--surface-canvas)] border border-sky-500/20">
         <path d="M 34 42 V 20 H 264 V 88 H 34 V 62" fill="none" stroke="#38bdf8" strokeWidth="2" />
         <line x1="176" y1="20" x2="176" y2="88" stroke="#38bdf8" strokeWidth="2" />
         <line x1="22" y1="45" x2="46" y2="45" stroke="#fbbf24" strokeWidth="2.5" />
@@ -199,7 +199,7 @@ function CircuitSchematic1A({
     const m = result.mechElec;
     const isMotor = m.direction === 'motor_hoist';
     return (
-      <svg viewBox="0 0 312 108" className="w-full h-auto rounded-lg bg-[#050c1a] border border-sky-500/20">
+      <svg viewBox="0 0 312 108" className="w-full h-auto rounded-lg bg-[var(--surface-canvas)] border border-sky-500/20">
         <path d="M 46 38 V 22 H 188 V 86 H 46 V 68" fill="none" stroke="#38bdf8" strokeWidth="2" />
         {isMotor ? (
           <>
@@ -244,7 +244,7 @@ function CircuitSchematic1A({
   // real_battery
   const rb = result.realBattery;
   return (
-    <svg viewBox="0 0 312 108" className="w-full h-auto rounded-lg bg-[#050c1a] border border-sky-500/20">
+    <svg viewBox="0 0 312 108" className="w-full h-auto rounded-lg bg-[var(--surface-canvas)] border border-sky-500/20">
       {/* Dashed Real Battery box */}
       <rect x="22" y="16" width="122" height="76" rx="7" fill="#0b1830" stroke="#fb923c" strokeWidth="1.5" strokeDasharray="4 3" />
       <text x="83" y="86" textAnchor="middle" fill="#fdba74" fontSize="7.8" fontWeight="700">REAL BATTERY (ΔV_term={rb.terminalVoltageV.toFixed(1)}V)</text>
@@ -352,7 +352,7 @@ function QuantitativePowerChart1A({
           </div>
         </div>
 
-        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-lg bg-[#050c1a] border border-sky-500/20">
+        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-lg bg-[var(--surface-canvas)] border border-sky-500/20">
           <line x1={padL} y1={padT + plotH} x2={padL + plotW} y2={padT + plotH} stroke="#475569" strokeWidth="1.2" />
           <line x1={padL} y1={padT} x2={padL} y2={padT + plotH} stroke="#475569" strokeWidth="1.2" />
           <path d={d} fill="none" stroke="#fbbf24" strokeWidth="2.2" />
@@ -402,7 +402,7 @@ function QuantitativePowerChart1A({
           <div className="text-[10.5px] font-bold text-sky-300">
             Switch Effect Chart: Closed (Amber) vs. Open (Sky)
           </div>
-          <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-lg bg-[#050c1a] border border-sky-500/20">
+          <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-lg bg-[var(--surface-canvas)] border border-sky-500/20">
             <line x1={padL} y1={padT + plotH} x2={padL + plotW} y2={padT + plotH} stroke="#475569" strokeWidth="1.2" />
             {[0, 1, 2].map((i) => {
               const cx = padL + 42 + i * 86;
@@ -460,7 +460,7 @@ function QuantitativePowerChart1A({
         <div className="text-[10.5px] font-bold text-sky-300">
           {isSeries ? 'Series: P₁ (Amber) vs P₂ (Sky) as R₂ Varies' : 'Parallel: P₁ (Amber) vs P₂ (Sky) as R₂ Varies'}
         </div>
-        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-lg bg-[#050c1a] border border-sky-500/20">
+        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-lg bg-[var(--surface-canvas)] border border-sky-500/20">
           <line x1={padL} y1={padT + plotH} x2={padL + plotW} y2={padT + plotH} stroke="#475569" strokeWidth="1.2" />
           <line x1={padL} y1={padT} x2={padL} y2={padT + plotH} stroke="#475569" strokeWidth="1.2" />
           {/* Vertical crossover reference R2 = R1 */}
@@ -518,7 +518,7 @@ function QuantitativePowerChart1A({
         <div className="text-[10.5px] font-bold text-sky-300">
           {isMotor ? 'Motor Output P_mech (Green) vs Thermal I²R (Orange)' : 'Generator Bulb P_L (Green) vs Coil I²R (Orange)'}
         </div>
-        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-lg bg-[#050c1a] border border-sky-500/20">
+        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-lg bg-[var(--surface-canvas)] border border-sky-500/20">
           <line x1={padL} y1={padT + plotH} x2={padL + plotW} y2={padT + plotH} stroke="#475569" strokeWidth="1.2" />
           <line x1={padL} y1={padT} x2={padL} y2={padT + plotH} stroke="#475569" strokeWidth="1.2" />
           <path d={dUse} fill="none" stroke="#34d399" strokeWidth="2.2" />
@@ -559,7 +559,7 @@ function QuantitativePowerChart1A({
       <div className="text-[10.5px] font-bold text-sky-300">
         Load Power P_L(R_L) Peaks at R_L = r ({rb.internalROhm} Ω)
       </div>
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-lg bg-[#050c1a] border border-sky-500/20">
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-lg bg-[var(--surface-canvas)] border border-sky-500/20">
         <line x1={padL} y1={padT + plotH} x2={padL + plotW} y2={padT + plotH} stroke="#475569" strokeWidth="1.2" />
         <line x1={padL} y1={padT} x2={padL} y2={padT + plotH} stroke="#475569" strokeWidth="1.2" />
         <line x1={sx(rb.internalROhm)} y1={padT} x2={sx(rb.internalROhm)} y2={padT + plotH} stroke="#fde047" strokeWidth="1.2" strokeDasharray="3 3" />
@@ -737,10 +737,10 @@ export function Power114AnalysisPanel({
   return (
     <aside
       aria-label="Topic 11.4 AP Skills Analysis Panel"
-      className="fixed right-4 top-[68px] bottom-14 w-[352px] z-20 flex flex-col rounded-xl bg-[#071122]/95 border border-sky-500/25 shadow-2xl overflow-hidden text-slate-100"
+      className="fixed right-4 top-[68px] bottom-14 w-[352px] z-20 flex flex-col rounded-xl bg-[var(--surface-elevated)]/95 border border-sky-500/25 shadow-2xl overflow-hidden text-slate-100"
     >
       {/* Header + 4 Exact AP CED Topic 11.4 Suggested Skills Tabs */}
-      <div className="px-3.5 pt-3 pb-2.5 border-b border-sky-500/20 bg-[#08152a]">
+      <div className="px-3.5 pt-3 pb-2.5 border-b border-sky-500/20 bg-[var(--surface-elevated)]">
         <div className="flex items-center justify-between mb-2">
           <span className="text-[10px] font-bold uppercase tracking-wider text-sky-400">
             AP Physics C · Topic 11.4 Skills

@@ -79,7 +79,7 @@ function MiniQuizBox({
                   ? 'bg-emerald-500/20 border-emerald-400 text-emerald-100'
                   : revealWrong
                   ? 'bg-rose-500/20 border-rose-400 text-rose-100'
-                  : 'bg-[#04100d]/80 border-emerald-500/20 text-emerald-100/85 hover:border-emerald-400/50'
+                  : 'bg-[var(--surface-elevated)]/80 border-emerald-500/20 text-emerald-100/85 hover:border-emerald-400/50'
               }`}
             >
               {opt}
@@ -149,7 +149,7 @@ function SvgLineChart({
   const curX = sx(cursorX);
 
   return (
-    <div className="rounded-lg border border-emerald-500/20 bg-[#04110e] p-2">
+    <div className="rounded-lg border border-emerald-500/20 bg-[var(--surface-elevated)] p-2">
       <div className="flex items-center justify-between mb-1 px-0.5">
         <span className="text-[10.5px] font-semibold text-emerald-100">{title}</span>
         <div className="flex items-center gap-2">
@@ -253,7 +253,7 @@ export function LinRot52AnalysisPanel({
   return (
     <aside
       data-testid="linrot52-analysis-panel"
-      className="fixed right-4 top-[68px] bottom-14 w-[348px] z-20 flex flex-col rounded-xl bg-[#04100d]/92 border border-emerald-500/25 shadow-2xl overflow-hidden text-emerald-50"
+      className="fixed right-4 top-[68px] bottom-14 w-[348px] z-20 flex flex-col rounded-xl bg-[var(--surface-elevated)]/92 border border-emerald-500/25 shadow-2xl overflow-hidden text-emerald-50"
     >
       {/* CED Suggested Skills Tab Header */}
       <div className="px-3 pt-2.5 pb-2 border-b border-emerald-500/20 bg-emerald-950/35">
@@ -277,7 +277,7 @@ export function LinRot52AnalysisPanel({
                 className={`flex flex-col items-center justify-center py-1.5 px-1 rounded-lg border text-center transition-colors ${
                   active
                     ? 'bg-emerald-500/22 border-emerald-400 text-emerald-100 shadow-sm'
-                    : 'bg-[#040e0b] border-emerald-500/20 text-emerald-300/75 hover:border-emerald-400/45 hover:text-emerald-100'
+                    : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-300/75 hover:border-emerald-400/45 hover:text-emerald-100'
                 }`}
               >
                 <div className="flex items-center gap-1 text-[11px] font-mono font-bold">
@@ -307,7 +307,7 @@ export function LinRot52AnalysisPanel({
                   className={`px-2 py-1 ${
                     graphView === 'radius'
                       ? 'bg-emerald-500/25 text-emerald-100'
-                      : 'bg-[#040e0b] text-emerald-300/70'
+                      : 'bg-[var(--surface-canvas)] text-emerald-300/70'
                   }`}
                 >
                   vs. Radius r
@@ -318,7 +318,7 @@ export function LinRot52AnalysisPanel({
                   className={`px-2 py-1 ${
                     graphView === 'time'
                       ? 'bg-emerald-500/25 text-emerald-100'
-                      : 'bg-[#040e0b] text-emerald-300/70'
+                      : 'bg-[var(--surface-canvas)] text-emerald-300/70'
                   }`}
                 >
                   vs. Time t
@@ -461,7 +461,7 @@ export function LinRot52AnalysisPanel({
               {derivationSteps.map((st) => (
                 <div
                   key={st.step}
-                  className="rounded-lg border border-emerald-500/20 bg-[#04120f] p-2.5 space-y-1"
+                  className="rounded-lg border border-emerald-500/20 bg-[var(--surface-elevated)] p-2.5 space-y-1"
                 >
                   <div className="flex items-center gap-2">
                     <span className="w-5 h-5 rounded bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 font-mono text-[10px] font-bold flex items-center justify-center shrink-0">
@@ -495,7 +495,7 @@ export function LinRot52AnalysisPanel({
                 </span>
               </div>
 
-              <div className="rounded-lg border border-emerald-500/20 overflow-hidden bg-[#04110e]">
+              <div className="rounded-lg border border-emerald-500/20 overflow-hidden bg-[var(--surface-elevated)]">
                 <div className="grid grid-cols-[1.2fr_0.9fr_0.9fr_0.95fr] gap-1 px-2 py-1.5 bg-emerald-950/55 border-b border-emerald-500/20 text-[9.5px] font-mono text-emerald-300 uppercase">
                   <span>Quantity</span>
                   <span className="text-right">
@@ -559,7 +559,7 @@ export function LinRot52AnalysisPanel({
               return (
                 <div
                   key={card.id}
-                  className="rounded-lg border border-emerald-500/22 bg-[#04120f] p-2.5 space-y-2"
+                  className="rounded-lg border border-emerald-500/22 bg-[var(--surface-elevated)] p-2.5 space-y-2"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[9.5px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-400/35 text-emerald-200">
@@ -589,7 +589,7 @@ export function LinRot52AnalysisPanel({
                           ? card.verdict === 'supported'
                             ? 'bg-emerald-500/25 border-emerald-400 text-emerald-100'
                             : 'bg-rose-500/25 border-rose-400 text-rose-100'
-                          : 'bg-[#040d0a] border-emerald-500/20 text-emerald-200/80 hover:border-emerald-400/45'
+                          : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-200/80 hover:border-emerald-400/45'
                       }`}
                     >
                       Supported
@@ -604,7 +604,7 @@ export function LinRot52AnalysisPanel({
                           ? card.verdict === 'refuted'
                             ? 'bg-emerald-500/25 border-emerald-400 text-emerald-100'
                             : 'bg-rose-500/25 border-rose-400 text-rose-100'
-                          : 'bg-[#040d0a] border-emerald-500/20 text-emerald-200/80 hover:border-emerald-400/45'
+                          : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-200/80 hover:border-emerald-400/45'
                       }`}
                     >
                       Refuted

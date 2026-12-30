@@ -200,7 +200,7 @@ export const Redistribution102Workbench: React.FC<Redistribution102WorkbenchProp
   return (
     <div
       data-testid="redistribution102-workbench"
-      className="relative w-full h-screen overflow-hidden bg-[#040914] text-slate-100 select-none"
+      className="relative w-full h-screen overflow-hidden bg-[var(--surface-canvas)] text-slate-100 select-none"
     >
       {/* Full-Bleed 3D / 2D Interactive Redistribution Stage */}
       <div className="absolute inset-0 z-0">
@@ -213,7 +213,7 @@ export const Redistribution102Workbench: React.FC<Redistribution102WorkbenchProp
       </div>
 
       {/* Top-Center Header Pill (Strictly positioned below global top nav bar at top-[72px]) */}
-      <div className="pointer-events-auto fixed top-[72px] left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 px-4 py-1.5 rounded-full bg-[#061226]/95 border border-sky-400/25 shadow-[0_10px_30px_rgba(2,6,23,0.65)]">
+      <div className="pointer-events-auto fixed top-[72px] left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 px-4 py-1.5 rounded-full bg-[var(--surface-elevated)]/95 border border-sky-400/25 shadow-[0_10px_30px_rgba(2,6,23,0.65)]">
         <span className="px-2 py-0.5 rounded-md bg-sky-500/15 border border-sky-400/35 text-[10px] font-bold tracking-wider text-sky-300 uppercase whitespace-nowrap">
           Topic 10.2
         </span>
@@ -236,9 +236,9 @@ export const Redistribution102Workbench: React.FC<Redistribution102WorkbenchProp
       {/* Left Control Dock (w-[304px]) */}
       <aside
         aria-label="Topic 10.2 Redistribution Controls"
-        className="pointer-events-auto fixed top-[74px] left-4 bottom-16 w-[304px] z-20 flex flex-col rounded-2xl bg-[#061124]/95 border border-sky-400/20 shadow-[0_18px_50px_rgba(2,6,23,0.7)] overflow-hidden"
+        className="pointer-events-auto fixed top-[74px] left-4 bottom-16 w-[304px] z-20 flex flex-col rounded-2xl bg-[var(--surface-elevated)]/95 border border-sky-400/20 shadow-[0_18px_50px_rgba(2,6,23,0.7)] overflow-hidden"
       >
-        <div className="flex items-center gap-2.5 px-3.5 py-2.5 border-b border-sky-400/15 bg-[#040c1b]">
+        <div className="flex items-center gap-2.5 px-3.5 py-2.5 border-b border-sky-400/15 bg-[var(--surface-canvas)]">
           <Sliders className="w-4 h-4 text-sky-400 shrink-0" />
           <div className="min-w-0">
             <div className="text-xs font-bold text-slate-100 leading-tight">10.2 Charge Transfer Lab</div>
@@ -264,7 +264,7 @@ export const Redistribution102Workbench: React.FC<Redistribution102WorkbenchProp
                   className={`flex flex-col items-start gap-0.5 px-2.5 py-2 rounded-xl border text-left transition-colors ${
                     active
                       ? 'bg-sky-500/18 border-sky-400/60 text-sky-100'
-                      : 'bg-[#040c1b] border-slate-800 text-slate-400 hover:border-slate-700 hover:text-slate-200'
+                      : 'bg-[var(--surface-canvas)] border-slate-800 text-slate-400 hover:border-slate-700 hover:text-slate-200'
                   }`}
                 >
                   <div className="flex items-center gap-1.5 text-[11px] font-bold">
@@ -429,7 +429,7 @@ export const Redistribution102Workbench: React.FC<Redistribution102WorkbenchProp
                     className={`py-1.5 px-2 rounded-lg border text-[10.5px] font-bold transition-colors ${
                       params.seqStep === item.step
                         ? 'bg-emerald-500/20 border-emerald-400/60 text-emerald-200'
-                        : 'bg-[#040c1b] border-slate-800 text-slate-400 hover:text-slate-200'
+                        : 'bg-[var(--surface-canvas)] border-slate-800 text-slate-400 hover:text-slate-200'
                     }`}
                   >
                     {item.text}
@@ -530,7 +530,7 @@ export const Redistribution102Workbench: React.FC<Redistribution102WorkbenchProp
                   className={`py-1.5 px-2 rounded-lg border text-[10.5px] font-bold transition-colors ${
                     params.indSubMode === 'charging_by_induction'
                       ? 'bg-sky-500/20 border-sky-400/60 text-sky-200'
-                      : 'bg-[#040c1b] border-slate-800 text-slate-400'
+                      : 'bg-[var(--surface-canvas)] border-slate-800 text-slate-400'
                   }`}
                 >
                   Charging by Induction
@@ -548,7 +548,7 @@ export const Redistribution102Workbench: React.FC<Redistribution102WorkbenchProp
                   className={`py-1.5 px-2 rounded-lg border text-[10.5px] font-bold transition-colors ${
                     params.indSubMode === 'isolated_grounding'
                       ? 'bg-emerald-500/20 border-emerald-400/60 text-emerald-200'
-                      : 'bg-[#040c1b] border-slate-800 text-slate-400'
+                      : 'bg-[var(--surface-canvas)] border-slate-800 text-slate-400'
                   }`}
                 >
                   Isolated Grounding
@@ -576,7 +576,7 @@ export const Redistribution102Workbench: React.FC<Redistribution102WorkbenchProp
                         className={`py-1.5 px-2 rounded-lg border text-[10.5px] font-bold transition-colors ${
                           params.indStage === item.st && !params.indWrongOrder
                             ? 'bg-emerald-500/20 border-emerald-400/60 text-emerald-200'
-                            : 'bg-[#040c1b] border-slate-800 text-slate-400 hover:text-slate-200'
+                            : 'bg-[var(--surface-canvas)] border-slate-800 text-slate-400 hover:text-slate-200'
                         }`}
                       >
                         {item.text}
@@ -597,7 +597,7 @@ export const Redistribution102Workbench: React.FC<Redistribution102WorkbenchProp
                     className={`w-full py-1.5 px-2.5 rounded-lg border text-[10.5px] font-bold transition-colors ${
                       params.indWrongOrder
                         ? 'bg-rose-500/20 border-rose-400/60 text-rose-200'
-                        : 'bg-[#040c1b] border-slate-700 text-slate-300 hover:border-rose-400/40'
+                        : 'bg-[var(--surface-canvas)] border-slate-700 text-slate-300 hover:border-rose-400/40'
                     }`}
                   >
                     {params.indWrongOrder
@@ -613,7 +613,7 @@ export const Redistribution102Workbench: React.FC<Redistribution102WorkbenchProp
                     className={`py-1.5 px-2 rounded-lg border text-[10.5px] font-bold ${
                       params.indStage === 1
                         ? 'bg-amber-500/20 border-amber-400/60 text-amber-200'
-                        : 'bg-[#040c1b] border-slate-800 text-slate-400'
+                        : 'bg-[var(--surface-canvas)] border-slate-800 text-slate-400'
                     }`}
                   >
                     Switch OPEN
@@ -624,7 +624,7 @@ export const Redistribution102Workbench: React.FC<Redistribution102WorkbenchProp
                     className={`py-1.5 px-2 rounded-lg border text-[10.5px] font-bold ${
                       params.indStage >= 2
                         ? 'bg-emerald-500/20 border-emerald-400/60 text-emerald-200'
-                        : 'bg-[#040c1b] border-slate-800 text-slate-400'
+                        : 'bg-[var(--surface-canvas)] border-slate-800 text-slate-400'
                     }`}
                   >
                     Connect to Ground
@@ -711,7 +711,7 @@ export const Redistribution102Workbench: React.FC<Redistribution102WorkbenchProp
                     className={`py-1.5 px-2 rounded-lg border text-[10.5px] font-bold transition-colors ${
                       params.concSwitchState === sw.id
                         ? 'bg-emerald-500/20 border-emerald-400/60 text-emerald-200'
-                        : 'bg-[#040c1b] border-slate-800 text-slate-400 hover:text-slate-200'
+                        : 'bg-[var(--surface-canvas)] border-slate-800 text-slate-400 hover:text-slate-200'
                     }`}
                   >
                     {sw.text}
@@ -815,7 +815,7 @@ export const Redistribution102Workbench: React.FC<Redistribution102WorkbenchProp
                     className={`py-1.5 px-2 rounded-lg border text-[10.5px] font-semibold transition-colors ${
                       on
                         ? 'bg-sky-500/18 border-sky-400/50 text-sky-200'
-                        : 'bg-[#040c1b] border-slate-800 text-slate-500 hover:text-slate-300'
+                        : 'bg-[var(--surface-canvas)] border-slate-800 text-slate-500 hover:text-slate-300'
                     }`}
                   >
                     {ov.label}
@@ -827,7 +827,7 @@ export const Redistribution102Workbench: React.FC<Redistribution102WorkbenchProp
         </div>
 
         {/* Bottom Play / Reset / Step Bar */}
-        <div className="grid grid-cols-3 gap-2 px-3.5 py-2.5 border-t border-sky-400/15 bg-[#040c1b]">
+        <div className="grid grid-cols-3 gap-2 px-3.5 py-2.5 border-t border-sky-400/15 bg-[var(--surface-canvas)]">
           <button
             type="button"
             onClick={handlePlayToggle}
@@ -865,7 +865,7 @@ export const Redistribution102Workbench: React.FC<Redistribution102WorkbenchProp
       />
 
       {/* Bottom Live Physics Insight Strip */}
-      <div className="pointer-events-auto fixed bottom-3 left-1/2 -translate-x-1/2 z-20 max-w-[740px] px-4 py-2 rounded-full bg-[#061226]/95 border border-sky-400/25 shadow-[0_8px_24px_rgba(2,6,23,0.7)] flex items-center gap-2 text-[11px] text-slate-200">
+      <div className="pointer-events-auto fixed bottom-3 left-1/2 -translate-x-1/2 z-20 max-w-[740px] px-4 py-2 rounded-full bg-[var(--surface-elevated)]/95 border border-sky-400/25 shadow-[0_8px_24px_rgba(2,6,23,0.7)] flex items-center gap-2 text-[11px] text-slate-200">
         <Info className="w-3.5 h-3.5 text-sky-400 shrink-0" />
         <span className="truncate">{evaluation.insightSummary}</span>
       </div>
@@ -878,8 +878,8 @@ export const Redistribution102Workbench: React.FC<Redistribution102WorkbenchProp
           aria-label="AP Physics C Topic 10.2 Course Requirements"
           className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 p-4"
         >
-          <div className="w-full max-w-2xl rounded-2xl bg-[#071429] border border-sky-400/35 shadow-2xl overflow-hidden">
-            <div className="flex items-center justify-between px-5 py-3.5 border-b border-sky-400/20 bg-[#040c1b]">
+          <div className="w-full max-w-2xl rounded-2xl bg-[var(--surface-elevated)] border border-sky-400/35 shadow-2xl overflow-hidden">
+            <div className="flex items-center justify-between px-5 py-3.5 border-b border-sky-400/20 bg-[var(--surface-canvas)]">
               <div className="flex items-center gap-2">
                 <Info className="w-4 h-4 text-sky-400" />
                 <h2 className="text-sm font-bold text-slate-100">
@@ -896,7 +896,7 @@ export const Redistribution102Workbench: React.FC<Redistribution102WorkbenchProp
               </button>
             </div>
             <div className="p-5 space-y-4 text-xs text-slate-200">
-              <div className="rounded-xl bg-[#040c1b] border border-sky-400/25 p-3.5">
+              <div className="rounded-xl bg-[var(--surface-canvas)] border border-sky-400/25 p-3.5">
                 <div className="text-[10px] font-bold uppercase tracking-wider text-sky-300 mb-1">
                   Learning Objective 10.2.A
                 </div>
@@ -905,19 +905,19 @@ export const Redistribution102Workbench: React.FC<Redistribution102WorkbenchProp
                 </p>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                <div className="rounded-xl bg-[#040c1b] border border-slate-800 p-3 space-y-1">
+                <div className="rounded-xl bg-[var(--surface-canvas)] border border-slate-800 p-3 space-y-1">
                   <div className="font-mono text-[10.5px] font-bold text-sky-300">10.2.A.1</div>
                   <p className="text-slate-300 leading-relaxed">
                     When conductors are in electrical contact, charges redistribute until the surfaces of each conductor reach the same electric potential (V₁ = V₂).
                   </p>
                 </div>
-                <div className="rounded-xl bg-[#040c1b] border border-slate-800 p-3 space-y-1">
+                <div className="rounded-xl bg-[var(--surface-canvas)] border border-slate-800 p-3 space-y-1">
                   <div className="font-mono text-[10.5px] font-bold text-emerald-300">10.2.A.2</div>
                   <p className="text-slate-300 leading-relaxed">
                     Ground is an idealized reference point at V = 0 that can absorb or supply an infinite amount of charge without changing its electric potential.
                   </p>
                 </div>
-                <div className="rounded-xl bg-[#040c1b] border border-slate-800 p-3 space-y-1">
+                <div className="rounded-xl bg-[var(--surface-canvas)] border border-slate-800 p-3 space-y-1">
                   <div className="font-mono text-[10.5px] font-bold text-amber-300">10.2.A.3</div>
                   <p className="text-slate-300 leading-relaxed">
                     Charge can be permanently induced on a conductor by grounding it in the presence of an external electric field and opening ground before removing the field.

@@ -572,8 +572,8 @@ export const Collisions44Viewport: React.FC<Collisions44ViewportProps> = ({
     const height = Math.max(container.clientHeight, 320);
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color('#040c0a');
-    scene.fog = new THREE.FogExp2('#040c0a', 0.015);
+    scene.background = new THREE.Color('#0b0f0e');
+    scene.fog = new THREE.FogExp2('#0b0f0e', 0.015);
 
     const perspCamera = new THREE.PerspectiveCamera(38, width / height, 0.1, 140);
     perspCamera.position.set(0.3, 3.05, 10.6);

@@ -10,6 +10,7 @@ import {
 } from '@/lib/types/lab';
 import { labStorage } from '@/lib/services/labStorage';
 import { getSceneSnapshotSummary, getSimulationBadgeInfo } from '@/lib/catalog/simulation-meta';
+import { getUnitThemePalette } from '@/lib/ui/unit-selection-data';
 import {
   Shield,
   ShieldAlert,
@@ -70,7 +71,7 @@ export const AdminControlPanelModal: React.FC<AdminControlPanelModalProps> = ({
 }) => {
   const isSuperAdmin = currentUser.role === 'super_admin';
   const isAuthorized = currentUser.role === 'admin' || isSuperAdmin;
-  const isMech = course === 'mechanics';
+  const palette = getUnitThemePalette(course);
 
   const [activeTab, setActiveTab] = useState<AdminTab>('users');
   const [data, setData] = useState<AdminOverviewData | null>(null);
@@ -165,19 +166,25 @@ export const AdminControlPanelModal: React.FC<AdminControlPanelModalProps> = ({
 
   if (!isAuthorized) {
     return (
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-        <div className="w-full max-w-md bg-[#080e1e] border border-rose-500/30 rounded-3xl p-6 shadow-2xl text-center space-y-4">
-          <div className="w-14 h-14 rounded-2xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center mx-auto text-rose-400">
-            <ShieldAlert className="w-7 h-7" />
+      <div
+        data-course={course}
+        data-sim-surface="true"
+        className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md font-ui"
+      >
+        <div className={`w-full max-w-md border rounded-[24px] p-6 backdrop-blur-2xl text-center space-y-4 ${palette.modalPanelClass}`}>
+          <div className="w-12 h-12 rounded-2xl bg-rose-500/12 border border-rose-500/25 flex items-center justify-center mx-auto text-rose-400">
+            <ShieldAlert className="w-6 h-6" />
           </div>
-          <h3 className="text-lg font-bold text-white">Access Denied: Administrator Only</h3>
-          <p className="text-xs text-slate-300 leading-relaxed">
+          <h3 className="font-display text-xl font-normal tracking-[-0.015em] text-[var(--ink-primary)]">
+            Administrator Access Required
+          </h3>
+          <p className="text-xs text-[var(--ink-secondary)] leading-relaxed">
             Your current role ({formatRoleLabel(currentUser.role)}) does not have permission to
             access the platform Administrator Control Panel.
           </p>
           <button
             onClick={onClose}
-            className="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-xs transition"
+            className={`w-full py-2.5 rounded-full font-semibold text-xs transition ${palette.secondaryButtonClass}`}
           >
             Close
           </button>
@@ -404,30 +411,32 @@ export const AdminControlPanelModal: React.FC<AdminControlPanelModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-xl flex items-center justify-center p-4">
+    <div
+      data-course={course}
+      data-sim-surface="true"
+      className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xl flex items-center justify-center p-4 font-ui"
+    >
       <div
-        className={`${
-          isMech ? 'bg-[#050f0c] border-emerald-500/30' : 'bg-[#080d1a] border-violet-500/30'
-        } border max-w-6xl w-full rounded-2xl shadow-2xl overflow-hidden flex flex-col h-[90vh] text-slate-200`}
+        className={`border max-w-6xl w-full rounded-[24px] backdrop-blur-2xl overflow-hidden flex flex-col h-[90vh] ${palette.modalPanelClass}`}
       >
         {/* Top Header */}
-        <div className="px-6 py-4 border-b border-white/10 bg-black/40 flex flex-wrap items-center justify-between gap-4 shrink-0">
+        <div className={`px-6 py-4 border-b flex flex-wrap items-center justify-between gap-4 shrink-0 ${palette.modalHeaderClass}`}>
           <div className="flex items-center space-x-3.5">
-            <div className="p-2.5 rounded-xl border bg-violet-500/15 border-violet-500/35 text-violet-300">
+            <div className="p-2.5 rounded-xl border bg-[#b1a6e6]/12 border-[#b1a6e6]/25 text-[#d6cff7]">
               <Shield className="w-5 h-5" />
             </div>
             <div>
-              <div className="flex items-center space-x-2">
-                <h2 className="text-base font-bold text-white tracking-tight">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <h2 className="font-display text-xl font-normal tracking-[-0.015em] text-[var(--ink-primary)]">
                   {isSuperAdmin
-                    ? 'Super-Administrator Platform Control Panel'
+                    ? 'Super-Administrator Control Panel'
                     : 'Administrator Control Panel'}
                 </h2>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-violet-500/20 text-violet-300 border border-violet-500/30 uppercase font-bold">
+                <span className="text-[10px] font-tech px-2.5 py-0.5 rounded-full bg-[#b1a6e6]/12 text-[#d6cff7] border border-[#b1a6e6]/25 font-medium">
                   {formatRoleLabel(currentUser.role)}
                 </span>
               </div>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-[var(--ink-secondary)] mt-0.5">
                 {isSuperAdmin
                   ? `Signed in as ${currentUser.name} · Full authority over Administrators, Teachers, Students, and Server Storage`
                   : `Signed in as ${currentUser.name} · Manage non-administrator Student & Teacher accounts, Classes, Scenes, and Labs`}
@@ -439,7 +448,7 @@ export const AdminControlPanelModal: React.FC<AdminControlPanelModalProps> = ({
             <button
               onClick={reloadOverview}
               disabled={loading}
-              className="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-slate-200 flex items-center gap-1.5 transition"
+              className={`px-3.5 py-1.5 rounded-full text-xs font-medium flex items-center gap-1.5 transition ${palette.secondaryButtonClass}`}
               title="Refresh live data from server"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
@@ -447,7 +456,7 @@ export const AdminControlPanelModal: React.FC<AdminControlPanelModalProps> = ({
             </button>
             <button
               onClick={onClose}
-              className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/5 transition"
+              className="p-2 rounded-full text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-white/[0.06] transition"
             >
               <X className="w-5 h-5" />
             </button>
@@ -455,14 +464,14 @@ export const AdminControlPanelModal: React.FC<AdminControlPanelModalProps> = ({
         </div>
 
         {/* Navigation Bar + Search */}
-        <div className="px-6 py-3 border-b border-white/10 bg-black/25 flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <div className="px-6 py-3 border-b border-white/[0.07] bg-[var(--surface-inset)]/70 flex flex-wrap items-center justify-between gap-3 shrink-0">
           <div className="flex flex-wrap items-center gap-1.5">
             <button
               onClick={() => setActiveTab('users')}
-              className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition ${
+              className={`px-3.5 py-1.5 rounded-full text-xs flex items-center gap-1.5 transition ${
                 activeTab === 'users'
-                  ? 'bg-violet-500 text-slate-950 font-bold'
-                  : 'bg-white/5 hover:bg-white/10 text-slate-300'
+                  ? 'bg-[#b1a6e6] text-[#0c0a14] font-semibold'
+                  : 'bg-white/[0.03] hover:bg-white/[0.07] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] border border-white/[0.06]'
               }`}
             >
               <Users className="w-3.5 h-3.5" />
@@ -472,16 +481,16 @@ export const AdminControlPanelModal: React.FC<AdminControlPanelModalProps> = ({
             {isSuperAdmin && (
               <button
                 onClick={() => setActiveTab('requests')}
-                className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition ${
+                className={`px-3.5 py-1.5 rounded-full text-xs flex items-center gap-1.5 transition ${
                   activeTab === 'requests'
-                    ? 'bg-amber-400 text-slate-950 font-bold'
-                    : 'bg-white/5 hover:bg-white/10 text-amber-200'
+                    ? 'bg-[#e2b872] text-[#0e0c07] font-semibold'
+                    : 'bg-white/[0.03] hover:bg-white/[0.07] text-[#ebcd98] border border-[#e2b872]/20'
                 }`}
               >
                 <ShieldCheck className="w-3.5 h-3.5" />
                 <span>Admin Requests</span>
                 {pendingRequests.length > 0 && (
-                  <span className="px-1.5 py-0.2 rounded-full bg-amber-500 text-slate-950 font-mono text-[10px] font-bold">
+                  <span className="px-1.5 py-0.2 rounded-full bg-[#e2b872] text-[#0e0c07] font-tech text-[10px] font-semibold">
                     {pendingRequests.length}
                   </span>
                 )}
@@ -490,10 +499,10 @@ export const AdminControlPanelModal: React.FC<AdminControlPanelModalProps> = ({
 
             <button
               onClick={() => setActiveTab('classes')}
-              className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition ${
+              className={`px-3.5 py-1.5 rounded-full text-xs flex items-center gap-1.5 transition ${
                 activeTab === 'classes'
-                  ? 'bg-violet-500 text-slate-950 font-bold'
-                  : 'bg-white/5 hover:bg-white/10 text-slate-300'
+                  ? 'bg-[#b1a6e6] text-[#0c0a14] font-semibold'
+                  : 'bg-white/[0.03] hover:bg-white/[0.07] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] border border-white/[0.06]'
               }`}
             >
               <BookOpen className="w-3.5 h-3.5" />
@@ -502,10 +511,10 @@ export const AdminControlPanelModal: React.FC<AdminControlPanelModalProps> = ({
 
             <button
               onClick={() => setActiveTab('scenes')}
-              className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition ${
+              className={`px-3.5 py-1.5 rounded-full text-xs flex items-center gap-1.5 transition ${
                 activeTab === 'scenes'
-                  ? 'bg-violet-500 text-slate-950 font-bold'
-                  : 'bg-white/5 hover:bg-white/10 text-slate-300'
+                  ? 'bg-[#b1a6e6] text-[#0c0a14] font-semibold'
+                  : 'bg-white/[0.03] hover:bg-white/[0.07] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] border border-white/[0.06]'
               }`}
             >
               <FolderOpen className="w-3.5 h-3.5" />
@@ -514,10 +523,10 @@ export const AdminControlPanelModal: React.FC<AdminControlPanelModalProps> = ({
 
             <button
               onClick={() => setActiveTab('labs')}
-              className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition ${
+              className={`px-3.5 py-1.5 rounded-full text-xs flex items-center gap-1.5 transition ${
                 activeTab === 'labs'
-                  ? 'bg-violet-500 text-slate-950 font-bold'
-                  : 'bg-white/5 hover:bg-white/10 text-slate-300'
+                  ? 'bg-[#b1a6e6] text-[#0c0a14] font-semibold'
+                  : 'bg-white/[0.03] hover:bg-white/[0.07] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] border border-white/[0.06]'
               }`}
             >
               <ClipboardList className="w-3.5 h-3.5" />
@@ -526,35 +535,35 @@ export const AdminControlPanelModal: React.FC<AdminControlPanelModalProps> = ({
           </div>
 
           <div className="relative w-64">
-            <Search className="w-3.5 h-3.5 text-slate-500 absolute left-3 top-2.5" />
+            <Search className="w-3.5 h-3.5 text-[var(--ink-muted)] absolute left-3 top-2.5" />
             <input
               type="text"
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
               placeholder="Search records…"
-              className="w-full rounded-xl pl-8 pr-3 py-1.5 bg-black/50 border border-white/10 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-violet-400"
+              className={`w-full rounded-full pl-8 pr-3.5 py-1.5 border text-xs ${palette.modalInputClass}`}
             />
           </div>
         </div>
 
         {/* Real-Time Server Storage & Auto-Vacuum Telemetry Strip */}
         {storageMetrics && (
-          <div className="px-6 py-2.5 border-b border-white/10 bg-black/40 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono shrink-0">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-slate-300">
-              <span className="flex items-center gap-1.5 text-emerald-300 font-bold">
+          <div className="px-6 py-2.5 border-b border-white/[0.07] bg-[var(--surface-canvas)]/75 flex flex-wrap items-center justify-between gap-2 text-[11px] font-tech tabular-nums shrink-0">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[var(--ink-secondary)]">
+              <span className="flex items-center gap-1.5 text-[#7fd1b9] font-semibold">
                 <HardDrive className="w-3.5 h-3.5" />
                 <span>Disk: {formatBytes(storageMetrics.totalBytes)}</span>
               </span>
-              <span className="text-slate-500">
+              <span className="text-[var(--ink-muted)]">
                 (DB {formatBytes(storageMetrics.dbBytes)} · WAL {formatBytes(storageMetrics.walBytes)})
               </span>
-              <span className="text-slate-400">
-                Vacuum: <strong className="text-cyan-300">{storageMetrics.autoVacuumMode}</strong>
+              <span>
+                Vacuum: <strong className={palette.accentTextClass}>{storageMetrics.autoVacuumMode}</strong>
               </span>
-              <span className="text-slate-400">
-                Free Pages: <strong className="text-white">{storageMetrics.freelistPages}</strong>
+              <span>
+                Free Pages: <strong className="text-[var(--ink-primary)]">{storageMetrics.freelistPages}</strong>
               </span>
-              <span className="text-slate-500 hidden xl:inline">
+              <span className="text-[var(--ink-muted)] hidden xl:inline">
                 · Users {storageMetrics.counts.users} · Sessions {storageMetrics.counts.sessions} ·
                 Codes {storageMetrics.counts.classInviteCodes} · Scenes{' '}
                 {storageMetrics.counts.savedScenes} · Labs {storageMetrics.counts.assignments} ·
@@ -564,7 +573,7 @@ export const AdminControlPanelModal: React.FC<AdminControlPanelModalProps> = ({
             <button
               onClick={handleReclaimStorage}
               disabled={reclaiming}
-              className="px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 text-[10px] font-bold transition disabled:opacity-50"
+              className="px-3 py-1 rounded-full bg-[#7fd1b9]/12 hover:bg-[#7fd1b9]/20 text-[#b2e6d6] border border-[#7fd1b9]/25 text-[10px] font-medium transition disabled:opacity-50"
               title="Purge expired sessions/codes and run incremental SQLite disk reclamation"
             >
               {reclaiming ? 'Reclaiming…' : 'Reclaim Disk Space'}
@@ -573,14 +582,14 @@ export const AdminControlPanelModal: React.FC<AdminControlPanelModalProps> = ({
         )}
 
         {errorMsg && (
-          <div className="mx-6 mt-4 p-3 rounded-xl bg-rose-950/60 border border-rose-500/40 text-rose-200 text-xs flex items-center justify-between">
+          <div className="mx-6 mt-4 p-3 rounded-xl bg-rose-500/12 border border-rose-500/30 text-rose-200 text-xs flex items-center justify-between">
             <span className="flex items-center gap-2">
               <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
               <span>{errorMsg}</span>
             </span>
             <button
               onClick={() => setErrorMsg(null)}
-              className="text-slate-400 hover:text-white text-xs"
+              className="text-[var(--ink-secondary)] hover:text-white text-xs"
             >
               Dismiss
             </button>
@@ -595,20 +604,20 @@ export const AdminControlPanelModal: React.FC<AdminControlPanelModalProps> = ({
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setUsersSubView('accounts')}
-                className={`px-3 py-1.5 rounded-xl font-semibold ${
+                className={`px-3.5 py-1.5 rounded-full transition ${
                   usersSubView === 'accounts'
-                    ? 'bg-violet-500 text-slate-950 font-bold'
-                    : 'bg-white/5 text-slate-300'
+                    ? 'bg-[#b1a6e6] text-[#0c0a14] font-semibold'
+                    : palette.secondaryButtonClass
                 }`}
               >
                 User Accounts ({filteredUsers.length})
               </button>
               <button
                 onClick={() => setUsersSubView('sessions')}
-                className={`px-3 py-1.5 rounded-xl font-semibold ${
+                className={`px-3.5 py-1.5 rounded-full transition ${
                   usersSubView === 'sessions'
-                    ? 'bg-emerald-400 text-slate-950 font-bold'
-                    : 'bg-white/5 text-slate-300'
+                    ? palette.activeTabClass
+                    : palette.secondaryButtonClass
                 }`}
               >
                 Active Sessions ({sessions.length})
@@ -616,9 +625,9 @@ export const AdminControlPanelModal: React.FC<AdminControlPanelModalProps> = ({
             </div>
 
             {usersSubView === 'sessions' ? (
-              <div className="rounded-2xl border border-white/10 overflow-hidden bg-black/30">
+              <div className={`rounded-2xl border overflow-hidden ${palette.modalInsetClass}`}>
                 <table className="w-full text-left text-xs">
-                  <thead className="uppercase text-[10px] tracking-wider bg-black/50 text-slate-400 border-b border-white/10">
+                  <thead className="text-[11px] font-medium bg-[var(--surface-canvas)]/70 text-[var(--ink-muted)] border-b border-white/[0.07]">
                     <tr>
                       <th className="py-3 px-4">User</th>
                       <th className="py-3 px-4">Role</th>
@@ -627,10 +636,10 @@ export const AdminControlPanelModal: React.FC<AdminControlPanelModalProps> = ({
                       <th className="py-3 px-4 text-right">Action</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-white/5">
+                  <tbody className="divide-y divide-white/[0.06]">
                     {sessions.length === 0 ? (
                       <tr>
-                        <td colSpan={5} className="py-10 text-center text-slate-500">
+                        <td colSpan={5} className="py-10 text-center text-[var(--ink-muted)]">
                           No active sessions for managed accounts.
                         </td>
                       </tr>
@@ -638,19 +647,19 @@ export const AdminControlPanelModal: React.FC<AdminControlPanelModalProps> = ({
                       sessions.map(s => (
                         <tr key={s.userId} className="hover:bg-white/[0.02]">
                           <td className="py-3 px-4">
-                            <div className="font-semibold text-white">{s.userName}</div>
-                            <div className="text-[11px] text-slate-400 font-mono">{s.userEmail}</div>
+                            <div className="font-semibold text-[var(--ink-primary)]">{s.userName}</div>
+                            <div className="text-[11px] text-[var(--ink-muted)] font-tech">{s.userEmail}</div>
                           </td>
-                          <td className="py-3 px-4 font-mono text-[10px] uppercase text-slate-300">
+                          <td className="py-3 px-4 font-tech text-[10px] text-[var(--ink-secondary)]">
                             {formatRoleLabel(s.userRole)}
                           </td>
                           <td className="py-3 px-4">
-                            <div className="font-mono text-[11px] text-slate-300">{s.ipAddress || '—'}</div>
-                            <div className="text-[10px] text-slate-500 truncate max-w-xs">
+                            <div className="font-tech text-[11px] text-[var(--ink-secondary)]">{s.ipAddress || '—'}</div>
+                            <div className="text-[10px] text-[var(--ink-muted)] truncate max-w-xs">
                               {s.userAgent || '—'}
                             </div>
                           </td>
-                          <td className="py-3 px-4 font-mono text-[11px] text-slate-400">
+                          <td className="py-3 px-4 font-tech text-[11px] text-[var(--ink-muted)]">
                             {new Date(s.expiresAt).toLocaleString()}
                           </td>
                           <td className="py-3 px-4 text-right">
@@ -660,7 +669,7 @@ export const AdminControlPanelModal: React.FC<AdminControlPanelModalProps> = ({
                                 onToast(`Revoked active session for ${s.userName}.`);
                                 await reloadOverview();
                               }}
-                              className="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/35 text-[11px] font-semibold inline-flex items-center gap-1"
+                              className="px-3 py-1 rounded-full bg-rose-500/12 hover:bg-rose-500/20 text-rose-300 border border-rose-500/25 text-[11px] font-medium inline-flex items-center gap-1 transition"
                             >
                               <LogOut className="w-3 h-3" />
                               <span>Revoke</span>
@@ -673,9 +682,9 @@ export const AdminControlPanelModal: React.FC<AdminControlPanelModalProps> = ({
                 </table>
               </div>
             ) : (
-            <div className="rounded-2xl border border-white/10 overflow-hidden bg-black/30">
+            <div className={`rounded-2xl border overflow-hidden ${palette.modalInsetClass}`}>
               <table className="w-full text-left text-xs">
-                <thead className="uppercase text-[10px] tracking-wider bg-black/50 text-slate-400 border-b border-white/10">
+                <thead className="text-[11px] font-medium bg-[var(--surface-canvas)]/70 text-[var(--ink-muted)] border-b border-white/[0.07]">
                   <tr>
                     <th className="py-3 px-4">User</th>
                     <th className="py-3 px-4">Role</th>
@@ -967,7 +976,7 @@ export const AdminControlPanelModal: React.FC<AdminControlPanelModalProps> = ({
               </div>
               <button
                 type="submit"
-                className="px-4 py-2 rounded-xl bg-violet-500 hover:bg-violet-400 text-slate-950 font-bold flex items-center gap-1.5 transition"
+                className="px-4 py-2 rounded-full bg-[#b1a6e6] hover:bg-[#c5bcf0] text-[#0c0a14] font-semibold flex items-center gap-1.5 transition"
               >
                 <PlusCircle className="w-4 h-4" />
                 <span>Create Class</span>
@@ -975,7 +984,7 @@ export const AdminControlPanelModal: React.FC<AdminControlPanelModalProps> = ({
             </form>
 
             {/* Expiring High-Entropy Class Join Codes Management */}
-            <div className="p-4 rounded-2xl bg-black/35 border border-emerald-500/25 space-y-3">
+            <div className={`p-4 rounded-2xl border space-y-3 ${palette.modalInsetClass}`}>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="font-bold text-white flex items-center gap-2">
                   <KeyRound className="w-4 h-4 text-emerald-400" />
@@ -1211,20 +1220,20 @@ export const AdminControlPanelModal: React.FC<AdminControlPanelModalProps> = ({
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setSceneFilter('saved')}
-                className={`px-3 py-1.5 rounded-xl font-semibold ${
+                className={`px-3.5 py-1.5 rounded-full transition ${
                   sceneFilter === 'saved'
-                    ? 'bg-cyan-500 text-slate-950 font-bold'
-                    : 'bg-white/5 text-slate-300'
+                    ? palette.activeTabClass
+                    : palette.secondaryButtonClass
                 }`}
               >
-                Saved 3D Experiments ({filteredScenes.length})
+                Saved Scenes ({filteredScenes.length})
               </button>
               <button
                 onClick={() => setSceneFilter('autosaves')}
-                className={`px-3 py-1.5 rounded-xl font-semibold ${
+                className={`px-3.5 py-1.5 rounded-full transition ${
                   sceneFilter === 'autosaves'
-                    ? 'bg-amber-400 text-slate-950 font-bold'
-                    : 'bg-white/5 text-slate-300'
+                    ? 'bg-[#e2b872] text-[#0e0c07] font-semibold'
+                    : palette.secondaryButtonClass
                 }`}
               >
                 Cloud Auto-Saves ({filteredAutoSaves.length})
@@ -1381,20 +1390,20 @@ export const AdminControlPanelModal: React.FC<AdminControlPanelModalProps> = ({
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setLabsSubView('submissions')}
-                className={`px-3 py-1.5 rounded-xl font-semibold ${
+                className={`px-3.5 py-1.5 rounded-full transition ${
                   labsSubView === 'submissions'
-                    ? 'bg-emerald-500 text-slate-950 font-bold'
-                    : 'bg-white/5 text-slate-300'
+                    ? palette.activeTabClass
+                    : palette.secondaryButtonClass
                 }`}
               >
                 Student Lab Submissions ({filteredSubmissions.length})
               </button>
               <button
                 onClick={() => setLabsSubView('assignments')}
-                className={`px-3 py-1.5 rounded-xl font-semibold ${
+                className={`px-3.5 py-1.5 rounded-full transition ${
                   labsSubView === 'assignments'
-                    ? 'bg-sky-400 text-slate-950 font-bold'
-                    : 'bg-white/5 text-slate-300'
+                    ? 'bg-[#b1a6e6] text-[#0c0a14] font-semibold'
+                    : palette.secondaryButtonClass
                 }`}
               >
                 Lab Assignments ({assignments.length})
@@ -1551,7 +1560,7 @@ export const AdminControlPanelModal: React.FC<AdminControlPanelModalProps> = ({
                     <button
                       type="submit"
                       disabled={assnTargetScope === 'users' && assnTargetUserIds.length === 0}
-                      className="px-4 py-2 rounded-xl bg-sky-400 hover:bg-sky-300 disabled:opacity-40 text-slate-950 font-bold"
+                      className={`px-4 py-2 rounded-full disabled:opacity-40 font-semibold transition ${palette.accentSolidClass}`}
                     >
                       {editingAssnId ? 'Update Assignment' : 'Publish Assignment'}
                     </button>
@@ -1755,7 +1764,7 @@ export const AdminControlPanelModal: React.FC<AdminControlPanelModalProps> = ({
                       <div className="flex justify-end">
                         <button
                           type="submit"
-                          className="px-3.5 py-1.5 rounded-lg bg-violet-500 hover:bg-violet-400 text-slate-950 font-bold"
+                          className="px-4 py-1.5 rounded-full bg-[#b1a6e6] hover:bg-[#c5bcf0] text-[#0c0a14] font-semibold transition"
                         >
                           Save Evaluation
                         </button>

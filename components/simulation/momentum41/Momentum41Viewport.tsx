@@ -599,8 +599,8 @@ export const Momentum41Viewport: React.FC<Momentum41ViewportProps> = ({
 
     const isSoftwareGl = detectSoftwareGl();
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x040d0b);
-    scene.fog = new THREE.FogExp2(0x040d0b, 0.022);
+    scene.background = new THREE.Color(0x0b0f0e);
+    scene.fog = new THREE.FogExp2(0x0b0f0e, 0.022);
 
     const width = container.clientWidth || window.innerWidth;
     const height = container.clientHeight || window.innerHeight;

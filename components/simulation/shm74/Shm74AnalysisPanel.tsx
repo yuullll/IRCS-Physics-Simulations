@@ -114,10 +114,10 @@ export function Shm74AnalysisPanel({
   return (
     <aside
       aria-label="Topic 7.4 AP Physics C Skills Analysis Panel"
-      className="fixed right-4 top-[68px] bottom-14 w-[356px] z-20 flex flex-col rounded-xl bg-[#04100d]/95 border border-emerald-500/25 shadow-2xl overflow-hidden text-emerald-50"
+      className="fixed right-4 top-[68px] bottom-14 w-[356px] z-20 flex flex-col rounded-xl bg-[var(--surface-elevated)]/95 border border-emerald-500/25 shadow-2xl overflow-hidden text-emerald-50"
     >
       {/* Panel Header */}
-      <div className="px-3.5 py-2.5 border-b border-emerald-500/20 bg-[#051510] flex items-center justify-between">
+      <div className="px-3.5 py-2.5 border-b border-emerald-500/20 bg-[var(--surface-elevated)] flex items-center justify-between">
         <div className="flex items-center gap-1.5">
           <Activity className="w-3.5 h-3.5 text-emerald-400" />
           <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-300">
@@ -128,7 +128,7 @@ export function Shm74AnalysisPanel({
       </div>
 
       {/* Exact 4 CED Suggested Skill Tabs */}
-      <div className="grid grid-cols-4 gap-1 p-2 border-b border-emerald-500/20 bg-[#04120e]">
+      <div className="grid grid-cols-4 gap-1 p-2 border-b border-emerald-500/20 bg-[var(--surface-elevated)]">
         {[
           { id: '1C' as const, label: '1.C Graph', icon: <LineChart className="w-3 h-3" /> },
           { id: '2B' as const, label: '2.B Calc', icon: <Calculator className="w-3 h-3" /> },
@@ -144,7 +144,7 @@ export function Shm74AnalysisPanel({
               className={`flex items-center justify-center gap-1 py-1.5 px-1 rounded-lg text-[10.5px] font-bold border transition-colors ${
                 active
                   ? 'bg-emerald-500/25 border-emerald-400 text-emerald-50'
-                  : 'bg-[#040d0a] border-emerald-500/20 text-emerald-200/70 hover:border-emerald-400/45'
+                  : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-200/70 hover:border-emerald-400/45'
               }`}
             >
               {tab.icon}
@@ -162,22 +162,22 @@ export function Shm74AnalysisPanel({
           <>
             {/* Live Conservation Strip */}
             <div className="grid grid-cols-3 gap-1.5 font-mono text-[10.5px]">
-              <div className="p-1.5 rounded-lg bg-[#030b09] border border-amber-400/30 text-center">
+              <div className="p-1.5 rounded-lg bg-[var(--surface-canvas)] border border-amber-400/30 text-center">
                 <div className="text-[9.5px] text-amber-300 font-sans">Potential U</div>
                 <div className="font-bold text-amber-200">{liveSnap.uJ.toFixed(2)} J</div>
               </div>
-              <div className="p-1.5 rounded-lg bg-[#030b09] border border-sky-400/30 text-center">
+              <div className="p-1.5 rounded-lg bg-[var(--surface-canvas)] border border-sky-400/30 text-center">
                 <div className="text-[9.5px] text-sky-300 font-sans">Kinetic K</div>
                 <div className="font-bold text-sky-200">{liveSnap.kJ.toFixed(2)} J</div>
               </div>
-              <div className="p-1.5 rounded-lg bg-[#030b09] border border-emerald-400/40 text-center">
+              <div className="p-1.5 rounded-lg bg-[var(--surface-canvas)] border border-emerald-400/40 text-center">
                 <div className="text-[9.5px] text-emerald-300 font-sans">E = U + K</div>
                 <div className="font-bold text-emerald-200">{liveSnap.eTotalJ.toFixed(2)} J</div>
               </div>
             </div>
 
             {/* Graph 1: Energy vs. Position x */}
-            <div className="rounded-lg border border-emerald-500/20 bg-[#030b09] p-2.5 space-y-1">
+            <div className="rounded-lg border border-emerald-500/20 bg-[var(--surface-canvas)] p-2.5 space-y-1">
               <div className="flex items-center justify-between text-[10.5px]">
                 <span className="font-bold text-emerald-300">Energy vs. Position E(x)</span>
                 <span className="font-mono text-[9.5px] text-slate-400">U = K at ±A/√2</span>
@@ -227,7 +227,7 @@ export function Shm74AnalysisPanel({
             </div>
 
             {/* Graph 2: Energy vs. Time t (frequency = 2f!) */}
-            <div className="rounded-lg border border-emerald-500/20 bg-[#030b09] p-2.5 space-y-1">
+            <div className="rounded-lg border border-emerald-500/20 bg-[var(--surface-canvas)] p-2.5 space-y-1">
               <div className="flex items-center justify-between text-[10.5px]">
                 <span className="font-bold text-sky-300">Energy vs. Time E(t)</span>
                 <span className="font-mono text-[9.5px] text-amber-300">
@@ -272,7 +272,7 @@ export function Shm74AnalysisPanel({
         {/* ================================================================ */}
         {activeTab === '2B' && (
           <>
-            <div className="rounded-lg border border-emerald-500/25 bg-[#030b09] p-2.5 space-y-2">
+            <div className="rounded-lg border border-emerald-500/25 bg-[var(--surface-canvas)] p-2.5 space-y-2">
               <div className="text-[10.5px] font-bold uppercase tracking-wider text-emerald-300">
                 Step-by-Step Energy Solver (Live Lab Values)
               </div>
@@ -292,7 +292,7 @@ export function Shm74AnalysisPanel({
                     className={`py-1 px-2 rounded-md border text-[10.5px] font-bold ${
                       params.solverTarget === btn.id
                         ? 'bg-emerald-500/25 border-emerald-400 text-emerald-50'
-                        : 'bg-[#040d0a] border-emerald-500/20 text-slate-400'
+                        : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-slate-400'
                     }`}
                   >
                     {btn.label}
@@ -340,7 +340,7 @@ export function Shm74AnalysisPanel({
 
               <div className="space-y-1.5 pt-1">
                 {result.solverPathway.steps.map((st) => (
-                  <div key={st.title} className="p-2 rounded bg-[#051410] border border-emerald-500/15 space-y-0.5">
+                  <div key={st.title} className="p-2 rounded bg-[var(--surface-elevated)] border border-emerald-500/15 space-y-0.5">
                     <div className="text-[10px] font-bold text-emerald-300">{st.title}</div>
                     <div className="font-mono text-[10px] text-slate-300">{st.formula}</div>
                     <div className="font-mono text-[10px] text-amber-200/90">= {st.substitution}</div>
@@ -355,7 +355,7 @@ export function Shm74AnalysisPanel({
             </div>
 
             {/* Skill 2.B Quick Calculation Practice */}
-            <div className="rounded-lg border border-emerald-500/25 bg-[#030b09] p-2.5 space-y-2">
+            <div className="rounded-lg border border-emerald-500/25 bg-[var(--surface-canvas)] p-2.5 space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-[10.5px] font-bold uppercase tracking-wider text-amber-300">
                   Skill 2.B Practice ({q2bIdx + 1}/{SKILL_2B_QUESTIONS.length})
@@ -372,7 +372,7 @@ export function Shm74AnalysisPanel({
                       className={`w-5 h-5 rounded text-[10px] font-mono font-bold border ${
                         idx === q2bIdx
                           ? 'bg-emerald-500/30 border-emerald-400 text-emerald-100'
-                          : 'bg-[#040d0a] border-emerald-500/20 text-slate-400'
+                          : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-slate-400'
                       }`}
                     >
                       {idx + 1}
@@ -394,12 +394,12 @@ export function Shm74AnalysisPanel({
                 {q2b.choices.map((c, idx) => {
                   const style =
                     q2bSel === null
-                      ? 'bg-[#051410] border-emerald-500/20 hover:border-emerald-400/50 text-slate-200'
+                      ? 'bg-[var(--surface-elevated)] border-emerald-500/20 hover:border-emerald-400/50 text-slate-200'
                       : idx === q2b.correctIndex
                         ? 'bg-emerald-500/25 border-emerald-400 text-emerald-100'
                         : q2bSel === idx
                           ? 'bg-rose-500/25 border-rose-400 text-rose-100'
-                          : 'bg-[#040d0a] border-emerald-500/10 text-slate-500';
+                          : 'bg-[var(--surface-canvas)] border-emerald-500/10 text-slate-500';
                   return (
                     <button
                       key={c}
@@ -413,7 +413,7 @@ export function Shm74AnalysisPanel({
                 })}
               </div>
               {q2bSel !== null && (
-                <div className="p-2 rounded-lg bg-[#051913] border border-emerald-400/35 text-[10.5px] leading-relaxed">
+                <div className="p-2 rounded-lg bg-[var(--surface-elevated)] border border-emerald-400/35 text-[10.5px] leading-relaxed">
                   <div className="font-mono text-[10px] font-bold text-emerald-300 mb-0.5">
                     {q2bSel === q2b.correctIndex ? 'Correct!' : 'Check Pathway:'} ({q2b.cedRef})
                   </div>
@@ -429,7 +429,7 @@ export function Shm74AnalysisPanel({
         {/* ================================================================ */}
         {activeTab === '2D' && (
           <>
-            <div className="rounded-lg border border-emerald-500/25 bg-[#030b09] p-2.5 space-y-2">
+            <div className="rounded-lg border border-emerald-500/25 bg-[var(--surface-canvas)] p-2.5 space-y-2">
               <div className="text-[10.5px] font-bold uppercase tracking-wider text-emerald-300">
                 Functional Dependence Predictor (E = ½ k A²)
               </div>
@@ -483,19 +483,19 @@ export function Shm74AnalysisPanel({
               </div>
 
               <div className="grid grid-cols-2 gap-1.5 font-mono text-[10px]">
-                <div className="p-1.5 rounded bg-[#051410] border border-emerald-500/20">
+                <div className="p-1.5 rounded bg-[var(--surface-elevated)] border border-emerald-500/20">
                   <div className="text-slate-400">E_total ∝ k·A²·m⁰</div>
                   <div className="text-emerald-300 font-bold text-xs">{result.scaling.ratioE.toFixed(2)}×</div>
                 </div>
-                <div className="p-1.5 rounded bg-[#051410] border border-amber-500/20">
+                <div className="p-1.5 rounded bg-[var(--surface-elevated)] border border-amber-500/20">
                   <div className="text-slate-400">U_max & K_max</div>
                   <div className="text-amber-300 font-bold text-xs">{result.scaling.ratioUMax.toFixed(2)}×</div>
                 </div>
-                <div className="p-1.5 rounded bg-[#051410] border border-sky-500/20">
+                <div className="p-1.5 rounded bg-[var(--surface-elevated)] border border-sky-500/20">
                   <div className="text-slate-400">v_max ∝ A√(k/m)</div>
                   <div className="text-sky-300 font-bold text-xs">{result.scaling.ratioVMax.toFixed(2)}×</div>
                 </div>
-                <div className="p-1.5 rounded bg-[#051410] border border-emerald-500/20">
+                <div className="p-1.5 rounded bg-[var(--surface-elevated)] border border-emerald-500/20">
                   <div className="text-slate-400">Period T ∝ √(m/k)</div>
                   <div className="text-emerald-200 font-bold text-xs">{result.scaling.ratioPeriod.toFixed(2)}×</div>
                 </div>
@@ -511,7 +511,7 @@ export function Shm74AnalysisPanel({
             </div>
 
             {/* Skill 2.D Prediction Practice */}
-            <div className="rounded-lg border border-emerald-500/25 bg-[#030b09] p-2.5 space-y-2">
+            <div className="rounded-lg border border-emerald-500/25 bg-[var(--surface-canvas)] p-2.5 space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-[10.5px] font-bold uppercase tracking-wider text-sky-300">
                   Skill 2.D Predictions ({q2dIdx + 1}/{SKILL_2D_QUESTIONS.length})
@@ -528,7 +528,7 @@ export function Shm74AnalysisPanel({
                       className={`w-5 h-5 rounded text-[10px] font-mono font-bold border ${
                         idx === q2dIdx
                           ? 'bg-sky-500/30 border-sky-400 text-sky-100'
-                          : 'bg-[#040d0a] border-emerald-500/20 text-slate-400'
+                          : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-slate-400'
                       }`}
                     >
                       {idx + 1}
@@ -541,12 +541,12 @@ export function Shm74AnalysisPanel({
                 {q2d.choices.map((c, idx) => {
                   const style =
                     q2dSel === null
-                      ? 'bg-[#051410] border-emerald-500/20 hover:border-sky-400/50 text-slate-200'
+                      ? 'bg-[var(--surface-elevated)] border-emerald-500/20 hover:border-sky-400/50 text-slate-200'
                       : idx === q2d.correctIndex
                         ? 'bg-emerald-500/25 border-emerald-400 text-emerald-100'
                         : q2dSel === idx
                           ? 'bg-rose-500/25 border-rose-400 text-rose-100'
-                          : 'bg-[#040d0a] border-emerald-500/10 text-slate-500';
+                          : 'bg-[var(--surface-canvas)] border-emerald-500/10 text-slate-500';
                   return (
                     <button
                       key={c}
@@ -561,7 +561,7 @@ export function Shm74AnalysisPanel({
                 })}
               </div>
               {q2dSel !== null && (
-                <div className="p-2 rounded-lg bg-[#051913] border border-emerald-400/35 text-[10.5px] leading-relaxed">
+                <div className="p-2 rounded-lg bg-[var(--surface-elevated)] border border-emerald-400/35 text-[10.5px] leading-relaxed">
                   <div className="font-mono text-[10px] font-bold text-emerald-300 mb-0.5">
                     {q2dSel === q2d.correctIndex ? 'Exact Scaling!' : 'Review Functional Law:'} ({q2d.cedRef})
                   </div>
@@ -577,7 +577,7 @@ export function Shm74AnalysisPanel({
         {/* ================================================================ */}
         {activeTab === '3C' && (
           <>
-            <div className="rounded-lg border border-emerald-500/25 bg-[#030b09] p-2.5 space-y-1.5">
+            <div className="rounded-lg border border-emerald-500/25 bg-[var(--surface-canvas)] p-2.5 space-y-1.5">
               <div className="flex items-center justify-between">
                 <span className="text-[10.5px] font-bold uppercase tracking-wider text-emerald-300">
                   6-Station Energy Audit (U + K ≡ E_total)
@@ -612,7 +612,7 @@ export function Shm74AnalysisPanel({
                 </tbody>
               </table>
 
-              <div className="p-2 rounded bg-[#051510] border border-emerald-500/20 text-[10.5px] leading-relaxed text-emerald-100/90">
+              <div className="p-2 rounded bg-[var(--surface-elevated)] border border-emerald-500/20 text-[10.5px] leading-relaxed text-emerald-100/90">
                 <span className="font-bold text-emerald-300">Evidence Note: </span>
                 Notice that at <span className="font-mono text-amber-200">±½A</span>, energy is split{' '}
                 <span className="font-mono font-bold text-amber-300">25% U / 75% K</span> (NOT 50/50!), whereas equal split occurs at{' '}
@@ -621,7 +621,7 @@ export function Shm74AnalysisPanel({
             </div>
 
             {/* Skill 3.C Evidence Justification Practice */}
-            <div className="rounded-lg border border-emerald-500/25 bg-[#030b09] p-2.5 space-y-2">
+            <div className="rounded-lg border border-emerald-500/25 bg-[var(--surface-canvas)] p-2.5 space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-[10.5px] font-bold uppercase tracking-wider text-sky-300">
                   Skill 3.C Evidence Check ({q3cIdx + 1}/{SKILL_3C_QUESTIONS.length})
@@ -638,7 +638,7 @@ export function Shm74AnalysisPanel({
                       className={`w-5 h-5 rounded text-[10px] font-mono font-bold border ${
                         idx === q3cIdx
                           ? 'bg-sky-500/30 border-sky-400 text-sky-100'
-                          : 'bg-[#040d0a] border-emerald-500/20 text-slate-400'
+                          : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-slate-400'
                       }`}
                     >
                       {idx + 1}
@@ -648,7 +648,7 @@ export function Shm74AnalysisPanel({
               </div>
 
               {q3c.claim && (
-                <div className="p-2 rounded bg-[#051410] border border-sky-400/25 text-[10.5px]">
+                <div className="p-2 rounded bg-[var(--surface-elevated)] border border-sky-400/25 text-[10.5px]">
                   <span className="font-bold text-sky-300">Claim: </span>
                   <span className="text-emerald-50">{q3c.claim}</span>
                 </div>
@@ -669,12 +669,12 @@ export function Shm74AnalysisPanel({
                 {q3c.choices.map((c, idx) => {
                   const style =
                     q3cSel === null
-                      ? 'bg-[#051410] border-emerald-500/20 hover:border-sky-400/50 text-slate-200'
+                      ? 'bg-[var(--surface-elevated)] border-emerald-500/20 hover:border-sky-400/50 text-slate-200'
                       : idx === q3c.correctIndex
                         ? 'bg-emerald-500/25 border-emerald-400 text-emerald-100'
                         : q3cSel === idx
                           ? 'bg-rose-500/25 border-rose-400 text-rose-100'
-                          : 'bg-[#040d0a] border-emerald-500/10 text-slate-500';
+                          : 'bg-[var(--surface-canvas)] border-emerald-500/10 text-slate-500';
                   return (
                     <button
                       key={c}
@@ -690,7 +690,7 @@ export function Shm74AnalysisPanel({
               </div>
 
               {q3cSel !== null && (
-                <div className="p-2 rounded-lg bg-[#051913] border border-emerald-400/35 text-[10.5px] leading-relaxed">
+                <div className="p-2 rounded-lg bg-[var(--surface-elevated)] border border-emerald-400/35 text-[10.5px] leading-relaxed">
                   <div className="font-mono text-[10px] font-bold text-emerald-300 mb-0.5">
                     {q3cSel === q3c.correctIndex ? 'Rigorous Proof!' : 'Review Evidence:'} ({q3c.cedRef})
                   </div>

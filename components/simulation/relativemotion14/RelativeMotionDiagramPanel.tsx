@@ -72,7 +72,7 @@ export const RelativeMotionDiagramPanel: React.FC<RelativeMotionDiagramPanelProp
     return (
       <aside
         aria-label="Reference frame analysis panel minimized"
-        className="absolute top-20 right-4 z-20 bg-[#071612]/95 border border-emerald-500/30 rounded-2xl px-3.5 py-2.5 shadow-2xl flex items-center gap-3"
+        className="absolute top-20 right-4 z-20 bg-[var(--surface-elevated)]/95 border border-emerald-500/30 rounded-2xl px-3.5 py-2.5 shadow-2xl flex items-center gap-3"
       >
         <div className="flex items-center gap-2">
           <Compass className="w-4 h-4 text-emerald-400" />
@@ -93,7 +93,7 @@ export const RelativeMotionDiagramPanel: React.FC<RelativeMotionDiagramPanelProp
   return (
     <aside
       aria-label="Relative motion vector diagram and reference frame comparison"
-      className="absolute top-20 right-4 z-20 w-[346px] max-h-[calc(100vh-5.75rem)] overflow-y-auto bg-[#071612]/95 border border-emerald-500/30 rounded-2xl p-3 flex flex-col space-y-2.5 shadow-2xl"
+      className="absolute top-20 right-4 z-20 w-[346px] max-h-[calc(100vh-5.75rem)] overflow-y-auto bg-[var(--surface-elevated)]/95 border border-emerald-500/30 rounded-2xl p-3 flex flex-col space-y-2.5 shadow-2xl"
     >
       {/* Header */}
       <div className="flex items-center justify-between border-b border-white/10 pb-2 gap-2">
@@ -120,7 +120,7 @@ export const RelativeMotionDiagramPanel: React.FC<RelativeMotionDiagramPanelProp
       <div
         role="tablist"
         aria-label="Relative motion analysis tabs"
-        className="grid grid-cols-3 gap-1 bg-[#040b09] p-1 rounded-xl border border-white/10"
+        className="grid grid-cols-3 gap-1 bg-[var(--surface-canvas)] p-1 rounded-xl border border-white/10"
       >
         <button
           role="tab"
@@ -164,7 +164,7 @@ export const RelativeMotionDiagramPanel: React.FC<RelativeMotionDiagramPanelProp
       </div>
 
       {/* Live Observer Readout Strip (EK 1.4.A.1) */}
-      <div className="bg-[#040b09] border border-white/10 rounded-xl p-2 grid grid-cols-[1.45fr_1fr_1fr] gap-1.5">
+      <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2 grid grid-cols-[1.45fr_1fr_1fr] gap-1.5">
         <div>
           <div className="text-[9px] font-mono text-slate-400 uppercase truncate">
             POS ({observerFrame === 'earth' ? 'E' : observerFrame === 'platform' ? 'M' : 'P'})
@@ -194,7 +194,7 @@ export const RelativeMotionDiagramPanel: React.FC<RelativeMotionDiagramPanelProp
       {/* TAB 1: VECTOR ADDITION TRIANGLE & PATHWAY (Skills 1.A, 2.B) */}
       {activeTab === 'diagram' && (
         <div className="space-y-2.5">
-          <div className="bg-[#040b09] border border-white/10 rounded-xl p-2.5">
+          <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2.5">
             <div className="flex items-center justify-between mb-1.5">
               <span className="text-[11px] font-bold text-slate-200">
                 Tip-to-Tail Velocity Addition (1.4.B.2.i)
@@ -206,7 +206,7 @@ export const RelativeMotionDiagramPanel: React.FC<RelativeMotionDiagramPanelProp
 
             <svg
               viewBox="0 0 286 166"
-              className="w-full h-[166px] bg-[#020706] rounded-lg border border-white/10"
+              className="w-full h-[166px] bg-[var(--surface-canvas)] rounded-lg border border-white/10"
               data-testid="relative14-vector-diagram"
               role="img"
               aria-label="Vector addition triangle showing v_M/E plus v_P/M equals v_P/E"
@@ -334,7 +334,7 @@ export const RelativeMotionDiagramPanel: React.FC<RelativeMotionDiagramPanelProp
           </div>
 
           {/* Subscript Cancellation Identity */}
-          <div className="bg-[#040b09] border border-emerald-500/20 rounded-xl p-2.5 space-y-1.5">
+          <div className="bg-[var(--surface-canvas)] border border-emerald-500/20 rounded-xl p-2.5 space-y-1.5">
             <div className="text-[10px] font-mono text-emerald-400 uppercase">
               Subscript Rule (EK 1.4.B.2.i)
             </div>
@@ -360,7 +360,7 @@ export const RelativeMotionDiagramPanel: React.FC<RelativeMotionDiagramPanelProp
 
           {/* Scenario Specific Derived Quantities (Skill 2.B) */}
           {state.riverMetrics && (
-            <div className="bg-[#040b09] border border-white/10 rounded-xl p-2.5 space-y-1 text-[10px] font-mono tabular-nums">
+            <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2.5 space-y-1 text-[10px] font-mono tabular-nums">
               <div className="text-emerald-400 font-bold uppercase mb-1">
                 River Crossing Solver (24 m Channel)
               </div>
@@ -403,7 +403,7 @@ export const RelativeMotionDiagramPanel: React.FC<RelativeMotionDiagramPanelProp
           )}
 
           {state.trainMetrics && (
-            <div className="bg-[#040b09] border border-white/10 rounded-xl p-2.5 space-y-1 text-[10px] font-mono tabular-nums">
+            <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2.5 space-y-1 text-[10px] font-mono tabular-nums">
               <div className="text-emerald-400 font-bold uppercase mb-1">
                 Parabolic vs Vertical Flight Proof
               </div>
@@ -429,7 +429,7 @@ export const RelativeMotionDiagramPanel: React.FC<RelativeMotionDiagramPanelProp
           )}
 
           {state.overtakeMetrics && (
-            <div className="bg-[#040b09] border border-white/10 rounded-xl p-2.5 space-y-1 text-[10px] font-mono tabular-nums">
+            <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2.5 space-y-1 text-[10px] font-mono tabular-nums">
               <div className="text-emerald-400 font-bold uppercase mb-1">
                 1D Frame Velocity Comparison
               </div>
@@ -459,7 +459,7 @@ export const RelativeMotionDiagramPanel: React.FC<RelativeMotionDiagramPanelProp
       {/* TAB 2: CROSS-FRAME COMPARISON TABLE (Skill 1.A & 2.C + EK 1.4.B.2.ii) */}
       {activeTab === 'frames' && (
         <div className="space-y-2.5">
-          <div className="bg-[#040b09] border border-white/10 rounded-xl p-2.5 space-y-2">
+          <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2.5 space-y-2">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-bold text-white">
                 Quantities Measured Across Frames (2.C)
@@ -529,7 +529,7 @@ export const RelativeMotionDiagramPanel: React.FC<RelativeMotionDiagramPanelProp
           </div>
 
           {/* Inertial Acceleration Invariance Proof Card */}
-          <div className="bg-[#040b09] border border-rose-400/25 rounded-xl p-2.5 space-y-1.5">
+          <div className="bg-[var(--surface-canvas)] border border-rose-400/25 rounded-xl p-2.5 space-y-1.5">
             <div className="flex items-center justify-between">
               <span className="text-[10px] font-mono text-rose-300 font-bold uppercase">
                 Inertial Acceleration Invariance (1.4.B.2.ii)
@@ -557,7 +557,7 @@ export const RelativeMotionDiagramPanel: React.FC<RelativeMotionDiagramPanelProp
           </div>
 
           {/* Reciprocal View: How Earth looks from M */}
-          <div className="bg-[#040b09] border border-white/10 rounded-xl p-2.5 text-[10px] font-mono tabular-nums space-y-1">
+          <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2.5 text-[10px] font-mono tabular-nums space-y-1">
             <div className="text-amber-300 font-bold uppercase">
               Earth As Seen From Frame M (1.4.A.1)
             </div>
@@ -577,7 +577,7 @@ export const RelativeMotionDiagramPanel: React.FC<RelativeMotionDiagramPanelProp
       {activeTab === 'transform' && (
         <div className="space-y-2.5">
           {/* Position & Velocity Conversion Calculator */}
-          <div className="bg-[#040b09] border border-white/10 rounded-xl p-2.5 space-y-1.5 text-[10px] font-mono tabular-nums">
+          <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2.5 space-y-1.5 text-[10px] font-mono tabular-nums">
             <div className="text-emerald-400 font-bold uppercase">
               Galilean Coordinate Conversion (1.4.B.1)
             </div>
@@ -602,7 +602,7 @@ export const RelativeMotionDiagramPanel: React.FC<RelativeMotionDiagramPanelProp
           </div>
 
           {/* Skill 3.B Interactive Claim Verifier */}
-          <div className="bg-[#040b09] border border-emerald-500/25 rounded-xl p-2.5 space-y-2">
+          <div className="bg-[var(--surface-canvas)] border border-emerald-500/25 rounded-xl p-2.5 space-y-2">
             <div className="flex items-center gap-1.5 text-[10px] font-mono text-emerald-400 font-bold uppercase">
               <Sparkles className="w-3.5 h-3.5" />
               <span>Skill 3.B: Test a Physics Claim</span>

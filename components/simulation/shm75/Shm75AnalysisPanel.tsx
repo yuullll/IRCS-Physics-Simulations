@@ -46,7 +46,7 @@ export function Shm75AnalysisPanel({
         {qs.map((q, qIdx) => {
           const sel = selectedAnswers[q.id];
           return (
-            <div key={q.id} className="rounded-lg border border-emerald-500/25 bg-[#030b09] p-2.5 space-y-1.5">
+            <div key={q.id} className="rounded-lg border border-emerald-500/25 bg-[var(--surface-canvas)] p-2.5 space-y-1.5">
               <div className="flex items-center justify-between text-[10px]">
                 <span className="font-bold uppercase tracking-wider text-amber-300">
                   Skill {q.skill} Check #{qIdx + 1}
@@ -67,12 +67,12 @@ export function Shm75AnalysisPanel({
                 {q.choices.map((c, idx) => {
                   const style =
                     sel === undefined
-                      ? 'bg-[#051410] border-emerald-500/20 hover:border-emerald-400/50 text-slate-200'
+                      ? 'bg-[var(--surface-elevated)] border-emerald-500/20 hover:border-emerald-400/50 text-slate-200'
                       : idx === q.correctIndex
                         ? 'bg-emerald-500/25 border-emerald-400 text-emerald-100'
                         : sel === idx
                           ? 'bg-rose-500/25 border-rose-400 text-rose-100'
-                          : 'bg-[#040d0a] border-emerald-500/10 text-slate-500';
+                          : 'bg-[var(--surface-canvas)] border-emerald-500/10 text-slate-500';
                   return (
                     <button
                       key={c}
@@ -87,7 +87,7 @@ export function Shm75AnalysisPanel({
                 })}
               </div>
               {sel !== undefined && (
-                <div className="p-2 rounded bg-[#051913] border border-emerald-400/35 text-[10.5px] leading-relaxed">
+                <div className="p-2 rounded bg-[var(--surface-elevated)] border border-emerald-400/35 text-[10.5px] leading-relaxed">
                   <span className="font-mono font-bold text-emerald-300">
                     {sel === q.correctIndex ? 'Correct! ' : 'Review: '}
                   </span>
@@ -150,10 +150,10 @@ export function Shm75AnalysisPanel({
   return (
     <aside
       aria-label="Topic 7.5 AP Physics C Skills Analysis Panel"
-      className="fixed right-4 top-[68px] bottom-14 w-[360px] z-20 flex flex-col rounded-xl bg-[#04100d]/95 border border-emerald-500/25 shadow-2xl overflow-hidden text-emerald-50"
+      className="fixed right-4 top-[68px] bottom-14 w-[360px] z-20 flex flex-col rounded-xl bg-[var(--surface-elevated)]/95 border border-emerald-500/25 shadow-2xl overflow-hidden text-emerald-50"
     >
       {/* Header */}
-      <div className="px-3.5 py-2.5 border-b border-emerald-500/20 bg-[#051510] flex items-center justify-between">
+      <div className="px-3.5 py-2.5 border-b border-emerald-500/20 bg-[var(--surface-elevated)] flex items-center justify-between">
         <div className="flex items-center gap-1.5">
           <Activity className="w-3.5 h-3.5 text-emerald-400" />
           <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-300">
@@ -164,7 +164,7 @@ export function Shm75AnalysisPanel({
       </div>
 
       {/* Exact 5 CED Suggested Skill Tabs */}
-      <div className="grid grid-cols-5 gap-1 p-1.5 border-b border-emerald-500/20 bg-[#04120e]">
+      <div className="grid grid-cols-5 gap-1 p-1.5 border-b border-emerald-500/20 bg-[var(--surface-elevated)]">
         {[
           { id: '1B' as const, label: '1.B', icon: <LineChart className="w-3 h-3" /> },
           { id: '2A' as const, label: '2.A', icon: <Compass className="w-3 h-3" /> },
@@ -181,7 +181,7 @@ export function Shm75AnalysisPanel({
               className={`flex items-center justify-center gap-1 py-1.5 rounded-lg text-[10.5px] font-bold border transition-colors ${
                 active
                   ? 'bg-emerald-500/25 border-emerald-400 text-emerald-50'
-                  : 'bg-[#040d0a] border-emerald-500/20 text-emerald-200/70 hover:border-emerald-400/45'
+                  : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-200/70 hover:border-emerald-400/45'
               }`}
             >
               {tab.icon}
@@ -198,7 +198,7 @@ export function Shm75AnalysisPanel({
         {activeTab === '1B' && (
           <>
             {params.mode === 'experimental_lab' ? (
-              <div className="rounded-lg border border-emerald-500/25 bg-[#030b09] p-2.5 space-y-1.5">
+              <div className="rounded-lg border border-emerald-500/25 bg-[var(--surface-canvas)] p-2.5 space-y-1.5">
                 <div className="flex items-center justify-between text-[10.5px]">
                   <span className="font-bold text-emerald-300">Linearized Data Plot (Skill 1.B)</span>
                   <span className="font-mono text-[9.5px] text-amber-300">R² = {exp.rSquared.toFixed(4)}</span>
@@ -235,11 +235,11 @@ export function Shm75AnalysisPanel({
                   <text x="12" y={exH / 2 - 8} fill="#7dd3fc" fontSize="8" fontFamily="sans-serif" transform={`rotate(-90 12 ${exH / 2 - 8})`}>{exp.yAxisLabel.split(' ')[0]}</text>
                 </svg>
                 <div className="grid grid-cols-2 gap-1.5 font-mono text-[10px]">
-                  <div className="p-1.5 rounded bg-[#051410] border border-emerald-500/20">
+                  <div className="p-1.5 rounded bg-[var(--surface-elevated)] border border-emerald-500/20">
                     <div className="text-slate-400">Slope ({exp.slopeUnits})</div>
                     <div className="text-emerald-300 font-bold">{exp.slope.toFixed(3)}</div>
                   </div>
-                  <div className="p-1.5 rounded bg-[#051410] border border-amber-500/20">
+                  <div className="p-1.5 rounded bg-[var(--surface-elevated)] border border-amber-500/20">
                     <div className="text-slate-400">{exp.extractedName} ({exp.extractedUnits})</div>
                     <div className="text-amber-300 font-bold">{exp.extractedValue.toFixed(3)}</div>
                   </div>
@@ -249,7 +249,7 @@ export function Shm75AnalysisPanel({
               <>
                 {/* Graph A: Period T(d) vs Pivot Distance d (Mode 1 & Mode 2) */}
                 {params.mode !== 'torsion_pendulum' && (
-                  <div className="rounded-lg border border-emerald-500/25 bg-[#030b09] p-2.5 space-y-1">
+                  <div className="rounded-lg border border-emerald-500/25 bg-[var(--surface-canvas)] p-2.5 space-y-1">
                     <div className="flex items-center justify-between text-[10.5px]">
                       <span className="font-bold text-emerald-300">Period T(d) vs. Pivot Distance d</span>
                       <span className="font-mono text-[9.5px] text-amber-300">
@@ -290,7 +290,7 @@ export function Shm75AnalysisPanel({
                 )}
 
                 {/* Graph B: Restoring Torque τ(θ) vs θ */}
-                <div className="rounded-lg border border-emerald-500/25 bg-[#030b09] p-2.5 space-y-1">
+                <div className="rounded-lg border border-emerald-500/25 bg-[var(--surface-canvas)] p-2.5 space-y-1">
                   <div className="flex items-center justify-between text-[10.5px]">
                     <span className="font-bold text-sky-300">
                       {params.mode === 'torsion_pendulum' ? 'Torsion Torque τ = −kΔθ' : 'Torque τ(θ) vs. Linear −mgdθ'}
@@ -320,14 +320,14 @@ export function Shm75AnalysisPanel({
             )}
 
             {/* Quick Mode Telemetry Table */}
-            <div className="rounded-lg border border-emerald-500/20 bg-[#030b09] p-2.5 grid grid-cols-2 gap-1.5 font-mono text-[10px]">
-              <div className="p-1.5 rounded bg-[#051410] border border-emerald-500/15">
+            <div className="rounded-lg border border-emerald-500/20 bg-[var(--surface-canvas)] p-2.5 grid grid-cols-2 gap-1.5 font-mono text-[10px]">
+              <div className="p-1.5 rounded bg-[var(--surface-elevated)] border border-emerald-500/15">
                 <div className="text-slate-400 font-sans">SHM Period T</div>
                 <div className="text-emerald-300 font-bold">
                   {(params.mode === 'torsion_pendulum' ? result.torsion.periodSec : result.physical.periodShmSec).toFixed(3)} s
                 </div>
               </div>
-              <div className="p-1.5 rounded bg-[#051410] border border-amber-500/15">
+              <div className="p-1.5 rounded bg-[var(--surface-elevated)] border border-amber-500/15">
                 <div className="text-slate-400 font-sans">
                   {params.mode === 'torsion_pendulum' ? 'Total Inertia I' : 'Exact RK4 Period'}
                 </div>
@@ -346,7 +346,7 @@ export function Shm75AnalysisPanel({
         {/* ================================================================ */}
         {activeTab === '2A' && (
           <>
-            <div className="rounded-lg border border-emerald-500/25 bg-[#030b09] p-2.5 space-y-2">
+            <div className="rounded-lg border border-emerald-500/25 bg-[var(--surface-canvas)] p-2.5 space-y-2">
               <div className="text-[10.5px] font-bold uppercase tracking-wider text-emerald-300">
                 CED Symbolic Derivations (Skill 2.A)
               </div>
@@ -366,7 +366,7 @@ export function Shm75AnalysisPanel({
                     className={`py-1 px-2 rounded-md border text-[10px] font-bold ${
                       params.derivationTopic === dBtn.id
                         ? 'bg-emerald-500/25 border-emerald-400 text-emerald-50'
-                        : 'bg-[#040d0a] border-emerald-500/20 text-slate-400'
+                        : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-slate-400'
                     }`}
                   >
                     {dBtn.label}
@@ -381,7 +381,7 @@ export function Shm75AnalysisPanel({
 
               <div className="space-y-1.5">
                 {activeDeriv.steps.map((st) => (
-                  <div key={st.label} className="p-2 rounded bg-[#051410] border border-emerald-500/15 space-y-0.5">
+                  <div key={st.label} className="p-2 rounded bg-[var(--surface-elevated)] border border-emerald-500/15 space-y-0.5">
                     <div className="text-[10px] font-bold text-emerald-300">{st.label}</div>
                     <div className="font-mono text-[10.5px] text-amber-200">{st.math}</div>
                     <div className="text-[10px] text-slate-400">{st.note}</div>
@@ -403,45 +403,45 @@ export function Shm75AnalysisPanel({
         {/* ================================================================ */}
         {activeTab === '2B' && (
           <>
-            <div className="rounded-lg border border-emerald-500/25 bg-[#030b09] p-2.5 space-y-1.5">
+            <div className="rounded-lg border border-emerald-500/25 bg-[var(--surface-canvas)] p-2.5 space-y-1.5">
               <div className="text-[10.5px] font-bold uppercase tracking-wider text-emerald-300">
                 Live Quantitative Calculation (SI Units)
               </div>
 
               {params.mode === 'torsion_pendulum' ? (
                 <div className="space-y-1.5 font-mono text-[10.2px]">
-                  <div className="p-2 rounded bg-[#051410] border border-emerald-500/15">
+                  <div className="p-2 rounded bg-[var(--surface-elevated)] border border-emerald-500/15">
                     <div className="text-slate-400 font-sans">1. Total Rotational Inertia I = I_rotor + 2 m_add r²</div>
                     <div className="text-amber-200">
                       {result.torsion.iBaseKgM2.toFixed(3)} + {result.torsion.iAddedKgM2.toFixed(3)} ={' '}
                       <span className="text-emerald-300 font-bold">{result.torsion.iTotalKgM2.toFixed(3)} kg·m²</span>
                     </div>
                   </div>
-                  <div className="p-2 rounded bg-[#051410] border border-emerald-500/15">
+                  <div className="p-2 rounded bg-[var(--surface-elevated)] border border-emerald-500/15">
                     <div className="text-slate-400 font-sans">2. Angular Frequency ω = √(k / I)</div>
                     <div className="text-sky-300 font-bold">
                       √({result.torsion.torsionK.toFixed(2)} / {result.torsion.iTotalKgM2.toFixed(3)}) = {result.torsion.omegaRadS.toFixed(2)} rad/s
                     </div>
                   </div>
-                  <div className="p-2 rounded bg-[#051410] border border-emerald-500/15">
+                  <div className="p-2 rounded bg-[var(--surface-elevated)] border border-emerald-500/15">
                     <div className="text-slate-400 font-sans">3. Period T_tors = 2π √(I / k)</div>
                     <div className="text-emerald-300 font-bold">T = {result.torsion.periodSec.toFixed(3)} s</div>
                   </div>
                 </div>
               ) : (
                 <div className="space-y-1.5 font-mono text-[10.2px]">
-                  <div className="p-2 rounded bg-[#051410] border border-emerald-500/15">
+                  <div className="p-2 rounded bg-[var(--surface-elevated)] border border-emerald-500/15">
                     <div className="text-slate-400 font-sans">1. Parallel-Axis Inertia I = I_cm + m d²</div>
                     <div className="text-amber-200">
                       {result.physical.iCmKgM2.toFixed(3)} + ({result.physical.massKg.toFixed(1)})({result.physical.pivotDistDM.toFixed(2)})² ={' '}
                       <span className="text-emerald-300 font-bold">{result.physical.iPivotKgM2.toFixed(3)} kg·m²</span>
                     </div>
                   </div>
-                  <div className="p-2 rounded bg-[#051410] border border-emerald-500/15">
+                  <div className="p-2 rounded bg-[var(--surface-elevated)] border border-emerald-500/15">
                     <div className="text-slate-400 font-sans">2. Equivalent Simple Length ℓ_eq = I / (m d)</div>
                     <div className="text-sky-300 font-bold">ℓ_eq = {result.physical.eqSimpleLengthM.toFixed(3)} m</div>
                   </div>
-                  <div className="p-2 rounded bg-[#051410] border border-emerald-500/15">
+                  <div className="p-2 rounded bg-[var(--surface-elevated)] border border-emerald-500/15">
                     <div className="text-slate-400 font-sans">3. Period T_phys = 2π √(I / (m g d))</div>
                     <div className="text-emerald-300 font-bold">
                       T_SHM = {result.physical.periodShmSec.toFixed(3)} s (RK4 = {result.physical.periodExactSec.toFixed(3)} s)
@@ -460,7 +460,7 @@ export function Shm75AnalysisPanel({
         {/* ================================================================ */}
         {activeTab === '3A' && (
           <>
-            <div className="rounded-lg border border-emerald-500/25 bg-[#030b09] p-2.5 space-y-2">
+            <div className="rounded-lg border border-emerald-500/25 bg-[var(--surface-canvas)] p-2.5 space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-[10.5px] font-bold uppercase tracking-wider text-emerald-300">
                   {exp.title}
@@ -468,7 +468,7 @@ export function Shm75AnalysisPanel({
               </div>
               <p className="text-[10.5px] text-sky-200 leading-snug">{exp.scientificQuestion}</p>
 
-              <div className="p-2 rounded bg-[#051410] border border-emerald-500/20 font-mono text-[10.5px] text-amber-200 text-center">
+              <div className="p-2 rounded bg-[var(--surface-elevated)] border border-emerald-500/20 font-mono text-[10.5px] text-amber-200 text-center">
                 {exp.linearEquation}
               </div>
 
@@ -530,15 +530,15 @@ export function Shm75AnalysisPanel({
         {/* ================================================================ */}
         {activeTab === '3B' && (
           <>
-            <div className="rounded-lg border border-emerald-500/25 bg-[#030b09] p-2.5 space-y-1.5 text-[10.5px]">
+            <div className="rounded-lg border border-emerald-500/25 bg-[var(--surface-canvas)] p-2.5 space-y-1.5 text-[10.5px]">
               <div className="text-[10.5px] font-bold uppercase tracking-wider text-emerald-300">
                 Active Model Key Claims (LO 7.5.A)
               </div>
-              <div className="p-1.5 rounded bg-[#051410] border border-emerald-500/15">
+              <div className="p-1.5 rounded bg-[var(--surface-elevated)] border border-emerald-500/15">
                 <span className="text-emerald-300 font-bold">Mass Independence (Gravity Pendulums):</span>{' '}
                 Both I ∝ m and τ ∝ m, so mass m cancels out of T_phys = 2π√(I/(mgd)) and T_p = 2π√(ℓ/g)!
               </div>
-              <div className="p-1.5 rounded bg-[#051410] border border-sky-500/15">
+              <div className="p-1.5 rounded bg-[var(--surface-elevated)] border border-sky-500/15">
                 <span className="text-sky-300 font-bold">Torsion Contrast (EK 7.5.A.4):</span>{' '}
                 Wire torque τ = −kΔθ does NOT depend on g and needs NO small-angle approximation, while increasing mass/inertia I directly slows T_tors = 2π√(I/k)!
               </div>

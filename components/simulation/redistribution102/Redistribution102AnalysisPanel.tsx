@@ -76,10 +76,10 @@ export const Redistribution102AnalysisPanel: React.FC<Redistribution102AnalysisP
   return (
     <aside
       aria-label="Topic 10.2 AP Physics Analysis Panel"
-      className="pointer-events-auto fixed top-[74px] right-4 bottom-16 w-[348px] z-20 flex flex-col rounded-2xl bg-[#061124]/95 border border-sky-400/20 shadow-[0_18px_50px_rgba(2,6,23,0.72)] overflow-hidden"
+      className="pointer-events-auto fixed top-[74px] right-4 bottom-16 w-[348px] z-20 flex flex-col rounded-2xl bg-[var(--surface-elevated)]/95 border border-sky-400/20 shadow-[0_18px_50px_rgba(2,6,23,0.72)] overflow-hidden"
     >
       {/* 4 AP Suggested Skills Tabs: 1.A, 2.A, 2.C, 3.B */}
-      <div className="grid grid-cols-4 border-b border-sky-400/15 bg-[#040c1b]">
+      <div className="grid grid-cols-4 border-b border-sky-400/15 bg-[var(--surface-canvas)]">
         {tabs.map(t => {
           const active = activeTab === t.id;
           return (
@@ -101,8 +101,8 @@ export const Redistribution102AnalysisPanel: React.FC<Redistribution102AnalysisP
       </div>
 
       {/* Live 3-KPI Telemetry Strip */}
-      <div className="grid grid-cols-3 gap-2 px-3 py-2.5 border-b border-sky-400/15 bg-[#07152c]/80">
-        <div className="rounded-xl bg-[#040d1e] border border-emerald-400/25 px-2.5 py-1.5 min-w-0">
+      <div className="grid grid-cols-3 gap-2 px-3 py-2.5 border-b border-sky-400/15 bg-[var(--surface-elevated)]/80">
+        <div className="rounded-xl bg-[var(--surface-elevated)] border border-emerald-400/25 px-2.5 py-1.5 min-w-0">
           <div className="text-[9px] font-semibold text-emerald-300/90 tracking-wider truncate">
             {evaluation.kpiPrimaryLabel}
           </div>
@@ -110,7 +110,7 @@ export const Redistribution102AnalysisPanel: React.FC<Redistribution102AnalysisP
             {evaluation.kpiPrimaryValue}
           </div>
         </div>
-        <div className="rounded-xl bg-[#040d1e] border border-sky-400/25 px-2.5 py-1.5 min-w-0">
+        <div className="rounded-xl bg-[var(--surface-elevated)] border border-sky-400/25 px-2.5 py-1.5 min-w-0">
           <div className="text-[9px] font-semibold text-sky-300/90 tracking-wider truncate">
             {evaluation.kpiSecondaryLabel}
           </div>
@@ -118,7 +118,7 @@ export const Redistribution102AnalysisPanel: React.FC<Redistribution102AnalysisP
             {evaluation.kpiSecondaryValue}
           </div>
         </div>
-        <div className="rounded-xl bg-[#040d1e] border border-amber-400/25 px-2.5 py-1.5 min-w-0">
+        <div className="rounded-xl bg-[var(--surface-elevated)] border border-amber-400/25 px-2.5 py-1.5 min-w-0">
           <div className="text-[9px] font-semibold text-amber-300/90 tracking-wider truncate">
             {evaluation.kpiTertiaryLabel}
           </div>
@@ -137,14 +137,14 @@ export const Redistribution102AnalysisPanel: React.FC<Redistribution102AnalysisP
           <>
             {params.mode === 'contact_equipotential' && (
               <>
-                <div className="rounded-xl bg-[#040d1e] border border-sky-400/20 p-3 space-y-1.5">
+                <div className="rounded-xl bg-[var(--surface-elevated)] border border-sky-400/20 p-3 space-y-1.5">
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] font-bold tracking-wider text-sky-300">
                       <span className="uppercase">1.A · Potential Convergence</span> V₁(t), V₂(t)
                     </span>
                     <span className="text-[10px] font-mono text-emerald-300">V₁ → V₂</span>
                   </div>
-                  <svg viewBox={`0 0 ${svgW} ${svgH}`} className="w-full h-[104px] rounded-lg bg-[#030816] border border-slate-800">
+                  <svg viewBox={`0 0 ${svgW} ${svgH}`} className="w-full h-[104px] rounded-lg bg-[var(--surface-canvas)] border border-slate-800">
                     <line x1={padX} y1={mapYV(0)} x2={svgW - padX} y2={mapYV(0)} stroke="#1e293b" strokeWidth="1" strokeDasharray="3 3" />
                     <line x1={padX} y1={padY} x2={padX} y2={svgH - padY} stroke="#1e293b" strokeWidth="1" />
                     <polyline fill="none" stroke="#f43f5e" strokeWidth="2.1" points={v1Line} />
@@ -158,14 +158,14 @@ export const Redistribution102AnalysisPanel: React.FC<Redistribution102AnalysisP
                   </svg>
                 </div>
 
-                <div className="rounded-xl bg-[#040d1e] border border-amber-400/20 p-3 space-y-1.5">
+                <div className="rounded-xl bg-[var(--surface-elevated)] border border-amber-400/20 p-3 space-y-1.5">
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] font-bold tracking-wider text-amber-300">
                       <span className="uppercase">1.A · Charge Transfer</span> Q₁(t), Q₂(t) (μC)
                     </span>
                     <span className="text-[10px] font-mono text-amber-200">ΣQ = const</span>
                   </div>
-                  <svg viewBox={`0 0 ${svgW} ${svgH}`} className="w-full h-[104px] rounded-lg bg-[#030816] border border-slate-800">
+                  <svg viewBox={`0 0 ${svgW} ${svgH}`} className="w-full h-[104px] rounded-lg bg-[var(--surface-canvas)] border border-slate-800">
                     <line x1={padX} y1={mapYQ(0)} x2={svgW - padX} y2={mapYQ(0)} stroke="#1e293b" strokeWidth="1" strokeDasharray="3 3" />
                     <line x1={padX} y1={padY} x2={padX} y2={svgH - padY} stroke="#1e293b" strokeWidth="1" />
                     <polyline fill="none" stroke="#f59e0b" strokeWidth="2.1" points={q1Line} />
@@ -181,7 +181,7 @@ export const Redistribution102AnalysisPanel: React.FC<Redistribution102AnalysisP
             )}
 
             {params.mode === 'sequential_spheres' && (
-              <div className="rounded-xl bg-[#040d1e] border border-sky-400/20 p-3 space-y-2">
+              <div className="rounded-xl bg-[var(--surface-elevated)] border border-sky-400/20 p-3 space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] font-bold tracking-wider text-sky-300">
                     <span className="uppercase">1.A · Charge by Step</span> (μC)
@@ -218,7 +218,7 @@ export const Redistribution102AnalysisPanel: React.FC<Redistribution102AnalysisP
             )}
 
             {params.mode === 'grounding_induction' && (
-              <div className="rounded-xl bg-[#040d1e] border border-emerald-400/25 p-3 space-y-2">
+              <div className="rounded-xl bg-[var(--surface-elevated)] border border-emerald-400/25 p-3 space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-300">
                     1.A · Potential Superposition Balance
@@ -226,14 +226,14 @@ export const Redistribution102AnalysisPanel: React.FC<Redistribution102AnalysisP
                   <span className="text-[10px] font-mono text-emerald-200">V_Earth = 0</span>
                 </div>
                 <div className="grid grid-cols-3 gap-1.5 text-center font-mono tabular-nums">
-                  <div className="rounded-lg bg-[#030816] border border-slate-800 p-2">
+                  <div className="rounded-lg bg-[var(--surface-canvas)] border border-slate-800 p-2">
                     <div className="text-[9px] text-slate-400 font-sans">V_ext</div>
                     <div className="text-[11px] font-bold text-rose-300">
                       {evaluation.induction.vExternalAtCondKV >= 0 ? '+' : ''}
                       {evaluation.induction.vExternalAtCondKV.toFixed(1)} kV
                     </div>
                   </div>
-                  <div className="rounded-lg bg-[#030816] border border-slate-800 p-2">
+                  <div className="rounded-lg bg-[var(--surface-canvas)] border border-slate-800 p-2">
                     <div className="text-[9px] text-slate-400 font-sans">V_self</div>
                     <div className="text-[11px] font-bold text-sky-300">
                       {evaluation.induction.vSelfAtCondKV >= 0 ? '+' : ''}
@@ -255,7 +255,7 @@ export const Redistribution102AnalysisPanel: React.FC<Redistribution102AnalysisP
             )}
 
             {params.mode === 'concentric_grounding' && (
-              <div className="rounded-xl bg-[#040d1e] border border-sky-400/20 p-3 space-y-2">
+              <div className="rounded-xl bg-[var(--surface-elevated)] border border-sky-400/20 p-3 space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] font-bold uppercase tracking-wider text-sky-300">
                     1.A · Concentric Charge Distribution
@@ -263,21 +263,21 @@ export const Redistribution102AnalysisPanel: React.FC<Redistribution102AnalysisP
                   <span className="text-[10px] font-mono text-emerald-300">E_metal = 0</span>
                 </div>
                 <div className="grid grid-cols-3 gap-1.5 text-center font-mono tabular-nums">
-                  <div className="rounded-lg bg-[#030816] border border-slate-800 p-2">
+                  <div className="rounded-lg bg-[var(--surface-canvas)] border border-slate-800 p-2">
                     <div className="text-[9px] text-slate-400 font-sans">Inner q_a</div>
                     <div className="text-[11px] font-bold text-amber-300">
                       {evaluation.concentric.qInnerFinalMicroC >= 0 ? '+' : ''}
                       {evaluation.concentric.qInnerFinalMicroC.toFixed(2)} μC
                     </div>
                   </div>
-                  <div className="rounded-lg bg-[#030816] border border-slate-800 p-2">
+                  <div className="rounded-lg bg-[var(--surface-canvas)] border border-slate-800 p-2">
                     <div className="text-[9px] text-slate-400 font-sans">Shell Inner</div>
                     <div className="text-[11px] font-bold text-sky-300">
                       {evaluation.concentric.qShellInnerWallMicroC >= 0 ? '+' : ''}
                       {evaluation.concentric.qShellInnerWallMicroC.toFixed(2)} μC
                     </div>
                   </div>
-                  <div className="rounded-lg bg-[#030816] border border-slate-800 p-2">
+                  <div className="rounded-lg bg-[var(--surface-canvas)] border border-slate-800 p-2">
                     <div className="text-[9px] text-slate-400 font-sans">Shell Outer</div>
                     <div className="text-[11px] font-bold text-rose-300">
                       {evaluation.concentric.qShellOuterWallMicroC >= 0 ? '+' : ''}
@@ -289,7 +289,7 @@ export const Redistribution102AnalysisPanel: React.FC<Redistribution102AnalysisP
             )}
 
             {/* Balanced 3-Column Redistribution State Table (full units, zero truncation) */}
-            <div className="rounded-xl bg-[#040d1e] border border-sky-400/20 p-3">
+            <div className="rounded-xl bg-[var(--surface-elevated)] border border-sky-400/20 p-3">
               <div className="text-[10px] font-bold uppercase tracking-wider text-sky-300 mb-2">
                 1.A · Conductor Equilibrium State Table
               </div>
@@ -431,7 +431,7 @@ export const Redistribution102AnalysisPanel: React.FC<Redistribution102AnalysisP
         {/* ============================================================== */}
         {activeTab === 'derive' && (
           <div className="space-y-2.5">
-            <div className="rounded-xl bg-[#040d1e] border border-sky-400/25 p-3 space-y-1.5">
+            <div className="rounded-xl bg-[var(--surface-elevated)] border border-sky-400/25 p-3 space-y-1.5">
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-sky-300">
                   2.A · Symbolic Derivation Pathway
@@ -439,7 +439,7 @@ export const Redistribution102AnalysisPanel: React.FC<Redistribution102AnalysisP
                 <span className="text-[10px] font-mono text-amber-300">{activeDeriv.ekCode}</span>
               </div>
               <div className="text-xs font-bold text-slate-100">{activeDeriv.title}</div>
-              <div className="rounded-lg bg-[#030816] border border-sky-400/20 px-2.5 py-1.5 font-mono text-[10.5px] text-sky-200">
+              <div className="rounded-lg bg-[var(--surface-canvas)] border border-sky-400/20 px-2.5 py-1.5 font-mono text-[10.5px] text-sky-200">
                 Target: {activeDeriv.goalExpression}
               </div>
             </div>
@@ -475,14 +475,14 @@ export const Redistribution102AnalysisPanel: React.FC<Redistribution102AnalysisP
               {activeDeriv.steps.slice(0, shownStepCount).map(step => (
                 <div
                   key={step.stepNumber}
-                  className="rounded-xl bg-[#040d1e] border border-slate-700/70 p-2.5 space-y-1"
+                  className="rounded-xl bg-[var(--surface-elevated)] border border-slate-700/70 p-2.5 space-y-1"
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] font-bold text-amber-300">
                       Step {step.stepNumber} · {step.lawName}
                     </span>
                   </div>
-                  <div className="rounded-md bg-[#030816] border border-slate-800 px-2 py-1.5 font-mono text-[10.5px] text-emerald-200">
+                  <div className="rounded-md bg-[var(--surface-canvas)] border border-slate-800 px-2 py-1.5 font-mono text-[10.5px] text-emerald-200">
                     {step.equation}
                   </div>
                   <p className="text-[10.5px] text-slate-400 leading-snug">{step.note}</p>
@@ -507,7 +507,7 @@ export const Redistribution102AnalysisPanel: React.FC<Redistribution102AnalysisP
         {/* ============================================================== */}
         {activeTab === 'compare' && (
           <div className="space-y-2.5">
-            <div className="rounded-xl bg-[#040d1e] border border-sky-400/20 p-3">
+            <div className="rounded-xl bg-[var(--surface-elevated)] border border-sky-400/20 p-3">
               <div className="text-[10px] font-bold uppercase tracking-wider text-sky-300">
                 2.C · Quantitative Scenario Comparison
               </div>
@@ -519,7 +519,7 @@ export const Redistribution102AnalysisPanel: React.FC<Redistribution102AnalysisP
             {evaluation.comparisonRows.map(row => (
               <div
                 key={row.id}
-                className="rounded-xl bg-[#040d1e] border border-slate-700/70 p-3 space-y-2"
+                className="rounded-xl bg-[var(--surface-elevated)] border border-slate-700/70 p-3 space-y-2"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[11px] font-bold text-slate-100">{row.quantity}</span>
@@ -528,13 +528,13 @@ export const Redistribution102AnalysisPanel: React.FC<Redistribution102AnalysisP
                   </span>
                 </div>
                 <div className="grid grid-cols-2 gap-2">
-                  <div className="rounded-lg bg-[#030816] border border-slate-800 px-2.5 py-1.5">
+                  <div className="rounded-lg bg-[var(--surface-canvas)] border border-slate-800 px-2.5 py-1.5">
                     <div className="text-[9.5px] text-slate-400">{row.labelA}</div>
                     <div className="text-[11px] font-mono tabular-nums font-bold text-sky-200">
                       {row.valueA}
                     </div>
                   </div>
-                  <div className="rounded-lg bg-[#030816] border border-slate-800 px-2.5 py-1.5">
+                  <div className="rounded-lg bg-[var(--surface-canvas)] border border-slate-800 px-2.5 py-1.5">
                     <div className="text-[9.5px] text-slate-400">{row.labelB}</div>
                     <div className="text-[11px] font-mono tabular-nums font-bold text-emerald-200">
                       {row.valueB}
@@ -552,7 +552,7 @@ export const Redistribution102AnalysisPanel: React.FC<Redistribution102AnalysisP
         {/* ============================================================== */}
         {activeTab === 'apply' && (
           <div className="space-y-3">
-            <div className="rounded-xl bg-[#040d1e] border border-sky-400/20 p-3">
+            <div className="rounded-xl bg-[var(--surface-elevated)] border border-sky-400/20 p-3">
               <div className="text-[10px] font-bold uppercase tracking-wider text-sky-300">
                 3.B · Apply Redistribution Laws to Make a Claim
               </div>
@@ -568,7 +568,7 @@ export const Redistribution102AnalysisPanel: React.FC<Redistribution102AnalysisP
               return (
                 <div
                   key={ch.id}
-                  className="rounded-xl bg-[#040d1e] border border-slate-700/75 p-3 space-y-2"
+                  className="rounded-xl bg-[var(--surface-elevated)] border border-slate-700/75 p-3 space-y-2"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[10px] font-mono text-sky-300">
@@ -581,7 +581,7 @@ export const Redistribution102AnalysisPanel: React.FC<Redistribution102AnalysisP
                       const active = picked === opt.id;
                       const correctOpt = opt.id === ch.correctOptionId;
                       let style =
-                        'bg-[#030816] border-slate-700/80 text-slate-300 hover:border-sky-400/50 hover:text-slate-100';
+                        'bg-[var(--surface-canvas)] border-slate-700/80 text-slate-300 hover:border-sky-400/50 hover:text-slate-100';
                       if (picked && active && correctOpt) {
                         style = 'bg-emerald-500/15 border-emerald-400/60 text-emerald-200';
                       } else if (picked && active && !correctOpt) {

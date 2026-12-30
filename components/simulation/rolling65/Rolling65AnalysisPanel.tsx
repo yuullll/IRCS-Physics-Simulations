@@ -74,7 +74,7 @@ function QuantitativeGraphs1B({
         <div className="text-[10.5px] font-bold text-emerald-300">
           K_tot (Emerald) = K_trans (Sky) + K_rot (Amber) vs. v_cm
         </div>
-        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-lg bg-[#030b09] border border-emerald-500/20">
+        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20">
           <line x1={padL} y1={padT + plotH} x2={padL + plotW} y2={padT + plotH} stroke="#475569" strokeWidth="1.2" />
           <line x1={padL} y1={padT} x2={padL} y2={padT + plotH} stroke="#475569" strokeWidth="1.2" />
           <path d={toD(ptsRot)} fill="none" stroke="#f59e0b" strokeWidth="1.8" strokeDasharray="4 2" />
@@ -105,7 +105,7 @@ function QuantitativeGraphs1B({
         <div className="text-[10.5px] font-bold text-emerald-300">
           Incline Velocity v_cm(t): Lane A vs. Lane B (Slope = a_cm)
         </div>
-        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-lg bg-[#030b09] border border-emerald-500/20">
+        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20">
           <line x1={padL} y1={padT + plotH} x2={padL + plotW} y2={padT + plotH} stroke="#475569" strokeWidth="1.2" />
           <line x1={padL} y1={padT} x2={padL} y2={padT + plotH} stroke="#475569" strokeWidth="1.2" />
           <line x1={sx(0)} y1={sy(0)} x2={sx(rc.racerA.timeToBottomS)} y2={sy(rc.racerA.vFinalMs)} stroke="#34d399" strokeWidth="2.4" />
@@ -136,7 +136,7 @@ function QuantitativeGraphs1B({
         <div className="text-[10.5px] font-bold text-emerald-300">
           v_cm(t) (Amber) &amp; rω(t) (Sky) Converge at t_roll = {sl.tRollS.toFixed(2)} s
         </div>
-        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-lg bg-[#030b09] border border-emerald-500/20">
+        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20">
           <line x1={padL} y1={sy(0)} x2={padL + plotW} y2={sy(0)} stroke="#475569" strokeWidth="1" strokeDasharray="3 3" />
           <line x1={padL} y1={padT} x2={padL} y2={padT + plotH} stroke="#475569" strokeWidth="1.2" />
           {/* Vertical transition marker at t_roll */}
@@ -180,7 +180,7 @@ function QuantitativeGraphs1B({
       <div className="text-[10.5px] font-bold text-emerald-300">
         Linearized Lab Plot: v_f² vs. h (Slope = {ul.slopeVSqVsH.toFixed(2)} m/s²)
       </div>
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-lg bg-[#030b09] border border-emerald-500/20">
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20">
         <line x1={padL} y1={padT + plotH} x2={padL + plotW} y2={padT + plotH} stroke="#475569" strokeWidth="1.2" />
         <line x1={padL} y1={padT} x2={padL} y2={padT + plotH} stroke="#475569" strokeWidth="1.2" />
         <line x1={sx(0)} y1={sy(0)} x2={sx(3.0)} y2={sy(ul.slopeVSqVsH * 3.0)} stroke="#34d399" strokeWidth="2.1" />
@@ -222,9 +222,9 @@ export function Rolling65AnalysisPanel({
   return (
     <aside
       aria-label="Topic 6.5 AP Skills Analysis Panel"
-      className="fixed right-4 top-[68px] bottom-14 w-[352px] z-20 flex flex-col rounded-xl bg-[#04100d]/95 border border-emerald-500/25 shadow-2xl overflow-hidden text-emerald-50"
+      className="fixed right-4 top-[68px] bottom-14 w-[352px] z-20 flex flex-col rounded-xl bg-[var(--surface-elevated)]/95 border border-emerald-500/25 shadow-2xl overflow-hidden text-emerald-50"
     >
-      <div className="px-3.5 pt-3 pb-2.5 border-b border-emerald-500/20 bg-[#051510]">
+      <div className="px-3.5 pt-3 pb-2.5 border-b border-emerald-500/20 bg-[var(--surface-elevated)]">
         <div className="flex items-center justify-between mb-2">
           <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-400">
             AP Physics C · Topic 6.5 Skills
@@ -243,7 +243,7 @@ export function Rolling65AnalysisPanel({
                 className={`flex items-center justify-center gap-0.5 py-1.5 rounded-lg text-[10.5px] font-bold transition-colors border ${
                   active
                     ? 'bg-emerald-500/25 text-emerald-100 border-emerald-400/70'
-                    : 'bg-[#040d0a] text-emerald-200/65 border-emerald-500/20 hover:text-emerald-50 hover:border-emerald-400/45'
+                    : 'bg-[var(--surface-canvas)] text-emerald-200/65 border-emerald-500/20 hover:text-emerald-50 hover:border-emerald-400/45'
                 }`}
               >
                 {t.icon}
@@ -266,7 +266,7 @@ export function Rolling65AnalysisPanel({
             <QuantitativeGraphs1B params={params} result={result} />
 
             {params.mode === 'pure_rolling_kinematics' && (
-              <div className="rounded-lg border border-emerald-500/20 bg-[#030b09] p-2.5 space-y-1 font-mono text-[10.5px]">
+              <div className="rounded-lg border border-emerald-500/20 bg-[var(--surface-canvas)] p-2.5 space-y-1 font-mono text-[10.5px]">
                 <div className="flex justify-between"><span className="text-slate-400 font-sans">K_trans (½mv²):</span><span className="text-sky-300 font-bold">{result.pure.kTransJ.toFixed(1)} J ({result.pure.transFractionPct.toFixed(0)}%)</span></div>
                 <div className="flex justify-between"><span className="text-slate-400 font-sans">K_rot (½Iω²):</span><span className="text-amber-300 font-bold">{result.pure.kRotJ.toFixed(1)} J ({result.pure.rotFractionPct.toFixed(0)}%)</span></div>
                 <div className="flex justify-between"><span className="text-slate-400 font-sans">Static Friction Loss:</span><span className="text-emerald-300 font-bold">0.00 J (v_contact = 0)</span></div>
@@ -274,14 +274,14 @@ export function Rolling65AnalysisPanel({
             )}
 
             {params.mode === 'incline_race_energy' && (
-              <div className="rounded-lg border border-emerald-500/20 bg-[#030b09] p-2.5 space-y-1 font-mono text-[10.5px]">
+              <div className="rounded-lg border border-emerald-500/20 bg-[var(--surface-canvas)] p-2.5 space-y-1 font-mono text-[10.5px]">
                 <div className="flex justify-between"><span className="text-slate-400 font-sans">Lane A ({result.race.racerA.shape.shortLabel}):</span><span className="text-emerald-300 font-bold">t={result.race.racerA.timeToBottomS.toFixed(2)}s · ΔE=−{result.race.racerA.energyDissipatedJ.toFixed(1)}J</span></div>
                 <div className="flex justify-between"><span className="text-slate-400 font-sans">Lane B ({result.race.racerB.shape.shortLabel}):</span><span className="text-amber-300 font-bold">t={result.race.racerB.timeToBottomS.toFixed(2)}s · ΔE=−{result.race.racerB.energyDissipatedJ.toFixed(1)}J</span></div>
               </div>
             )}
 
             {params.mode === 'bowling_ball_slip' && (
-              <div className="rounded-lg border border-emerald-500/20 bg-[#030b09] p-2.5 space-y-1 font-mono text-[10.5px]">
+              <div className="rounded-lg border border-emerald-500/20 bg-[var(--surface-canvas)] p-2.5 space-y-1 font-mono text-[10.5px]">
                 <div className="flex justify-between"><span className="text-slate-400 font-sans">Slip Time / Distance:</span><span className="text-amber-300 font-bold">{result.slip.tRollS.toFixed(2)} s · {result.slip.xSlipM.toFixed(2)} m</span></div>
                 <div className="flex justify-between"><span className="text-slate-400 font-sans">Pure Roll Speed v_f:</span><span className="text-emerald-300 font-bold">{result.slip.vFinalMs.toFixed(2)} m/s</span></div>
                 <div className="flex justify-between"><span className="text-slate-400 font-sans">Kinetic Friction Heat:</span><span className="text-rose-300 font-bold">−{result.slip.energyDissipatedJ.toFixed(1)} J ({result.slip.percentEnergyLost.toFixed(1)}%)</span></div>
@@ -289,7 +289,7 @@ export function Rolling65AnalysisPanel({
             )}
 
             {params.mode === 'unknown_shape_lab' && (
-              <div className="rounded-lg border border-emerald-500/20 bg-[#030b09] overflow-hidden">
+              <div className="rounded-lg border border-emerald-500/20 bg-[var(--surface-canvas)] overflow-hidden">
                 <table className="w-full text-[10.5px] font-mono">
                   <thead>
                     <tr className="bg-emerald-950/50 border-b border-emerald-500/20 text-emerald-300 font-sans">
@@ -321,13 +321,13 @@ export function Rolling65AnalysisPanel({
               <span className="text-[10px] text-amber-300 font-semibold">Algebraic</span>
             </div>
 
-            <div className="rounded-lg border border-emerald-500/25 bg-[#030b09] p-2.5 space-y-2">
+            <div className="rounded-lg border border-emerald-500/25 bg-[var(--surface-canvas)] p-2.5 space-y-2">
               <div className="text-[11px] font-bold text-amber-300">{deriv2A.title}</div>
               <div className="text-[10.5px] font-mono text-emerald-200 bg-emerald-950/50 border border-emerald-500/25 rounded px-2 py-1">
                 {deriv2A.finalExpression}
               </div>
               {deriv2A.steps.map((st) => (
-                <div key={st.stepNumber} className="rounded-md bg-[#05120e] border border-emerald-500/15 px-2.5 py-1.5 text-[10.5px]">
+                <div key={st.stepNumber} className="rounded-md bg-[var(--surface-elevated)] border border-emerald-500/15 px-2.5 py-1.5 text-[10.5px]">
                   <div className="font-bold text-emerald-300">{st.stepNumber}. {st.title}</div>
                   <div className="font-mono text-amber-200 mt-0.5">{st.symbolic}</div>
                   <div className="text-[10px] text-slate-400 mt-0.5">{st.meaning}</div>
@@ -343,7 +343,7 @@ export function Rolling65AnalysisPanel({
               const answered = chosen !== undefined;
               const correct = answered && chosen === q.correctIndex;
               return (
-                <div key={q.id} className="rounded-lg border border-emerald-500/20 bg-[#030b09] p-2.5 space-y-2">
+                <div key={q.id} className="rounded-lg border border-emerald-500/20 bg-[var(--surface-canvas)] p-2.5 space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] font-bold text-emerald-400">Derivation {idx + 1}</span>
                     <button type="button" onClick={() => onApplyPreset(q.preset)} className="px-2 py-0.5 rounded bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/40 text-[10px] font-bold text-emerald-200">
@@ -362,7 +362,7 @@ export function Rolling65AnalysisPanel({
                             ? ci === q.correctIndex
                               ? 'bg-emerald-500/25 border-emerald-400 text-emerald-200'
                               : 'bg-rose-500/25 border-rose-400 text-rose-200'
-                            : 'bg-[#05120e] border-emerald-500/20 text-slate-300'
+                            : 'bg-[var(--surface-elevated)] border-emerald-500/20 text-slate-300'
                         }`}
                       >
                         {c}
@@ -390,7 +390,7 @@ export function Rolling65AnalysisPanel({
 
             <div className="space-y-1.5">
               {pred2D.map((row) => (
-                <div key={row.perturbation + row.targetQuantity} className="rounded-lg border border-emerald-500/20 bg-[#030b09] p-2.5 text-[10.5px]">
+                <div key={row.perturbation + row.targetQuantity} className="rounded-lg border border-emerald-500/20 bg-[var(--surface-canvas)] p-2.5 text-[10.5px]">
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-bold text-emerald-200">{row.perturbation}</span>
                     <span className="font-mono font-bold text-amber-300">{row.factor}</span>
@@ -406,7 +406,7 @@ export function Rolling65AnalysisPanel({
               const answered = chosen !== undefined;
               const correct = answered && chosen === q.correctIndex;
               return (
-                <div key={q.id} className="rounded-lg border border-emerald-500/20 bg-[#030b09] p-2.5 space-y-2">
+                <div key={q.id} className="rounded-lg border border-emerald-500/20 bg-[var(--surface-canvas)] p-2.5 space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] font-bold text-emerald-400">Prediction {idx + 1}</span>
                     <button type="button" onClick={() => onApplyPreset(q.preset)} className="px-2 py-0.5 rounded bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/40 text-[10px] font-bold text-emerald-200">
@@ -425,7 +425,7 @@ export function Rolling65AnalysisPanel({
                             ? ci === q.correctIndex
                               ? 'bg-emerald-500/25 border-emerald-400 text-emerald-200'
                               : 'bg-rose-500/25 border-rose-400 text-rose-200'
-                            : 'bg-[#05120e] border-emerald-500/20 text-slate-300'
+                            : 'bg-[var(--surface-elevated)] border-emerald-500/20 text-slate-300'
                         }`}
                       >
                         {c}
@@ -457,12 +457,12 @@ export function Rolling65AnalysisPanel({
               </button>
             </div>
 
-            <div className="rounded-lg border border-emerald-500/25 bg-[#030b09] p-2.5 space-y-2 text-[10.5px]">
+            <div className="rounded-lg border border-emerald-500/25 bg-[var(--surface-canvas)] p-2.5 space-y-2 text-[10.5px]">
               <div className="text-[10.5px] font-bold text-amber-300">
                 Question: How do you measure an opaque rolling body&apos;s inertia factor c = I/(mr²)?
               </div>
               {SKILL_3A_PROCEDURE_STEPS.map((st) => (
-                <div key={st.step} className="rounded bg-[#05120e] border border-emerald-500/15 p-2">
+                <div key={st.step} className="rounded bg-[var(--surface-elevated)] border border-emerald-500/15 p-2">
                   <div className="font-bold text-emerald-300">{st.step}</div>
                   <p className="text-slate-300 mt-0.5 leading-snug">{st.detail}</p>
                 </div>
@@ -474,7 +474,7 @@ export function Rolling65AnalysisPanel({
               const answered = chosen !== undefined;
               const correct = answered && chosen === q.correctIndex;
               return (
-                <div key={q.id} className="rounded-lg border border-emerald-500/20 bg-[#030b09] p-2.5 space-y-2">
+                <div key={q.id} className="rounded-lg border border-emerald-500/20 bg-[var(--surface-canvas)] p-2.5 space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] font-bold text-emerald-400">Procedure Check {idx + 1}</span>
                     <button type="button" onClick={() => onApplyPreset(q.preset)} className="px-2 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/40 text-[10px] font-bold text-emerald-200">
@@ -493,7 +493,7 @@ export function Rolling65AnalysisPanel({
                             ? ci === q.correctIndex
                               ? 'bg-emerald-500/25 border-emerald-400 text-emerald-200'
                               : 'bg-rose-500/25 border-rose-400 text-rose-200'
-                            : 'bg-[#05120e] border-emerald-500/20 text-slate-300'
+                            : 'bg-[var(--surface-elevated)] border-emerald-500/20 text-slate-300'
                         }`}
                       >
                         {c}
@@ -524,7 +524,7 @@ export function Rolling65AnalysisPanel({
               const answered = userChoice !== undefined;
               const isCorrect = answered && userChoice === cl.isTrue;
               return (
-                <div key={cl.id} className="rounded-lg border border-emerald-500/20 bg-[#030b09] p-2.5 space-y-2">
+                <div key={cl.id} className="rounded-lg border border-emerald-500/20 bg-[var(--surface-canvas)] p-2.5 space-y-2">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[10px] font-bold text-emerald-400">{cl.cedRef}</span>
                     <button type="button" onClick={() => onApplyPreset(cl.preset)} className="px-2 py-0.5 rounded bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/40 text-[10px] font-bold text-emerald-200">
@@ -539,7 +539,7 @@ export function Rolling65AnalysisPanel({
                       className={`py-1.5 rounded-md text-[11px] font-bold border ${
                         userChoice === true
                           ? 'bg-emerald-500/25 border-emerald-400 text-emerald-200'
-                          : 'bg-[#05120e] border-emerald-500/20 text-slate-300'
+                          : 'bg-[var(--surface-elevated)] border-emerald-500/20 text-slate-300'
                       }`}
                     >
                       True
@@ -550,7 +550,7 @@ export function Rolling65AnalysisPanel({
                       className={`py-1.5 rounded-md text-[11px] font-bold border ${
                         userChoice === false
                           ? 'bg-rose-500/25 border-rose-400 text-rose-200'
-                          : 'bg-[#05120e] border-emerald-500/20 text-slate-300'
+                          : 'bg-[var(--surface-elevated)] border-emerald-500/20 text-slate-300'
                       }`}
                     >
                       False

@@ -286,7 +286,7 @@ export const Potential91Workbench: React.FC<Potential91WorkbenchProps> = ({
   const maxAxisX = Number((params.axisHalfSpanM * 0.72).toFixed(2));
 
   return (
-    <div className="relative w-full h-full bg-[#040914] overflow-hidden select-none">
+    <div className="relative w-full h-full bg-[var(--surface-canvas)] overflow-hidden select-none">
       {/* Full-bleed 3D / 2D Interactive WebGL Canvas */}
       <div className="absolute inset-0">
         <Potential91Viewport
@@ -298,7 +298,7 @@ export const Potential91Workbench: React.FC<Potential91WorkbenchProps> = ({
 
       {/* Top-Center AP Physics C Header Pill */}
       <div className="absolute top-[68px] left-1/2 -translate-x-1/2 z-20 pointer-events-auto">
-        <div className="flex items-center gap-3 px-4 py-1.5 rounded-2xl bg-[#050d1e]/95 border border-sky-400/30 shadow-2xl">
+        <div className="flex items-center gap-3 px-4 py-1.5 rounded-2xl bg-[var(--surface-elevated)]/95 border border-sky-400/30 shadow-2xl">
           <div className="flex items-center gap-2">
             <Zap className="w-3.5 h-3.5 text-sky-400 shrink-0" />
             <span className="text-xs font-extrabold text-white tracking-tight whitespace-nowrap">
@@ -324,7 +324,7 @@ export const Potential91Workbench: React.FC<Potential91WorkbenchProps> = ({
       {isLeftCollapsed ? (
         <button
           onClick={() => setIsLeftCollapsed(false)}
-          className="absolute top-[116px] left-4 z-20 flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#050d1e]/95 border border-sky-400/30 text-xs font-semibold text-sky-200 hover:bg-[#091632] shadow-xl transition"
+          className="absolute top-[116px] left-4 z-20 flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[var(--surface-elevated)]/95 border border-sky-400/30 text-xs font-semibold text-sky-200 hover:bg-[var(--surface-elevated)] shadow-xl transition"
           title="Expand Controls"
         >
           <Sliders className="w-3.5 h-3.5 text-sky-400" />
@@ -332,9 +332,9 @@ export const Potential91Workbench: React.FC<Potential91WorkbenchProps> = ({
           <ChevronRight className="w-3.5 h-3.5" />
         </button>
       ) : (
-        <aside className="absolute top-[116px] left-4 bottom-4 w-[304px] z-20 flex flex-col rounded-2xl bg-[#050d1e]/95 border border-sky-400/25 shadow-2xl overflow-hidden">
+        <aside className="absolute top-[116px] left-4 bottom-4 w-[304px] z-20 flex flex-col rounded-2xl bg-[var(--surface-elevated)]/95 border border-sky-400/25 shadow-2xl overflow-hidden">
           {/* Dock Header */}
-          <div className="px-3.5 py-2.5 border-b border-sky-400/20 flex items-center justify-between bg-[#08152e]/85">
+          <div className="px-3.5 py-2.5 border-b border-sky-400/20 flex items-center justify-between bg-[var(--surface-elevated)]/85">
             <div className="flex items-center gap-2">
               <Sliders className="w-3.5 h-3.5 text-sky-400" />
               <span className="text-[11px] font-extrabold uppercase tracking-wider text-sky-100">
@@ -367,7 +367,7 @@ export const Potential91Workbench: React.FC<Potential91WorkbenchProps> = ({
                       className={`px-2.5 py-1.5 rounded-xl border text-left transition ${
                         active
                           ? 'bg-sky-400/20 border-sky-400/60 text-white shadow-inner'
-                          : 'bg-[#08142a]/85 border-white/10 text-slate-300 hover:border-sky-400/35 hover:text-white'
+                          : 'bg-[var(--surface-elevated)]/85 border-white/10 text-slate-300 hover:border-sky-400/35 hover:text-white'
                       }`}
                     >
                       <div className="text-[11px] font-bold leading-tight">{m.label}</div>
@@ -479,7 +479,7 @@ export const Potential91Workbench: React.FC<Potential91WorkbenchProps> = ({
                   accent="cyan"
                 />
 
-                <div className="p-2.5 rounded-xl bg-[#08152d] border border-sky-400/20 space-y-1.5">
+                <div className="p-2.5 rounded-xl bg-[var(--surface-elevated)] border border-sky-400/20 space-y-1.5">
                   <div className="flex items-center justify-between text-[10px]">
                     <span className="text-slate-400">W_ext (∞ → r) = U_E</span>
                     <span
@@ -606,7 +606,7 @@ export const Potential91Workbench: React.FC<Potential91WorkbenchProps> = ({
                   accent="emerald"
                 />
 
-                <div className="p-2.5 rounded-xl bg-[#08152d] border border-sky-400/20 space-y-1.5">
+                <div className="p-2.5 rounded-xl bg-[var(--surface-elevated)] border border-sky-400/20 space-y-1.5">
                   <div className="flex items-center justify-between text-[10px]">
                     <span className="text-slate-400">U_E(r) / K(r)</span>
                     <span className="font-mono font-bold text-white">
@@ -661,7 +661,7 @@ export const Potential91Workbench: React.FC<Potential91WorkbenchProps> = ({
                 </div>
 
                 {/* Assembly Step & Order Controls */}
-                <div className="p-2 rounded-xl bg-[#08152d] border border-sky-400/20 space-y-2">
+                <div className="p-2 rounded-xl bg-[var(--surface-elevated)] border border-sky-400/20 space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] font-bold text-slate-300">Assembly Step</span>
                     <div className="flex gap-1">
@@ -758,7 +758,7 @@ export const Potential91Workbench: React.FC<Potential91WorkbenchProps> = ({
                   />
                 )}
 
-                <div className="p-2.5 rounded-xl bg-[#08152d] border border-sky-400/20 space-y-1">
+                <div className="p-2.5 rounded-xl bg-[var(--surface-elevated)] border border-sky-400/20 space-y-1">
                   <div className="flex items-center justify-between text-[10px]">
                     <span className="text-slate-400">Active ΣU_ij (Step {evaluation.multiPair.activeStep})</span>
                     <span className="font-mono font-bold text-amber-300">
@@ -865,7 +865,7 @@ export const Potential91Workbench: React.FC<Potential91WorkbenchProps> = ({
                   accent="emerald"
                 />
 
-                <div className="p-2.5 rounded-xl bg-[#08152d] border border-sky-400/20 space-y-1">
+                <div className="p-2.5 rounded-xl bg-[var(--surface-elevated)] border border-sky-400/20 space-y-1">
                   <div className="flex items-center justify-between text-[10px]">
                     <span className="text-slate-400">U_sys = U₁₂ + U₁₃ + U₂₃</span>
                     <span className="font-mono font-bold text-amber-300">
@@ -921,15 +921,15 @@ export const Potential91Workbench: React.FC<Potential91WorkbenchProps> = ({
       {isRightCollapsed ? (
         <button
           onClick={() => setIsRightCollapsed(false)}
-          className="absolute top-[116px] right-4 z-20 flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#050d1e]/95 border border-sky-400/30 text-xs font-semibold text-sky-200 hover:bg-[#091632] shadow-xl transition"
+          className="absolute top-[116px] right-4 z-20 flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[var(--surface-elevated)]/95 border border-sky-400/30 text-xs font-semibold text-sky-200 hover:bg-[var(--surface-elevated)] shadow-xl transition"
           title="Expand AP Skills & Graphs"
         >
           <ChevronLeft className="w-3.5 h-3.5" />
           <span>AP Skills</span>
         </button>
       ) : (
-        <aside className="absolute top-[116px] right-4 bottom-4 w-[348px] z-20 flex flex-col rounded-2xl bg-[#050d1e]/95 border border-sky-400/25 shadow-2xl overflow-hidden">
-          <div className="px-3.5 py-2.5 border-b border-sky-400/20 flex items-center justify-between bg-[#08152e]/85">
+        <aside className="absolute top-[116px] right-4 bottom-4 w-[348px] z-20 flex flex-col rounded-2xl bg-[var(--surface-elevated)]/95 border border-sky-400/25 shadow-2xl overflow-hidden">
+          <div className="px-3.5 py-2.5 border-b border-sky-400/20 flex items-center justify-between bg-[var(--surface-elevated)]/85">
             <div className="flex items-center gap-2">
               <Sparkles className="w-3.5 h-3.5 text-sky-400" />
               <span className="text-[11px] font-extrabold uppercase tracking-wider text-sky-100">
@@ -963,7 +963,7 @@ export const Potential91Workbench: React.FC<Potential91WorkbenchProps> = ({
           isLeftCollapsed || isRightCollapsed ? 'max-w-[720px]' : 'max-w-[540px]'
         } w-[calc(100%-700px)] min-w-[300px]`}
       >
-        <div className="px-4 py-2 rounded-xl bg-[#050d1e]/95 border border-sky-400/30 shadow-xl text-center">
+        <div className="px-4 py-2 rounded-xl bg-[var(--surface-elevated)]/95 border border-sky-400/30 shadow-xl text-center">
           <p className="text-[11px] font-medium text-sky-100 leading-snug">
             {evaluation.headlineInsight}
           </p>
@@ -977,10 +977,10 @@ export const Potential91Workbench: React.FC<Potential91WorkbenchProps> = ({
           onClick={() => setShowCedModal(false)}
         >
           <div
-            className="w-full max-w-2xl rounded-2xl bg-[#071229] border border-sky-400/35 shadow-2xl overflow-hidden"
+            className="w-full max-w-2xl rounded-2xl bg-[var(--surface-elevated)] border border-sky-400/35 shadow-2xl overflow-hidden"
             onClick={e => e.stopPropagation()}
           >
-            <div className="px-5 py-3.5 border-b border-sky-400/20 flex items-center justify-between bg-[#0a1a38]">
+            <div className="px-5 py-3.5 border-b border-sky-400/20 flex items-center justify-between bg-[var(--surface-elevated)]">
               <div>
                 <div className="text-[10px] font-mono uppercase tracking-wider text-sky-400">
                   AP Physics C: Electricity &amp; Magnetism · Unit 9
@@ -1009,7 +1009,7 @@ export const Potential91Workbench: React.FC<Potential91WorkbenchProps> = ({
               </div>
 
               <div className="space-y-2.5">
-                <div className="p-3 rounded-xl bg-[#0a1833] border border-white/10 space-y-1.5">
+                <div className="p-3 rounded-xl bg-[var(--surface-elevated)] border border-white/10 space-y-1.5">
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] font-mono font-bold text-amber-300">
                       9.1.A.1 · Work from Infinity
@@ -1025,7 +1025,7 @@ export const Potential91Workbench: React.FC<Potential91WorkbenchProps> = ({
                   </p>
                 </div>
 
-                <div className="p-3 rounded-xl bg-[#0a1833] border border-white/10 space-y-1.5">
+                <div className="p-3 rounded-xl bg-[var(--surface-elevated)] border border-white/10 space-y-1.5">
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] font-mono font-bold text-sky-300">
                       9.1.A.2 · Two-Charge Form
@@ -1041,7 +1041,7 @@ export const Potential91Workbench: React.FC<Potential91WorkbenchProps> = ({
                   </p>
                 </div>
 
-                <div className="p-3 rounded-xl bg-[#0a1833] border border-white/10 space-y-1.5">
+                <div className="p-3 rounded-xl bg-[var(--surface-elevated)] border border-white/10 space-y-1.5">
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] font-mono font-bold text-emerald-300">
                       9.1.A.3 · Multi-Charge Pairwise Sum
@@ -1076,7 +1076,7 @@ export const Potential91Workbench: React.FC<Potential91WorkbenchProps> = ({
               </div>
             </div>
 
-            <div className="px-5 py-3 border-t border-white/10 bg-[#08152e] flex justify-end">
+            <div className="px-5 py-3 border-t border-white/10 bg-[var(--surface-elevated)] flex justify-end">
               <button
                 onClick={() => setShowCedModal(false)}
                 className="px-4 py-1.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 text-xs font-bold transition"

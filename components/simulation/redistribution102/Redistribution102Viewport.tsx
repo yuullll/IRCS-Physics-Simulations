@@ -402,8 +402,8 @@ export const Redistribution102Viewport: React.FC<Redistribution102ViewportProps>
     const height = container.clientHeight || 800;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x040914);
-    scene.fog = new THREE.FogExp2(0x040914, 0.018);
+    scene.background = new THREE.Color(0x0a0d14);
+    scene.fog = new THREE.FogExp2(0x0a0d14, 0.018);
 
     const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 120);
     camera.position.set(DECK_CX, 3.15, 10.9);

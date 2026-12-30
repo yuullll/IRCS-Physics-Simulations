@@ -94,7 +94,7 @@ export const Newton25AnalysisPanel: React.FC<Newton25AnalysisPanelProps> = ({
   return (
     <aside
       aria-label="Topic 2.5 Quantitative Analysis"
-      className="absolute top-20 right-4 z-20 w-[338px] max-h-[calc(100vh-6.5rem)] flex flex-col bg-[#061410]/95 border border-emerald-500/30 rounded-2xl shadow-2xl overflow-hidden"
+      className="absolute top-20 right-4 z-20 w-[338px] max-h-[calc(100vh-6.5rem)] flex flex-col bg-[var(--surface-elevated)]/95 border border-emerald-500/30 rounded-2xl shadow-2xl overflow-hidden"
     >
       {/* Header */}
       <div className="flex items-center justify-between px-4 py-3 border-b border-emerald-500/20">
@@ -121,7 +121,7 @@ export const Newton25AnalysisPanel: React.FC<Newton25AnalysisPanelProps> = ({
       {!collapsed && (
         <>
           {/* 5 AP Suggested Skill Tabs */}
-          <div className="grid grid-cols-5 gap-1 p-2 border-b border-emerald-500/15 bg-[#040d0a]/70">
+          <div className="grid grid-cols-5 gap-1 p-2 border-b border-emerald-500/15 bg-[var(--surface-canvas)]/70">
             {[
               { id: 'graph' as const, label: '1.B', icon: <LineChart className="w-3.5 h-3.5" /> },
               { id: 'calc' as const, label: '2.B', icon: <Calculator className="w-3.5 h-3.5" /> },
@@ -154,7 +154,7 @@ export const Newton25AnalysisPanel: React.FC<Newton25AnalysisPanelProps> = ({
             {/* =============================================================== */}
             {activeTab === 'graph' && (
               <>
-                <div className="bg-[#040d0a] border border-emerald-500/20 rounded-xl p-2.5 space-y-2">
+                <div className="bg-[var(--surface-canvas)] border border-emerald-500/20 rounded-xl p-2.5 space-y-2">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[11px] font-bold text-emerald-300 truncate">
                       {graphLayout.title}
@@ -171,7 +171,7 @@ export const Newton25AnalysisPanel: React.FC<Newton25AnalysisPanelProps> = ({
                         className={`py-1 px-1.5 rounded-lg text-[10px] font-mono font-semibold border transition cursor-pointer ${
                           plotKind === opt.id
                             ? 'bg-emerald-500/20 border-emerald-400 text-emerald-200'
-                            : 'bg-[#071611] border-white/10 text-slate-400 hover:text-slate-200'
+                            : 'bg-[var(--surface-elevated)] border-white/10 text-slate-400 hover:text-slate-200'
                         }`}
                       >
                         {opt.label}
@@ -182,7 +182,7 @@ export const Newton25AnalysisPanel: React.FC<Newton25AnalysisPanelProps> = ({
                   {/* Scaled Quantitative SVG Graph */}
                   <svg
                     viewBox="0 0 278 148"
-                    className="w-full h-[148px] bg-[#020806] rounded-lg border border-emerald-500/15"
+                    className="w-full h-[148px] bg-[var(--surface-canvas)] rounded-lg border border-emerald-500/15"
                     role="img"
                     aria-label={graphLayout.title}
                   >
@@ -310,7 +310,7 @@ export const Newton25AnalysisPanel: React.FC<Newton25AnalysisPanelProps> = ({
                 </div>
 
                 {/* Active Forces Breakdown */}
-                <div className="bg-[#040d0a] border border-emerald-500/20 rounded-xl p-2.5 space-y-1.5">
+                <div className="bg-[var(--surface-canvas)] border border-emerald-500/20 rounded-xl p-2.5 space-y-1.5">
                   <div className="text-[11px] font-bold text-slate-200">
                     System Forces (External vs. Internal)
                   </div>
@@ -339,7 +339,7 @@ export const Newton25AnalysisPanel: React.FC<Newton25AnalysisPanelProps> = ({
             {/* =============================================================== */}
             {activeTab === 'calc' && (
               <div className="space-y-2.5">
-                <div className="bg-[#040d0a] border border-emerald-500/20 rounded-xl p-2.5 flex items-center justify-between">
+                <div className="bg-[var(--surface-canvas)] border border-emerald-500/20 rounded-xl p-2.5 flex items-center justify-between">
                   <div>
                     <div className="text-[11px] font-bold text-emerald-300">
                       Skill 2.B · Computational Pathway
@@ -354,7 +354,7 @@ export const Newton25AnalysisPanel: React.FC<Newton25AnalysisPanelProps> = ({
                 {evaluation.calcSteps.map((st, i) => (
                   <div
                     key={i}
-                    className="bg-[#040d0a] border border-white/10 rounded-xl p-2.5 space-y-1"
+                    className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2.5 space-y-1"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-[11px] font-semibold text-slate-200">{st.label}</span>
@@ -375,7 +375,7 @@ export const Newton25AnalysisPanel: React.FC<Newton25AnalysisPanelProps> = ({
             {/* =============================================================== */}
             {activeTab === 'scale' && (
               <div className="space-y-3">
-                <div className="bg-[#040d0a] border border-emerald-500/20 rounded-xl p-3 space-y-2.5">
+                <div className="bg-[var(--surface-canvas)] border border-emerald-500/20 rounded-xl p-3 space-y-2.5">
                   <div className="flex items-center justify-between">
                     <span className="text-[11px] font-bold text-emerald-300">
                       Skill 2.D · Factor-of-Change Predictor
@@ -397,7 +397,7 @@ export const Newton25AnalysisPanel: React.FC<Newton25AnalysisPanelProps> = ({
                           className={`py-1 rounded-lg font-mono text-[11px] font-semibold border transition cursor-pointer ${
                             forceFactor === k
                               ? 'bg-rose-500/25 border-rose-400 text-rose-200'
-                              : 'bg-[#071611] border-white/10 text-slate-400 hover:text-white'
+                              : 'bg-[var(--surface-elevated)] border-white/10 text-slate-400 hover:text-white'
                           }`}
                         >
                           {k}×
@@ -420,7 +420,7 @@ export const Newton25AnalysisPanel: React.FC<Newton25AnalysisPanelProps> = ({
                           className={`py-1 rounded-lg font-mono text-[11px] font-semibold border transition cursor-pointer ${
                             massFactor === k
                               ? 'bg-amber-500/25 border-amber-400 text-amber-200'
-                              : 'bg-[#071611] border-white/10 text-slate-400 hover:text-white'
+                              : 'bg-[var(--surface-elevated)] border-white/10 text-slate-400 hover:text-white'
                           }`}
                         >
                           {k}×
@@ -464,7 +464,7 @@ export const Newton25AnalysisPanel: React.FC<Newton25AnalysisPanelProps> = ({
             {/* =============================================================== */}
             {activeTab === 'lab' && (
               <div className="space-y-2.5">
-                <div className="bg-[#040d0a] border border-emerald-500/20 rounded-xl p-2.5 flex items-center justify-between">
+                <div className="bg-[var(--surface-canvas)] border border-emerald-500/20 rounded-xl p-2.5 flex items-center justify-between">
                   <div>
                     <div className="text-[11px] font-bold text-emerald-300">
                       Skill 3.A · AP Lab Procedure Design
@@ -484,7 +484,7 @@ export const Newton25AnalysisPanel: React.FC<Newton25AnalysisPanelProps> = ({
                   return (
                     <div
                       key={step.id}
-                      className="bg-[#040d0a] border border-white/10 rounded-xl p-2.5 space-y-2"
+                      className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2.5 space-y-2"
                     >
                       <div className="text-[11px] font-semibold text-slate-100 leading-snug">
                         {step.prompt}
@@ -503,7 +503,7 @@ export const Newton25AnalysisPanel: React.FC<Newton25AnalysisPanelProps> = ({
                                   ? opt.correct
                                     ? 'bg-emerald-500/20 border-emerald-400 text-emerald-100'
                                     : 'bg-rose-500/20 border-rose-400 text-rose-100'
-                                  : 'bg-[#071611] border-white/10 text-slate-300 hover:border-emerald-400/40'
+                                  : 'bg-[var(--surface-elevated)] border-white/10 text-slate-300 hover:border-emerald-400/40'
                               }`}
                             >
                               {opt.label}
@@ -538,7 +538,7 @@ export const Newton25AnalysisPanel: React.FC<Newton25AnalysisPanelProps> = ({
             {/* =============================================================== */}
             {activeTab === 'claims' && (
               <div className="space-y-2.5">
-                <div className="bg-[#040d0a] border border-emerald-500/20 rounded-xl p-2.5 flex items-center justify-between">
+                <div className="bg-[var(--surface-canvas)] border border-emerald-500/20 rounded-xl p-2.5 flex items-center justify-between">
                   <div>
                     <div className="text-[11px] font-bold text-emerald-300">
                       Skill 3.C · AP Claim Justification
@@ -558,7 +558,7 @@ export const Newton25AnalysisPanel: React.FC<Newton25AnalysisPanelProps> = ({
                   return (
                     <div
                       key={claim.id}
-                      className="bg-[#040d0a] border border-white/10 rounded-xl p-2.5 space-y-2"
+                      className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2.5 space-y-2"
                     >
                       <div className="flex items-center justify-between text-[10px] font-mono text-emerald-400">
                         <span>EK {claim.ekCode}</span>
@@ -581,7 +581,7 @@ export const Newton25AnalysisPanel: React.FC<Newton25AnalysisPanelProps> = ({
                                 ? choice === claim.verdict
                                   ? 'bg-emerald-500/25 border-emerald-400 text-emerald-100'
                                   : 'bg-rose-500/25 border-rose-400 text-rose-100'
-                                : 'bg-[#071611] border-white/10 text-slate-300 hover:border-emerald-400/40'
+                                : 'bg-[var(--surface-elevated)] border-white/10 text-slate-300 hover:border-emerald-400/40'
                             }`}
                           >
                             {choice === 'true' ? 'Supported (True)' : 'Refuted (False)'}

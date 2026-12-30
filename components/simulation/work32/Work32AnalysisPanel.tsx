@@ -226,7 +226,7 @@ export const Work32AnalysisPanel: React.FC<Work32AnalysisPanelProps> = ({
   const factorResult = factorF * factorD * Math.cos((factorTheta * Math.PI) / 180);
 
   return (
-    <aside className="fixed right-3 top-[68px] z-20 w-[346px] max-h-[calc(100vh-146px)] bg-[#04100d]/92 border border-emerald-500/25 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-slate-200">
+    <aside className="fixed right-3 top-[68px] z-20 w-[346px] max-h-[calc(100vh-146px)] bg-[var(--surface-elevated)]/92 border border-emerald-500/25 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-slate-200">
       {/* Header & 5 Suggested AP Skills Tabs */}
       <div className="px-3 py-2 border-b border-emerald-500/20 bg-emerald-950/30">
         <div className="flex items-center justify-between gap-2 mb-1.5">
@@ -407,7 +407,7 @@ export const Work32AnalysisPanel: React.FC<Work32AnalysisPanelProps> = ({
 
               <svg
                 viewBox={`0 0 ${svgW} ${svgH}`}
-                className="w-full h-auto rounded-lg bg-[#030b09] border border-emerald-500/20"
+                className="w-full h-auto rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20"
               >
                 {/* Gridlines */}
                 {[0.25, 0.5, 0.75].map(frac => (

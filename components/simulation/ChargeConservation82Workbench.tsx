@@ -274,7 +274,7 @@ export const ChargeConservation82Workbench: React.FC<ChargeConservation82Workben
   };
 
   return (
-    <div className="relative w-full h-full bg-[#050811] overflow-hidden select-none">
+    <div className="relative w-full h-full bg-[var(--surface-canvas)] overflow-hidden select-none">
       {/* FULL-VIEWPORT 3D / 2D LABORATORY CANVAS */}
       <Charging82Viewport
         params={params}
@@ -289,7 +289,7 @@ export const ChargeConservation82Workbench: React.FC<ChargeConservation82Workben
       {/* ================================================================= */}
       {/* LEFT FLOATING CONTROLS DOCK (E&M NAVY/SKY THEME, NO BACKDROP BLUR) */}
       {/* ================================================================= */}
-      <div className="absolute top-20 left-4 z-20 w-80 max-h-[calc(100vh-6.75rem)] overflow-y-auto bg-[#080e1e]/95 border border-sky-500/30 rounded-2xl p-3.5 flex flex-col space-y-3 shadow-2xl">
+      <div className="absolute top-20 left-4 z-20 w-80 max-h-[calc(100vh-6.75rem)] overflow-y-auto bg-[var(--surface-elevated)]/95 border border-sky-500/30 rounded-2xl p-3.5 flex flex-col space-y-3 shadow-2xl">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
           <div className="flex items-center gap-2">
@@ -344,7 +344,7 @@ export const ChargeConservation82Workbench: React.FC<ChargeConservation82Workben
                       className={`p-2 rounded-xl border text-left transition flex items-center gap-2 cursor-pointer ${
                         active
                           ? 'bg-sky-400/20 border-sky-400 text-white shadow-md'
-                          : 'bg-[#050811] border-white/10 text-slate-300 hover:border-sky-500/40'
+                          : 'bg-[var(--surface-canvas)] border-white/10 text-slate-300 hover:border-sky-500/40'
                       }`}
                     >
                       <span className={active ? 'text-sky-300' : 'text-slate-400'}>
@@ -364,7 +364,7 @@ export const ChargeConservation82Workbench: React.FC<ChargeConservation82Workben
 
             {/* SCENARIO 1 CONTROLS: FRICTION / TRIBOELECTRIC */}
             {params.scenario === 'friction_tribo' && (
-              <div className="p-3 rounded-xl bg-[#050811] border border-white/10 space-y-2.5">
+              <div className="p-3 rounded-xl bg-[var(--surface-canvas)] border border-white/10 space-y-2.5">
                 <div className="text-[10px] font-mono uppercase tracking-wider text-sky-400 font-bold">
                   Triboelectric Material Pair (8.2.A.1.i)
                 </div>
@@ -386,7 +386,7 @@ export const ChargeConservation82Workbench: React.FC<ChargeConservation82Workben
                           className={`w-full px-2.5 py-1.5 rounded-lg border text-left text-[11px] font-medium transition flex items-center justify-between cursor-pointer ${
                             active
                               ? 'bg-sky-500/20 border-sky-400 text-white font-bold'
-                              : 'bg-[#0a1224] border-white/10 text-slate-300 hover:text-white'
+                              : 'bg-[var(--surface-elevated)] border-white/10 text-slate-300 hover:text-white'
                           }`}
                         >
                           <span>{meta.label}</span>
@@ -440,7 +440,7 @@ export const ChargeConservation82Workbench: React.FC<ChargeConservation82Workben
 
             {/* SCENARIO 2 CONTROLS: CONTACT / CONDUCTION */}
             {params.scenario === 'conduction_contact' && (
-              <div className="p-3 rounded-xl bg-[#050811] border border-white/10 space-y-2.5">
+              <div className="p-3 rounded-xl bg-[var(--surface-canvas)] border border-white/10 space-y-2.5">
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] font-mono uppercase tracking-wider text-sky-400 font-bold">
                     Conductor Initial State
@@ -624,11 +624,11 @@ export const ChargeConservation82Workbench: React.FC<ChargeConservation82Workben
 
             {/* SCENARIO 3 CONTROLS: INDUCTION & POLARIZATION */}
             {params.scenario === 'induction_polarization' && (
-              <div className="p-3 rounded-xl bg-[#050811] border border-white/10 space-y-2.5">
+              <div className="p-3 rounded-xl bg-[var(--surface-canvas)] border border-white/10 space-y-2.5">
                 <div className="text-[10px] font-mono uppercase tracking-wider text-sky-400 font-bold">
                   Neutral Target System (8.2.A.1.ii–iii)
                 </div>
-                <div className="grid grid-cols-2 gap-1 bg-[#0a1224] p-1 rounded-xl border border-white/10">
+                <div className="grid grid-cols-2 gap-1 bg-[var(--surface-elevated)] p-1 rounded-xl border border-white/10">
                   <button
                     onClick={() =>
                       setParams(prev => ({
@@ -758,12 +758,12 @@ export const ChargeConservation82Workbench: React.FC<ChargeConservation82Workben
 
             {/* SCENARIO 4 CONTROLS: GROUNDING & EARTH RESERVOIR */}
             {params.scenario === 'grounding_earth' && (
-              <div className="p-3 rounded-xl bg-[#050811] border border-white/10 space-y-2.5">
+              <div className="p-3 rounded-xl bg-[var(--surface-canvas)] border border-white/10 space-y-2.5">
                 <div className="text-[10px] font-mono uppercase tracking-wider text-sky-400 font-bold">
                   Earth Grounding Lab (8.2.A.3)
                 </div>
 
-                <div className="grid grid-cols-2 gap-1 bg-[#0a1224] p-1 rounded-xl border border-white/10">
+                <div className="grid grid-cols-2 gap-1 bg-[var(--surface-elevated)] p-1 rounded-xl border border-white/10">
                   <button
                     onClick={() =>
                       setParams(prev => applyGroundedInductionStep(prev, 1))
@@ -861,7 +861,7 @@ export const ChargeConservation82Workbench: React.FC<ChargeConservation82Workben
                           className={`py-1.5 px-2 rounded-lg border text-[10px] font-bold transition cursor-pointer ${
                             params.groundStep === item.step
                               ? 'bg-sky-400 text-slate-950 border-sky-300'
-                              : 'bg-[#0a1224] text-slate-300 border-white/10 hover:border-sky-400/40'
+                              : 'bg-[var(--surface-elevated)] text-slate-300 border-white/10 hover:border-sky-400/40'
                           }`}
                         >
                           {item.label}
@@ -951,7 +951,7 @@ export const ChargeConservation82Workbench: React.FC<ChargeConservation82Workben
                   className={`flex-1 py-1.5 px-2 rounded-lg text-[10px] font-mono font-bold border transition cursor-pointer ${
                     showCarriers
                       ? 'bg-sky-500/20 border-sky-400/50 text-sky-200'
-                      : 'bg-[#050811] border-white/10 text-slate-400'
+                      : 'bg-[var(--surface-canvas)] border-white/10 text-slate-400'
                   }`}
                 >
                   +/− Ions
@@ -961,7 +961,7 @@ export const ChargeConservation82Workbench: React.FC<ChargeConservation82Workben
                   className={`flex-1 py-1.5 px-2 rounded-lg text-[10px] font-mono font-bold border transition cursor-pointer ${
                     showFlowArrows
                       ? 'bg-sky-500/20 border-sky-400/50 text-sky-200'
-                      : 'bg-[#050811] border-white/10 text-slate-400'
+                      : 'bg-[var(--surface-canvas)] border-white/10 text-slate-400'
                   }`}
                 >
                   e⁻ Flow
@@ -971,7 +971,7 @@ export const ChargeConservation82Workbench: React.FC<ChargeConservation82Workben
                   className={`flex-1 py-1.5 px-2 rounded-lg text-[10px] font-mono font-bold border transition cursor-pointer ${
                     showFieldLines
                       ? 'bg-sky-500/20 border-sky-400/50 text-sky-200'
-                      : 'bg-[#050811] border-white/10 text-slate-400'
+                      : 'bg-[var(--surface-canvas)] border-white/10 text-slate-400'
                   }`}
                 >
                   E-Field
@@ -992,7 +992,7 @@ export const ChargeConservation82Workbench: React.FC<ChargeConservation82Workben
       {/* ================================================================= */}
       {/* RIGHT FLOATING AP ANALYSIS DOCK (1.A CHARTS / 2.C / 3.B-3.C)       */}
       {/* ================================================================= */}
-      <div className="absolute top-20 right-4 z-20 w-[356px] max-h-[calc(100vh-6.75rem)] overflow-y-auto bg-[#080e1e]/95 border border-sky-500/30 rounded-2xl p-3.5 flex flex-col space-y-3 shadow-2xl">
+      <div className="absolute top-20 right-4 z-20 w-[356px] max-h-[calc(100vh-6.75rem)] overflow-y-auto bg-[var(--surface-elevated)]/95 border border-sky-500/30 rounded-2xl p-3.5 flex flex-col space-y-3 shadow-2xl">
         <div className="flex items-center justify-between border-b border-white/10 pb-2">
           <div className="flex items-center gap-2">
             <Zap className="w-3.5 h-3.5 text-sky-400" />
@@ -1025,7 +1025,7 @@ export const ChargeConservation82Workbench: React.FC<ChargeConservation82Workben
       {/* ================================================================= */}
       {/* BOTTOM COMPACT LEGEND & LIVE PHYSICS STATUS BAR                    */}
       {/* ================================================================= */}
-      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 max-w-[92vw] bg-[#080e1e]/95 border border-sky-500/30 rounded-2xl px-4 py-2 shadow-2xl flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px]">
+      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 max-w-[92vw] bg-[var(--surface-elevated)]/95 border border-sky-500/30 rounded-2xl px-4 py-2 shadow-2xl flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px]">
         <div className="flex items-center gap-1.5 font-mono text-red-300">
           <span className="w-3.5 h-3.5 rounded-full bg-red-500 text-white flex items-center justify-center text-[10px] font-bold">
             +
@@ -1049,7 +1049,7 @@ export const ChargeConservation82Workbench: React.FC<ChargeConservation82Workben
       {/* ================================================================= */}
       {isCedOpen && (
         <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
-          <div className="w-full max-w-2xl max-h-[85vh] overflow-y-auto bg-[#080e1e] border border-sky-400/40 rounded-2xl p-6 shadow-2xl space-y-4 text-slate-200">
+          <div className="w-full max-w-2xl max-h-[85vh] overflow-y-auto bg-[var(--surface-elevated)] border border-sky-400/40 rounded-2xl p-6 shadow-2xl space-y-4 text-slate-200">
             <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-3">
               <div>
                 <div className="text-[11px] font-mono uppercase tracking-wider text-sky-400 font-bold">
@@ -1069,7 +1069,7 @@ export const ChargeConservation82Workbench: React.FC<ChargeConservation82Workben
             </div>
 
             <div className="space-y-3 text-xs leading-relaxed">
-              <div className="p-3 rounded-xl bg-[#050811] border border-sky-500/25">
+              <div className="p-3 rounded-xl bg-[var(--surface-canvas)] border border-sky-500/25">
                 <div className="font-mono text-sky-400 font-bold mb-1">
                   Learning Objective 8.2.A
                 </div>
@@ -1098,7 +1098,7 @@ export const ChargeConservation82Workbench: React.FC<ChargeConservation82Workben
                 </ul>
               </div>
 
-              <div className="p-3 rounded-xl bg-[#050811] border border-white/10">
+              <div className="p-3 rounded-xl bg-[var(--surface-canvas)] border border-white/10">
                 <div className="font-mono text-sky-400 font-bold mb-1">
                   Suggested Science Practices
                 </div>

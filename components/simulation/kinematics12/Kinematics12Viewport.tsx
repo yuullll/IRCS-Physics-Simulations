@@ -399,8 +399,8 @@ export const Kinematics12Viewport: React.FC<Kinematics12ViewportProps> = props =
     mountEl.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x040b09);
-    scene.fog = new THREE.FogExp2(0x040b09, 0.011);
+    scene.background = new THREE.Color(0x0b0f0e);
+    scene.fog = new THREE.FogExp2(0x0b0f0e, 0.011);
 
     // 2. Procedural studio environment map
     const pmremGenerator = new THREE.PMREMGenerator(renderer);
@@ -1016,7 +1016,7 @@ export const Kinematics12Viewport: React.FC<Kinematics12ViewportProps> = props =
       data-object-model={props.objectModel}
       data-view-mode={props.viewMode}
       data-playing={String(props.isPlaying)}
-      className="w-full h-full bg-[#040b09]"
+      className="w-full h-full bg-[var(--surface-canvas)]"
     />
   );
 };

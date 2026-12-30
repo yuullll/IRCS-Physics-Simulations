@@ -134,7 +134,7 @@ export function RotEq55Workbench({
   return (
     <div
       data-testid="roteq55-workbench"
-      className="relative w-full h-full overflow-hidden bg-[#040c0a] select-none"
+      className="relative w-full h-full overflow-hidden bg-[var(--surface-canvas)] select-none"
     >
       {/* Full-Bleed 3D / 2D WebGL Viewport */}
       <RotEq55Viewport
@@ -147,7 +147,7 @@ export function RotEq55Workbench({
       {/* Top Center Topic 5.5 Equation & CED Badge */}
       <div
         data-testid="roteq55-header-badge"
-        className="fixed top-[68px] left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 px-4 py-1.5 rounded-xl bg-[#04100d]/95 border border-emerald-500/30 shadow-xl"
+        className="fixed top-[68px] left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 px-4 py-1.5 rounded-xl bg-[var(--surface-elevated)]/95 border border-emerald-500/30 shadow-xl"
       >
         <div className="flex items-center gap-2">
           <Scale className="w-4 h-4 text-emerald-400" />
@@ -171,7 +171,7 @@ export function RotEq55Workbench({
       {/* Left Controls Dock */}
       <aside
         data-testid="roteq55-controls-dock"
-        className="fixed left-4 top-[68px] bottom-14 w-[300px] z-20 flex flex-col rounded-xl bg-[#04100d]/95 border border-emerald-500/25 shadow-2xl overflow-hidden text-emerald-50"
+        className="fixed left-4 top-[68px] bottom-14 w-[300px] z-20 flex flex-col rounded-xl bg-[var(--surface-elevated)]/95 border border-emerald-500/25 shadow-2xl overflow-hidden text-emerald-50"
       >
         <div className="flex-1 overflow-y-auto p-3 space-y-3">
           {/* Mode Selector (2x2) */}
@@ -194,7 +194,7 @@ export function RotEq55Workbench({
                     className={`flex items-center gap-1.5 px-2.5 py-2 rounded-lg border text-[11px] font-medium transition-colors cursor-pointer ${
                       active
                         ? 'bg-emerald-500/22 border-emerald-400 text-emerald-50 shadow-sm'
-                        : 'bg-[#040d0a] border-emerald-500/20 text-emerald-200/80 hover:border-emerald-400/45 hover:text-emerald-50'
+                        : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-200/80 hover:border-emerald-400/45 hover:text-emerald-50'
                     }`}
                   >
                     <span className="text-emerald-300">{mb.icon}</span>
@@ -208,9 +208,9 @@ export function RotEq55Workbench({
           {/* 2x2 Live Telemetry Readout */}
           <div
             data-testid="roteq55-telemetry-grid"
-            className="grid grid-cols-2 gap-1.5 p-2 rounded-lg bg-[#030b09] border border-emerald-500/20"
+            className="grid grid-cols-2 gap-1.5 p-2 rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20"
           >
-            <div className="px-2 py-1.5 rounded bg-[#061813] border border-emerald-500/15">
+            <div className="px-2 py-1.5 rounded bg-[var(--surface-elevated)] border border-emerald-500/15">
               <div className="text-[9px] font-mono uppercase tracking-wider text-emerald-300/75">
                 Net Torque <span className="normal-case">Στ</span>
               </div>
@@ -225,7 +225,7 @@ export function RotEq55Workbench({
               </div>
             </div>
 
-            <div className="px-2 py-1.5 rounded bg-[#061813] border border-emerald-500/15">
+            <div className="px-2 py-1.5 rounded bg-[var(--surface-elevated)] border border-emerald-500/15">
               <div className="text-[9px] font-mono uppercase tracking-wider text-emerald-300/75">
                 Net Force <span className="normal-case">|ΣF|</span>
               </div>
@@ -239,7 +239,7 @@ export function RotEq55Workbench({
               </div>
             </div>
 
-            <div className="px-2 py-1.5 rounded bg-[#061813] border border-emerald-500/15">
+            <div className="px-2 py-1.5 rounded bg-[var(--surface-elevated)] border border-emerald-500/15">
               <div className="text-[9px] font-mono uppercase tracking-wider text-emerald-300/75">
                 Angular Accel <span className="normal-case">α</span>
               </div>
@@ -254,7 +254,7 @@ export function RotEq55Workbench({
               </div>
             </div>
 
-            <div className="px-2 py-1.5 rounded bg-[#061813] border border-emerald-500/15">
+            <div className="px-2 py-1.5 rounded bg-[var(--surface-elevated)] border border-emerald-500/15">
               <div className="text-[9px] font-mono uppercase tracking-wider text-emerald-300/75">
                 State (5.5.A)
               </div>
@@ -293,7 +293,7 @@ export function RotEq55Workbench({
                 updateParam('isPlaying', false);
               }}
               aria-label="Reset motion state"
-              className="px-2.5 py-2 rounded-lg bg-[#051410] border border-emerald-500/25 text-emerald-200 hover:border-emerald-400/50 transition-colors cursor-pointer"
+              className="px-2.5 py-2 rounded-lg bg-[var(--surface-elevated)] border border-emerald-500/25 text-emerald-200 hover:border-emerald-400/50 transition-colors cursor-pointer"
               title="Reset pose and velocity"
             >
               <RotateCcw className="w-3.5 h-3.5" />
@@ -331,7 +331,7 @@ export function RotEq55Workbench({
                     className={`px-2 py-1.5 rounded-md border text-[10px] font-mono text-left transition-colors cursor-pointer ${
                       result.matrix.quadrant === 'both'
                         ? 'bg-emerald-500/22 border-emerald-400 text-emerald-100'
-                        : 'bg-[#040e0b] border-emerald-500/20 text-emerald-200/80 hover:border-emerald-400/45'
+                        : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-200/80 hover:border-emerald-400/45'
                     }`}
                   >
                     Both Eq. (0, 0)
@@ -352,7 +352,7 @@ export function RotEq55Workbench({
                     className={`px-2 py-1.5 rounded-md border text-[10px] font-mono text-left transition-colors cursor-pointer ${
                       result.matrix.quadrant === 'rotational_only'
                         ? 'bg-sky-500/22 border-sky-400 text-sky-100'
-                        : 'bg-[#040e0b] border-emerald-500/20 text-emerald-200/80 hover:border-emerald-400/45'
+                        : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-200/80 hover:border-emerald-400/45'
                     }`}
                   >
                     Rot. Only (Στ=0)
@@ -373,7 +373,7 @@ export function RotEq55Workbench({
                     className={`px-2 py-1.5 rounded-md border text-[10px] font-mono text-left transition-colors cursor-pointer ${
                       result.matrix.quadrant === 'translational_only'
                         ? 'bg-amber-500/22 border-amber-400 text-amber-100'
-                        : 'bg-[#040e0b] border-emerald-500/20 text-emerald-200/80 hover:border-emerald-400/45'
+                        : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-200/80 hover:border-emerald-400/45'
                     }`}
                   >
                     Trans. Only (ΣF=0)
@@ -394,7 +394,7 @@ export function RotEq55Workbench({
                     className={`px-2 py-1.5 rounded-md border text-[10px] font-mono text-left transition-colors cursor-pointer ${
                       result.matrix.quadrant === 'neither'
                         ? 'bg-rose-500/22 border-rose-400 text-rose-100'
-                        : 'bg-[#040e0b] border-emerald-500/20 text-emerald-200/80 hover:border-emerald-400/45'
+                        : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-200/80 hover:border-emerald-400/45'
                     }`}
                   >
                     Neither (ΣF,Στ≠0)
@@ -403,7 +403,7 @@ export function RotEq55Workbench({
               </div>
 
               {/* Force Editor Tabs */}
-              <div className="p-2.5 rounded-lg bg-[#030b09] border border-emerald-500/20 space-y-2.5">
+              <div className="p-2.5 rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20 space-y-2.5">
                 <div className="grid grid-cols-2 gap-1">
                   {params.matrixForces.map((f, i) => {
                     const active = selectedMatrixForceIdx === i;
@@ -418,7 +418,7 @@ export function RotEq55Workbench({
                             ? i === 0
                               ? 'bg-sky-500/20 border-sky-400 text-sky-100'
                               : 'bg-emerald-500/20 border-emerald-400 text-emerald-100'
-                            : 'bg-[#04100d] border-emerald-500/15 text-emerald-200/70 hover:text-emerald-100'
+                            : 'bg-[var(--surface-elevated)] border-emerald-500/15 text-emerald-200/70 hover:text-emerald-100'
                         }`}
                       >
                         Edit {f.label} ({f.magnitudeN.toFixed(0)} N)
@@ -493,7 +493,7 @@ export function RotEq55Workbench({
               </div>
 
               {/* Initial Omega & Point-Mass FBD Overlay */}
-              <div className="p-2.5 rounded-lg bg-[#030b09] border border-emerald-500/20 space-y-2">
+              <div className="p-2.5 rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20 space-y-2">
                 <label className="block space-y-1">
                   <div className="flex justify-between text-[11px] font-mono">
                     <span className="text-emerald-200/85">Initial Spin ω₀</span>
@@ -547,7 +547,7 @@ export function RotEq55Workbench({
                       bearingDragNm: 0,
                     })
                   }
-                  className="px-2 py-1.5 rounded-md bg-[#040e0b] border border-emerald-500/25 text-[10px] font-mono text-emerald-200 hover:border-emerald-400 cursor-pointer"
+                  className="px-2 py-1.5 rounded-md bg-[var(--surface-canvas)] border border-emerald-500/25 text-[10px] font-mono text-emerald-200 hover:border-emerald-400 cursor-pointer"
                 >
                   Static Rest (ω=0)
                 </button>
@@ -606,7 +606,7 @@ export function RotEq55Workbench({
                 </button>
               </div>
 
-              <div className="p-2.5 rounded-lg bg-[#030b09] border border-emerald-500/20 space-y-2">
+              <div className="p-2.5 rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20 space-y-2">
                 <label className="block space-y-1">
                   <div className="flex justify-between text-[11px] font-mono">
                     <span className="text-emerald-200/85">Initial Angular Vel ω₀</span>
@@ -748,7 +748,7 @@ export function RotEq55Workbench({
                   type="button"
                   data-testid="roteq55-pivot-a"
                   onClick={() => updateParam('chosenPivotM', params.supportAM)}
-                  className="px-2 py-1.5 rounded-md bg-[#040e0b] border border-emerald-500/25 text-[10px] font-mono text-emerald-200 hover:border-emerald-400 cursor-pointer"
+                  className="px-2 py-1.5 rounded-md bg-[var(--surface-canvas)] border border-emerald-500/25 text-[10px] font-mono text-emerald-200 hover:border-emerald-400 cursor-pointer"
                 >
                   Pivot at A ({params.supportAM.toFixed(1)}m)
                 </button>
@@ -756,7 +756,7 @@ export function RotEq55Workbench({
                   type="button"
                   data-testid="roteq55-pivot-cm"
                   onClick={() => updateParam('chosenPivotM', params.beamLengthM / 2)}
-                  className="px-2 py-1.5 rounded-md bg-[#040e0b] border border-emerald-500/25 text-[10px] font-mono text-emerald-200 hover:border-emerald-400 cursor-pointer"
+                  className="px-2 py-1.5 rounded-md bg-[var(--surface-canvas)] border border-emerald-500/25 text-[10px] font-mono text-emerald-200 hover:border-emerald-400 cursor-pointer"
                 >
                   Pivot at CM ({(params.beamLengthM / 2).toFixed(1)}m)
                 </button>
@@ -764,7 +764,7 @@ export function RotEq55Workbench({
                   type="button"
                   data-testid="roteq55-pivot-b"
                   onClick={() => updateParam('chosenPivotM', params.supportBM)}
-                  className="px-2 py-1.5 rounded-md bg-[#040e0b] border border-emerald-500/25 text-[10px] font-mono text-emerald-200 hover:border-emerald-400 cursor-pointer"
+                  className="px-2 py-1.5 rounded-md bg-[var(--surface-canvas)] border border-emerald-500/25 text-[10px] font-mono text-emerald-200 hover:border-emerald-400 cursor-pointer"
                 >
                   Pivot at B ({params.supportBM.toFixed(1)}m)
                 </button>
@@ -788,14 +788,14 @@ export function RotEq55Workbench({
               </div>
 
               {/* Support Reactions Summary */}
-              <div className="grid grid-cols-2 gap-1.5 p-2 rounded-lg bg-[#030b09] border border-emerald-500/20 text-[11px] font-mono">
-                <div className="px-2 py-1 rounded bg-[#061813]">
+              <div className="grid grid-cols-2 gap-1.5 p-2 rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20 text-[11px] font-mono">
+                <div className="px-2 py-1 rounded bg-[var(--surface-elevated)]">
                   <div className="text-[9px] text-emerald-300/70">SUPPORT N_A</div>
                   <div className="font-bold text-emerald-300 tabular-nums">
                     {result.beam.normalAN.toFixed(1)} N
                   </div>
                 </div>
-                <div className="px-2 py-1 rounded bg-[#061813]">
+                <div className="px-2 py-1 rounded bg-[var(--surface-elevated)]">
                   <div className="text-[9px] text-sky-300/70">SUPPORT N_B</div>
                   <div className="font-bold text-sky-300 tabular-nums">
                     {result.beam.normalBN.toFixed(1)} N
@@ -803,7 +803,7 @@ export function RotEq55Workbench({
                 </div>
               </div>
 
-              <div className="p-2.5 rounded-lg bg-[#030b09] border border-emerald-500/20 space-y-2">
+              <div className="p-2.5 rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20 space-y-2">
                 <label className="block space-y-1">
                   <div className="flex justify-between text-[11px] font-mono">
                     <span className="text-amber-300">Load Position x_load</span>
@@ -918,7 +918,7 @@ export function RotEq55Workbench({
                   className={`px-2 py-1.5 rounded-md border text-[10px] font-mono transition-colors cursor-pointer ${
                     !params.manualTensionMode
                       ? 'bg-emerald-500/22 border-emerald-400 text-emerald-100'
-                      : 'bg-[#040e0b] border-emerald-500/20 text-emerald-200/75'
+                      : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-200/75'
                   }`}
                 >
                   Auto-Eq. T_eq
@@ -937,7 +937,7 @@ export function RotEq55Workbench({
                   className={`px-2 py-1.5 rounded-md border text-[10px] font-mono transition-colors cursor-pointer ${
                     params.manualTensionMode
                       ? 'bg-amber-500/22 border-amber-400 text-amber-100'
-                      : 'bg-[#040e0b] border-emerald-500/20 text-emerald-200/75'
+                      : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-200/75'
                   }`}
                 >
                   Manual T Test
@@ -945,15 +945,15 @@ export function RotEq55Workbench({
               </div>
 
               {/* Cable & Hinge Summary */}
-              <div className="grid grid-cols-2 gap-1.5 p-2 rounded-lg bg-[#030b09] border border-emerald-500/20 text-[11px] font-mono">
-                <div className="px-2 py-1 rounded bg-[#061813]">
+              <div className="grid grid-cols-2 gap-1.5 p-2 rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20 text-[11px] font-mono">
+                <div className="px-2 py-1 rounded bg-[var(--surface-elevated)]">
                   <div className="text-[9px] text-sky-300/75">CABLE T / T_eq</div>
                   <div className="font-bold text-sky-300 tabular-nums">
                     {result.cantilever.activeTensionN.toFixed(0)} /{' '}
                     {result.cantilever.equilibriumTensionN.toFixed(0)} N
                   </div>
                 </div>
-                <div className="px-2 py-1 rounded bg-[#061813]">
+                <div className="px-2 py-1 rounded bg-[var(--surface-elevated)]">
                   <div className="text-[9px] text-emerald-300/75">HINGE |H|</div>
                   <div className="font-bold text-emerald-300 tabular-nums">
                     {result.cantilever.hingeMagN.toFixed(1)} N ({result.cantilever.hingeAngleDeg.toFixed(0)}°)
@@ -961,7 +961,7 @@ export function RotEq55Workbench({
                 </div>
               </div>
 
-              <div className="p-2.5 rounded-lg bg-[#030b09] border border-emerald-500/20 space-y-2">
+              <div className="p-2.5 rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20 space-y-2">
                 {params.manualTensionMode && (
                   <div className="space-y-1 pb-1.5 border-b border-emerald-500/15">
                     <div className="flex items-center justify-between text-[11px] font-mono">
@@ -1077,7 +1077,7 @@ export function RotEq55Workbench({
           )}
 
           {/* Visual Guides Toggle Strip */}
-          <div className="p-2 rounded-lg bg-[#030b09] border border-emerald-500/20 space-y-1.5">
+          <div className="p-2 rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20 space-y-1.5">
             <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.12em] text-emerald-300/80">
               <SlidersHorizontal className="w-3 h-3" />
               Visual Guides
@@ -1089,7 +1089,7 @@ export function RotEq55Workbench({
                 className={`py-1 rounded border text-[10px] font-mono transition-colors cursor-pointer ${
                   params.showForceVectors
                     ? 'bg-emerald-500/20 border-emerald-400/60 text-emerald-100'
-                    : 'bg-[#040e0b] border-emerald-500/15 text-emerald-200/60'
+                    : 'bg-[var(--surface-canvas)] border-emerald-500/15 text-emerald-200/60'
                 }`}
               >
                 Vectors
@@ -1100,7 +1100,7 @@ export function RotEq55Workbench({
                 className={`py-1 rounded border text-[10px] font-mono transition-colors cursor-pointer ${
                   params.showLeverArms
                     ? 'bg-emerald-500/20 border-emerald-400/60 text-emerald-100'
-                    : 'bg-[#040e0b] border-emerald-500/15 text-emerald-200/60'
+                    : 'bg-[var(--surface-canvas)] border-emerald-500/15 text-emerald-200/60'
                 }`}
               >
                 Lever r⊥
@@ -1111,7 +1111,7 @@ export function RotEq55Workbench({
                 className={`py-1 rounded border text-[10px] font-mono transition-colors cursor-pointer ${
                   params.showTorqueArcs
                     ? 'bg-emerald-500/20 border-emerald-400/60 text-emerald-100'
-                    : 'bg-[#040e0b] border-emerald-500/15 text-emerald-200/60'
+                    : 'bg-[var(--surface-canvas)] border-emerald-500/15 text-emerald-200/60'
                 }`}
               >
                 Στ Arcs
@@ -1131,7 +1131,7 @@ export function RotEq55Workbench({
       {/* Bottom Key Insight Bar */}
       <div
         data-testid="roteq55-insight-bar"
-        className="fixed bottom-3 left-1/2 -translate-x-1/2 z-20 max-w-[660px] px-4 py-1.5 rounded-lg bg-[#04100d]/95 border border-emerald-500/30 shadow-xl text-[11px] font-mono text-emerald-100/95 text-center truncate"
+        className="fixed bottom-3 left-1/2 -translate-x-1/2 z-20 max-w-[660px] px-4 py-1.5 rounded-lg bg-[var(--surface-elevated)]/95 border border-emerald-500/30 shadow-xl text-[11px] font-mono text-emerald-100/95 text-center truncate"
       >
         {bottomInsight}
       </div>
@@ -1142,7 +1142,7 @@ export function RotEq55Workbench({
           data-testid="roteq55-ced-modal"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
         >
-          <div className="w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-2xl bg-[#04120e] border border-emerald-400/35 shadow-2xl p-6 space-y-4 text-emerald-50">
+          <div className="w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-2xl bg-[var(--surface-elevated)] border border-emerald-400/35 shadow-2xl p-6 space-y-4 text-emerald-50">
             <div className="flex items-start justify-between gap-4 border-b border-emerald-500/20 pb-3">
               <div>
                 <div className="text-[10px] font-mono uppercase tracking-[0.16em] text-emerald-400">
@@ -1164,7 +1164,7 @@ export function RotEq55Workbench({
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-              <div className="p-3 rounded-xl bg-[#061a14] border border-emerald-500/20 space-y-1.5">
+              <div className="p-3 rounded-xl bg-[var(--surface-elevated)] border border-emerald-500/20 space-y-1.5">
                 <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-300">
                   Learning Objective 5.5.A
                 </div>
@@ -1175,13 +1175,13 @@ export function RotEq55Workbench({
                   <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-sky-300 mb-1">
                     Relevant Equation
                   </div>
-                  <div className="px-3 py-2 rounded-lg bg-[#030e0b] border border-emerald-500/20 inline-block">
+                  <div className="px-3 py-2 rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20 inline-block">
                     <MathFormula formulaKey="sim-roteq55" className="text-emerald-100 text-sm" />
                   </div>
                 </div>
               </div>
 
-              <div className="p-3 rounded-xl bg-[#061a14] border border-emerald-500/20 space-y-1.5">
+              <div className="p-3 rounded-xl bg-[var(--surface-elevated)] border border-emerald-500/20 space-y-1.5">
                 <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-amber-300">
                   Suggested Skills
                 </div>
@@ -1206,7 +1206,7 @@ export function RotEq55Workbench({
               </div>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-[#061a14] border border-emerald-500/20 space-y-2 text-xs">
+            <div className="p-3.5 rounded-xl bg-[var(--surface-elevated)] border border-emerald-500/20 space-y-2 text-xs">
               <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-300">
                 Essential Knowledge
               </div>

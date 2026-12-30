@@ -103,7 +103,7 @@ const QuantitativePlot: React.FC<MiniPlotProps> = ({
       : null;
 
   return (
-    <div className="rounded-xl border border-slate-800 bg-[#08152b] p-2.5">
+    <div className="rounded-xl border border-slate-800 bg-[var(--surface-elevated)] p-2.5">
       <div className="flex items-center justify-between gap-2 mb-1">
         <span className="text-[11px] font-semibold text-slate-200">{title}</span>
         <div className="flex items-center gap-2 text-[10px]">
@@ -316,13 +316,13 @@ export const Dielectrics104AnalysisPanel: React.FC<
   return (
     <aside
       aria-label="Topic 10.4 AP Analysis Panel"
-      className="fixed right-4 top-[132px] bottom-[84px] w-[348px] z-20 flex flex-col rounded-2xl border border-slate-700/80 bg-[#061124]/95 shadow-2xl overflow-hidden"
+      className="fixed right-4 top-[132px] bottom-[84px] w-[348px] z-20 flex flex-col rounded-2xl border border-slate-700/80 bg-[var(--surface-elevated)]/95 shadow-2xl overflow-hidden"
     >
       {/* Tab Header */}
       <div
         role="tablist"
         aria-label="AP Physics C Skills Tabs"
-        className="grid grid-cols-4 border-b border-slate-800 bg-[#08152b] p-1 gap-1 shrink-0"
+        className="grid grid-cols-4 border-b border-slate-800 bg-[var(--surface-elevated)] p-1 gap-1 shrink-0"
       >
         {tabs.map((tab) => {
           const active = activeTab === tab.id;
@@ -517,7 +517,7 @@ export const Dielectrics104AnalysisPanel: React.FC<
         {activeTab === 'calc_scale' && (
           <>
             {/* 2.D Scaling Table */}
-            <div className="rounded-xl border border-slate-800 bg-[#08152b] p-3 space-y-2">
+            <div className="rounded-xl border border-slate-800 bg-[var(--surface-elevated)] p-3 space-y-2">
               <div className="flex items-center justify-between">
                 <span className="flex items-center gap-1.5 text-xs font-semibold text-sky-300">
                   <Scale className="w-3.5 h-3.5" />
@@ -558,7 +558,7 @@ export const Dielectrics104AnalysisPanel: React.FC<
             </div>
 
             {/* 2.B Worked Pathway */}
-            <div className="rounded-xl border border-slate-800 bg-[#08152b] p-3 space-y-2.5">
+            <div className="rounded-xl border border-slate-800 bg-[var(--surface-elevated)] p-3 space-y-2.5">
               <div className="text-xs font-semibold text-emerald-300">
                 2.B Step-by-Step Calculation Pathway
               </div>
@@ -593,7 +593,7 @@ export const Dielectrics104AnalysisPanel: React.FC<
             </div>
 
             {/* Data Collection Actions */}
-            <div className="rounded-xl border border-slate-800 bg-[#08152b] p-3 space-y-2.5">
+            <div className="rounded-xl border border-slate-800 bg-[var(--surface-elevated)] p-3 space-y-2.5">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-semibold text-slate-200">
                   {mysterySample.label}
@@ -692,7 +692,7 @@ export const Dielectrics104AnalysisPanel: React.FC<
             </div>
 
             {/* 3.A Experimental Procedure Checklist */}
-            <div className="rounded-xl border border-slate-800 bg-[#08152b] p-3 space-y-2">
+            <div className="rounded-xl border border-slate-800 bg-[var(--surface-elevated)] p-3 space-y-2">
               <div className="text-xs font-semibold text-slate-200">
                 Experimental Procedure Checklist
               </div>
@@ -750,7 +750,7 @@ export const Dielectrics104AnalysisPanel: React.FC<
               ))}
             </div>
 
-            <div className="rounded-xl border border-slate-800 bg-[#08152b] p-3 space-y-2.5">
+            <div className="rounded-xl border border-slate-800 bg-[var(--surface-elevated)] p-3 space-y-2.5">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-[10.5px] font-mono font-semibold text-violet-300">
                   {activeClaim.ekTag}

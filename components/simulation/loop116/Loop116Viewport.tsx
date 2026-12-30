@@ -539,8 +539,8 @@ export function Loop116Viewport({
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color('#060d1b');
-    scene.fog = new THREE.Fog('#060d1b', 22, 42);
+    scene.background = new THREE.Color('#0a0d14');
+    scene.fog = new THREE.Fog('#0a0d14', 22, 42);
 
     const pmrem = new THREE.PMREMGenerator(renderer);
     scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;

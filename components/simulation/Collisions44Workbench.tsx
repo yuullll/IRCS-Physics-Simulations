@@ -207,7 +207,7 @@ export const Collisions44Workbench: React.FC<Collisions44WorkbenchProps> = ({
   const isGuessCorrect = currentGuess === mc.expectedClass;
 
   return (
-    <div className="relative w-full h-full overflow-hidden bg-[#040c0a] select-none">
+    <div className="relative w-full h-full overflow-hidden bg-[var(--surface-canvas)] select-none">
       {/* Full-Bleed Three.js 3D/2D Viewport */}
       <div className="absolute inset-0 z-0">
         <Collisions44Viewport
@@ -220,7 +220,7 @@ export const Collisions44Workbench: React.FC<Collisions44WorkbenchProps> = ({
       {/* Top-Center AP Curriculum Badge */}
       <div
         data-testid="collisions44-header-badge"
-        className="fixed top-[68px] left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 px-4 py-1.5 rounded-2xl bg-[#04100d]/92 border border-emerald-500/30 shadow-xl"
+        className="fixed top-[68px] left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 px-4 py-1.5 rounded-2xl bg-[var(--surface-elevated)]/92 border border-emerald-500/30 shadow-xl"
       >
         <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-400">
           4.4 Elastic &amp; Inelastic Collisions
@@ -241,7 +241,7 @@ export const Collisions44Workbench: React.FC<Collisions44WorkbenchProps> = ({
       {/* Left Floating Controls Dock */}
       <aside
         data-testid="collisions44-controls-dock"
-        className="fixed left-3 top-[68px] z-20 w-[300px] max-h-[calc(100vh-146px)] bg-[#04100d]/92 border border-emerald-500/25 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-slate-200"
+        className="fixed left-3 top-[68px] z-20 w-[300px] max-h-[calc(100vh-146px)] bg-[var(--surface-elevated)]/92 border border-emerald-500/25 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-slate-200"
       >
         <div className="px-3.5 py-2.5 border-b border-emerald-500/20 bg-emerald-950/30 flex items-center justify-between">
           <div>
@@ -848,7 +848,7 @@ export const Collisions44Workbench: React.FC<Collisions44WorkbenchProps> = ({
       />
 
       {/* Bottom Status & Legend Bar */}
-      <div className="fixed bottom-3 left-1/2 -translate-x-1/2 z-20 max-w-[650px] px-4 py-2 rounded-2xl bg-[#04100d]/92 border border-emerald-500/25 shadow-xl flex flex-col items-center gap-1">
+      <div className="fixed bottom-3 left-1/2 -translate-x-1/2 z-20 max-w-[650px] px-4 py-2 rounded-2xl bg-[var(--surface-elevated)]/92 border border-emerald-500/25 shadow-xl flex flex-col items-center gap-1">
         <div className="text-[11px] text-slate-200 text-center leading-tight line-clamp-2">
           {evaluation.keyInsight}
         </div>
@@ -878,7 +878,7 @@ export const Collisions44Workbench: React.FC<Collisions44WorkbenchProps> = ({
           data-testid="collisions44-ced-modal"
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80"
         >
-          <div className="w-full max-w-2xl max-h-[85vh] bg-[#05120e] border border-emerald-500/35 rounded-3xl shadow-2xl overflow-hidden flex flex-col text-slate-200">
+          <div className="w-full max-w-2xl max-h-[85vh] bg-[var(--surface-elevated)] border border-emerald-500/35 rounded-3xl shadow-2xl overflow-hidden flex flex-col text-slate-200">
             <div className="px-6 py-4 border-b border-emerald-500/20 bg-emerald-950/35 flex items-center justify-between">
               <div>
                 <div className="text-[10px] font-mono uppercase tracking-wider text-emerald-400 font-bold">

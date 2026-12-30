@@ -1,10 +1,165 @@
 @import "tailwindcss";
 
-/* Catalog typography tokens (self-hosted via next/font/local in app/layout.tsx) */
+/* Platform typography tokens (self-hosted via next/font/local in app/layout.tsx) */
 @theme inline {
   --font-display: var(--font-newsreader), Georgia, 'Times New Roman', serif;
   --font-ui: var(--font-jakarta), system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-tech: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-ui);
+    background-color: #0a0d14;
+    color: #e8e6e1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.12) transparent;
+  }
+}
+
+/* Course semantic CSS variables (mirrors UNIT_THEME_PALETTES in lib/ui/unit-selection-data.ts) */
+[data-course='mechanics'] {
+  --surface-canvas: #0b0f0e;
+  --surface-elevated: #111715;
+  --surface-card: #121816;
+  --surface-inset: #0d1311;
+  --ink-primary: #f2efe9;
+  --ink-secondary: #a6acab;
+  --ink-muted: #767d7b;
+  --border-hairline: rgba(255, 255, 255, 0.07);
+  --course-accent: #7fd1b9;
+  --course-accent-soft: #b2e6d6;
+  --course-accent-ink: #08100d;
+  --course-warm: #e2b872;
+  --eq-ink: #ece9e1;
+  --eq-soft: rgba(166, 224, 207, 0.82);
+  --eq-sep: rgba(127, 209, 185, 0.55);
+}
+
+[data-course='em'] {
+  --surface-canvas: #0a0d14;
+  --surface-elevated: #111520;
+  --surface-card: #121722;
+  --surface-inset: #0d111b;
+  --ink-primary: #eef0f5;
+  --ink-secondary: #a6abb8;
+  --ink-muted: #777e8e;
+  --border-hairline: rgba(255, 255, 255, 0.07);
+  --course-accent: #8db3f7;
+  --course-accent-soft: #bcd2fb;
+  --course-accent-ink: #080b12;
+  --course-warm: #eeb46c;
+  --eq-ink: #e9eaef;
+  --eq-soft: rgba(179, 203, 250, 0.82);
+  --eq-sep: rgba(141, 179, 247, 0.55);
+}
+
+/*
+ * Unified editorial palette for all 73 simulation workbenches & HUDs.
+ * Scoped strictly to [data-sim-surface='true'] so Tailwind utility classes
+ * (emerald/sky/cyan/teal/amber/slate) seamlessly map to the course's restrained
+ * obsidian-sage (Mechanics) or midnight-periwinkle (E&M) surface tokens without
+ * altering high-contrast 3D WebGL materials or inline SVG physics vectors.
+ */
+[data-sim-surface='true'][data-course='mechanics'] {
+  --color-emerald-200: #cdeee3;
+  --color-emerald-300: #b2e6d6;
+  --color-emerald-400: #7fd1b9;
+  --color-emerald-500: #7fd1b9;
+  --color-emerald-600: #5fb89e;
+  --color-emerald-950: #111c18;
+  --color-teal-200: #cdeee3;
+  --color-teal-300: #a6e0cf;
+  --color-teal-400: #7fd1b9;
+  --color-teal-500: #7fd1b9;
+  --color-sky-200: #d2e1ee;
+  --color-sky-300: #afcbe3;
+  --color-sky-400: #8fb5d6;
+  --color-sky-500: #8fb5d6;
+  --color-cyan-200: #cdeee3;
+  --color-cyan-300: #a6e0cf;
+  --color-cyan-400: #7fd1b9;
+  --color-cyan-500: #7fd1b9;
+  --color-amber-200: #f3e3c5;
+  --color-amber-300: #ebcd98;
+  --color-amber-400: #e2b872;
+  --color-amber-500: #e2b872;
+  --color-rose-300: #f0b6a9;
+  --color-rose-400: #e8917f;
+  --color-rose-500: #e8917f;
+  --color-slate-100: #f2efe9;
+  --color-slate-200: #dddad2;
+  --color-slate-300: #c0c4c2;
+  --color-slate-400: #939a98;
+  --color-slate-500: #6f7775;
+  --color-slate-700: rgba(255, 255, 255, 0.11);
+  --color-slate-800: #17201d;
+  --color-slate-900: #111715;
+  --color-slate-950: #0b0f0e;
+}
+
+[data-sim-surface='true'][data-course='em'] {
+  --color-sky-200: #d5e2fb;
+  --color-sky-300: #bcd2fb;
+  --color-sky-400: #8db3f7;
+  --color-sky-500: #8db3f7;
+  --color-sky-600: #6d98ea;
+  --color-sky-950: #121a2a;
+  --color-cyan-200: #d5e2fb;
+  --color-cyan-300: #b3cbfa;
+  --color-cyan-400: #8db3f7;
+  --color-cyan-500: #8db3f7;
+  --color-emerald-200: #cbeae0;
+  --color-emerald-300: #a6dbca;
+  --color-emerald-400: #7fc9b2;
+  --color-emerald-500: #7fc9b2;
+  --color-teal-300: #a6dbca;
+  --color-teal-400: #7fc9b2;
+  --color-amber-200: #f6e1c2;
+  --color-amber-300: #f2cb96;
+  --color-amber-400: #eeb46c;
+  --color-amber-500: #eeb46c;
+  --color-rose-300: #f3b2aa;
+  --color-rose-400: #ee8c82;
+  --color-rose-500: #ee8c82;
+  --color-slate-100: #eef0f5;
+  --color-slate-200: #d8dbe4;
+  --color-slate-300: #bcc1ce;
+  --color-slate-400: #9097a8;
+  --color-slate-500: #6e7586;
+  --color-slate-700: rgba(255, 255, 255, 0.11);
+  --color-slate-800: #171e2d;
+  --color-slate-900: #111520;
+  --color-slate-950: #0a0d14;
+}
+
+/* Editorial typography & tactile range controls inside simulation workbenches */
+[data-sim-surface='true'] {
+  font-family: var(--font-ui);
+}
+
+[data-sim-surface='true'] header h1 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.08rem;
+  letter-spacing: -0.015em;
+  color: var(--ink-primary);
+}
+
+[data-sim-surface='true'] .font-mono,
+.font-tech {
+  font-family: var(--font-tech);
+  font-variant-numeric: tabular-nums;
+}
+
+[data-sim-surface='true'] input[type='range'] {
+  accent-color: var(--course-accent);
 }
 
 /* Calm, editorial catalog surfaces */

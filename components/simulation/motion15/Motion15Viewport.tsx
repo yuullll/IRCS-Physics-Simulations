@@ -231,8 +231,8 @@ export const Motion15Viewport: React.FC<Motion15ViewportProps> = (props) => {
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x040b09);
-    scene.fog = new THREE.FogExp2(0x040b09, 0.0085);
+    scene.background = new THREE.Color(0x0b0f0e);
+    scene.fog = new THREE.FogExp2(0x0b0f0e, 0.0085);
 
     const pmremGenerator = new THREE.PMREMGenerator(renderer);
     scene.environment = pmremGenerator.fromScene(new RoomEnvironment(), 0.04).texture;

@@ -46,7 +46,7 @@ export function Mag123AnalysisPanel({
         {qs.map((q, idx) => {
           const sel = selectedAnswers[q.id];
           return (
-            <div key={q.id} className="rounded-lg border border-sky-500/25 bg-[#050d1e] p-2.5 space-y-1.5">
+            <div key={q.id} className="rounded-lg border border-sky-500/25 bg-[var(--surface-elevated)] p-2.5 space-y-1.5">
               <div className="flex items-center justify-between text-[10px]">
                 <span className="font-bold uppercase tracking-wider text-amber-300">
                   Skill {q.skill} Check #{idx + 1}
@@ -54,7 +54,7 @@ export function Mag123AnalysisPanel({
                 <span className="font-mono text-sky-300/80">{q.cedRef}</span>
               </div>
               {q.claim && (
-                <div className="p-1.5 rounded bg-[#08152c] border border-sky-400/25 text-[10.5px]">
+                <div className="p-1.5 rounded bg-[var(--surface-elevated)] border border-sky-400/25 text-[10.5px]">
                   <span className="font-bold text-sky-300">Claim: </span>
                   <span className="text-slate-100">{q.claim}</span>
                 </div>
@@ -73,12 +73,12 @@ export function Mag123AnalysisPanel({
                 {q.choices.map((c, cIdx) => {
                   const style =
                     sel === undefined
-                      ? 'bg-[#08152c] border-sky-500/20 hover:border-sky-400/50 text-slate-200'
+                      ? 'bg-[var(--surface-elevated)] border-sky-500/20 hover:border-sky-400/50 text-slate-200'
                       : cIdx === q.correctIndex
                         ? 'bg-emerald-500/25 border-emerald-400 text-emerald-100'
                         : sel === cIdx
                           ? 'bg-rose-500/25 border-rose-400 text-rose-100'
-                          : 'bg-[#050c19] border-sky-500/10 text-slate-500';
+                          : 'bg-[var(--surface-canvas)] border-sky-500/10 text-slate-500';
                   return (
                     <button
                       key={c}
@@ -93,7 +93,7 @@ export function Mag123AnalysisPanel({
                 })}
               </div>
               {sel !== undefined && (
-                <div className="p-2 rounded bg-[#071a2d] border border-sky-400/40 text-[10.5px] leading-relaxed">
+                <div className="p-2 rounded bg-[var(--surface-elevated)] border border-sky-400/40 text-[10.5px] leading-relaxed">
                   <span className="font-mono font-bold text-sky-300">
                     {sel === q.correctIndex ? 'Correct! ' : 'Review: '}
                   </span>
@@ -147,10 +147,10 @@ export function Mag123AnalysisPanel({
   return (
     <aside
       aria-label="Topic 12.3 AP Physics C Skills Analysis Panel"
-      className="fixed right-4 top-[68px] bottom-14 w-[356px] z-20 flex flex-col rounded-xl bg-[#071122]/95 border border-sky-500/25 shadow-2xl overflow-hidden text-slate-100"
+      className="fixed right-4 top-[68px] bottom-14 w-[356px] z-20 flex flex-col rounded-xl bg-[var(--surface-elevated)]/95 border border-sky-500/25 shadow-2xl overflow-hidden text-slate-100"
     >
       {/* Header */}
-      <div className="px-3.5 py-2.5 border-b border-sky-500/20 bg-[#09172e] flex items-center justify-between">
+      <div className="px-3.5 py-2.5 border-b border-sky-500/20 bg-[var(--surface-elevated)] flex items-center justify-between">
         <div className="flex items-center gap-1.5">
           <Activity className="w-3.5 h-3.5 text-sky-400" />
           <span className="text-[11px] font-bold uppercase tracking-wider text-sky-200">
@@ -161,7 +161,7 @@ export function Mag123AnalysisPanel({
       </div>
 
       {/* Exact 4 CED Suggested Skill Tabs */}
-      <div className="grid grid-cols-4 gap-1 p-2 border-b border-sky-500/20 bg-[#071326]">
+      <div className="grid grid-cols-4 gap-1 p-2 border-b border-sky-500/20 bg-[var(--surface-elevated)]">
         {[
           { id: '1C' as const, label: '1.C Graph', icon: <LineChart className="w-3 h-3" /> },
           { id: '2A' as const, label: '2.A Deriv', icon: <Compass className="w-3 h-3" /> },
@@ -177,7 +177,7 @@ export function Mag123AnalysisPanel({
               className={`flex items-center justify-center gap-1 py-1.5 px-1 rounded-lg text-[10.5px] font-bold border transition-colors ${
                 active
                   ? 'bg-sky-500/25 border-sky-400 text-sky-50'
-                  : 'bg-[#050d1e] border-sky-500/20 text-sky-200/70 hover:border-sky-400/45'
+                  : 'bg-[var(--surface-elevated)] border-sky-500/20 text-sky-200/70 hover:border-sky-400/45'
               }`}
             >
               {tab.icon}
@@ -194,7 +194,7 @@ export function Mag123AnalysisPanel({
         {activeTab === '1C' && (
           <>
             {params.mode === 'straight_bisector' && (
-              <div className="rounded-lg border border-sky-500/25 bg-[#050d1e] p-2.5 space-y-1.5">
+              <div className="rounded-lg border border-sky-500/25 bg-[var(--surface-elevated)] p-2.5 space-y-1.5">
                 <div className="flex justify-between text-[10.5px]">
                   <span className="font-bold text-sky-300">B(a) Finite vs. Infinite 1/a</span>
                   <span className="font-mono text-[9.5px] text-amber-300">
@@ -217,7 +217,7 @@ export function Mag123AnalysisPanel({
             )}
 
             {params.mode === 'circular_arc_center' && (
-              <div className="rounded-lg border border-sky-500/25 bg-[#050d1e] p-2.5 space-y-1.5">
+              <div className="rounded-lg border border-sky-500/25 bg-[var(--surface-elevated)] p-2.5 space-y-1.5">
                 <div className="flex justify-between text-[10.5px]">
                   <span className="font-bold text-sky-300">Center Field B(θ) vs. Arc Angle</span>
                   <span className="font-mono text-[9.5px] text-emerald-300">Linear in θ</span>
@@ -235,7 +235,7 @@ export function Mag123AnalysisPanel({
             )}
 
             {params.mode === 'loop_axial_field' && (
-              <div className="rounded-lg border border-sky-500/25 bg-[#050d1e] p-2.5 space-y-1.5">
+              <div className="rounded-lg border border-sky-500/25 bg-[var(--surface-elevated)] p-2.5 space-y-1.5">
                 <div className="flex justify-between text-[10.5px]">
                   <span className="font-bold text-sky-300">Axial Profile B_x(x) vs. Position x</span>
                   <span className="font-mono text-[9.5px] text-emerald-300">Peak at x = 0</span>
@@ -256,7 +256,7 @@ export function Mag123AnalysisPanel({
             )}
 
             {params.mode === 'wire_force_integral' && (
-              <div className="rounded-lg border border-sky-500/25 bg-[#050d1e] p-2.5 space-y-1.5">
+              <div className="rounded-lg border border-sky-500/25 bg-[var(--surface-elevated)] p-2.5 space-y-1.5">
                 <div className="flex justify-between text-[10.5px]">
                   <span className="font-bold text-sky-300">{wf.forceCurveYLabel} vs. {wf.forceCurveXLabel}</span>
                 </div>
@@ -271,8 +271,8 @@ export function Mag123AnalysisPanel({
             )}
 
             {/* Live Integration Convergence Telemetry */}
-            <div className="rounded-lg border border-sky-500/20 bg-[#050d1e] p-2.5 grid grid-cols-2 gap-1.5 font-mono text-[10px]">
-              <div className="p-1.5 rounded bg-[#08152c] border border-sky-500/15">
+            <div className="rounded-lg border border-sky-500/20 bg-[var(--surface-elevated)] p-2.5 grid grid-cols-2 gap-1.5 font-mono text-[10px]">
+              <div className="p-1.5 rounded bg-[var(--surface-elevated)] border border-sky-500/15">
                 <div className="text-slate-400 font-sans">Exact Calculus ∫</div>
                 <div className="text-emerald-300 font-bold">
                   {params.mode === 'straight_bisector'
@@ -284,7 +284,7 @@ export function Mag123AnalysisPanel({
                         : `${wf.fNetExactN.toFixed(3)} N`}
                 </div>
               </div>
-              <div className="p-1.5 rounded bg-[#08152c] border border-amber-500/15">
+              <div className="p-1.5 rounded bg-[var(--surface-elevated)] border border-amber-500/15">
                 <div className="text-slate-400 font-sans">Riemann (N={params.riemannSegments})</div>
                 <div className="text-amber-300 font-bold">
                   {params.mode === 'straight_bisector'
@@ -305,7 +305,7 @@ export function Mag123AnalysisPanel({
         {/* ================================================================ */}
         {activeTab === '2A' && (
           <>
-            <div className="rounded-lg border border-sky-500/25 bg-[#050d1e] p-2.5 space-y-2">
+            <div className="rounded-lg border border-sky-500/25 bg-[var(--surface-elevated)] p-2.5 space-y-2">
               <div className="text-[10.5px] font-bold uppercase tracking-wider text-sky-300">
                 CED Biot–Savart Symbolic Derivations
               </div>
@@ -325,7 +325,7 @@ export function Mag123AnalysisPanel({
                     className={`py-1 px-2 rounded-md border text-[10px] font-bold ${
                       params.derivationId === d.id
                         ? 'bg-sky-500/25 border-sky-400 text-sky-50'
-                        : 'bg-[#08152c] border-sky-500/20 text-slate-400'
+                        : 'bg-[var(--surface-elevated)] border-sky-500/20 text-slate-400'
                     }`}
                   >
                     {d.label}
@@ -338,7 +338,7 @@ export function Mag123AnalysisPanel({
               </div>
               <div className="space-y-1.5">
                 {activeDeriv.steps.map((step) => (
-                  <div key={step.label} className="p-2 rounded bg-[#08152c] border border-sky-500/15 space-y-0.5">
+                  <div key={step.label} className="p-2 rounded bg-[var(--surface-elevated)] border border-sky-500/15 space-y-0.5">
                     <div className="text-[10px] font-bold text-sky-300">{step.label}</div>
                     <div className="font-mono text-[10px] text-amber-200">{step.math}</div>
                     <div className="text-[10px] text-slate-400">{step.note}</div>
@@ -358,7 +358,7 @@ export function Mag123AnalysisPanel({
         {/* ================================================================ */}
         {activeTab === '2D' && (
           <>
-            <div className="rounded-lg border border-sky-500/25 bg-[#050d1e] p-2.5 space-y-2">
+            <div className="rounded-lg border border-sky-500/25 bg-[var(--surface-elevated)] p-2.5 space-y-2">
               <div className="text-[10.5px] font-bold uppercase tracking-wider text-sky-300">
                 Functional Dependence Scaling Predictor
               </div>
@@ -387,19 +387,19 @@ export function Mag123AnalysisPanel({
               </div>
 
               <div className="grid grid-cols-2 gap-1.5 font-mono text-[10px]">
-                <div className="p-1.5 rounded bg-[#08152c] border border-sky-500/20">
+                <div className="p-1.5 rounded bg-[var(--surface-elevated)] border border-sky-500/20">
                   <div className="text-slate-400">Loop B ∝ I / R</div>
                   <div className="text-emerald-300 font-bold text-xs">{result.scaling.ratioLoopB.toFixed(2)}×</div>
                 </div>
-                <div className="p-1.5 rounded bg-[#08152c] border border-sky-500/20">
+                <div className="p-1.5 rounded bg-[var(--surface-elevated)] border border-sky-500/20">
                   <div className="text-slate-400">Arc B ∝ I θ / R</div>
                   <div className="text-amber-300 font-bold text-xs">{result.scaling.ratioArcB.toFixed(2)}×</div>
                 </div>
-                <div className="p-1.5 rounded bg-[#08152c] border border-sky-500/20">
+                <div className="p-1.5 rounded bg-[var(--surface-elevated)] border border-sky-500/20">
                   <div className="text-slate-400">Long Wire B ∝ I / a</div>
                   <div className="text-sky-300 font-bold text-xs">{result.scaling.ratioInfWireB.toFixed(2)}×</div>
                 </div>
-                <div className="p-1.5 rounded bg-[#08152c] border border-sky-500/20">
+                <div className="p-1.5 rounded bg-[var(--surface-elevated)] border border-sky-500/20">
                   <div className="text-slate-400">Parallel F/L ∝ I₁/d</div>
                   <div className="text-rose-300 font-bold text-xs">{result.scaling.ratioParallelF.toFixed(2)}×</div>
                 </div>
@@ -414,7 +414,7 @@ export function Mag123AnalysisPanel({
         {/* ================================================================ */}
         {activeTab === '3C' && (
           <>
-            <div className="rounded-lg border border-sky-500/25 bg-[#050d1e] p-2.5 space-y-1.5">
+            <div className="rounded-lg border border-sky-500/25 bg-[var(--surface-elevated)] p-2.5 space-y-1.5">
               <div className="text-[10.5px] font-bold uppercase tracking-wider text-sky-300">
                 Live Biot–Savart Vector & Symmetry Proof
               </div>
@@ -424,7 +424,7 @@ export function Mag123AnalysisPanel({
                 { text: `Loop Axis Twin Radial Cancel: dB_y,top + dB_y,bot = ${ax.twinRadialSumMicroT.toFixed(3)} µT`, ok: true },
                 { text: `Semicircle Force = Straight Chord: ${wf.straightEquivalentN.toFixed(2)} N (Closed loop = 0)`, ok: true },
               ].map((item) => (
-                <div key={item.text} className="flex items-center gap-1.5 px-2 py-1 rounded bg-[#08152c] border border-sky-500/15 text-[10px]">
+                <div key={item.text} className="flex items-center gap-1.5 px-2 py-1 rounded bg-[var(--surface-elevated)] border border-sky-500/15 text-[10px]">
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                   <span className="text-slate-200">{item.text}</span>
                 </div>

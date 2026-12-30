@@ -119,7 +119,7 @@ export function Orbits66Workbench({
   return (
     <div
       data-testid="orbits66-workbench"
-      className="relative w-full h-screen overflow-hidden bg-[#030a09] text-emerald-50 select-none"
+      className="relative w-full h-screen overflow-hidden bg-[var(--surface-canvas)] text-emerald-50 select-none"
     >
       <Orbits66Viewport
         params={params}
@@ -129,7 +129,7 @@ export function Orbits66Workbench({
       />
 
       {/* Top-Center Header */}
-      <header className="fixed top-[68px] left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 px-4 py-1.5 rounded-xl bg-[#04100d]/95 border border-emerald-500/30 shadow-xl">
+      <header className="fixed top-[68px] left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 px-4 py-1.5 rounded-xl bg-[var(--surface-elevated)]/95 border border-emerald-500/30 shadow-xl">
         <div className="flex items-center gap-2">
           <Orbit className="w-4 h-4 text-emerald-400" />
           <span className="text-[11px] font-mono font-bold uppercase tracking-[0.14em] text-emerald-300 whitespace-nowrap">
@@ -149,16 +149,16 @@ export function Orbits66Workbench({
       </header>
 
       {/* Live Proof Strip */}
-      <div className="fixed top-[110px] left-1/2 -translate-x-1/2 z-20 px-3.5 py-1 rounded-lg bg-[#04100d]/95 border border-emerald-400/35 shadow-lg text-[11px] font-mono font-semibold text-emerald-300 whitespace-nowrap">
+      <div className="fixed top-[110px] left-1/2 -translate-x-1/2 z-20 px-3.5 py-1 rounded-lg bg-[var(--surface-elevated)]/95 border border-emerald-400/35 shadow-lg text-[11px] font-mono font-semibold text-emerald-300 whitespace-nowrap">
         {liveProofText}
       </div>
 
       {/* Left Controls Dock */}
       <aside
         aria-label="Topic 6.6 Orbiting Satellites Controls"
-        className="fixed left-4 top-[68px] bottom-14 w-[300px] z-20 flex flex-col rounded-xl bg-[#04100d]/95 border border-emerald-500/25 shadow-2xl overflow-hidden text-emerald-50"
+        className="fixed left-4 top-[68px] bottom-14 w-[300px] z-20 flex flex-col rounded-xl bg-[var(--surface-elevated)]/95 border border-emerald-500/25 shadow-2xl overflow-hidden text-emerald-50"
       >
-        <div className="px-3.5 py-2.5 border-b border-emerald-500/20 bg-[#051510] flex items-center justify-between">
+        <div className="px-3.5 py-2.5 border-b border-emerald-500/20 bg-[var(--surface-elevated)] flex items-center justify-between">
           <div className="flex items-center gap-1.5">
             <Orbit className="w-3.5 h-3.5 text-emerald-400" />
             <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-300">
@@ -170,7 +170,7 @@ export function Orbits66Workbench({
               type="button"
               onClick={() => updateParam('isPlaying', !params.isPlaying)}
               title={params.isPlaying ? 'Pause' : 'Play'}
-              className="p-1.5 rounded-md bg-[#040d0a] hover:bg-emerald-950/60 border border-emerald-500/25 text-emerald-300"
+              className="p-1.5 rounded-md bg-[var(--surface-canvas)] hover:bg-emerald-950/60 border border-emerald-500/25 text-emerald-300"
             >
               {params.isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
             </button>
@@ -178,7 +178,7 @@ export function Orbits66Workbench({
               type="button"
               onClick={handleReset}
               title="Reset lab & camera"
-              className="p-1.5 rounded-md bg-[#040d0a] hover:bg-emerald-950/60 border border-emerald-500/25 text-emerald-200"
+              className="p-1.5 rounded-md bg-[var(--surface-canvas)] hover:bg-emerald-950/60 border border-emerald-500/25 text-emerald-200"
             >
               <RotateCcw className="w-3.5 h-3.5" />
             </button>
@@ -186,7 +186,7 @@ export function Orbits66Workbench({
         </div>
 
         {/* 4 Interactive Mode Tabs */}
-        <div className="p-2.5 border-b border-emerald-500/20 bg-[#04120e]">
+        <div className="p-2.5 border-b border-emerald-500/20 bg-[var(--surface-elevated)]">
           <div className="grid grid-cols-2 gap-1.5">
             {modeButtons.map((btn) => {
               const active = params.mode === btn.id;
@@ -201,7 +201,7 @@ export function Orbits66Workbench({
                   className={`flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg text-[11px] font-bold border transition-colors ${
                     active
                       ? 'bg-emerald-500/25 border-emerald-400 text-emerald-50 shadow-inner'
-                      : 'bg-[#040d0a] border-emerald-500/20 text-emerald-200/75 hover:border-emerald-400/45 hover:text-emerald-50'
+                      : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-200/75 hover:border-emerald-400/45 hover:text-emerald-50'
                   }`}
                 >
                   {btn.icon}
@@ -226,7 +226,7 @@ export function Orbits66Workbench({
                   className={`py-1 px-2 rounded-lg border text-[10.5px] font-bold ${
                     params.centralBody === bid
                       ? 'bg-emerald-500/25 border-emerald-400 text-emerald-100'
-                      : 'bg-[#040d0a] border-emerald-500/20 text-slate-400'
+                      : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-slate-400'
                   }`}
                 >
                   {CENTRAL_BODIES[bid].name}
@@ -254,7 +254,7 @@ export function Orbits66Workbench({
                 <input type="range" min={1.2} max={5.0} step={0.1} value={params.circRadiusInR0} onChange={(e) => updateParam('circRadiusInR0', Number(e.target.value))} className="w-full accent-sky-400" />
               </div>
 
-              <div className="rounded-lg border border-emerald-500/20 bg-[#030b09] p-2.5 space-y-1 font-mono text-[10.5px]">
+              <div className="rounded-lg border border-emerald-500/20 bg-[var(--surface-canvas)] p-2.5 space-y-1 font-mono text-[10.5px]">
                 <div className="flex justify-between"><span className="text-slate-400 font-sans">Circular v_circ:</span><span className="text-sky-300 font-bold">{result.circular.speedKmS.toFixed(2)} km/s</span></div>
                 <div className="flex justify-between"><span className="text-slate-400 font-sans">Escape v_esc (√2 v_c):</span><span className="text-amber-300">{result.circular.escapeSpeedAtRKmS.toFixed(2)} km/s</span></div>
                 <div className="flex justify-between"><span className="text-slate-400 font-sans">Orbital Period T:</span><span className="text-emerald-300">{result.circular.periodMin.toFixed(0)} min</span></div>
@@ -281,7 +281,7 @@ export function Orbits66Workbench({
                 <input type="range" min={0} max={0.72} step={0.02} value={params.ellipEccentricity} onChange={(e) => updateParam('ellipEccentricity', Number(e.target.value))} className="w-full accent-emerald-400" />
               </div>
 
-              <div className="rounded-lg border border-emerald-500/20 bg-[#030b09] p-2.5 space-y-1 font-mono text-[10.5px]">
+              <div className="rounded-lg border border-emerald-500/20 bg-[var(--surface-canvas)] p-2.5 space-y-1 font-mono text-[10.5px]">
                 <div className="flex justify-between"><span className="text-slate-400 font-sans">Periapsis v_p:</span><span className="text-amber-300 font-bold">{result.elliptical.vPeriKmS.toFixed(2)} km/s</span></div>
                 <div className="flex justify-between"><span className="text-slate-400 font-sans">Apoapsis v_a:</span><span className="text-sky-300 font-bold">{result.elliptical.vApoKmS.toFixed(2)} km/s</span></div>
                 <div className="flex justify-between"><span className="text-slate-400 font-sans">Ratio v_p / v_a:</span><span className="text-emerald-300 font-bold">{result.elliptical.speedRatioVpToVa.toFixed(2)}×</span></div>
@@ -309,9 +309,9 @@ export function Orbits66Workbench({
               </div>
 
               <div className="grid grid-cols-3 gap-1">
-                <button type="button" onClick={() => handleApplyPreset({ launchSpeedRatioToCirc: 1.0 })} className="py-1 rounded bg-[#040d0a] border border-emerald-500/30 text-[9.5px] font-bold text-emerald-300">Circle (1.0)</button>
+                <button type="button" onClick={() => handleApplyPreset({ launchSpeedRatioToCirc: 1.0 })} className="py-1 rounded bg-[var(--surface-canvas)] border border-emerald-500/30 text-[9.5px] font-bold text-emerald-300">Circle (1.0)</button>
                 <button type="button" onClick={() => handleApplyPreset({ launchSpeedRatioToCirc: Math.SQRT2 })} className="py-1 rounded bg-amber-500/20 border border-amber-400 text-[9.5px] font-bold text-amber-200">Escape (√2)</button>
-                <button type="button" onClick={() => handleApplyPreset({ launchSpeedRatioToCirc: 1.65 })} className="py-1 rounded bg-[#040d0a] border border-sky-500/30 text-[9.5px] font-bold text-sky-300">Hyper (1.65)</button>
+                <button type="button" onClick={() => handleApplyPreset({ launchSpeedRatioToCirc: 1.65 })} className="py-1 rounded bg-[var(--surface-canvas)] border border-sky-500/30 text-[9.5px] font-bold text-sky-300">Hyper (1.65)</button>
               </div>
             </>
           )}
@@ -335,7 +335,7 @@ export function Orbits66Workbench({
                 <input type="range" min={2.6} max={5.5} step={0.1} value={params.transferR2InR0} onChange={(e) => updateParam('transferR2InR0', Number(e.target.value))} className="w-full accent-emerald-400" />
               </div>
 
-              <div className="rounded-lg border border-emerald-500/20 bg-[#030b09] p-2.5 space-y-1 font-mono text-[10.5px]">
+              <div className="rounded-lg border border-emerald-500/20 bg-[var(--surface-canvas)] p-2.5 space-y-1 font-mono text-[10.5px]">
                 <div className="flex justify-between"><span className="text-slate-400 font-sans">Burn 1 + Burn 2:</span><span className="text-amber-300 font-bold">+{result.transfer.totalDeltaVKmS.toFixed(2)} km/s</span></div>
                 <div className="flex justify-between"><span className="text-slate-400 font-sans">Work ΔE Needed:</span><span className="text-emerald-300 font-bold">+{result.transfer.workTotalNeededGJ.toFixed(2)} GJ</span></div>
               </div>
@@ -346,10 +346,10 @@ export function Orbits66Workbench({
           <div className="pt-1 border-t border-emerald-500/20">
             <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-300 mb-1.5">3D Visual Overlays</div>
             <div className="grid grid-cols-2 gap-1.5">
-              <button type="button" onClick={() => updateParam('showVectors', !params.showVectors)} className={`py-1.5 px-2 rounded-md border text-[10.5px] font-bold ${params.showVectors ? 'bg-sky-500/20 border-sky-400 text-sky-100' : 'bg-[#040d0a] border-emerald-500/20 text-slate-400'}`}>v &amp; F_g Arrows</button>
-              <button type="button" onClick={() => updateParam('showAreaSweep', !params.showAreaSweep)} className={`py-1.5 px-2 rounded-md border text-[10.5px] font-bold ${params.showAreaSweep ? 'bg-emerald-500/20 border-emerald-400 text-emerald-100' : 'bg-[#040d0a] border-emerald-500/20 text-slate-400'}`}>Area Sweep</button>
-              <button type="button" onClick={() => updateParam('showEnergyBars', !params.showEnergyBars)} className={`py-1.5 px-2 rounded-md border text-[10.5px] font-bold ${params.showEnergyBars ? 'bg-amber-500/20 border-amber-400 text-amber-100' : 'bg-[#040d0a] border-emerald-500/20 text-slate-400'}`}>Energy Bars</button>
-              <button type="button" onClick={() => updateParam('showLabels', !params.showLabels)} className={`py-1.5 px-2 rounded-md border text-[10.5px] font-bold ${params.showLabels ? 'bg-violet-500/20 border-violet-400 text-violet-100' : 'bg-[#040d0a] border-emerald-500/20 text-slate-400'}`}>3D Labels</button>
+              <button type="button" onClick={() => updateParam('showVectors', !params.showVectors)} className={`py-1.5 px-2 rounded-md border text-[10.5px] font-bold ${params.showVectors ? 'bg-sky-500/20 border-sky-400 text-sky-100' : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-slate-400'}`}>v &amp; F_g Arrows</button>
+              <button type="button" onClick={() => updateParam('showAreaSweep', !params.showAreaSweep)} className={`py-1.5 px-2 rounded-md border text-[10.5px] font-bold ${params.showAreaSweep ? 'bg-emerald-500/20 border-emerald-400 text-emerald-100' : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-slate-400'}`}>Area Sweep</button>
+              <button type="button" onClick={() => updateParam('showEnergyBars', !params.showEnergyBars)} className={`py-1.5 px-2 rounded-md border text-[10.5px] font-bold ${params.showEnergyBars ? 'bg-amber-500/20 border-amber-400 text-amber-100' : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-slate-400'}`}>Energy Bars</button>
+              <button type="button" onClick={() => updateParam('showLabels', !params.showLabels)} className={`py-1.5 px-2 rounded-md border text-[10.5px] font-bold ${params.showLabels ? 'bg-violet-500/20 border-violet-400 text-violet-100' : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-slate-400'}`}>3D Labels</button>
             </div>
           </div>
         </div>
@@ -363,7 +363,7 @@ export function Orbits66Workbench({
       />
 
       {/* Bottom Key Insight Bar */}
-      <div className="fixed bottom-3 left-1/2 -translate-x-1/2 z-20 max-w-[660px] w-[calc(100%-690px)] min-w-[340px] px-4 py-2 rounded-xl bg-[#04100d]/95 border border-emerald-500/25 shadow-xl text-[11.5px] text-emerald-100 leading-snug text-center">
+      <div className="fixed bottom-3 left-1/2 -translate-x-1/2 z-20 max-w-[660px] w-[calc(100%-690px)] min-w-[340px] px-4 py-2 rounded-xl bg-[var(--surface-elevated)]/95 border border-emerald-500/25 shadow-xl text-[11.5px] text-emerald-100 leading-snug text-center">
         {bottomInsight}
       </div>
 
@@ -375,8 +375,8 @@ export function Orbits66Workbench({
           aria-modal="true"
           aria-label="AP Physics C Mechanics Topic 6.6 Course Requirements"
         >
-          <div className="w-full max-w-2xl max-h-[85vh] flex flex-col rounded-2xl bg-[#04100d] border border-emerald-500/35 shadow-2xl overflow-hidden text-emerald-50">
-            <div className="px-5 py-3.5 border-b border-emerald-500/25 bg-[#061a14] flex items-center justify-between">
+          <div className="w-full max-w-2xl max-h-[85vh] flex flex-col rounded-2xl bg-[var(--surface-elevated)] border border-emerald-500/35 shadow-2xl overflow-hidden text-emerald-50">
+            <div className="px-5 py-3.5 border-b border-emerald-500/25 bg-[var(--surface-elevated)] flex items-center justify-between">
               <div>
                 <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-400">
                   AP Physics C: Mechanics · Unit 6 · Pages 118–119
@@ -385,7 +385,7 @@ export function Orbits66Workbench({
                   Topic 6.6: Motion of Orbiting Satellites
                 </h2>
               </div>
-              <button type="button" onClick={() => setShowCedModal(false)} className="p-1.5 rounded-lg bg-[#040d0a] hover:bg-emerald-950 border border-emerald-500/30 text-emerald-200" aria-label="Close CED 6.6 modal">
+              <button type="button" onClick={() => setShowCedModal(false)} className="p-1.5 rounded-lg bg-[var(--surface-canvas)] hover:bg-emerald-950 border border-emerald-500/30 text-emerald-200" aria-label="Close CED 6.6 modal">
                 <X className="w-4 h-4" />
               </button>
             </div>
@@ -409,9 +409,9 @@ export function Orbits66Workbench({
               </div>
 
               <div className="grid grid-cols-3 gap-2 text-[11px]">
-                <div className="rounded-lg bg-[#030b09] border border-emerald-500/20 p-2"><strong className="text-emerald-300">1.C:</strong> Qualitative sketches of orbital graphs.</div>
-                <div className="rounded-lg bg-[#030b09] border border-emerald-500/20 p-2"><strong className="text-emerald-300">2.A:</strong> Derive symbolic orbital expressions.</div>
-                <div className="rounded-lg bg-[#030b09] border border-emerald-500/20 p-2"><strong className="text-emerald-300">3.C:</strong> Justify claims with laws &amp; evidence.</div>
+                <div className="rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20 p-2"><strong className="text-emerald-300">1.C:</strong> Qualitative sketches of orbital graphs.</div>
+                <div className="rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20 p-2"><strong className="text-emerald-300">2.A:</strong> Derive symbolic orbital expressions.</div>
+                <div className="rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20 p-2"><strong className="text-emerald-300">3.C:</strong> Justify claims with laws &amp; evidence.</div>
               </div>
             </div>
           </div>

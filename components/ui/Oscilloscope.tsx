@@ -206,7 +206,7 @@ export const Oscilloscope: React.FC<OscilloscopeProps> = ({
       </div>
 
       {/* Canvas Area (Clean, Uncluttered Waveform Grid) */}
-      <div className="relative flex-1 w-full min-h-0 bg-[#060a14]">
+      <div className="relative flex-1 w-full min-h-0 bg-[var(--surface-canvas)]">
         <canvas ref={canvasRef} className="w-full h-full block" />
       </div>
 

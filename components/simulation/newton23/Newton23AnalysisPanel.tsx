@@ -50,7 +50,7 @@ export const Newton23AnalysisPanel: React.FC<Newton23AnalysisPanelProps> = ({
   return (
     <aside
       aria-label="Newton's Third Law Analysis Panel"
-      className="absolute top-20 right-4 z-20 w-[356px] max-h-[calc(100vh-6.5rem)] flex flex-col bg-[#061410]/95 border border-emerald-500/30 rounded-2xl shadow-2xl overflow-hidden"
+      className="absolute top-20 right-4 z-20 w-[356px] max-h-[calc(100vh-6.5rem)] flex flex-col bg-[var(--surface-elevated)]/95 border border-emerald-500/30 rounded-2xl shadow-2xl overflow-hidden"
     >
       {/* Header */}
       <div className="flex items-center justify-between px-4 py-3 border-b border-emerald-500/20">
@@ -77,7 +77,7 @@ export const Newton23AnalysisPanel: React.FC<Newton23AnalysisPanelProps> = ({
       {!collapsed && (
         <>
           {/* 4 AP Suggested Skill Tabs */}
-          <div className="grid grid-cols-4 gap-1 p-2 bg-[#040d0a] border-b border-emerald-500/15">
+          <div className="grid grid-cols-4 gap-1 p-2 bg-[var(--surface-canvas)] border-b border-emerald-500/15">
             {(
               [
                 { id: 'diagram', label: '1.A Diag', icon: <Activity className="w-3 h-3" /> },
@@ -107,7 +107,7 @@ export const Newton23AnalysisPanel: React.FC<Newton23AnalysisPanelProps> = ({
             {/* =============================================================== */}
             {activeTab === 'diagram' && (
               <>
-                <div className="bg-[#040d0a] border border-emerald-500/20 rounded-xl p-2.5">
+                <div className="bg-[var(--surface-canvas)] border border-emerald-500/20 rounded-xl p-2.5">
                   <div className="flex items-center justify-between mb-1.5">
                     <span className="text-[10px] font-semibold text-emerald-300">
                       {diag.kind === 'paired_fbd'
@@ -123,7 +123,7 @@ export const Newton23AnalysisPanel: React.FC<Newton23AnalysisPanelProps> = ({
                   {diag.kind === 'paired_fbd' && (
                     <svg
                       viewBox={`0 0 ${diag.width} ${diag.height}`}
-                      className="w-full h-[186px] bg-[#020806] rounded-lg border border-emerald-500/15"
+                      className="w-full h-[186px] bg-[var(--surface-canvas)] rounded-lg border border-emerald-500/15"
                       role="img"
                       aria-label="Paired Newton's Third Law Free-Body Diagrams"
                     >
@@ -241,7 +241,7 @@ export const Newton23AnalysisPanel: React.FC<Newton23AnalysisPanelProps> = ({
                   {diag.kind === 'tension_profile' && diag.tensionCurve && (
                     <svg
                       viewBox={`0 0 ${diag.width} ${diag.height}`}
-                      className="w-full h-[186px] bg-[#020806] rounded-lg border border-emerald-500/15"
+                      className="w-full h-[186px] bg-[var(--surface-canvas)] rounded-lg border border-emerald-500/15"
                       role="img"
                       aria-label="Tension versus position along string graph"
                     >
@@ -340,7 +340,7 @@ export const Newton23AnalysisPanel: React.FC<Newton23AnalysisPanelProps> = ({
                   {diag.kind === 'pulley_compare' && diag.pulleyBars && (
                     <svg
                       viewBox={`0 0 ${diag.width} ${diag.height}`}
-                      className="w-full h-[186px] bg-[#020806] rounded-lg border border-emerald-500/15"
+                      className="w-full h-[186px] bg-[var(--surface-canvas)] rounded-lg border border-emerald-500/15"
                       role="img"
                       aria-label="Pulley tension T_A versus T_B comparison"
                     >
@@ -415,7 +415,7 @@ export const Newton23AnalysisPanel: React.FC<Newton23AnalysisPanelProps> = ({
                 </div>
 
                 {/* Live Third-Law Verification Readout */}
-                <div className="bg-[#040d0a] border border-emerald-500/20 rounded-xl p-2.5 space-y-1.5">
+                <div className="bg-[var(--surface-canvas)] border border-emerald-500/20 rounded-xl p-2.5 space-y-1.5">
                   <div className="flex items-center justify-between text-[10.5px]">
                     <span className="font-semibold text-emerald-300">Third-Law Audit</span>
                     <MathFormula formulaKey="sim-newton23" className="text-rose-300 text-[11px]" />
@@ -426,7 +426,7 @@ export const Newton23AnalysisPanel: React.FC<Newton23AnalysisPanelProps> = ({
                 </div>
 
                 {/* Agent-on-Object Force Ledger */}
-                <div className="bg-[#040d0a] border border-emerald-500/20 rounded-xl p-2.5 space-y-1.5">
+                <div className="bg-[var(--surface-canvas)] border border-emerald-500/20 rounded-xl p-2.5 space-y-1.5">
                   <div className="text-[10px] font-semibold text-slate-300">
                     Active Force Interactions (Agent → Object)
                   </div>
@@ -461,7 +461,7 @@ export const Newton23AnalysisPanel: React.FC<Newton23AnalysisPanelProps> = ({
                   {evaluation.comparisonRows.map((row, idx) => (
                     <div
                       key={idx}
-                      className="bg-[#040d0a] border border-emerald-500/20 rounded-xl p-2.5 space-y-1.5"
+                      className="bg-[var(--surface-canvas)] border border-emerald-500/20 rounded-xl p-2.5 space-y-1.5"
                     >
                       <div className="flex items-center justify-between">
                         <span className="text-[10.5px] font-semibold text-emerald-300">
@@ -484,7 +484,7 @@ export const Newton23AnalysisPanel: React.FC<Newton23AnalysisPanelProps> = ({
                 </div>
 
                 {/* Trial Logger */}
-                <div className="bg-[#040d0a] border border-emerald-500/20 rounded-xl p-2.5 space-y-2">
+                <div className="bg-[var(--surface-canvas)] border border-emerald-500/20 rounded-xl p-2.5 space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="text-[10.5px] font-semibold text-white">
                       Skill 2.C Trial Comparison Log ({records.length})
@@ -550,7 +550,7 @@ export const Newton23AnalysisPanel: React.FC<Newton23AnalysisPanelProps> = ({
             {/* =============================================================== */}
             {activeTab === 'claim' && (
               <div className="space-y-2.5">
-                <div className="flex items-center justify-between bg-[#040d0a] border border-emerald-500/20 rounded-xl px-3 py-2">
+                <div className="flex items-center justify-between bg-[var(--surface-canvas)] border border-emerald-500/20 rounded-xl px-3 py-2">
                   <span className="text-[10.5px] font-semibold text-emerald-300">
                     Skill 3.B · Claim Mastery
                   </span>
@@ -565,7 +565,7 @@ export const Newton23AnalysisPanel: React.FC<Newton23AnalysisPanelProps> = ({
                   return (
                     <div
                       key={q.id}
-                      className="bg-[#040d0a] border border-emerald-500/20 rounded-xl p-2.5 space-y-2"
+                      className="bg-[var(--surface-canvas)] border border-emerald-500/20 rounded-xl p-2.5 space-y-2"
                     >
                       <div className="flex items-center justify-between">
                         <span className="font-mono text-[9.5px] text-emerald-400">
@@ -621,7 +621,7 @@ export const Newton23AnalysisPanel: React.FC<Newton23AnalysisPanelProps> = ({
             {/* =============================================================== */}
             {activeTab === 'justify' && (
               <div className="space-y-2.5">
-                <div className="bg-[#040d0a] border border-emerald-500/20 rounded-xl p-2.5 space-y-1.5">
+                <div className="bg-[var(--surface-canvas)] border border-emerald-500/20 rounded-xl p-2.5 space-y-1.5">
                   <div className="text-[10px] font-semibold text-emerald-300">
                     Live Governing Equations
                   </div>
@@ -635,7 +635,7 @@ export const Newton23AnalysisPanel: React.FC<Newton23AnalysisPanelProps> = ({
                   ))}
                 </div>
 
-                <div className="bg-[#040d0a] border border-emerald-500/20 rounded-xl p-2.5 space-y-2">
+                <div className="bg-[var(--surface-canvas)] border border-emerald-500/20 rounded-xl p-2.5 space-y-2">
                   <div className="text-[10px] font-semibold text-emerald-300">
                     Skill 3.C · Evidence-Based Justification
                   </div>

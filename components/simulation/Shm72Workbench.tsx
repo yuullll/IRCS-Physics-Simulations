@@ -173,13 +173,13 @@ export default function Shm72Workbench({
   }, [metrics, params]);
 
   return (
-    <div className="relative flex h-full w-full flex-col overflow-hidden bg-[#030a09] text-emerald-50 select-none">
+    <div className="relative flex h-full w-full flex-col overflow-hidden bg-[var(--surface-canvas)] text-emerald-50 select-none">
       {/* Main 3-column Workspace Body (Left Controls | Center 3D Viewport | Right AP Skills Panel) */}
       <div className="relative flex min-h-0 flex-1 overflow-hidden">
         {/* ================= LEFT CONTROLS DOCK (300px) ================= */}
         <aside
           aria-label="Topic 7.2 Simulation Controls"
-          className="z-10 flex h-full w-[300px] shrink-0 flex-col border-r border-emerald-500/20 bg-[#050f0d]"
+          className="z-10 flex h-full w-[300px] shrink-0 flex-col border-r border-emerald-500/20 bg-[var(--surface-canvas)]"
         >
           {/* Playback & Stopwatch Bar */}
           <div className="border-b border-emerald-500/15 px-3.5 pt-16 pb-3 space-y-2.5">
@@ -205,7 +205,7 @@ export default function Shm72Workbench({
                 type="button"
                 onClick={handleReset}
                 title="Reset stopwatch and phase to t = 0"
-                className="flex items-center justify-center gap-1 rounded-lg border border-emerald-500/25 bg-[#071613] px-3 py-2 text-xs font-medium text-emerald-200 hover:border-emerald-400/50 cursor-pointer"
+                className="flex items-center justify-center gap-1 rounded-lg border border-emerald-500/25 bg-[var(--surface-elevated)] px-3 py-2 text-xs font-medium text-emerald-200 hover:border-emerald-400/50 cursor-pointer"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 <span>t = 0</span>
@@ -224,7 +224,7 @@ export default function Shm72Workbench({
                     className={`rounded px-2 py-0.5 font-mono text-[10.5px] font-semibold transition-colors cursor-pointer ${
                       playbackSpeed === spd
                         ? 'bg-emerald-500/25 text-emerald-100 ring-1 ring-emerald-400/45'
-                        : 'bg-[#071613] text-emerald-300/70 hover:text-emerald-100'
+                        : 'bg-[var(--surface-elevated)] text-emerald-300/70 hover:text-emerald-100'
                     }`}
                   >
                     {spd}×
@@ -257,7 +257,7 @@ export default function Shm72Workbench({
                       className={`rounded-lg border px-2 py-2 text-left transition-colors cursor-pointer ${
                         active
                           ? 'border-emerald-400/70 bg-emerald-500/20 text-emerald-50'
-                          : 'border-emerald-500/15 bg-[#071613] text-emerald-200/75 hover:border-emerald-400/35'
+                          : 'border-emerald-500/15 bg-[var(--surface-elevated)] text-emerald-200/75 hover:border-emerald-400/35'
                       }`}
                     >
                       <div className="text-[11px] font-semibold leading-tight">
@@ -274,7 +274,7 @@ export default function Shm72Workbench({
 
             {/* ================= MODE 1 CONTROLS: OMEGA, T & f ================= */}
             {params.mode === 'omega_period_freq' && (
-              <div className="space-y-3 rounded-xl border border-emerald-500/20 bg-[#071613] p-3">
+              <div className="space-y-3 rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-3">
                 <div className="flex items-center gap-1.5 text-[11px] font-semibold text-emerald-200">
                   <Compass className="h-3.5 w-3.5 text-emerald-400" />
                   <span>Phasor & Frequency Controls</span>
@@ -329,7 +329,7 @@ export default function Shm72Workbench({
                         key={pr.label}
                         type="button"
                         onClick={() => updateParams({ omegaDriver: pr.val })}
-                        className="rounded border border-emerald-500/20 bg-[#040d0c] py-1 font-mono text-[10.5px] text-emerald-200 hover:border-emerald-400/50 cursor-pointer"
+                        className="rounded border border-emerald-500/20 bg-[var(--surface-canvas)] py-1 font-mono text-[10.5px] text-emerald-200 hover:border-emerald-400/50 cursor-pointer"
                       >
                         {pr.label}
                       </button>
@@ -342,7 +342,7 @@ export default function Shm72Workbench({
             {/* ================= MODE 2 CONTROLS: SPRING-MASS ================= */}
             {params.mode === 'spring_oscillator' && (
               <div className="space-y-3">
-                <div className="space-y-3 rounded-xl border border-emerald-500/20 bg-[#071613] p-3">
+                <div className="space-y-3 rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-3">
                   <div className="flex items-center gap-1.5 text-[11px] font-semibold text-emerald-200">
                     <SlidersHorizontal className="h-3.5 w-3.5 text-emerald-400" />
                     <span>Oscillator A (Reference)</span>
@@ -397,7 +397,7 @@ export default function Shm72Workbench({
                           className={`rounded-md border px-2 py-1.5 text-left transition-colors cursor-pointer ${
                             params.springArrangement === arr.id
                               ? 'border-emerald-400/65 bg-emerald-500/20 text-emerald-50'
-                              : 'border-emerald-500/15 bg-[#040d0c] text-emerald-200/70 hover:border-emerald-400/35'
+                              : 'border-emerald-500/15 bg-[var(--surface-canvas)] text-emerald-200/70 hover:border-emerald-400/35'
                           }`}
                         >
                           <div className="text-[10.5px] font-semibold">
@@ -413,7 +413,7 @@ export default function Shm72Workbench({
                 </div>
 
                 {/* Comparison Oscillator B */}
-                <div className="space-y-2.5 rounded-xl border border-amber-500/25 bg-[#0b120e] p-3">
+                <div className="space-y-2.5 rounded-xl border border-amber-500/25 bg-[var(--surface-elevated)] p-3">
                   <div className="flex items-center justify-between">
                     <span className="text-[11px] font-semibold text-amber-300">
                       Comparator B (Amber)
@@ -426,7 +426,7 @@ export default function Shm72Workbench({
                       className={`rounded-md px-2 py-0.5 text-[10px] font-semibold cursor-pointer ${
                         params.compareEnabled
                           ? 'bg-amber-500/25 text-amber-100 ring-1 ring-amber-400/50'
-                          : 'bg-[#040d0c] text-emerald-200/60 border border-emerald-500/20'
+                          : 'bg-[var(--surface-canvas)] text-emerald-200/60 border border-emerald-500/20'
                       }`}
                     >
                       {params.compareEnabled ? 'Active' : 'Hidden'}
@@ -459,7 +459,7 @@ export default function Shm72Workbench({
             {/* ================= MODE 3 CONTROLS: SIMPLE PENDULUM ================= */}
             {params.mode === 'simple_pendulum' && (
               <div className="space-y-3">
-                <div className="space-y-3 rounded-xl border border-emerald-500/20 bg-[#071613] p-3">
+                <div className="space-y-3 rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-3">
                   <div className="flex items-center gap-1.5 text-[11px] font-semibold text-emerald-200">
                     <Gauge className="h-3.5 w-3.5 text-emerald-400" />
                     <span>Pendulum A (Reference)</span>
@@ -517,7 +517,7 @@ export default function Shm72Workbench({
                 </div>
 
                 {/* Comparison Pendulum B */}
-                <div className="space-y-2.5 rounded-xl border border-amber-500/25 bg-[#0b120e] p-3">
+                <div className="space-y-2.5 rounded-xl border border-amber-500/25 bg-[var(--surface-elevated)] p-3">
                   <div className="flex items-center justify-between">
                     <span className="text-[11px] font-semibold text-amber-300">
                       Comparator B (Amber)
@@ -530,7 +530,7 @@ export default function Shm72Workbench({
                       className={`rounded-md px-2 py-0.5 text-[10px] font-semibold cursor-pointer ${
                         params.compareEnabled
                           ? 'bg-amber-500/25 text-amber-100 ring-1 ring-amber-400/50'
-                          : 'bg-[#040d0c] text-emerald-200/60 border border-emerald-500/20'
+                          : 'bg-[var(--surface-canvas)] text-emerald-200/60 border border-emerald-500/20'
                       }`}
                     >
                       {params.compareEnabled ? 'Active' : 'Hidden'}
@@ -563,7 +563,7 @@ export default function Shm72Workbench({
             {/* ================= MODE 4 CONTROLS: SPRING VS PENDULUM ================= */}
             {params.mode === 'paired_race_lab' && (
               <div className="space-y-3">
-                <div className="space-y-2.5 rounded-xl border border-sky-500/25 bg-[#061517] p-3">
+                <div className="space-y-2.5 rounded-xl border border-sky-500/25 bg-[var(--surface-canvas)] p-3">
                   <div className="flex items-center justify-between">
                     <span className="flex items-center gap-1.5 text-[11px] font-semibold text-sky-200">
                       <Link2 className="h-3.5 w-3.5 text-sky-400" />
@@ -603,7 +603,7 @@ export default function Shm72Workbench({
                   />
                 </div>
 
-                <div className="space-y-2.5 rounded-xl border border-emerald-500/20 bg-[#071613] p-3">
+                <div className="space-y-2.5 rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-3">
                   <div className="text-[11px] font-semibold text-emerald-200">
                     Bench Tuning
                   </div>
@@ -644,7 +644,7 @@ export default function Shm72Workbench({
         </aside>
 
         {/* ================= CENTER 3D VIEWPORT + HUD OVERLAYS ================= */}
-        <main className="relative flex-1 min-w-0 overflow-hidden bg-[#040d0c]">
+        <main className="relative flex-1 min-w-0 overflow-hidden bg-[var(--surface-canvas)]">
           <Shm72Viewport
             params={params}
             simTimeRef={simTimeRef}
@@ -656,7 +656,7 @@ export default function Shm72Workbench({
 
           {/* Top-Center Header Card positioned cleanly below the fixed global navigation pods */}
           <div className="pointer-events-none absolute top-[68px] left-1/2 z-20 flex w-[calc(100%-24px)] max-w-[660px] -translate-x-1/2 flex-col items-center gap-1.5">
-            <div className="pointer-events-auto flex w-full items-center justify-between gap-3 rounded-xl border border-emerald-500/30 bg-[#051210]/95 px-3.5 py-2 shadow-lg">
+            <div className="pointer-events-auto flex w-full items-center justify-between gap-3 rounded-xl border border-emerald-500/30 bg-[var(--surface-elevated)]/95 px-3.5 py-2 shadow-lg">
               <div className="flex min-w-0 flex-col">
                 <div className="flex items-center gap-2">
                   <span className="text-[10px] font-bold tracking-[0.14em] text-emerald-400 uppercase whitespace-nowrap">
@@ -686,7 +686,7 @@ export default function Shm72Workbench({
             </div>
 
             {/* Compact Live Telemetry Strip */}
-            <div className="pointer-events-auto flex flex-wrap items-center justify-center gap-2 rounded-lg border border-emerald-500/20 bg-[#051210]/95 px-3 py-1 font-mono text-[11px] tabular-nums shadow">
+            <div className="pointer-events-auto flex flex-wrap items-center justify-center gap-2 rounded-lg border border-emerald-500/20 bg-[var(--surface-elevated)]/95 px-3 py-1 font-mono text-[11px] tabular-nums shadow">
               <span className="text-emerald-300">
                 T = <strong className="text-emerald-50">{metrics.periodA.toFixed(2)} s</strong>
               </span>
@@ -737,7 +737,7 @@ export default function Shm72Workbench({
 
           {/* Bottom Dynamic EK Insight Bar */}
           <div className="pointer-events-none absolute right-4 bottom-3 left-4 z-20 flex justify-center">
-            <div className="pointer-events-auto max-w-3xl rounded-xl border border-emerald-500/25 bg-[#051210]/95 px-4 py-2 text-center text-[11.5px] leading-snug text-emerald-100 shadow-lg">
+            <div className="pointer-events-auto max-w-3xl rounded-xl border border-emerald-500/25 bg-[var(--surface-elevated)]/95 px-4 py-2 text-center text-[11.5px] leading-snug text-emerald-100 shadow-lg">
               {dynamicInsight}
             </div>
           </div>
@@ -761,7 +761,7 @@ export default function Shm72Workbench({
           aria-label="AP Physics C Topic 7.2 Course Requirements"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
         >
-          <div className="max-h-[86vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-emerald-500/35 bg-[#051310] p-6 text-emerald-50 shadow-2xl">
+          <div className="max-h-[86vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-emerald-500/35 bg-[var(--surface-elevated)] p-6 text-emerald-50 shadow-2xl">
             <div className="flex items-start justify-between gap-4 border-b border-emerald-500/20 pb-4">
               <div>
                 <div className="text-[11px] font-bold tracking-[0.14em] text-emerald-400 uppercase">
@@ -775,14 +775,14 @@ export default function Shm72Workbench({
                 type="button"
                 onClick={() => setShowCedModal(false)}
                 aria-label="Close CED modal"
-                className="rounded-lg border border-emerald-500/25 bg-[#071b16] p-1.5 text-emerald-200 hover:border-emerald-400/60 cursor-pointer"
+                className="rounded-lg border border-emerald-500/25 bg-[var(--surface-elevated)] p-1.5 text-emerald-200 hover:border-emerald-400/60 cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
             <div className="mt-4 space-y-4">
-              <div className="rounded-xl border border-emerald-500/25 bg-[#071915] p-3.5">
+              <div className="rounded-xl border border-emerald-500/25 bg-[var(--surface-elevated)] p-3.5">
                 <div className="text-[10px] font-bold tracking-wider text-emerald-400 uppercase">
                   Learning Objective {TOPIC_7_2_CED.learningObjective.code}
                 </div>
@@ -798,7 +798,7 @@ export default function Shm72Workbench({
                 {TOPIC_7_2_CED.essentialKnowledge.map((ek) => (
                   <div
                     key={ek.code}
-                    className="rounded-xl border border-emerald-500/20 bg-[#040e0c] p-3"
+                    className="rounded-xl border border-emerald-500/20 bg-[var(--surface-canvas)] p-3"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-mono text-xs font-bold text-emerald-300">
@@ -823,7 +823,7 @@ export default function Shm72Workbench({
                   {TOPIC_7_2_CED.suggestedSkills.map((sk) => (
                     <div
                       key={sk.code}
-                      className="rounded-xl border border-emerald-500/20 bg-[#071915] p-3"
+                      className="rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-3"
                     >
                       <div className="flex items-center gap-1.5">
                         <span className="rounded bg-emerald-500/25 px-1.5 py-0.5 font-mono text-[11px] font-bold text-emerald-200">
@@ -923,7 +923,7 @@ function MiniScaleButtons({
             className={`rounded border py-1 font-mono text-[10px] font-semibold transition-colors cursor-pointer ${
               value === opt
                 ? 'border-amber-400 bg-amber-500/25 text-amber-100'
-                : 'border-amber-500/20 bg-[#040d0c] text-amber-200/65 hover:border-amber-400/40'
+                : 'border-amber-500/20 bg-[var(--surface-canvas)] text-amber-200/65 hover:border-amber-400/40'
             }`}
           >
             {opt}×
@@ -969,7 +969,7 @@ function PlanetSelector({
             className={`rounded-md border px-2 py-1 text-left transition-colors cursor-pointer ${
               planetId === planet.id
                 ? 'border-emerald-400/70 bg-emerald-500/20 text-emerald-50'
-                : 'border-emerald-500/15 bg-[#040d0c] text-emerald-200/70 hover:border-emerald-400/40'
+                : 'border-emerald-500/15 bg-[var(--surface-canvas)] text-emerald-200/70 hover:border-emerald-400/40'
             }`}
           >
             <div className="flex items-center justify-between text-[10.5px] font-semibold">

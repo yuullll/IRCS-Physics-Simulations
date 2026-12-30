@@ -104,7 +104,7 @@ export function Inertia54Workbench({
       : `EK 5.4.B.2: I' = I_cm + Md² = ${result.parallel.icmKgM2.toFixed(2)} + ${result.parallel.shiftMd2KgM2.toFixed(2)} = ${result.parallel.iParallelKgM2.toFixed(2)} kg·m² (${result.parallel.ratioToIcm.toFixed(2)}× I_cm).`;
 
   return (
-    <div className="relative w-full h-full overflow-hidden bg-[#040c0a] select-none">
+    <div className="relative w-full h-full overflow-hidden bg-[var(--surface-canvas)] select-none">
       {/* Full-Bleed 3D / 2D WebGL Viewport */}
       <Inertia54Viewport
         params={params}
@@ -116,7 +116,7 @@ export function Inertia54Workbench({
       {/* Top Center Topic 5.4 Equation & CED Badge */}
       <div
         data-testid="inertia54-header-badge"
-        className="fixed top-[68px] left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 px-4 py-1.5 rounded-xl bg-[#04100d]/92 border border-emerald-500/30 shadow-xl"
+        className="fixed top-[68px] left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 px-4 py-1.5 rounded-xl bg-[var(--surface-elevated)]/92 border border-emerald-500/30 shadow-xl"
       >
         <div className="flex items-center gap-2">
           <CircleDot className="w-4 h-4 text-emerald-400" />
@@ -140,7 +140,7 @@ export function Inertia54Workbench({
       {/* Left Controls Dock */}
       <aside
         data-testid="inertia54-controls-dock"
-        className="fixed left-4 top-[68px] bottom-14 w-[300px] z-20 flex flex-col rounded-xl bg-[#04100d]/92 border border-emerald-500/25 shadow-2xl overflow-hidden text-emerald-50"
+        className="fixed left-4 top-[68px] bottom-14 w-[300px] z-20 flex flex-col rounded-xl bg-[var(--surface-elevated)]/92 border border-emerald-500/25 shadow-2xl overflow-hidden text-emerald-50"
       >
         <div className="flex-1 overflow-y-auto p-3 space-y-3">
           {/* Mode Selector (2x2) */}
@@ -163,7 +163,7 @@ export function Inertia54Workbench({
                     className={`flex items-center gap-1.5 px-2.5 py-2 rounded-lg border text-[11px] font-medium transition-colors ${
                       active
                         ? 'bg-emerald-500/22 border-emerald-400 text-emerald-50 shadow-sm'
-                        : 'bg-[#040d0a] border-emerald-500/20 text-emerald-200/80 hover:border-emerald-400/45 hover:text-emerald-50'
+                        : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-200/80 hover:border-emerald-400/45 hover:text-emerald-50'
                     }`}
                   >
                     <span className="text-emerald-300">{mb.icon}</span>
@@ -176,7 +176,7 @@ export function Inertia54Workbench({
 
           {/* Live Telemetry Readouts (2x2 Tabular Grid) */}
           <div className="grid grid-cols-2 gap-1.5">
-            <div className="rounded-lg border border-emerald-500/20 bg-[#04120f] px-2.5 py-1.5">
+            <div className="rounded-lg border border-emerald-500/20 bg-[var(--surface-elevated)] px-2.5 py-1.5">
               <div className="text-[9.5px] font-mono text-emerald-300/80">
                 {params.mode === 'parallel_axis' ? "Parallel I'" : 'Inertia I'}
               </div>
@@ -187,7 +187,7 @@ export function Inertia54Workbench({
                 {result.activeInertiaKgM2.toFixed(2)} kg·m²
               </div>
             </div>
-            <div className="rounded-lg border border-emerald-500/20 bg-[#04120f] px-2.5 py-1.5">
+            <div className="rounded-lg border border-emerald-500/20 bg-[var(--surface-elevated)] px-2.5 py-1.5">
               <div className="text-[9.5px] font-mono text-emerald-300/80">Angular Accel α</div>
               <div
                 data-testid="inertia54-alpha-readout"
@@ -196,13 +196,13 @@ export function Inertia54Workbench({
                 {result.activeAngularAccelRadS2.toFixed(2)} rad/s²
               </div>
             </div>
-            <div className="rounded-lg border border-emerald-500/20 bg-[#04120f] px-2.5 py-1.5">
+            <div className="rounded-lg border border-emerald-500/20 bg-[var(--surface-elevated)] px-2.5 py-1.5">
               <div className="text-[9.5px] font-mono text-emerald-300/80">Total Mass M</div>
               <div className="text-[12.5px] font-mono font-bold text-sky-300 tabular-nums">
                 {result.activeMassKg.toFixed(2)} kg
               </div>
             </div>
-            <div className="rounded-lg border border-emerald-500/20 bg-[#04120f] px-2.5 py-1.5">
+            <div className="rounded-lg border border-emerald-500/20 bg-[var(--surface-elevated)] px-2.5 py-1.5">
               <div className="text-[9.5px] font-mono text-emerald-300/80">
                 {params.mode === 'parallel_axis' ? 'Ratio I′/I_cm' : 'Gyration r_g'}
               </div>
@@ -215,7 +215,7 @@ export function Inertia54Workbench({
           </div>
 
           {/* Spin Resistance Test Strip (Shared Across Modes) */}
-          <div className="rounded-lg border border-emerald-500/20 bg-[#04120f] p-2.5 space-y-2">
+          <div className="rounded-lg border border-emerald-500/20 bg-[var(--surface-elevated)] p-2.5 space-y-2">
             <div className="flex items-center justify-between">
               <span className="text-[10px] font-mono uppercase tracking-[0.12em] text-emerald-300/85">
                 Spin Resistance Test
@@ -241,7 +241,7 @@ export function Inertia54Workbench({
                     updateParam('isPlaying', false);
                     setResetSpinNonce((n) => n + 1);
                   }}
-                  className="p-1 rounded border border-emerald-500/25 bg-[#040d0a] text-emerald-200 hover:border-emerald-400/55"
+                  className="p-1 rounded border border-emerald-500/25 bg-[var(--surface-canvas)] text-emerald-200 hover:border-emerald-400/55"
                   aria-label="Reset spin angle"
                 >
                   <RotateCcw className="w-3 h-3" />
@@ -269,7 +269,7 @@ export function Inertia54Workbench({
 
           {/* MODE 1: Discrete Masses Σmr² Controls */}
           {params.mode === 'discrete_system' && (
-            <div className="rounded-lg border border-emerald-500/20 bg-[#04120f] p-2.5 space-y-2.5">
+            <div className="rounded-lg border border-emerald-500/20 bg-[var(--surface-elevated)] p-2.5 space-y-2.5">
               <div className="text-[10px] font-mono uppercase tracking-[0.12em] text-emerald-300/85">
                 Point Masses on Rigid Frame
               </div>
@@ -286,7 +286,7 @@ export function Inertia54Workbench({
                       className={`py-1 rounded border text-[10.5px] font-mono font-bold transition-colors ${
                         active
                           ? 'bg-emerald-500/22 border-emerald-400 text-white'
-                          : 'bg-[#040d0a] border-emerald-500/20 text-emerald-200/75'
+                          : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-200/75'
                       }`}
                       style={active ? { borderColor: m.color, color: m.color } : undefined}
                     >
@@ -342,7 +342,7 @@ export function Inertia54Workbench({
                       ],
                     })
                   }
-                  className="py-1 rounded border border-emerald-500/25 bg-[#040d0a] text-[9.5px] font-mono text-sky-200 hover:border-sky-400/55"
+                  className="py-1 rounded border border-emerald-500/25 bg-[var(--surface-canvas)] text-[9.5px] font-mono text-sky-200 hover:border-sky-400/55"
                 >
                   Compact (r=0.6)
                 </button>
@@ -357,7 +357,7 @@ export function Inertia54Workbench({
                       ],
                     })
                   }
-                  className="py-1 rounded border border-emerald-500/25 bg-[#040d0a] text-[9.5px] font-mono text-amber-200 hover:border-amber-400/55"
+                  className="py-1 rounded border border-emerald-500/25 bg-[var(--surface-canvas)] text-[9.5px] font-mono text-amber-200 hover:border-amber-400/55"
                 >
                   2× r ⇒ 4× I
                 </button>
@@ -367,7 +367,7 @@ export function Inertia54Workbench({
 
           {/* MODE 2: Rod Calculus ∫r²dm Controls */}
           {params.mode === 'rod_integral' && (
-            <div className="rounded-lg border border-emerald-500/20 bg-[#04120f] p-2.5 space-y-2">
+            <div className="rounded-lg border border-emerald-500/20 bg-[var(--surface-elevated)] p-2.5 space-y-2">
               <div className="text-[10px] font-mono uppercase tracking-[0.12em] text-emerald-300/85">
                 Linear Density Profile λ(x)
               </div>
@@ -388,7 +388,7 @@ export function Inertia54Workbench({
                     className={`py-1 px-1.5 rounded border text-[10px] font-mono transition-colors ${
                       params.rodDensityProfile === prof
                         ? 'bg-emerald-500/22 border-emerald-400 text-white'
-                        : 'bg-[#040d0a] border-emerald-500/20 text-emerald-200/75 hover:border-emerald-400/45'
+                        : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-200/75 hover:border-emerald-400/45'
                     }`}
                   >
                     {label}
@@ -417,7 +417,7 @@ export function Inertia54Workbench({
                   <button
                     type="button"
                     onClick={() => updateParam('rodAxisFraction', 0)}
-                    className="py-0.5 rounded border border-emerald-500/20 bg-[#040d0a] text-[9.5px] font-mono text-emerald-200 hover:border-emerald-400/50"
+                    className="py-0.5 rounded border border-emerald-500/20 bg-[var(--surface-canvas)] text-[9.5px] font-mono text-emerald-200 hover:border-emerald-400/50"
                   >
                     Left (0)
                   </button>
@@ -431,7 +431,7 @@ export function Inertia54Workbench({
                   <button
                     type="button"
                     onClick={() => updateParam('rodAxisFraction', 1)}
-                    className="py-0.5 rounded border border-emerald-500/20 bg-[#040d0a] text-[9.5px] font-mono text-emerald-200 hover:border-emerald-400/50"
+                    className="py-0.5 rounded border border-emerald-500/20 bg-[var(--surface-canvas)] text-[9.5px] font-mono text-emerald-200 hover:border-emerald-400/50"
                   >
                     Right (L)
                   </button>
@@ -513,7 +513,7 @@ export function Inertia54Workbench({
 
           {/* MODE 3: Coaxial Disk, Hoop & Annulus Controls */}
           {params.mode === 'coaxial_rings' && (
-            <div className="rounded-lg border border-emerald-500/20 bg-[#04120f] p-2.5 space-y-2">
+            <div className="rounded-lg border border-emerald-500/20 bg-[var(--surface-elevated)] p-2.5 space-y-2">
               <div className="text-[10px] font-mono uppercase tracking-[0.12em] text-emerald-300/85">
                 Coaxial Ring / Annulus Geometry
               </div>
@@ -595,7 +595,7 @@ export function Inertia54Workbench({
                       className={`py-1 rounded border text-[10px] font-mono ${
                         params.ringDensityExponent === k
                           ? 'bg-emerald-500/22 border-emerald-400 text-white'
-                          : 'bg-[#040d0a] border-emerald-500/20 text-emerald-200/75'
+                          : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-200/75'
                       }`}
                     >
                       {lbl}
@@ -627,7 +627,7 @@ export function Inertia54Workbench({
 
           {/* MODE 4: Parallel Axis Theorem Controls */}
           {params.mode === 'parallel_axis' && (
-            <div className="rounded-lg border border-emerald-500/20 bg-[#04120f] p-2.5 space-y-2.5">
+            <div className="rounded-lg border border-emerald-500/20 bg-[var(--surface-elevated)] p-2.5 space-y-2.5">
               <div className="text-[10px] font-mono uppercase tracking-[0.12em] text-emerald-300/85">
                 Rigid Body & Parallel Offset d
               </div>
@@ -648,7 +648,7 @@ export function Inertia54Workbench({
                     className={`py-1 rounded border text-[10px] font-mono ${
                       params.parallelShape === sh
                         ? 'bg-emerald-500/22 border-emerald-400 text-white'
-                        : 'bg-[#040d0a] border-emerald-500/20 text-emerald-200/75 hover:border-emerald-400/45'
+                        : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-200/75 hover:border-emerald-400/45'
                     }`}
                   >
                     {lbl}
@@ -690,7 +690,7 @@ export function Inertia54Workbench({
                           : Number((params.parallelDimM * 0.5).toFixed(2)),
                       )
                     }
-                    className="py-1 rounded border border-emerald-500/25 bg-[#040d0a] text-[9.5px] font-mono text-emerald-200 hover:border-emerald-400/50"
+                    className="py-1 rounded border border-emerald-500/25 bg-[var(--surface-canvas)] text-[9.5px] font-mono text-emerald-200 hover:border-emerald-400/50"
                   >
                     Snap Rim / End
                   </button>
@@ -749,7 +749,7 @@ export function Inertia54Workbench({
       />
 
       {/* Bottom Key Insight Strip */}
-      <div className="fixed bottom-3 left-1/2 -translate-x-1/2 z-20 max-w-[740px] px-4 py-1.5 rounded-lg bg-[#04100d]/92 border border-emerald-500/25 text-[11px] font-mono text-emerald-100/95 shadow-lg truncate">
+      <div className="fixed bottom-3 left-1/2 -translate-x-1/2 z-20 max-w-[740px] px-4 py-1.5 rounded-lg bg-[var(--surface-elevated)]/92 border border-emerald-500/25 text-[11px] font-mono text-emerald-100/95 shadow-lg truncate">
         {bottomInsight}
       </div>
 
@@ -759,7 +759,7 @@ export function Inertia54Workbench({
           data-testid="inertia54-ced-modal"
           className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4"
         >
-          <div className="w-full max-w-xl rounded-2xl bg-[#04120f] border border-emerald-500/35 shadow-2xl overflow-hidden text-emerald-50">
+          <div className="w-full max-w-xl rounded-2xl bg-[var(--surface-elevated)] border border-emerald-500/35 shadow-2xl overflow-hidden text-emerald-50">
             <div className="flex items-center justify-between px-5 py-3.5 border-b border-emerald-500/20 bg-emerald-950/50">
               <div>
                 <div className="text-[10px] font-mono uppercase tracking-[0.16em] text-emerald-300">

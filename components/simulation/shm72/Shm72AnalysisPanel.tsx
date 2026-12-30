@@ -198,7 +198,7 @@ export default function Shm72AnalysisPanel({
   return (
     <aside
       aria-label="AP Physics C Topic 7.2 Skills Analysis Panel"
-      className="flex h-full w-[356px] shrink-0 flex-col border-l border-emerald-500/20 bg-[#050f0d] text-emerald-50"
+      className="flex h-full w-[356px] shrink-0 flex-col border-l border-emerald-500/20 bg-[var(--surface-canvas)] text-emerald-50"
     >
       {/* Skill Tab Switcher */}
       <div className="border-b border-emerald-500/15 px-3 pt-16 pb-2">
@@ -210,7 +210,7 @@ export default function Shm72AnalysisPanel({
             t = {simTime.toFixed(2)}s
           </span>
         </div>
-        <div className="grid grid-cols-4 gap-1 rounded-lg bg-[#030908] p-1 border border-emerald-500/15">
+        <div className="grid grid-cols-4 gap-1 rounded-lg bg-[var(--surface-canvas)] p-1 border border-emerald-500/15">
           {tabs.map((tab) => {
             const active = activeTab === tab.id;
             return (
@@ -258,7 +258,7 @@ export default function Shm72AnalysisPanel({
                   className={`rounded-md border px-2 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
                     curveId === opt.id
                       ? 'border-emerald-400/60 bg-emerald-500/20 text-emerald-100'
-                      : 'border-emerald-500/15 bg-[#071613] text-emerald-200/70 hover:border-emerald-400/35'
+                      : 'border-emerald-500/15 bg-[var(--surface-elevated)] text-emerald-200/70 hover:border-emerald-400/35'
                   }`}
                 >
                   {opt.shortLabel}
@@ -267,7 +267,7 @@ export default function Shm72AnalysisPanel({
             </div>
 
             {/* Qualitative Graph Card */}
-            <div className="rounded-xl border border-emerald-500/20 bg-[#071613] p-2.5 space-y-2">
+            <div className="rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-2.5 space-y-2">
               <div className="flex items-start justify-between gap-2">
                 <div>
                   <div className="text-xs font-semibold text-emerald-100">
@@ -281,7 +281,7 @@ export default function Shm72AnalysisPanel({
 
               <svg
                 viewBox={`0 0 ${curveSvg.svgW} ${curveSvg.svgH}`}
-                className="w-full rounded-lg bg-[#040d0c] border border-emerald-500/15"
+                className="w-full rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/15"
                 role="img"
                 aria-label={`${curveSpec.title} qualitative graph`}
               >
@@ -393,7 +393,7 @@ export default function Shm72AnalysisPanel({
                 </text>
               </svg>
 
-              <div className="rounded-md bg-[#040d0c] px-2.5 py-1.5 border border-emerald-500/15 space-y-1">
+              <div className="rounded-md bg-[var(--surface-canvas)] px-2.5 py-1.5 border border-emerald-500/15 space-y-1">
                 <div className="flex items-center justify-between text-[10px]">
                   <span className="font-semibold text-sky-300">
                     {curveSpec.shapeBadge}
@@ -409,7 +409,7 @@ export default function Shm72AnalysisPanel({
             </div>
 
             {/* Live Oscilloscope Time Trace */}
-            <div className="rounded-xl border border-emerald-500/20 bg-[#071613] p-2.5 space-y-1.5">
+            <div className="rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-2.5 space-y-1.5">
               <div className="flex items-center justify-between">
                 <span className="flex items-center gap-1.5 text-[11px] font-semibold text-emerald-200">
                   <Activity className="h-3.5 w-3.5 text-emerald-400" />
@@ -421,7 +421,7 @@ export default function Shm72AnalysisPanel({
               </div>
               <svg
                 viewBox="0 0 292 76"
-                className="w-full rounded-lg bg-[#040d0c] border border-emerald-500/15"
+                className="w-full rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/15"
               >
                 <line
                   x1="0"
@@ -523,7 +523,7 @@ export default function Shm72AnalysisPanel({
                   className={`rounded-lg border px-2.5 py-1.5 text-left text-[11px] font-semibold transition-colors cursor-pointer ${
                     derivationId === deriv.id
                       ? 'border-emerald-400/60 bg-emerald-500/20 text-emerald-100'
-                      : 'border-emerald-500/15 bg-[#071613] text-emerald-200/70 hover:border-emerald-400/35'
+                      : 'border-emerald-500/15 bg-[var(--surface-elevated)] text-emerald-200/70 hover:border-emerald-400/35'
                   }`}
                 >
                   <div>{deriv.shortTitle}</div>
@@ -534,7 +534,7 @@ export default function Shm72AnalysisPanel({
               ))}
             </div>
 
-            <div className="rounded-xl border border-emerald-500/20 bg-[#071613] p-3 space-y-2.5">
+            <div className="rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-3 space-y-2.5">
               <div className="flex items-start justify-between gap-2">
                 <div>
                   <div className="text-xs font-semibold text-emerald-100">
@@ -553,7 +553,7 @@ export default function Shm72AnalysisPanel({
                   return (
                     <div
                       key={step.stepNumber}
-                      className="rounded-lg border border-emerald-500/20 bg-[#040d0c] p-2.5"
+                      className="rounded-lg border border-emerald-500/20 bg-[var(--surface-canvas)] p-2.5"
                     >
                       <div className="flex items-center justify-between text-[10px] font-semibold text-emerald-400">
                         <span>
@@ -589,7 +589,7 @@ export default function Shm72AnalysisPanel({
                   <button
                     type="button"
                     onClick={() => setRevealedSteps(1)}
-                    className="flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-emerald-500/25 bg-[#040d0c] px-3 py-1.5 text-xs font-medium text-emerald-200 hover:border-emerald-400/45 cursor-pointer"
+                    className="flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-emerald-500/25 bg-[var(--surface-canvas)] px-3 py-1.5 text-xs font-medium text-emerald-200 hover:border-emerald-400/45 cursor-pointer"
                   >
                     <RotateCcw className="h-3.5 w-3.5" />
                     <span>Step Through Again</span>
@@ -632,7 +632,7 @@ export default function Shm72AnalysisPanel({
             </div>
 
             {/* System selector */}
-            <div className="grid grid-cols-2 gap-1.5 rounded-lg bg-[#030908] p-1 border border-emerald-500/15">
+            <div className="grid grid-cols-2 gap-1.5 rounded-lg bg-[var(--surface-canvas)] p-1 border border-emerald-500/15">
               <button
                 type="button"
                 onClick={() => {
@@ -664,7 +664,7 @@ export default function Shm72AnalysisPanel({
             </div>
 
             {/* Factor Selector Rows */}
-            <div className="rounded-xl border border-emerald-500/20 bg-[#071613] p-3 space-y-2.5">
+            <div className="rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-3 space-y-2.5">
               {scaleSystem === 'spring' ? (
                 <>
                   <FactorRow
@@ -736,7 +736,7 @@ export default function Shm72AnalysisPanel({
                     const isCorrect =
                       Math.abs(scalePrediction.periodFactor - ch.value) < 1e-3;
                     let cls =
-                      'border-emerald-500/20 bg-[#040d0c] text-emerald-100 hover:border-emerald-400/45';
+                      'border-emerald-500/20 bg-[var(--surface-canvas)] text-emerald-100 hover:border-emerald-400/45';
                     if (predictedPeriodFactor !== null) {
                       if (isCorrect) {
                         cls =
@@ -760,7 +760,7 @@ export default function Shm72AnalysisPanel({
               </div>
 
               {/* Exact Functional Dependence Readout */}
-              <div className="rounded-lg border border-emerald-500/20 bg-[#040d0c] p-2.5 space-y-1.5">
+              <div className="rounded-lg border border-emerald-500/20 bg-[var(--surface-canvas)] p-2.5 space-y-1.5">
                 {predictedPeriodFactor !== null && (
                   <div className="flex items-center gap-1.5 text-xs font-semibold">
                     {Math.abs(
@@ -783,7 +783,7 @@ export default function Shm72AnalysisPanel({
                   </div>
                 )}
                 <div className="grid grid-cols-2 gap-2 font-mono text-[11px] tabular-nums">
-                  <div className="rounded bg-[#071613] px-2 py-1">
+                  <div className="rounded bg-[var(--surface-elevated)] px-2 py-1">
                     <div className="text-[9.5px] text-emerald-300/75">
                       Period Ratio T_B/T_A
                     </div>
@@ -791,7 +791,7 @@ export default function Shm72AnalysisPanel({
                       {scalePrediction.periodFactorExactLabel}
                     </div>
                   </div>
-                  <div className="rounded bg-[#071613] px-2 py-1">
+                  <div className="rounded bg-[var(--surface-elevated)] px-2 py-1">
                     <div className="text-[9.5px] text-sky-300/75">
                       Freq Ratio f_B/f_A
                     </div>
@@ -860,7 +860,7 @@ export default function Shm72AnalysisPanel({
                   className={`flex-1 rounded-md border py-1 text-[11px] font-semibold transition-colors cursor-pointer ${
                     idx === questionIndex
                       ? 'border-emerald-400 bg-emerald-500/25 text-emerald-50'
-                      : 'border-emerald-500/20 bg-[#071613] text-emerald-200/70 hover:border-emerald-400/40'
+                      : 'border-emerald-500/20 bg-[var(--surface-elevated)] text-emerald-200/70 hover:border-emerald-400/40'
                   }`}
                 >
                   Q{idx + 1}
@@ -869,7 +869,7 @@ export default function Shm72AnalysisPanel({
             </div>
 
             {/* Active Question Card */}
-            <div className="rounded-xl border border-emerald-500/20 bg-[#071613] p-3 space-y-2.5">
+            <div className="rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-3 space-y-2.5">
               <div className="flex items-center justify-between text-[10px] font-semibold">
                 <span className="rounded bg-emerald-500/20 px-1.5 py-0.5 text-emerald-300">
                   Skill {activeQuestion.skillCode}
@@ -888,7 +888,7 @@ export default function Shm72AnalysisPanel({
                   const picked = selectedChoice === idx;
                   const isCorrect = idx === activeQuestion.correctIndex;
                   let cls =
-                    'border-emerald-500/20 bg-[#040d0c] text-emerald-100/90 hover:border-emerald-400/45';
+                    'border-emerald-500/20 bg-[var(--surface-canvas)] text-emerald-100/90 hover:border-emerald-400/45';
                   if (selectedChoice !== null) {
                     if (isCorrect) {
                       cls =
@@ -897,7 +897,7 @@ export default function Shm72AnalysisPanel({
                       cls = 'border-rose-400 bg-rose-500/20 text-rose-100';
                     } else {
                       cls =
-                        'border-emerald-500/10 bg-[#040d0c] text-emerald-200/45';
+                        'border-emerald-500/10 bg-[var(--surface-canvas)] text-emerald-200/45';
                     }
                   }
                   return (
@@ -983,7 +983,7 @@ function FactorRow({
             className={`rounded border py-1 font-mono text-[11px] font-semibold transition-colors cursor-pointer ${
               value === opt
                 ? 'border-amber-400 bg-amber-500/25 text-amber-100'
-                : 'border-emerald-500/15 bg-[#040d0c] text-emerald-200/70 hover:border-emerald-400/35'
+                : 'border-emerald-500/15 bg-[var(--surface-canvas)] text-emerald-200/70 hover:border-emerald-400/35'
             }`}
           >
             {opt}×

@@ -101,7 +101,7 @@ function MiniKinematicGraph({
   const curY = toY(currentY);
 
   return (
-    <div className="rounded-lg border border-emerald-500/20 bg-[#041410]/90 px-2 py-1.5">
+    <div className="rounded-lg border border-emerald-500/20 bg-[var(--surface-elevated)]/90 px-2 py-1.5">
       <div className="flex items-center justify-between mb-0.5">
         <span className="text-[10px] font-semibold tracking-wide text-slate-200">{title}</span>
         <span className="text-[10px] font-mono tabular-nums" style={{ color }}>
@@ -193,7 +193,7 @@ function SketchShapeIcon({ shape }: { shape: 'parabola_up' | 'parabola_turn' | '
     sine_wave: 'M4,14 C10,2 18,26 30,10',
   };
   return (
-    <svg viewBox="0 0 34 26" className="w-8 h-6 shrink-0 rounded bg-[#03120f] border border-emerald-500/20">
+    <svg viewBox="0 0 34 26" className="w-8 h-6 shrink-0 rounded bg-[var(--surface-elevated)] border border-emerald-500/20">
       <line x1="3" y1="22" x2="31" y2="22" stroke="rgba(148,163,184,0.35)" strokeWidth="1" />
       <path d={pathMap[shape]} fill="none" stroke="#34d399" strokeWidth="2" />
     </svg>
@@ -233,10 +233,10 @@ export function RotKin51AnalysisPanel({
   return (
     <aside
       data-testid="rotkin51-analysis-panel"
-      className="fixed right-3 top-[68px] z-20 w-[348px] max-h-[calc(100vh-146px)] flex flex-col rounded-2xl border border-emerald-500/25 bg-[#04100d]/92 shadow-2xl overflow-hidden text-slate-100"
+      className="fixed right-3 top-[68px] z-20 w-[348px] max-h-[calc(100vh-146px)] flex flex-col rounded-2xl border border-emerald-500/25 bg-[var(--surface-elevated)]/92 shadow-2xl overflow-hidden text-slate-100"
     >
       {/* Header & 4 CED Suggested Skill Tabs */}
-      <div className="px-3 pt-2.5 pb-2 border-b border-emerald-500/20 bg-[#051813]/90">
+      <div className="px-3 pt-2.5 pb-2 border-b border-emerald-500/20 bg-[var(--surface-elevated)]/90">
         <div className="flex items-center justify-between mb-2">
           <span className="text-[11px] font-semibold uppercase tracking-wider text-emerald-300">
             CED 5.1 Analysis &amp; Skills
@@ -257,7 +257,7 @@ export function RotKin51AnalysisPanel({
                 className={`flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-lg border text-[10px] font-semibold transition-colors cursor-pointer ${
                   active
                     ? 'bg-emerald-500/20 border-emerald-400/60 text-emerald-200'
-                    : 'bg-[#04120f] border-emerald-500/15 text-slate-400 hover:text-slate-200 hover:border-emerald-500/35'
+                    : 'bg-[var(--surface-elevated)] border-emerald-500/15 text-slate-400 hover:text-slate-200 hover:border-emerald-500/35'
                 }`}
               >
                 <span className="flex items-center gap-1">
@@ -358,7 +358,7 @@ export function RotKin51AnalysisPanel({
                 return (
                   <div
                     key={ch.id}
-                    className="rounded-xl border border-emerald-500/20 bg-[#051713] p-2 space-y-1.5"
+                    className="rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-2 space-y-1.5"
                   >
                     <p className="text-[11px] leading-snug text-slate-200">{ch.prompt}</p>
                     <div className="grid grid-cols-2 gap-1.5">
@@ -368,7 +368,7 @@ export function RotKin51AnalysisPanel({
                           ? opt.id === ch.correctShape
                             ? 'border-emerald-400 bg-emerald-500/20 text-emerald-200'
                             : 'border-rose-400 bg-rose-500/20 text-rose-200'
-                          : 'border-emerald-500/15 bg-[#04100d] text-slate-300 hover:border-emerald-400/40';
+                          : 'border-emerald-500/15 bg-[var(--surface-elevated)] text-slate-300 hover:border-emerald-400/40';
                         return (
                           <button
                             key={opt.id}
@@ -411,7 +411,7 @@ export function RotKin51AnalysisPanel({
               {calcSteps.map((st, idx) => (
                 <div
                   key={idx}
-                  className="rounded-xl border border-emerald-500/20 bg-[#051713] p-2 space-y-0.5"
+                  className="rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-2 space-y-0.5"
                 >
                   <div className="text-[10px] font-semibold text-emerald-300">{st.step}</div>
                   <div className="text-[11px] font-mono text-sky-200">{st.equation}</div>
@@ -434,7 +434,7 @@ export function RotKin51AnalysisPanel({
                 return (
                   <div
                     key={q.id}
-                    className="rounded-xl border border-emerald-500/20 bg-[#051713] p-2.5 space-y-1.5"
+                    className="rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-2.5 space-y-1.5"
                   >
                     <p className="text-[11px] text-slate-200 leading-snug">{q.prompt}</p>
                     <div className="grid grid-cols-2 gap-1.5">
@@ -444,7 +444,7 @@ export function RotKin51AnalysisPanel({
                           ? idx === q.correctIndex
                             ? 'border-emerald-400 bg-emerald-500/20 text-emerald-200'
                             : 'border-rose-400 bg-rose-500/20 text-rose-200'
-                          : 'border-emerald-500/15 bg-[#04100d] text-slate-300 hover:border-emerald-400/40';
+                          : 'border-emerald-500/15 bg-[var(--surface-elevated)] text-slate-300 hover:border-emerald-400/40';
                         return (
                           <button
                             key={idx}
@@ -478,7 +478,7 @@ export function RotKin51AnalysisPanel({
             <div className="text-[11px] font-semibold text-emerald-200">
               Functional Dependence Matrix (Skill 2.D)
             </div>
-            <div className="rounded-xl border border-emerald-500/20 bg-[#051713] overflow-hidden">
+            <div className="rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] overflow-hidden">
               <table className="w-full text-[10px] text-left">
                 <thead className="bg-emerald-950/60 text-emerald-300 border-b border-emerald-500/20">
                   <tr>
@@ -520,7 +520,7 @@ export function RotKin51AnalysisPanel({
                 return (
                   <div
                     key={q.id}
-                    className="rounded-xl border border-emerald-500/20 bg-[#051713] p-2.5 space-y-1.5"
+                    className="rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-2.5 space-y-1.5"
                   >
                     <p className="text-[11px] text-slate-200 leading-snug">{q.prompt}</p>
                     <div className="grid grid-cols-2 gap-1.5">
@@ -530,7 +530,7 @@ export function RotKin51AnalysisPanel({
                           ? idx === q.correctIndex
                             ? 'border-emerald-400 bg-emerald-500/20 text-emerald-200'
                             : 'border-rose-400 bg-rose-500/20 text-rose-200'
-                          : 'border-emerald-500/15 bg-[#04100d] text-slate-300 hover:border-emerald-400/40';
+                          : 'border-emerald-500/15 bg-[var(--surface-elevated)] text-slate-300 hover:border-emerald-400/40';
                         return (
                           <button
                             key={idx}
@@ -571,7 +571,7 @@ export function RotKin51AnalysisPanel({
               return (
                 <div
                   key={card.id}
-                  className="rounded-xl border border-emerald-500/20 bg-[#051713] p-2.5 space-y-2"
+                  className="rounded-xl border border-emerald-500/20 bg-[var(--surface-elevated)] p-2.5 space-y-2"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-[9px] font-mono text-emerald-300">
@@ -596,7 +596,7 @@ export function RotKin51AnalysisPanel({
                           ? card.isTrue
                             ? 'border-emerald-400 bg-emerald-500/20 text-emerald-200'
                             : 'border-rose-400 bg-rose-500/20 text-rose-200'
-                          : 'border-emerald-500/15 bg-[#04100d] text-slate-300 hover:border-emerald-400/40'
+                          : 'border-emerald-500/15 bg-[var(--surface-elevated)] text-slate-300 hover:border-emerald-400/40'
                       }`}
                     >
                       <CheckCircle2 className="w-3 h-3" />
@@ -610,7 +610,7 @@ export function RotKin51AnalysisPanel({
                           ? !card.isTrue
                             ? 'border-emerald-400 bg-emerald-500/20 text-emerald-200'
                             : 'border-rose-400 bg-rose-500/20 text-rose-200'
-                          : 'border-emerald-500/15 bg-[#04100d] text-slate-300 hover:border-emerald-400/40'
+                          : 'border-emerald-500/15 bg-[var(--surface-elevated)] text-slate-300 hover:border-emerald-400/40'
                       }`}
                     >
                       <XCircle className="w-3 h-3" />

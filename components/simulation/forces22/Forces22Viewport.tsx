@@ -20,7 +20,7 @@ export interface Forces22ViewportProps {
   builderAudit: BuilderAuditResult | null;
 }
 
-const BG_DARK = 0x040b09;
+const BG_DARK = 0x0b0f0e;
 const EMERALD_MAIN = 0x10b981;
 const AMBER_GRAV = 0xf59e0b;
 const SKY_NORMAL = 0x38bdf8;

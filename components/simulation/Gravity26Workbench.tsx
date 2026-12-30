@@ -163,7 +163,7 @@ export const Gravity26Workbench: React.FC<Gravity26WorkbenchProps> = ({
       : 'Newton’s Shell Theorem & Uniform Sphere';
 
   return (
-    <div className="relative w-full h-screen overflow-hidden bg-[#040d0a] text-slate-100 select-none">
+    <div className="relative w-full h-screen overflow-hidden bg-[var(--surface-canvas)] text-slate-100 select-none">
       {/* FULL-SCREEN 3D/2D WEBGL VIEWPORT */}
       <Gravity26Viewport params={params} evaluation={evaluation} viewMode={externalViewMode} />
 
@@ -171,7 +171,7 @@ export const Gravity26Workbench: React.FC<Gravity26WorkbenchProps> = ({
       {/* TOP CENTER HUD BANNER (Positioned cleanly below global top pods)      */}
       {/* ===================================================================== */}
       <div className="pointer-events-none fixed top-[76px] left-1/2 -translate-x-1/2 z-20 flex items-center justify-center max-w-[660px]">
-        <div className="pointer-events-auto flex items-center gap-3 bg-[#061410]/95 border border-emerald-500/30 rounded-2xl px-3.5 py-1.5 shadow-2xl">
+        <div className="pointer-events-auto flex items-center gap-3 bg-[var(--surface-elevated)]/95 border border-emerald-500/30 rounded-2xl px-3.5 py-1.5 shadow-2xl">
           <div className="min-w-0">
             <div className="text-[9.5px] font-mono text-emerald-400 tracking-wide whitespace-nowrap">
               UNIT 2 · TOPIC 2.6 · GRAVITATIONAL FORCE
@@ -203,7 +203,7 @@ export const Gravity26Workbench: React.FC<Gravity26WorkbenchProps> = ({
       {/* ===================================================================== */}
       <aside
         aria-label="Topic 2.6 Controls"
-        className="absolute top-20 left-4 z-20 w-[322px] max-h-[calc(100vh-6.5rem)] flex flex-col bg-[#061410]/95 border border-emerald-500/30 rounded-2xl shadow-2xl overflow-hidden"
+        className="absolute top-20 left-4 z-20 w-[322px] max-h-[calc(100vh-6.5rem)] flex flex-col bg-[var(--surface-elevated)]/95 border border-emerald-500/30 rounded-2xl shadow-2xl overflow-hidden"
       >
         <div className="flex items-center justify-between px-4 py-3 border-b border-emerald-500/20">
           <div className="flex items-center gap-2">
@@ -234,7 +234,7 @@ export const Gravity26Workbench: React.FC<Gravity26WorkbenchProps> = ({
                     className={`p-2 rounded-xl border text-left transition cursor-pointer ${
                       active
                         ? 'bg-emerald-400 text-slate-950 border-emerald-300 shadow-lg shadow-emerald-500/15'
-                        : 'bg-[#040d0a] text-slate-200 border-emerald-500/20 hover:border-emerald-400/50'
+                        : 'bg-[var(--surface-canvas)] text-slate-200 border-emerald-500/20 hover:border-emerald-400/50'
                     }`}
                   >
                     <div className="flex items-center gap-1.5 font-bold text-[11px] whitespace-nowrap">
@@ -338,7 +338,7 @@ export const Gravity26Workbench: React.FC<Gravity26WorkbenchProps> = ({
                       className={`py-1.5 px-1 rounded-lg text-[10px] font-mono font-semibold border transition cursor-pointer whitespace-nowrap ${
                         params[tog.key]
                           ? 'bg-emerald-400/20 border-emerald-400 text-emerald-200'
-                          : 'bg-[#040d0a] border-white/10 text-slate-400'
+                          : 'bg-[var(--surface-canvas)] border-white/10 text-slate-400'
                       }`}
                     >
                       {tog.label}
@@ -368,7 +368,7 @@ export const Gravity26Workbench: React.FC<Gravity26WorkbenchProps> = ({
                       className={`py-1.5 rounded-lg text-[10.5px] font-semibold border transition cursor-pointer ${
                         params.bodyPreset === b
                           ? 'bg-emerald-400 text-slate-950 border-emerald-300 font-bold'
-                          : 'bg-[#040d0a] text-slate-300 border-white/10 hover:border-emerald-400/40'
+                          : 'bg-[var(--surface-canvas)] text-slate-300 border-white/10 hover:border-emerald-400/40'
                       }`}
                     >
                       {ASTRO_BODIES[b].name}
@@ -411,7 +411,7 @@ export const Gravity26Workbench: React.FC<Gravity26WorkbenchProps> = ({
                       onClick={() =>
                         setParams(prev => ({ ...prev, altitudeKm: preset.km, simTimeS: 0 }))
                       }
-                      className="py-1 px-1.5 rounded-lg bg-[#040d0a] hover:bg-emerald-500/15 border border-white/10 text-[9.5px] font-mono text-slate-300 transition cursor-pointer whitespace-nowrap"
+                      className="py-1 px-1.5 rounded-lg bg-[var(--surface-canvas)] hover:bg-emerald-500/15 border border-white/10 text-[9.5px] font-mono text-slate-300 transition cursor-pointer whitespace-nowrap"
                     >
                       {preset.label}
                     </button>
@@ -485,7 +485,7 @@ export const Gravity26Workbench: React.FC<Gravity26WorkbenchProps> = ({
                       className={`py-1.5 px-1 rounded-lg text-[9.5px] font-semibold border transition cursor-pointer whitespace-nowrap ${
                         params.elevatorPreset === pr.id
                           ? 'bg-emerald-400 text-slate-950 border-emerald-300 font-bold'
-                          : 'bg-[#040d0a] text-slate-300 border-white/10 hover:border-emerald-400/40'
+                          : 'bg-[var(--surface-canvas)] text-slate-300 border-white/10 hover:border-emerald-400/40'
                       }`}
                     >
                       {pr.label}
@@ -585,7 +585,7 @@ export const Gravity26Workbench: React.FC<Gravity26WorkbenchProps> = ({
                       className={`py-1.5 px-2 rounded-xl text-[10.5px] font-bold border transition cursor-pointer ${
                         params.shellKind === kind.id
                           ? 'bg-emerald-400 text-slate-950 border-emerald-300'
-                          : 'bg-[#040d0a] text-slate-300 border-white/10 hover:border-emerald-400/40'
+                          : 'bg-[var(--surface-canvas)] text-slate-300 border-white/10 hover:border-emerald-400/40'
                       }`}
                     >
                       {kind.label}
@@ -632,7 +632,7 @@ export const Gravity26Workbench: React.FC<Gravity26WorkbenchProps> = ({
                         setIsPlaying(false);
                         setParams(prev => ({ ...prev, probeRadiusRatio: pos.r, simTimeS: 0 }));
                       }}
-                      className="py-1 rounded-lg bg-[#040d0a] hover:bg-emerald-500/15 border border-white/10 text-[10px] font-mono text-slate-300 transition cursor-pointer"
+                      className="py-1 rounded-lg bg-[var(--surface-canvas)] hover:bg-emerald-500/15 border border-white/10 text-[10px] font-mono text-slate-300 transition cursor-pointer"
                     >
                       {pos.label}
                     </button>
@@ -670,7 +670,7 @@ export const Gravity26Workbench: React.FC<Gravity26WorkbenchProps> = ({
                     className={`w-full py-1.5 rounded-lg text-[10.5px] font-mono font-semibold border transition cursor-pointer ${
                       params.showDifferentialPatches
                         ? 'bg-violet-500/20 border-violet-400/50 text-violet-200'
-                        : 'bg-[#040d0a] border-white/10 text-slate-400'
+                        : 'bg-[var(--surface-canvas)] border-white/10 text-slate-400'
                     }`}
                   >
                     {params.showDifferentialPatches ? 'Hide' : 'Show'} Differential Patch Cancellation
@@ -719,7 +719,7 @@ export const Gravity26Workbench: React.FC<Gravity26WorkbenchProps> = ({
       {/* BOTTOM COLOR LEGEND & VERDICT STRIP                                   */}
       {/* ===================================================================== */}
       <div className="pointer-events-none fixed bottom-3.5 left-1/2 -translate-x-1/2 z-20 max-w-[700px] w-[92vw] sm:w-auto">
-        <div className="bg-[#061410]/95 border border-emerald-500/25 rounded-2xl px-4 py-2 text-center shadow-2xl">
+        <div className="bg-[var(--surface-elevated)]/95 border border-emerald-500/25 rounded-2xl px-4 py-2 text-center shadow-2xl">
           <div className="text-[11px] font-semibold text-white leading-snug">
             {evaluation.legendBanner}
           </div>
@@ -742,7 +742,7 @@ export const Gravity26Workbench: React.FC<Gravity26WorkbenchProps> = ({
           aria-label="AP Physics C Topic 2.6 Course Requirements"
           className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4"
         >
-          <div className="bg-[#061410] border border-emerald-500/35 rounded-2xl max-w-2xl w-full max-h-[86vh] overflow-y-auto shadow-2xl p-5 space-y-4">
+          <div className="bg-[var(--surface-elevated)] border border-emerald-500/35 rounded-2xl max-w-2xl w-full max-h-[86vh] overflow-y-auto shadow-2xl p-5 space-y-4">
             <div className="flex items-start justify-between gap-3 border-b border-emerald-500/20 pb-3">
               <div>
                 <div className="text-[10.5px] font-mono text-emerald-400">
@@ -762,7 +762,7 @@ export const Gravity26Workbench: React.FC<Gravity26WorkbenchProps> = ({
             </div>
 
             <div className="space-y-2 text-xs">
-              <div className="bg-[#040d0a] border border-emerald-500/20 rounded-xl p-3 space-y-1">
+              <div className="bg-[var(--surface-canvas)] border border-emerald-500/20 rounded-xl p-3 space-y-1">
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-mono text-emerald-400 font-bold">
                     2.6.A · UNIVERSAL GRAVITATION & FIELD
@@ -776,7 +776,7 @@ export const Gravity26Workbench: React.FC<Gravity26WorkbenchProps> = ({
                 </p>
               </div>
 
-              <div className="bg-[#040d0a] border border-white/10 rounded-xl p-3 space-y-1">
+              <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-3 space-y-1">
                 <div className="font-mono text-emerald-300 font-bold">
                   2.6.B · CONSTANT GRAVITATIONAL FORCE
                 </div>
@@ -786,7 +786,7 @@ export const Gravity26Workbench: React.FC<Gravity26WorkbenchProps> = ({
                 </p>
               </div>
 
-              <div className="bg-[#040d0a] border border-white/10 rounded-xl p-3 space-y-1">
+              <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-3 space-y-1">
                 <div className="font-mono text-emerald-300 font-bold">
                   2.6.C · APPARENT WEIGHT & EQUIVALENCE PRINCIPLE
                 </div>
@@ -798,7 +798,7 @@ export const Gravity26Workbench: React.FC<Gravity26WorkbenchProps> = ({
                 </p>
               </div>
 
-              <div className="bg-[#040d0a] border border-white/10 rounded-xl p-3 space-y-1">
+              <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-3 space-y-1">
                 <div className="font-mono text-emerald-300 font-bold">
                   2.6.D · INERTIAL & GRAVITATIONAL MASS
                 </div>
@@ -808,7 +808,7 @@ export const Gravity26Workbench: React.FC<Gravity26WorkbenchProps> = ({
                 </p>
               </div>
 
-              <div className="bg-[#040d0a] border border-white/10 rounded-xl p-3 space-y-1.5">
+              <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-3 space-y-1.5">
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-mono text-emerald-300 font-bold">
                     2.6.E · NEWTON’S SHELL THEOREM & UNIFORM SPHERES
@@ -831,7 +831,7 @@ export const Gravity26Workbench: React.FC<Gravity26WorkbenchProps> = ({
               </div>
             </div>
 
-            <div className="bg-[#040d0a] border border-white/10 rounded-xl p-3 text-xs space-y-1">
+            <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-3 text-xs space-y-1">
               <div className="font-mono text-emerald-400 font-bold text-[11px]">
                 SUGGESTED SCIENCE PRACTICES (ALL 4 INTERACTIVE)
               </div>

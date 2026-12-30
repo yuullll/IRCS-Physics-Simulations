@@ -152,7 +152,7 @@ export function RotKe61Workbench({
   return (
     <div
       data-testid="rotke61-workbench"
-      className="relative w-full h-full overflow-hidden bg-[#040c0a] select-none"
+      className="relative w-full h-full overflow-hidden bg-[var(--surface-canvas)] select-none"
     >
       {/* Full-Bleed 3D / 2D WebGL Viewport */}
       <RotKe61Viewport
@@ -165,7 +165,7 @@ export function RotKe61Workbench({
       {/* Top Center Topic 6.1 Equation & CED Badge */}
       <div
         data-testid="rotke61-header-badge"
-        className="fixed top-[68px] left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 px-4 py-1.5 rounded-xl bg-[#04100d]/95 border border-emerald-500/30 shadow-xl"
+        className="fixed top-[68px] left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 px-4 py-1.5 rounded-xl bg-[var(--surface-elevated)]/95 border border-emerald-500/30 shadow-xl"
       >
         <div className="flex items-center gap-2">
           <Flame className="w-4 h-4 text-emerald-400" />
@@ -189,7 +189,7 @@ export function RotKe61Workbench({
       {/* Unobstructed Live Proof Strip below Top Header */}
       <div
         data-testid="rotke61-proof-pill"
-        className="fixed top-[112px] left-1/2 -translate-x-1/2 z-20 px-3.5 py-1 rounded-lg bg-[#04100d]/95 border border-emerald-400/35 shadow-lg text-[11px] font-mono font-semibold text-emerald-300 whitespace-nowrap"
+        className="fixed top-[112px] left-1/2 -translate-x-1/2 z-20 px-3.5 py-1 rounded-lg bg-[var(--surface-elevated)]/95 border border-emerald-400/35 shadow-lg text-[11px] font-mono font-semibold text-emerald-300 whitespace-nowrap"
       >
         {liveProofText}
       </div>
@@ -197,7 +197,7 @@ export function RotKe61Workbench({
       {/* Left Controls Dock */}
       <aside
         data-testid="rotke61-controls-dock"
-        className="fixed left-4 top-[68px] bottom-14 w-[300px] z-20 flex flex-col rounded-xl bg-[#04100d]/95 border border-emerald-500/25 shadow-2xl overflow-hidden text-emerald-50"
+        className="fixed left-4 top-[68px] bottom-14 w-[300px] z-20 flex flex-col rounded-xl bg-[var(--surface-elevated)]/95 border border-emerald-500/25 shadow-2xl overflow-hidden text-emerald-50"
       >
         <div className="flex-1 overflow-y-auto p-3 space-y-3">
           {/* Mode Selector (2x2) */}
@@ -220,7 +220,7 @@ export function RotKe61Workbench({
                     className={`flex items-center gap-1.5 px-2.5 py-2 rounded-lg border text-[11px] font-medium transition-colors cursor-pointer ${
                       active
                         ? 'bg-emerald-500/22 border-emerald-400 text-emerald-50 shadow-sm'
-                        : 'bg-[#040d0a] border-emerald-500/20 text-emerald-200/80 hover:border-emerald-400/45 hover:text-emerald-50'
+                        : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-200/80 hover:border-emerald-400/45 hover:text-emerald-50'
                     }`}
                   >
                     <span className="text-emerald-300 shrink-0">{mb.icon}</span>
@@ -234,9 +234,9 @@ export function RotKe61Workbench({
           {/* 2x2 Live Telemetry Readout */}
           <div
             data-testid="rotke61-telemetry-grid"
-            className="grid grid-cols-2 gap-1.5 p-2 rounded-lg bg-[#030b09] border border-emerald-500/20"
+            className="grid grid-cols-2 gap-1.5 p-2 rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20"
           >
-            <div className="px-2 py-1.5 rounded bg-[#061813] border border-emerald-500/15">
+            <div className="px-2 py-1.5 rounded bg-[var(--surface-elevated)] border border-emerald-500/15">
               <div className="text-[9px] font-mono uppercase tracking-wider text-emerald-300/75">
                 Inertia <span className="normal-case">I</span>
               </div>
@@ -249,7 +249,7 @@ export function RotKe61Workbench({
               </div>
             </div>
 
-            <div className="px-2 py-1.5 rounded bg-[#061813] border border-emerald-500/15">
+            <div className="px-2 py-1.5 rounded bg-[var(--surface-elevated)] border border-emerald-500/15">
               <div className="text-[9px] font-mono uppercase tracking-wider text-emerald-300/75">
                 Angular Vel <span className="normal-case">ω</span>
               </div>
@@ -264,7 +264,7 @@ export function RotKe61Workbench({
               </div>
             </div>
 
-            <div className="px-2 py-1.5 rounded bg-[#061813] border border-emerald-500/15">
+            <div className="px-2 py-1.5 rounded bg-[var(--surface-elevated)] border border-emerald-500/15">
               <div className="text-[9px] font-mono uppercase tracking-wider text-emerald-300/75">
                 Rot. Energy <span className="normal-case">K_rot</span>
               </div>
@@ -277,7 +277,7 @@ export function RotKe61Workbench({
               </div>
             </div>
 
-            <div className="px-2 py-1.5 rounded bg-[#061813] border border-emerald-500/15">
+            <div className="px-2 py-1.5 rounded bg-[var(--surface-elevated)] border border-emerald-500/15">
               <div className="text-[9px] font-mono uppercase tracking-wider text-emerald-300/75">
                 Total <span className="normal-case">K_total</span>
               </div>
@@ -314,7 +314,7 @@ export function RotKe61Workbench({
                 setParams(DEFAULT_ROTKE61_PARAMS);
               }}
               aria-label="Reset simulation parameters"
-              className="px-2.5 py-2 rounded-lg bg-[#051410] border border-emerald-500/25 text-emerald-200 hover:border-emerald-400/50 transition-colors cursor-pointer"
+              className="px-2.5 py-2 rounded-lg bg-[var(--surface-elevated)] border border-emerald-500/25 text-emerald-200 hover:border-emerald-400/50 transition-colors cursor-pointer"
               title="Reset to default Topic 6.1 configuration"
             >
               <RotateCcw className="w-3.5 h-3.5" />
@@ -374,7 +374,7 @@ export function RotKe61Workbench({
                   type="button"
                   data-testid="rotke61-preset-rest"
                   onClick={() => updateParam('rotorOmegaRadS', 0)}
-                  className="px-2 py-1.5 rounded-md bg-[#040e0b] border border-emerald-500/25 text-[10px] font-mono text-emerald-200/85 hover:border-emerald-400/50 cursor-pointer"
+                  className="px-2 py-1.5 rounded-md bg-[var(--surface-canvas)] border border-emerald-500/25 text-[10px] font-mono text-emerald-200/85 hover:border-emerald-400/50 cursor-pointer"
                 >
                   Stop (ω = 0)
                 </button>
@@ -397,7 +397,7 @@ export function RotKe61Workbench({
                         className={`px-2 py-1.5 rounded-md border text-[10px] font-mono text-left transition-colors cursor-pointer ${
                           active
                             ? 'bg-emerald-500/22 border-emerald-400 text-emerald-50'
-                            : 'bg-[#040e0b] border-emerald-500/20 text-emerald-200/75 hover:border-emerald-400/45'
+                            : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-200/75 hover:border-emerald-400/45'
                         }`}
                       >
                         <div className="font-semibold leading-tight">{s.label}</div>
@@ -409,7 +409,7 @@ export function RotKe61Workbench({
               </div>
 
               {/* Sliders */}
-              <div className="p-2.5 rounded-lg bg-[#030b09] border border-emerald-500/20 space-y-2">
+              <div className="p-2.5 rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20 space-y-2">
                 <label className="block space-y-1">
                   <div className="flex justify-between text-[11px] font-mono">
                     <span className="text-amber-300">Signed Spin ω</span>
@@ -488,14 +488,14 @@ export function RotKe61Workbench({
           {params.mode === 'fixed_axis_equiv' && (
             <div className="space-y-2.5">
               {/* Live Equivalence Readout */}
-              <div className="grid grid-cols-2 gap-1.5 p-2 rounded-lg bg-[#030b09] border border-emerald-500/20 text-[10px] font-mono">
-                <div className="px-2 py-1 rounded bg-[#061813]">
+              <div className="grid grid-cols-2 gap-1.5 p-2 rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20 text-[10px] font-mono">
+                <div className="px-2 py-1 rounded bg-[var(--surface-elevated)]">
                   <div className="text-[9px] text-emerald-300/80">½ I_axis ω²</div>
                   <div className="font-bold text-emerald-200 tabular-nums">
                     {result.fixedAxis.kRotAboutAxisJ.toFixed(2)} J
                   </div>
                 </div>
-                <div className="px-2 py-1 rounded bg-[#061813]">
+                <div className="px-2 py-1 rounded bg-[var(--surface-elevated)]">
                   <div className="text-[9px] text-sky-300/80">
                     {result.fixedAxis.isPointMassPureEquiv ? '½ m v² (TRANS)' : 'K_tr + K_cm'}
                   </div>
@@ -522,7 +522,7 @@ export function RotKe61Workbench({
                         className={`flex items-center justify-between px-2.5 py-1.5 rounded-md border text-[10px] font-mono transition-colors cursor-pointer ${
                           active
                             ? 'bg-emerald-500/22 border-emerald-400 text-emerald-50'
-                            : 'bg-[#040e0b] border-emerald-500/20 text-emerald-200/75 hover:border-emerald-400/45'
+                            : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-200/75 hover:border-emerald-400/45'
                         }`}
                       >
                         <span className="font-semibold">{st.label}</span>
@@ -534,7 +534,7 @@ export function RotKe61Workbench({
               </div>
 
               {/* Sliders */}
-              <div className="p-2.5 rounded-lg bg-[#030b09] border border-emerald-500/20 space-y-2">
+              <div className="p-2.5 rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20 space-y-2">
                 <label className="block space-y-1">
                   <div className="flex justify-between text-[11px] font-mono">
                     <span className="text-sky-300">Object Mass m</span>
@@ -592,7 +592,7 @@ export function RotKe61Workbench({
           {params.mode === 'rolling_energy_split' && (
             <div className="space-y-2.5">
               {/* Energy Partition Bar */}
-              <div className="p-2 rounded-lg bg-[#030b09] border border-emerald-500/20 space-y-1.5">
+              <div className="p-2 rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20 space-y-1.5">
                 <div className="flex justify-between text-[10px] font-mono">
                   <span className="text-sky-300">
                     K_tr {result.rolling.transSharePct.toFixed(1)}% ({result.rolling.kTransJ.toFixed(1)} J)
@@ -630,7 +630,7 @@ export function RotKe61Workbench({
                         className={`px-2 py-1.5 rounded-md border text-[10px] font-mono text-left transition-colors cursor-pointer ${
                           active
                             ? 'bg-emerald-500/22 border-emerald-400 text-emerald-50'
-                            : 'bg-[#040e0b] border-emerald-500/20 text-emerald-200/75 hover:border-emerald-400/45'
+                            : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-200/75 hover:border-emerald-400/45'
                         }`}
                       >
                         <div className="font-semibold leading-tight">{rs.label}</div>
@@ -658,7 +658,7 @@ export function RotKe61Workbench({
                         className={`px-2 py-1 rounded-md border text-[10px] font-mono transition-colors cursor-pointer ${
                           active
                             ? 'bg-emerald-500/22 border-emerald-400 text-emerald-50'
-                            : 'bg-[#040e0b] border-emerald-500/20 text-emerald-200/75 hover:border-emerald-400/45'
+                            : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-200/75 hover:border-emerald-400/45'
                         }`}
                       >
                         {rc.label}
@@ -669,7 +669,7 @@ export function RotKe61Workbench({
               </div>
 
               {/* Sliders */}
-              <div className="p-2.5 rounded-lg bg-[#030b09] border border-emerald-500/20 space-y-2">
+              <div className="p-2.5 rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20 space-y-2">
                 {params.rollingConstraint !== 'pure_spinning' && (
                   <label className="block space-y-1">
                     <div className="flex justify-between text-[11px] font-mono">
@@ -811,7 +811,7 @@ export function RotKe61Workbench({
               </div>
 
               {/* Rotor A Card */}
-              <div className="p-2 rounded-lg bg-[#030b09] border border-sky-500/30 space-y-1.5">
+              <div className="p-2 rounded-lg bg-[var(--surface-canvas)] border border-sky-500/30 space-y-1.5">
                 <div className="flex justify-between items-center text-[10px] font-mono">
                   <span className="font-bold text-sky-300">ROTOR A (LEFT)</span>
                   <span className="text-sky-200 tabular-nums">
@@ -827,7 +827,7 @@ export function RotKe61Workbench({
                       className={`py-1 rounded border text-[9px] font-mono cursor-pointer ${
                         params.rotorAShape === sid
                           ? 'bg-sky-500/25 border-sky-400 text-sky-50'
-                          : 'bg-[#040e0b] border-emerald-500/20 text-emerald-200/75'
+                          : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-200/75'
                       }`}
                     >
                       {sid === 'solid_disk' ? 'Solid Disk' : 'Thin Hoop'}
@@ -854,7 +854,7 @@ export function RotKe61Workbench({
               </div>
 
               {/* Rotor B Card */}
-              <div className="p-2 rounded-lg bg-[#030b09] border border-amber-500/30 space-y-1.5">
+              <div className="p-2 rounded-lg bg-[var(--surface-canvas)] border border-amber-500/30 space-y-1.5">
                 <div className="flex justify-between items-center text-[10px] font-mono">
                   <span className="font-bold text-amber-300">ROTOR B (RIGHT)</span>
                   <span className="text-amber-200 tabular-nums">
@@ -870,7 +870,7 @@ export function RotKe61Workbench({
                       className={`py-1 rounded border text-[9px] font-mono cursor-pointer ${
                         params.rotorBShape === sid
                           ? 'bg-amber-500/25 border-amber-400 text-amber-50'
-                          : 'bg-[#040e0b] border-emerald-500/20 text-emerald-200/75'
+                          : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-200/75'
                       }`}
                     >
                       {sid === 'solid_disk' ? 'Solid Disk' : 'Thin Hoop'}
@@ -911,7 +911,7 @@ export function RotKe61Workbench({
                 className={`py-1 px-1.5 rounded border text-[10px] font-mono transition-colors cursor-pointer ${
                   params.showVelocityVectors
                     ? 'bg-emerald-500/20 border-emerald-400/60 text-emerald-100'
-                    : 'bg-[#040d0a] border-emerald-500/15 text-emerald-200/55'
+                    : 'bg-[var(--surface-canvas)] border-emerald-500/15 text-emerald-200/55'
                 }`}
               >
                 Velocity v
@@ -922,7 +922,7 @@ export function RotKe61Workbench({
                 className={`py-1 px-1.5 rounded border text-[10px] font-mono transition-colors cursor-pointer ${
                   params.showEnergyRings
                     ? 'bg-emerald-500/20 border-emerald-400/60 text-emerald-100'
-                    : 'bg-[#040d0a] border-emerald-500/15 text-emerald-200/55'
+                    : 'bg-[var(--surface-canvas)] border-emerald-500/15 text-emerald-200/55'
                 }`}
               >
                 KE Rings
@@ -933,7 +933,7 @@ export function RotKe61Workbench({
                 className={`py-1 px-1.5 rounded border text-[10px] font-mono transition-colors cursor-pointer ${
                   params.showAxisGuides
                     ? 'bg-emerald-500/20 border-emerald-400/60 text-emerald-100'
-                    : 'bg-[#040d0a] border-emerald-500/15 text-emerald-200/55'
+                    : 'bg-[var(--surface-canvas)] border-emerald-500/15 text-emerald-200/55'
                 }`}
               >
                 Axis & ω
@@ -953,7 +953,7 @@ export function RotKe61Workbench({
       {/* Bottom Key Insight Strip */}
       <div
         data-testid="rotke61-bottom-insight"
-        className="fixed bottom-3 left-[328px] right-[380px] z-20 px-4 py-2 rounded-xl bg-[#04100d]/95 border border-emerald-500/25 shadow-xl flex items-center justify-between gap-3"
+        className="fixed bottom-3 left-[328px] right-[380px] z-20 px-4 py-2 rounded-xl bg-[var(--surface-elevated)]/95 border border-emerald-500/25 shadow-xl flex items-center justify-between gap-3"
       >
         <p className="text-[11px] font-mono text-emerald-100/95 truncate" title={bottomInsight}>
           {bottomInsight}
@@ -969,8 +969,8 @@ export function RotKe61Workbench({
           data-testid="rotke61-ced-modal"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
         >
-          <div className="w-full max-w-2xl rounded-2xl bg-[#051410] border border-emerald-400/40 shadow-2xl overflow-hidden text-emerald-50">
-            <div className="flex items-center justify-between px-5 py-3.5 border-b border-emerald-500/25 bg-[#040e0b]">
+          <div className="w-full max-w-2xl rounded-2xl bg-[var(--surface-elevated)] border border-emerald-400/40 shadow-2xl overflow-hidden text-emerald-50">
+            <div className="flex items-center justify-between px-5 py-3.5 border-b border-emerald-500/25 bg-[var(--surface-canvas)]">
               <div>
                 <div className="text-[10px] font-mono uppercase tracking-[0.16em] text-emerald-400">
                   AP Physics C: Mechanics • Unit 6 (CED p. 111)
@@ -991,7 +991,7 @@ export function RotKe61Workbench({
             </div>
 
             <div className="p-5 space-y-4 max-h-[75vh] overflow-y-auto text-xs leading-relaxed">
-              <div className="p-3 rounded-xl bg-[#040d0a] border border-emerald-500/25">
+              <div className="p-3 rounded-xl bg-[var(--surface-canvas)] border border-emerald-500/25">
                 <div className="text-[10px] font-mono uppercase tracking-wider text-emerald-400 mb-1">
                   Learning Objective 6.1.A
                 </div>
@@ -1004,11 +1004,11 @@ export function RotKe61Workbench({
                 <div className="text-[10px] font-mono uppercase tracking-wider text-emerald-400">
                   Essential Knowledge
                 </div>
-                <div className="p-3 rounded-xl bg-[#040d0a] border border-emerald-500/20 space-y-2.5 text-emerald-100/90">
+                <div className="p-3 rounded-xl bg-[var(--surface-canvas)] border border-emerald-500/20 space-y-2.5 text-emerald-100/90">
                   <p>
                     <strong className="text-emerald-300 font-mono">6.1.A.1:</strong> The rotational kinetic energy of an object or rigid system is related to the rotational inertia and angular velocity of the rigid system and is given by:
                   </p>
-                  <div className="py-2 px-3 rounded-lg bg-[#061813] border border-emerald-500/25 flex items-center justify-center">
+                  <div className="py-2 px-3 rounded-lg bg-[var(--surface-elevated)] border border-emerald-500/25 flex items-center justify-center">
                     <MathFormula formulaKey="sim-rotke61" className="text-emerald-100 text-sm" />
                   </div>
                   <p className="pl-3 border-l-2 border-emerald-500/35">
@@ -1031,16 +1031,16 @@ export function RotKe61Workbench({
                   Suggested AP Science Practice Skills
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
-                  <div className="p-2.5 rounded-lg bg-[#040d0a] border border-emerald-500/20">
+                  <div className="p-2.5 rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20">
                     <span className="font-mono font-bold text-emerald-300">1.C</span> — Create qualitative sketches of graphs that represent features of a model or the behavior of the physical system.
                   </div>
-                  <div className="p-2.5 rounded-lg bg-[#040d0a] border border-emerald-500/20">
+                  <div className="p-2.5 rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20">
                     <span className="font-mono font-bold text-emerald-300">2.C</span> — Compare physical quantities between two or more scenarios or at different times and/or locations within a single scenario.
                   </div>
-                  <div className="p-2.5 rounded-lg bg-[#040d0a] border border-emerald-500/20">
+                  <div className="p-2.5 rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20">
                     <span className="font-mono font-bold text-emerald-300">3.B</span> — Apply an appropriate law, definition, theoretical relationship, or model to make a claim.
                   </div>
-                  <div className="p-2.5 rounded-lg bg-[#040d0a] border border-emerald-500/20">
+                  <div className="p-2.5 rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20">
                     <span className="font-mono font-bold text-emerald-300">3.C</span> — Justify or support a claim using evidence from experimental data, physical representations, or physical principles or laws.
                   </div>
                 </div>

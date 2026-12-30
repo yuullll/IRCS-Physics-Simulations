@@ -76,7 +76,7 @@ export function RotEq55AnalysisPanel({
   return (
     <aside
       data-testid="roteq55-analysis-panel"
-      className="fixed right-4 top-[68px] bottom-14 w-[348px] z-20 flex flex-col rounded-xl bg-[#04100d]/95 border border-emerald-500/25 shadow-2xl overflow-hidden text-emerald-50"
+      className="fixed right-4 top-[68px] bottom-14 w-[348px] z-20 flex flex-col rounded-xl bg-[var(--surface-elevated)]/95 border border-emerald-500/25 shadow-2xl overflow-hidden text-emerald-50"
     >
       {/* Header + 4 Exact CED Suggested Skill Tabs (1.A, 2.A, 2.C, 3.B) */}
       <div className="px-3 pt-2.5 pb-2 border-b border-emerald-500/20 bg-emerald-950/35 space-y-2">
@@ -101,7 +101,7 @@ export function RotEq55AnalysisPanel({
                 className={`flex flex-col items-center justify-center py-1.5 px-1 rounded-lg border transition-colors ${
                   isActive
                     ? 'bg-emerald-500/25 border-emerald-400 text-white shadow-sm'
-                    : 'bg-[#040d0a] border-emerald-500/20 text-emerald-200/75 hover:border-emerald-400/45 hover:text-emerald-50'
+                    : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-200/75 hover:border-emerald-400/45 hover:text-emerald-50'
                 }`}
               >
                 <div className="flex items-center gap-1 text-[10px] font-mono font-bold">
@@ -129,7 +129,7 @@ export function RotEq55AnalysisPanel({
             </div>
 
             {/* Mode-Specific Live SVG Schematic */}
-            <div className="rounded-lg border border-emerald-500/25 bg-[#030b09] p-2">
+            <div className="rounded-lg border border-emerald-500/25 bg-[var(--surface-canvas)] p-2">
               {params.mode === 'dynamic_spin' ? (
                 <svg
                   viewBox={`0 0 ${spinCurveSvg.w} ${spinCurveSvg.h}`}
@@ -395,7 +395,7 @@ export function RotEq55AnalysisPanel({
                   <span className="text-right text-amber-200">{row.torqueText}</span>
                 </div>
               ))}
-              <div className="grid grid-cols-2 bg-[#030d0a] px-2 py-1.5 border-t border-emerald-500/25 text-[10px] font-bold tabular-nums">
+              <div className="grid grid-cols-2 bg-[var(--surface-canvas)] px-2 py-1.5 border-t border-emerald-500/25 text-[10px] font-bold tabular-nums">
                 <span className="text-sky-300 truncate">{skill1A.sumForceText}</span>
                 <span className="text-right text-amber-300 truncate">{skill1A.sumTorqueText}</span>
               </div>
@@ -424,7 +424,7 @@ export function RotEq55AnalysisPanel({
               {skill2A.steps.map((st) => (
                 <div
                   key={st.stepNumber}
-                  className="rounded-lg border border-emerald-500/20 bg-[#04120f] p-2.5 space-y-1"
+                  className="rounded-lg border border-emerald-500/20 bg-[var(--surface-elevated)] p-2.5 space-y-1"
                 >
                   <div className="flex items-center gap-1.5">
                     <span className="w-4 h-4 rounded-full bg-emerald-500/25 border border-emerald-400/50 text-[9.5px] font-mono font-bold text-emerald-200 flex items-center justify-center shrink-0">
@@ -432,7 +432,7 @@ export function RotEq55AnalysisPanel({
                     </span>
                     <span className="text-[11px] font-semibold text-emerald-100">{st.title}</span>
                   </div>
-                  <div className="rounded bg-[#020907] border border-emerald-500/20 px-2 py-1 text-[11px] font-mono text-amber-200 break-words">
+                  <div className="rounded bg-[var(--surface-canvas)] border border-emerald-500/20 px-2 py-1 text-[11px] font-mono text-amber-200 break-words">
                     {st.symbolic}
                   </div>
                   <p className="text-[10.5px] text-emerald-200/80 leading-snug">{st.explanation}</p>
@@ -481,7 +481,7 @@ export function RotEq55AnalysisPanel({
                       className={`rounded-lg border p-2.5 space-y-1.5 ${
                         row.isCurrent
                           ? 'bg-emerald-500/14 border-emerald-400/55'
-                          : 'bg-[#04120f] border-emerald-500/20'
+                          : 'bg-[var(--surface-elevated)] border-emerald-500/20'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2 text-[11px]">
@@ -502,7 +502,7 @@ export function RotEq55AnalysisPanel({
                           )}
                         </div>
                       </div>
-                      <div className="h-2 w-full rounded-full bg-[#020907] overflow-hidden">
+                      <div className="h-2 w-full rounded-full bg-[var(--surface-canvas)] overflow-hidden">
                         <div
                           className="h-full rounded-full transition-all duration-300"
                           style={{ width: `${pct}%`, backgroundColor: row.accent }}
@@ -544,7 +544,7 @@ export function RotEq55AnalysisPanel({
                 return (
                   <div
                     key={card.id}
-                    className="rounded-lg border border-emerald-500/25 bg-[#04120f] p-2.5 space-y-2"
+                    className="rounded-lg border border-emerald-500/25 bg-[var(--surface-elevated)] p-2.5 space-y-2"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-[9.5px] font-mono text-emerald-300 font-semibold">
@@ -572,7 +572,7 @@ export function RotEq55AnalysisPanel({
                         className={`py-1 rounded border text-[10.5px] font-mono transition-colors ${
                           picked === 'supported'
                             ? 'bg-emerald-500/25 border-emerald-400 text-emerald-100 font-semibold'
-                            : 'bg-[#030b09] border-emerald-500/20 text-emerald-200/80 hover:border-emerald-400/45'
+                            : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-200/80 hover:border-emerald-400/45'
                         }`}
                       >
                         Support Claim
@@ -586,7 +586,7 @@ export function RotEq55AnalysisPanel({
                         className={`py-1 rounded border text-[10.5px] font-mono transition-colors ${
                           picked === 'refuted'
                             ? 'bg-amber-500/25 border-amber-400 text-amber-100 font-semibold'
-                            : 'bg-[#030b09] border-emerald-500/20 text-emerald-200/80 hover:border-amber-400/45'
+                            : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-200/80 hover:border-amber-400/45'
                         }`}
                       >
                         Refute Claim

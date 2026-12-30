@@ -275,12 +275,12 @@ export const Charging82Viewport: React.FC<Charging82ViewportProps> = ({
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.15;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.setClearColor(0x050811, 1);
+    renderer.setClearColor(0x0a0d14, 1);
     container.innerHTML = '';
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x050811);
+    scene.background = new THREE.Color(0x0a0d14);
 
     // PMREM metallic environment for realistic brushed conductor spheres
     const pmrem = new THREE.PMREMGenerator(renderer);
@@ -1382,7 +1382,7 @@ export const Charging82Viewport: React.FC<Charging82ViewportProps> = ({
   return (
     <div
       ref={containerRef}
-      className="w-full h-full bg-[#050811] cursor-grab active:cursor-grabbing"
+      className="w-full h-full bg-[var(--surface-canvas)] cursor-grab active:cursor-grabbing"
       aria-label="Interactive 3D Conservation of Electric Charge Laboratory"
     />
   );

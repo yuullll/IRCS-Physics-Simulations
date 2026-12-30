@@ -152,7 +152,7 @@ export function TorqueWork62Workbench({
   return (
     <div
       data-testid="torquework62-workbench"
-      className="relative w-full h-full overflow-hidden bg-[#040c0a] select-none"
+      className="relative w-full h-full overflow-hidden bg-[var(--surface-canvas)] select-none"
     >
       {/* Full-Bleed 3D / 2D WebGL Viewport */}
       <TorqueWork62Viewport
@@ -165,7 +165,7 @@ export function TorqueWork62Workbench({
       {/* Top Center Topic 6.2 Equation & CED Badge */}
       <div
         data-testid="torquework62-header-badge"
-        className="fixed top-[68px] left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 px-4 py-1.5 rounded-xl bg-[#04100d]/95 border border-emerald-500/30 shadow-xl"
+        className="fixed top-[68px] left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 px-4 py-1.5 rounded-xl bg-[var(--surface-elevated)]/95 border border-emerald-500/30 shadow-xl"
       >
         <div className="flex items-center gap-2">
           <Zap className="w-4 h-4 text-emerald-400" />
@@ -189,7 +189,7 @@ export function TorqueWork62Workbench({
       {/* Unobstructed Live Proof Strip below Top Header */}
       <div
         data-testid="torquework62-proof-strip"
-        className="fixed top-[112px] left-1/2 -translate-x-1/2 z-20 px-3.5 py-1 rounded-lg bg-[#04100d]/95 border border-emerald-400/35 shadow-lg text-[11px] font-mono font-semibold text-emerald-300 whitespace-nowrap"
+        className="fixed top-[112px] left-1/2 -translate-x-1/2 z-20 px-3.5 py-1 rounded-lg bg-[var(--surface-elevated)]/95 border border-emerald-400/35 shadow-lg text-[11px] font-mono font-semibold text-emerald-300 whitespace-nowrap"
       >
         {liveProofText}
       </div>
@@ -197,7 +197,7 @@ export function TorqueWork62Workbench({
       {/* Left Controls Dock */}
       <aside
         data-testid="torquework62-controls-dock"
-        className="fixed left-4 top-[68px] bottom-14 w-[300px] z-20 flex flex-col rounded-xl bg-[#04100d]/95 border border-emerald-500/25 shadow-2xl overflow-hidden text-emerald-50"
+        className="fixed left-4 top-[68px] bottom-14 w-[300px] z-20 flex flex-col rounded-xl bg-[var(--surface-elevated)]/95 border border-emerald-500/25 shadow-2xl overflow-hidden text-emerald-50"
       >
         <div className="flex-1 overflow-y-auto p-3 space-y-3">
           {/* Mode Selector (2x2) */}
@@ -220,7 +220,7 @@ export function TorqueWork62Workbench({
                     className={`flex items-center gap-1.5 px-2.5 py-2 rounded-lg border text-[11px] font-medium transition-colors cursor-pointer ${
                       active
                         ? 'bg-emerald-500/22 border-emerald-400 text-emerald-50 shadow-sm'
-                        : 'bg-[#040d0a] border-emerald-500/20 text-emerald-200/80 hover:border-emerald-400/45 hover:text-emerald-50'
+                        : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-200/80 hover:border-emerald-400/45 hover:text-emerald-50'
                     }`}
                   >
                     <span className="text-emerald-300 shrink-0">{mb.icon}</span>
@@ -234,9 +234,9 @@ export function TorqueWork62Workbench({
           {/* 2x2 Live Telemetry Readout */}
           <div
             data-testid="torquework62-telemetry-grid"
-            className="grid grid-cols-2 gap-1.5 p-2 rounded-lg bg-[#030b09] border border-emerald-500/20"
+            className="grid grid-cols-2 gap-1.5 p-2 rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20"
           >
-            <div className="px-2 py-1.5 rounded bg-[#061813] border border-emerald-500/15">
+            <div className="px-2 py-1.5 rounded bg-[var(--surface-elevated)] border border-emerald-500/15">
               <div className="text-[9px] font-mono uppercase tracking-wider text-emerald-300/75">
                 Torque <span className="normal-case">τ</span>
               </div>
@@ -255,7 +255,7 @@ export function TorqueWork62Workbench({
               </div>
             </div>
 
-            <div className="px-2 py-1.5 rounded bg-[#061813] border border-emerald-500/15">
+            <div className="px-2 py-1.5 rounded bg-[var(--surface-elevated)] border border-emerald-500/15">
               <div className="text-[9px] font-mono uppercase tracking-wider text-emerald-300/75">
                 Angle <span className="normal-case">Δθ</span>
               </div>
@@ -268,7 +268,7 @@ export function TorqueWork62Workbench({
               </div>
             </div>
 
-            <div className="px-2 py-1.5 rounded bg-[#061813] border border-emerald-500/15">
+            <div className="px-2 py-1.5 rounded bg-[var(--surface-elevated)] border border-emerald-500/15">
               <div className="text-[9px] font-mono uppercase tracking-wider text-emerald-300/75">
                 Work <span className="normal-case">W</span>
               </div>
@@ -287,7 +287,7 @@ export function TorqueWork62Workbench({
               </div>
             </div>
 
-            <div className="px-2 py-1.5 rounded bg-[#061813] border border-emerald-500/15">
+            <div className="px-2 py-1.5 rounded bg-[var(--surface-elevated)] border border-emerald-500/15">
               <div className="text-[9px] font-mono uppercase tracking-wider text-emerald-300/75">
                 Final <span className="normal-case">K_f</span>
               </div>
@@ -324,7 +324,7 @@ export function TorqueWork62Workbench({
                 setParams(DEFAULT_TORQUEWORK62_PARAMS);
               }}
               aria-label="Reset Topic 6.2 parameters"
-              className="px-2.5 py-2 rounded-lg bg-[#051410] border border-emerald-500/25 text-emerald-200 hover:border-emerald-400/50 transition-colors cursor-pointer"
+              className="px-2.5 py-2 rounded-lg bg-[var(--surface-elevated)] border border-emerald-500/25 text-emerald-200 hover:border-emerald-400/50 transition-colors cursor-pointer"
               title="Reset to default Topic 6.2 configuration"
             >
               <RotateCcw className="w-3.5 h-3.5" />
@@ -350,7 +350,7 @@ export function TorqueWork62Workbench({
                       constInertiaKgM2: 3,
                     })
                   }
-                  className="py-1.5 px-2 rounded-lg bg-[#061813] border border-emerald-500/25 hover:border-emerald-400/60 text-[10px] font-mono text-emerald-200 cursor-pointer"
+                  className="py-1.5 px-2 rounded-lg bg-[var(--surface-elevated)] border border-emerald-500/25 hover:border-emerald-400/60 text-[10px] font-mono text-emerald-200 cursor-pointer"
                 >
                   Drive (+W)
                 </button>
@@ -366,7 +366,7 @@ export function TorqueWork62Workbench({
                       constInertiaKgM2: 3,
                     })
                   }
-                  className="py-1.5 px-2 rounded-lg bg-[#061813] border border-rose-500/30 hover:border-rose-400/60 text-[10px] font-mono text-rose-200 cursor-pointer"
+                  className="py-1.5 px-2 rounded-lg bg-[var(--surface-elevated)] border border-rose-500/30 hover:border-rose-400/60 text-[10px] font-mono text-rose-200 cursor-pointer"
                 >
                   Brake (−W)
                 </button>
@@ -382,7 +382,7 @@ export function TorqueWork62Workbench({
                       constInertiaKgM2: 3,
                     })
                   }
-                  className="py-1.5 px-2 rounded-lg bg-[#061813] border border-amber-500/30 hover:border-amber-400/60 text-[10px] font-mono text-amber-200 cursor-pointer"
+                  className="py-1.5 px-2 rounded-lg bg-[var(--surface-elevated)] border border-amber-500/30 hover:border-amber-400/60 text-[10px] font-mono text-amber-200 cursor-pointer"
                 >
                   Locked (Δθ=0)
                 </button>
@@ -398,13 +398,13 @@ export function TorqueWork62Workbench({
                       constInertiaKgM2: 3,
                     })
                   }
-                  className="py-1.5 px-2 rounded-lg bg-[#061813] border border-sky-500/30 hover:border-sky-400/60 text-[10px] font-mono text-sky-200 cursor-pointer"
+                  className="py-1.5 px-2 rounded-lg bg-[var(--surface-elevated)] border border-sky-500/30 hover:border-sky-400/60 text-[10px] font-mono text-sky-200 cursor-pointer"
                 >
                   CW Drive (+W)
                 </button>
               </div>
 
-              <div className="space-y-2 p-2.5 rounded-lg bg-[#030b09] border border-emerald-500/15">
+              <div className="space-y-2 p-2.5 rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/15">
                 <label className="block space-y-1">
                   <div className="flex justify-between text-[11px] font-mono">
                     <span className="text-emerald-200/90">Applied Torque τ</span>
@@ -502,7 +502,7 @@ export function TorqueWork62Workbench({
                       className={`px-2 py-1.5 rounded-lg border text-left transition-colors cursor-pointer ${
                         active
                           ? 'bg-emerald-500/20 border-emerald-400 text-emerald-50'
-                          : 'bg-[#040d0a] border-emerald-500/20 text-emerald-200/80 hover:border-emerald-400/45'
+                          : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-200/80 hover:border-emerald-400/45'
                       }`}
                     >
                       <div className="text-[10px] font-semibold truncate">{prof.label}</div>
@@ -512,7 +512,7 @@ export function TorqueWork62Workbench({
                 })}
               </div>
 
-              <div className="space-y-2 p-2.5 rounded-lg bg-[#030b09] border border-emerald-500/15">
+              <div className="space-y-2 p-2.5 rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/15">
                 <label className="block space-y-1">
                   <div className="flex justify-between text-[11px] font-mono">
                     <span className="text-emerald-200/90">Lower Limit θ₁</span>
@@ -659,7 +659,7 @@ export function TorqueWork62Workbench({
                   className={`w-full py-1.5 rounded-lg border text-[10px] font-mono transition-colors cursor-pointer ${
                     params.showRiemannBars
                       ? 'bg-emerald-500/20 border-emerald-400/60 text-emerald-100'
-                      : 'bg-[#040d0a] border-emerald-500/20 text-emerald-200/65'
+                      : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-200/65'
                   }`}
                 >
                   {params.showRiemannBars ? 'Riemann Bars: Visible' : 'Riemann Bars: Hidden'}
@@ -688,7 +688,7 @@ export function TorqueWork62Workbench({
                       collOmegaInitRadS: 2,
                     })
                   }
-                  className="py-1.5 px-1.5 rounded-lg bg-[#061813] border border-emerald-500/25 hover:border-emerald-400/60 text-[10px] font-mono text-emerald-200 cursor-pointer"
+                  className="py-1.5 px-1.5 rounded-lg bg-[var(--surface-elevated)] border border-emerald-500/25 hover:border-emerald-400/60 text-[10px] font-mono text-emerald-200 cursor-pointer"
                 >
                   Net Drive
                 </button>
@@ -705,7 +705,7 @@ export function TorqueWork62Workbench({
                       collOmegaInitRadS: 4,
                     })
                   }
-                  className="py-1.5 px-1.5 rounded-lg bg-[#061813] border border-amber-500/30 hover:border-amber-400/60 text-[10px] font-mono text-amber-200 cursor-pointer"
+                  className="py-1.5 px-1.5 rounded-lg bg-[var(--surface-elevated)] border border-amber-500/30 hover:border-amber-400/60 text-[10px] font-mono text-amber-200 cursor-pointer"
                 >
                   Cruise 0
                 </button>
@@ -722,13 +722,13 @@ export function TorqueWork62Workbench({
                       collOmegaInitRadS: 6,
                     })
                   }
-                  className="py-1.5 px-1.5 rounded-lg bg-[#061813] border border-rose-500/30 hover:border-rose-400/60 text-[10px] font-mono text-rose-200 cursor-pointer"
+                  className="py-1.5 px-1.5 rounded-lg bg-[var(--surface-elevated)] border border-rose-500/30 hover:border-rose-400/60 text-[10px] font-mono text-rose-200 cursor-pointer"
                 >
                   Net Brake
                 </button>
               </div>
 
-              <div className="space-y-2 p-2.5 rounded-lg bg-[#030b09] border border-emerald-500/15">
+              <div className="space-y-2 p-2.5 rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/15">
                 <label className="block space-y-1">
                   <div className="flex justify-between text-[11px] font-mono">
                     <span className="text-emerald-200/90">τ₁ Outer Drive</span>
@@ -846,7 +846,7 @@ export function TorqueWork62Workbench({
                       areaThetaEndRad: 6,
                     })
                   }
-                  className="py-1.5 px-1.5 rounded-lg bg-[#061813] border border-emerald-500/25 hover:border-emerald-400/60 text-[10px] font-mono text-emerald-200 cursor-pointer"
+                  className="py-1.5 px-1.5 rounded-lg bg-[var(--surface-elevated)] border border-emerald-500/25 hover:border-emerald-400/60 text-[10px] font-mono text-emerald-200 cursor-pointer"
                 >
                   Rect vs Tri
                 </button>
@@ -862,7 +862,7 @@ export function TorqueWork62Workbench({
                       areaThetaEndRad: 6,
                     })
                   }
-                  className="py-1.5 px-1.5 rounded-lg bg-[#061813] border border-sky-500/30 hover:border-sky-400/60 text-[10px] font-mono text-sky-200 cursor-pointer"
+                  className="py-1.5 px-1.5 rounded-lg bg-[var(--surface-elevated)] border border-sky-500/30 hover:border-sky-400/60 text-[10px] font-mono text-sky-200 cursor-pointer"
                 >
                   Equal Area
                 </button>
@@ -878,13 +878,13 @@ export function TorqueWork62Workbench({
                       areaThetaEndRad: 6,
                     })
                   }
-                  className="py-1.5 px-1.5 rounded-lg bg-[#061813] border border-amber-500/30 hover:border-amber-400/60 text-[10px] font-mono text-amber-200 cursor-pointer"
+                  className="py-1.5 px-1.5 rounded-lg bg-[var(--surface-elevated)] border border-amber-500/30 hover:border-amber-400/60 text-[10px] font-mono text-amber-200 cursor-pointer"
                 >
                   Zero Net
                 </button>
               </div>
 
-              <div className="space-y-2 p-2.5 rounded-lg bg-[#030b09] border border-emerald-500/15">
+              <div className="space-y-2 p-2.5 rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/15">
                 <div className="space-y-1">
                   <label
                     htmlFor="torquework62-schedule-a"
@@ -899,7 +899,7 @@ export function TorqueWork62Workbench({
                     onChange={(e) =>
                       updateParam('areaScheduleA', e.target.value as AreaScheduleId)
                     }
-                    className="w-full px-2 py-1.5 rounded-md bg-[#061813] border border-sky-500/35 text-[11px] font-mono text-sky-100 focus:outline-none focus:border-sky-400 cursor-pointer"
+                    className="w-full px-2 py-1.5 rounded-md bg-[var(--surface-elevated)] border border-sky-500/35 text-[11px] font-mono text-sky-100 focus:outline-none focus:border-sky-400 cursor-pointer"
                   >
                     {AREA_SCHEDULES.map((s) => (
                       <option key={s.id} value={s.id}>
@@ -923,7 +923,7 @@ export function TorqueWork62Workbench({
                     onChange={(e) =>
                       updateParam('areaScheduleB', e.target.value as AreaScheduleId)
                     }
-                    className="w-full px-2 py-1.5 rounded-md bg-[#061813] border border-amber-500/35 text-[11px] font-mono text-amber-100 focus:outline-none focus:border-amber-400 cursor-pointer"
+                    className="w-full px-2 py-1.5 rounded-md bg-[var(--surface-elevated)] border border-amber-500/35 text-[11px] font-mono text-amber-100 focus:outline-none focus:border-amber-400 cursor-pointer"
                   >
                     {AREA_SCHEDULES.map((s) => (
                       <option key={s.id} value={s.id}>
@@ -1028,7 +1028,7 @@ export function TorqueWork62Workbench({
                 className={`py-1 px-1.5 rounded border text-[10px] font-mono transition-colors cursor-pointer ${
                   params.showTorqueVectors
                     ? 'bg-emerald-500/20 border-emerald-400/60 text-emerald-100'
-                    : 'bg-[#040d0a] border-emerald-500/15 text-emerald-200/55'
+                    : 'bg-[var(--surface-canvas)] border-emerald-500/15 text-emerald-200/55'
                 }`}
               >
                 Torque τ
@@ -1040,7 +1040,7 @@ export function TorqueWork62Workbench({
                 className={`py-1 px-1.5 rounded border text-[10px] font-mono transition-colors cursor-pointer ${
                   params.showAngleSector
                     ? 'bg-emerald-500/20 border-emerald-400/60 text-emerald-100'
-                    : 'bg-[#040d0a] border-emerald-500/15 text-emerald-200/55'
+                    : 'bg-[var(--surface-canvas)] border-emerald-500/15 text-emerald-200/55'
                 }`}
               >
                 Angle Δθ
@@ -1052,7 +1052,7 @@ export function TorqueWork62Workbench({
                 className={`py-1 px-1.5 rounded border text-[10px] font-mono transition-colors cursor-pointer ${
                   params.showEnergyColumns
                     ? 'bg-emerald-500/20 border-emerald-400/60 text-emerald-100'
-                    : 'bg-[#040d0a] border-emerald-500/15 text-emerald-200/55'
+                    : 'bg-[var(--surface-canvas)] border-emerald-500/15 text-emerald-200/55'
                 }`}
               >
                 Energy Bars
@@ -1072,7 +1072,7 @@ export function TorqueWork62Workbench({
       {/* Bottom Key Insight Strip */}
       <div
         data-testid="torquework62-bottom-insight"
-        className="fixed bottom-3 left-[328px] right-[380px] z-20 px-4 py-2 rounded-xl bg-[#04100d]/95 border border-emerald-500/25 shadow-xl flex items-center justify-between gap-3"
+        className="fixed bottom-3 left-[328px] right-[380px] z-20 px-4 py-2 rounded-xl bg-[var(--surface-elevated)]/95 border border-emerald-500/25 shadow-xl flex items-center justify-between gap-3"
       >
         <p className="text-[11px] font-mono text-emerald-100/95 truncate" title={bottomInsight}>
           {bottomInsight}
@@ -1088,8 +1088,8 @@ export function TorqueWork62Workbench({
           data-testid="torquework62-ced-modal"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
         >
-          <div className="w-full max-w-2xl rounded-2xl bg-[#051410] border border-emerald-400/40 shadow-2xl overflow-hidden text-emerald-50">
-            <div className="flex items-center justify-between px-5 py-3.5 border-b border-emerald-500/25 bg-[#040e0b]">
+          <div className="w-full max-w-2xl rounded-2xl bg-[var(--surface-elevated)] border border-emerald-400/40 shadow-2xl overflow-hidden text-emerald-50">
+            <div className="flex items-center justify-between px-5 py-3.5 border-b border-emerald-500/25 bg-[var(--surface-canvas)]">
               <div>
                 <div className="text-[10px] font-mono uppercase tracking-[0.16em] text-emerald-400">
                   AP Physics C: Mechanics • Unit 6 (CED p. 112)
@@ -1110,7 +1110,7 @@ export function TorqueWork62Workbench({
             </div>
 
             <div className="p-5 space-y-4 max-h-[75vh] overflow-y-auto text-xs leading-relaxed">
-              <div className="p-3 rounded-xl bg-[#040d0a] border border-emerald-500/25">
+              <div className="p-3 rounded-xl bg-[var(--surface-canvas)] border border-emerald-500/25">
                 <div className="text-[10px] font-mono uppercase tracking-wider text-emerald-400 mb-1">
                   Learning Objective 6.2.A
                 </div>
@@ -1123,14 +1123,14 @@ export function TorqueWork62Workbench({
                 <div className="text-[10px] font-mono uppercase tracking-wider text-emerald-400">
                   Essential Knowledge
                 </div>
-                <div className="p-3 rounded-xl bg-[#040d0a] border border-emerald-500/20 space-y-2.5 text-emerald-100/90">
+                <div className="p-3 rounded-xl bg-[var(--surface-canvas)] border border-emerald-500/20 space-y-2.5 text-emerald-100/90">
                   <p>
                     <strong className="text-emerald-300 font-mono">6.2.A.1:</strong> A torque can transfer energy into or out of an object or rigid system if the torque is exerted over an angular displacement.
                   </p>
                   <p>
                     <strong className="text-emerald-300 font-mono">6.2.A.2:</strong> The amount of work done on a rigid system by a torque is related to the magnitude of that torque and the angular displacement through which the rigid system rotates during the interval in which that torque is exerted:
                   </p>
-                  <div className="py-2 px-3 rounded-lg bg-[#061813] border border-emerald-500/25 flex items-center justify-center">
+                  <div className="py-2 px-3 rounded-lg bg-[var(--surface-elevated)] border border-emerald-500/25 flex items-center justify-center">
                     <MathFormula formulaKey="sim-torquework62" className="text-emerald-100 text-sm" />
                   </div>
                   <p>
@@ -1144,16 +1144,16 @@ export function TorqueWork62Workbench({
                   Suggested AP Science Practice Skills
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
-                  <div className="p-2.5 rounded-lg bg-[#040d0a] border border-emerald-500/20">
+                  <div className="p-2.5 rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20">
                     <span className="font-mono font-bold text-emerald-300">1.A</span> — Create diagrams, tables, charts, or schematics to represent physical situations.
                   </div>
-                  <div className="p-2.5 rounded-lg bg-[#040d0a] border border-emerald-500/20">
+                  <div className="p-2.5 rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20">
                     <span className="font-mono font-bold text-emerald-300">2.A</span> — Derive a symbolic expression from known quantities by selecting and following a logical mathematical pathway.
                   </div>
-                  <div className="p-2.5 rounded-lg bg-[#040d0a] border border-emerald-500/20">
+                  <div className="p-2.5 rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20">
                     <span className="font-mono font-bold text-emerald-300">2.C</span> — Compare physical quantities between two or more scenarios or at different times and/or locations within a single scenario.
                   </div>
-                  <div className="p-2.5 rounded-lg bg-[#040d0a] border border-emerald-500/20">
+                  <div className="p-2.5 rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20">
                     <span className="font-mono font-bold text-emerald-300">3.B</span> — Apply an appropriate law, definition, theoretical relationship, or model to make a claim.
                   </div>
                 </div>

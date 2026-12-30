@@ -136,7 +136,7 @@ export function Compound115Workbench({
   }, [params, result]);
 
   return (
-    <div className="relative w-full h-screen overflow-hidden bg-[#060d1b] text-slate-100 select-none">
+    <div className="relative w-full h-screen overflow-hidden bg-[var(--surface-canvas)] text-slate-100 select-none">
       <Compound115Viewport
         params={params}
         result={result}
@@ -145,7 +145,7 @@ export function Compound115Workbench({
       />
 
       {/* Top-Center Header */}
-      <header className="fixed top-[68px] left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 px-4 py-2 rounded-xl bg-[#071122]/95 border border-sky-500/25 shadow-xl">
+      <header className="fixed top-[68px] left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 px-4 py-2 rounded-xl bg-[var(--surface-elevated)]/95 border border-sky-500/25 shadow-xl">
         <div className="flex items-center gap-2">
           <div className="w-2 h-2 rounded-full bg-sky-400" />
           <span className="text-xs font-extrabold tracking-wide text-sky-200 whitespace-nowrap">
@@ -172,9 +172,9 @@ export function Compound115Workbench({
       {/* Left Controls Dock */}
       <aside
         aria-label="Topic 11.5 Compound Circuits Controls"
-        className="fixed top-[68px] left-4 bottom-14 w-[300px] z-20 flex flex-col rounded-xl bg-[#071122]/95 border border-sky-500/25 shadow-2xl overflow-hidden"
+        className="fixed top-[68px] left-4 bottom-14 w-[300px] z-20 flex flex-col rounded-xl bg-[var(--surface-elevated)]/95 border border-sky-500/25 shadow-2xl overflow-hidden"
       >
-        <div className="px-3.5 py-2.5 border-b border-sky-500/20 bg-[#08152a] flex items-center justify-between">
+        <div className="px-3.5 py-2.5 border-b border-sky-500/20 bg-[var(--surface-elevated)] flex items-center justify-between">
           <div className="flex items-center gap-1.5">
             <Zap className="w-3.5 h-3.5 text-sky-400" />
             <span className="text-[11px] font-bold uppercase tracking-wider text-sky-300">
@@ -202,7 +202,7 @@ export function Compound115Workbench({
         </div>
 
         {/* 4 Interactive Mode Tabs */}
-        <div className="p-2.5 border-b border-sky-500/20 bg-[#071326]">
+        <div className="p-2.5 border-b border-sky-500/20 bg-[var(--surface-elevated)]">
           <div className="grid grid-cols-2 gap-1.5">
             {modeButtons.map((btn) => {
               const active = params.mode === btn.id;
@@ -636,7 +636,7 @@ export function Compound115Workbench({
       />
 
       {/* Bottom Key Insight Bar */}
-      <div className="fixed bottom-3 left-1/2 -translate-x-1/2 z-20 max-w-[660px] w-[calc(100%-690px)] min-w-[340px] px-4 py-2 rounded-xl bg-[#071122]/95 border border-sky-500/25 shadow-xl text-[11.5px] text-slate-200 leading-snug text-center">
+      <div className="fixed bottom-3 left-1/2 -translate-x-1/2 z-20 max-w-[660px] w-[calc(100%-690px)] min-w-[340px] px-4 py-2 rounded-xl bg-[var(--surface-elevated)]/95 border border-sky-500/25 shadow-xl text-[11.5px] text-slate-200 leading-snug text-center">
         {bottomInsight}
       </div>
 
@@ -648,8 +648,8 @@ export function Compound115Workbench({
           aria-modal="true"
           aria-label="AP Physics C E&M Topic 11.5 Course Requirements"
         >
-          <div className="w-full max-w-2xl max-h-[85vh] flex flex-col rounded-2xl bg-[#071122] border border-sky-500/35 shadow-2xl overflow-hidden text-slate-100">
-            <div className="px-5 py-3.5 border-b border-sky-500/25 bg-[#091830] flex items-center justify-between">
+          <div className="w-full max-w-2xl max-h-[85vh] flex flex-col rounded-2xl bg-[var(--surface-elevated)] border border-sky-500/35 shadow-2xl overflow-hidden text-slate-100">
+            <div className="px-5 py-3.5 border-b border-sky-500/25 bg-[var(--surface-elevated)] flex items-center justify-between">
               <div>
                 <div className="text-[10px] font-bold uppercase tracking-wider text-sky-400">
                   AP Physics C: Electricity &amp; Magnetism · Unit 11 · Pages 72–74

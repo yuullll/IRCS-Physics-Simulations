@@ -82,7 +82,7 @@ export function Lr135AnalysisPanel({
       const yAtTau = yOf(isEn ? maxI * (1 - Math.exp(-1)) : maxI * Math.exp(-1));
 
       return (
-        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-[136px] rounded-lg bg-[#050b18] border border-sky-500/20">
+        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-[136px] rounded-lg bg-[var(--surface-canvas)] border border-sky-500/20">
           {/* Axes */}
           <line x1={padL} y1={padT} x2={padL} y2={H - padB} stroke="#475569" strokeWidth="1" />
           <line x1={padL} y1={H - padB} x2={W - padR} y2={H - padB} stroke="#475569" strokeWidth="1" />
@@ -155,7 +155,7 @@ export function Lr135AnalysisPanel({
       const pL = cmp.curve.map((c, i) => `${i === 0 ? 'M' : 'L'} ${xOf(c.tMs).toFixed(1)} ${yOf(c.iLA).toFixed(1)}`).join(' ');
 
       return (
-        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-[136px] rounded-lg bg-[#050b18] border border-sky-500/20">
+        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-[136px] rounded-lg bg-[var(--surface-canvas)] border border-sky-500/20">
           <line x1={padL} y1={padT} x2={padL} y2={H - padB} stroke="#475569" strokeWidth="1" />
           <line x1={padL} y1={zeroY} x2={W - padR} y2={zeroY} stroke="#475569" strokeWidth="1" />
           <path d={p1} fill="none" stroke="#34d399" strokeWidth="1.6" />
@@ -185,7 +185,7 @@ export function Lr135AnalysisPanel({
     const pB = du.curve.map((c, i) => `${i === 0 ? 'M' : 'L'} ${xOf(c.tMs).toFixed(1)} ${yOf(c.iB).toFixed(1)}`).join(' ');
 
     return (
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-[136px] rounded-lg bg-[#050b18] border border-sky-500/20">
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-[136px] rounded-lg bg-[var(--surface-canvas)] border border-sky-500/20">
         <line x1={padL} y1={padT} x2={padL} y2={H - padB} stroke="#475569" strokeWidth="1" />
         <line x1={padL} y1={H - padB} x2={W - padR} y2={H - padB} stroke="#475569" strokeWidth="1" />
         <line x1={xOf(du.tauAMs)} y1={padT} x2={xOf(du.tauAMs)} y2={H - padB} stroke="#38bdf8" strokeWidth="1" strokeDasharray="2.5 2" opacity="0.7" />
@@ -207,9 +207,9 @@ export function Lr135AnalysisPanel({
   };
 
   return (
-    <aside className="w-[356px] shrink-0 h-full flex flex-col bg-[#071122]/95 border-l border-sky-500/25 text-slate-100 overflow-hidden">
+    <aside className="w-[356px] shrink-0 h-full flex flex-col bg-[var(--surface-elevated)]/95 border-l border-sky-500/25 text-slate-100 overflow-hidden">
       {/* 4 Suggested AP Skill Tabs: 1.C · 2.A · 2.C · 3.C */}
-      <div className="grid grid-cols-4 gap-1 p-2 border-b border-sky-500/20 bg-[#050c19]">
+      <div className="grid grid-cols-4 gap-1 p-2 border-b border-sky-500/20 bg-[var(--surface-canvas)]">
         {(
           [
             { id: '1C', label: '1.C', sub: 'Sketches', icon: Activity },
@@ -340,7 +340,7 @@ export function Lr135AnalysisPanel({
                 <span className="font-semibold text-sky-200 text-[11px]"><MathText text={activeDerivation.title} /></span>
                 <span className="text-[10px] font-mono text-amber-300">{activeDerivation.ekRef}</span>
               </div>
-              <div className="rounded-lg bg-[#050c19] border border-white/10 px-2.5 py-1.5 font-serif text-[12px] text-cyan-200">
+              <div className="rounded-lg bg-[var(--surface-canvas)] border border-white/10 px-2.5 py-1.5 font-serif text-[12px] text-cyan-200">
                 Target: <MathText text={activeDerivation.targetFormula} />
               </div>
 
@@ -348,7 +348,7 @@ export function Lr135AnalysisPanel({
                 {activeDerivation.steps.slice(0, revealedSteps).map((st) => (
                   <div
                     key={st.step}
-                    className="rounded-lg bg-[#08152b] border border-sky-500/20 p-2 space-y-1"
+                    className="rounded-lg bg-[var(--surface-elevated)] border border-sky-500/20 p-2 space-y-1"
                   >
                     <div className="text-[10px] font-mono text-sky-300">{st.step}</div>
                     <div className="font-serif text-[12px] text-white"><MathText text={st.formula} /></div>
@@ -417,7 +417,7 @@ export function Lr135AnalysisPanel({
                 <button
                   key={pr.label}
                   onClick={() => onApplyDualPreset(pr.patch)}
-                  className="w-full text-left rounded-lg bg-[#060f20] hover:bg-sky-500/15 border border-white/10 hover:border-sky-400/40 px-2.5 py-1.5 text-[10.5px] text-slate-200 transition"
+                  className="w-full text-left rounded-lg bg-[var(--surface-elevated)] hover:bg-sky-500/15 border border-white/10 hover:border-sky-400/40 px-2.5 py-1.5 text-[10.5px] text-slate-200 transition"
                 >
                   <MathText text={pr.label} />
                 </button>
@@ -510,7 +510,7 @@ export function Lr135AnalysisPanel({
                               ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-100'
                               : hasAnswered && isPicked && !isRight
                               ? 'bg-rose-500/20 border-rose-400/50 text-rose-100'
-                              : 'bg-[#060f20] border-white/10 text-slate-300 hover:border-sky-400/40'
+                              : 'bg-[var(--surface-elevated)] border-white/10 text-slate-300 hover:border-sky-400/40'
                           }`}
                         >
                           <MathText text={ch} />

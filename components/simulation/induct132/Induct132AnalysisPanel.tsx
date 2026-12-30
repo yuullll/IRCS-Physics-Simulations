@@ -121,7 +121,7 @@ export function Induct132AnalysisPanel({ params, result }: Induct132AnalysisPane
       return (
         <div className="space-y-2">
           {/* Graph 1: Magnetic Flux Φ_B(t) */}
-          <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-[104px] rounded-lg bg-[#050b18] border border-sky-500/20">
+          <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-[104px] rounded-lg bg-[var(--surface-canvas)] border border-sky-500/20">
             <line x1={padL} y1={padT} x2={padL} y2={H - padB} stroke="#475569" strokeWidth="1" />
             <line x1={padL} y1={midY} x2={W - padR} y2={midY} stroke="#475569" strokeWidth="1" />
             <path d={fluxPath} fill="none" stroke="#38bdf8" strokeWidth="2" />
@@ -143,7 +143,7 @@ export function Induct132AnalysisPanel({ params, result }: Induct132AnalysisPane
           </svg>
 
           {/* Graph 2: Induced EMF ℰ(t) = -N dΦ_B/dt */}
-          <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-[104px] rounded-lg bg-[#050b18] border border-amber-500/25">
+          <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-[104px] rounded-lg bg-[var(--surface-canvas)] border border-amber-500/25">
             <line x1={padL} y1={padT} x2={padL} y2={H - padB} stroke="#475569" strokeWidth="1" />
             <line x1={padL} y1={midY} x2={W - padR} y2={midY} stroke="#475569" strokeWidth="1" />
             <path d={emfPath} fill="none" stroke="#fbbf24" strokeWidth="2" />
@@ -177,7 +177,7 @@ export function Induct132AnalysisPanel({ params, result }: Induct132AnalysisPane
         .join(' ');
 
       return (
-        <svg viewBox={`0 0 ${W} 130`} className="w-full h-[130px] rounded-lg bg-[#050b18] border border-amber-500/25">
+        <svg viewBox={`0 0 ${W} 130`} className="w-full h-[130px] rounded-lg bg-[var(--surface-canvas)] border border-amber-500/25">
           <line x1={padL} y1={padT} x2={padL} y2={110} stroke="#475569" strokeWidth="1" />
           <line x1={padL} y1={110} x2={W - padR} y2={110} stroke="#475569" strokeWidth="1" />
           <line x1={xOf(params.solRegionRadiusCm)} y1={padT} x2={xOf(params.solRegionRadiusCm)} y2={110} stroke="#38bdf8" strokeWidth="1" strokeDasharray="3 2" />
@@ -203,7 +203,7 @@ export function Induct132AnalysisPanel({ params, result }: Induct132AnalysisPane
 
     // Mode 4: Maxwell 4-Equation Synthesis Card
     return (
-      <div className="rounded-xl bg-[#050b18] border border-sky-500/25 p-2.5 space-y-2 text-[11px]">
+      <div className="rounded-xl bg-[var(--surface-canvas)] border border-sky-500/25 p-2.5 space-y-2 text-[11px]">
         <div className="text-sky-300 uppercase text-[10px] font-semibold tracking-wider">Maxwell’s Coupled Wave Equations</div>
         <div className="text-amber-300"><MathText text="3. Faraday: ∮ \vec{E}·d\vec{ℓ} = −dΦ_B/dt (changing \vec{B} → \vec{E})" /></div>
         <div className="text-cyan-300"><MathText text="4. Ampère–Maxwell: ∮ \vec{B}·d\vec{ℓ} = μ_0 ε_0 dΦ_E/dt (changing \vec{E} → \vec{B})" /></div>
@@ -215,9 +215,9 @@ export function Induct132AnalysisPanel({ params, result }: Induct132AnalysisPane
   };
 
   return (
-    <aside className="w-[364px] shrink-0 h-full flex flex-col bg-[#071122]/95 border-l border-sky-500/25 text-slate-100 overflow-hidden">
+    <aside className="w-[364px] shrink-0 h-full flex flex-col bg-[var(--surface-elevated)]/95 border-l border-sky-500/25 text-slate-100 overflow-hidden">
       {/* All 5 Suggested AP Skill Tabs: 1.B · 2.A · 2.C · 3.A · 3.C */}
-      <div className="grid grid-cols-5 gap-1 p-1.5 border-b border-sky-500/20 bg-[#050c19]">
+      <div className="grid grid-cols-5 gap-1 p-1.5 border-b border-sky-500/20 bg-[var(--surface-canvas)]">
         {(
           [
             { id: '1B', label: '1.B', sub: 'Graphs', icon: Activity },
@@ -351,7 +351,7 @@ export function Induct132AnalysisPanel({ params, result }: Induct132AnalysisPane
                 <span className="font-semibold text-sky-200 text-[11px]"><MathText text={activeDerivation.title} /></span>
                 <span className="text-[10px] font-mono text-amber-300">{activeDerivation.ekRef}</span>
               </div>
-              <div className="rounded-lg bg-[#050c19] border border-white/10 px-2.5 py-1.5 font-serif text-[12px] text-cyan-200">
+              <div className="rounded-lg bg-[var(--surface-canvas)] border border-white/10 px-2.5 py-1.5 font-serif text-[12px] text-cyan-200">
                 Target: <MathText text={activeDerivation.targetFormula} />
               </div>
 
@@ -359,7 +359,7 @@ export function Induct132AnalysisPanel({ params, result }: Induct132AnalysisPane
                 {activeDerivation.steps.slice(0, revealedSteps).map((st) => (
                   <div
                     key={st.step}
-                    className="rounded-lg bg-[#08152b] border border-sky-500/20 p-2 space-y-1"
+                    className="rounded-lg bg-[var(--surface-elevated)] border border-sky-500/20 p-2 space-y-1"
                   >
                     <div className="text-[10px] font-mono text-sky-300">{st.step}</div>
                     <div className="font-serif text-[12px] text-white"><MathText text={st.formula} /></div>
@@ -513,15 +513,15 @@ export function Induct132AnalysisPanel({ params, result }: Induct132AnalysisPane
                 <p className="text-slate-100 mt-0.5 leading-relaxed"><MathText text={activeExp.question} /></p>
               </div>
               <div className="grid grid-cols-1 gap-1.5 text-[10.5px]">
-                <div className="rounded-lg bg-[#060f20] border border-white/5 p-2">
+                <div className="rounded-lg bg-[var(--surface-elevated)] border border-white/5 p-2">
                   <span className="text-cyan-300 font-mono">Independent: </span>
                   <span className="text-slate-200"><MathText text={activeExp.independentVar} /></span>
                 </div>
-                <div className="rounded-lg bg-[#060f20] border border-white/5 p-2">
+                <div className="rounded-lg bg-[var(--surface-elevated)] border border-white/5 p-2">
                   <span className="text-emerald-300 font-mono">Dependent: </span>
                   <span className="text-slate-200"><MathText text={activeExp.dependentVar} /></span>
                 </div>
-                <div className="rounded-lg bg-[#060f20] border border-white/5 p-2">
+                <div className="rounded-lg bg-[var(--surface-elevated)] border border-white/5 p-2">
                   <div className="text-slate-400 font-mono mb-0.5">Controlled Variables:</div>
                   <ul className="list-disc pl-4 text-slate-300 space-y-0.5">
                     {activeExp.controlledVars.map((cv) => (
@@ -529,7 +529,7 @@ export function Induct132AnalysisPanel({ params, result }: Induct132AnalysisPane
                     ))}
                   </ul>
                 </div>
-                <div className="rounded-lg bg-[#060f20] border border-white/5 p-2">
+                <div className="rounded-lg bg-[var(--surface-elevated)] border border-white/5 p-2">
                   <div className="text-slate-400 font-mono mb-0.5">Apparatus:</div>
                   <div className="flex flex-wrap gap-1 mt-1">
                     {activeExp.apparatus.map((a) => (
@@ -597,7 +597,7 @@ export function Induct132AnalysisPanel({ params, result }: Induct132AnalysisPane
                               ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-100'
                               : hasAnswered && isPicked && !isRight
                               ? 'bg-rose-500/20 border-rose-400/50 text-rose-100'
-                              : 'bg-[#060f20] border-white/10 text-slate-300 hover:border-sky-400/40'
+                              : 'bg-[var(--surface-elevated)] border-white/10 text-slate-300 hover:border-sky-400/40'
                           }`}
                         >
                           <MathText text={ch} />

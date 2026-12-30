@@ -248,7 +248,7 @@ export const Work32Workbench: React.FC<Work32WorkbenchProps> = ({
   const r = evaluation.perp;
 
   return (
-    <div className="relative w-full h-full overflow-hidden bg-[#040c0a] select-none">
+    <div className="relative w-full h-full overflow-hidden bg-[var(--surface-canvas)] select-none">
       {/* Full-Bleed Three.js 3D/2D Viewport */}
       <Work32Viewport
         params={params}
@@ -257,7 +257,7 @@ export const Work32Workbench: React.FC<Work32WorkbenchProps> = ({
       />
 
       {/* Top-Center AP Curriculum Badge */}
-      <div className="fixed top-[68px] left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 px-4 py-1.5 rounded-2xl bg-[#04100d]/92 border border-emerald-500/30 shadow-xl">
+      <div className="fixed top-[68px] left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 px-4 py-1.5 rounded-2xl bg-[var(--surface-elevated)]/92 border border-emerald-500/30 shadow-xl">
         <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-400">
           3.2 Work
         </span>
@@ -274,7 +274,7 @@ export const Work32Workbench: React.FC<Work32WorkbenchProps> = ({
       </div>
 
       {/* Left Floating Controls Dock */}
-      <aside className="fixed left-3 top-[68px] z-20 w-[304px] max-h-[calc(100vh-146px)] bg-[#04100d]/92 border border-emerald-500/25 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-slate-200">
+      <aside className="fixed left-3 top-[68px] z-20 w-[304px] max-h-[calc(100vh-146px)] bg-[var(--surface-elevated)]/92 border border-emerald-500/25 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-slate-200">
         <div className="px-3.5 py-2.5 border-b border-emerald-500/20 bg-emerald-950/30 flex items-center justify-between">
           <div>
             <div className="text-[10px] font-mono uppercase tracking-wider text-emerald-400 font-bold">
@@ -996,7 +996,7 @@ export const Work32Workbench: React.FC<Work32WorkbenchProps> = ({
       />
 
       {/* Bottom Insight & Key Equations Bar */}
-      <div className="fixed bottom-3 left-3 right-3 z-20 px-4 py-2 rounded-2xl bg-[#04100d]/92 border border-emerald-500/25 shadow-2xl flex items-center justify-between gap-4 text-[11px]">
+      <div className="fixed bottom-3 left-3 right-3 z-20 px-4 py-2 rounded-2xl bg-[var(--surface-elevated)]/92 border border-emerald-500/25 shadow-2xl flex items-center justify-between gap-4 text-[11px]">
         <div className="flex items-center gap-2.5 min-w-0">
           <span className="shrink-0 px-2 py-0.5 rounded-lg bg-emerald-500/20 border border-emerald-400/35 text-emerald-300 font-mono font-bold text-[10px]">
             KEY INSIGHT
@@ -1015,7 +1015,7 @@ export const Work32Workbench: React.FC<Work32WorkbenchProps> = ({
       {/* AP Physics C: Mechanics CED 3.2 Requirements Modal */}
       {showCedModal && (
         <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
-          <div className="w-full max-w-2xl max-h-[85vh] bg-[#04100d] border border-emerald-500/35 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-slate-200">
+          <div className="w-full max-w-2xl max-h-[85vh] bg-[var(--surface-elevated)] border border-emerald-500/35 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-slate-200">
             <div className="px-5 py-3.5 border-b border-emerald-500/20 bg-emerald-950/35 flex items-center justify-between">
               <div>
                 <div className="text-[10px] font-mono uppercase tracking-wider text-emerald-400 font-bold">

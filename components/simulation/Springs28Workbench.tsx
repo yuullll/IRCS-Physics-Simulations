@@ -151,12 +151,12 @@ export const Springs28Workbench: React.FC<Springs28WorkbenchProps> = ({
   const isComboMode = params.mode === 'series_springs' || params.mode === 'parallel_springs';
 
   return (
-    <div className="relative w-full h-screen overflow-hidden bg-[#040d0a] text-slate-100 select-none">
+    <div className="relative w-full h-screen overflow-hidden bg-[var(--surface-canvas)] text-slate-100 select-none">
       {/* FULL-BLEED 3D / 2D WEBGL LABORATORY VIEWPORT */}
       <Springs28Viewport params={params} evaluation={evaluation} viewMode={viewMode} />
 
       {/* TOP-CENTER CURRICULUM SPEC BADGE */}
-      <div className="fixed top-[68px] left-1/2 -translate-x-1/2 z-20 pointer-events-auto hidden lg:flex items-center gap-3 px-4 py-2 rounded-2xl bg-[#071510]/95 border border-emerald-500/25 shadow-2xl">
+      <div className="fixed top-[68px] left-1/2 -translate-x-1/2 z-20 pointer-events-auto hidden lg:flex items-center gap-3 px-4 py-2 rounded-2xl bg-[var(--surface-elevated)]/95 border border-emerald-500/25 shadow-2xl">
         <div>
           <div className="text-[10px] font-mono uppercase tracking-wider text-emerald-400">
             Unit 2 · Topic 2.8 · Spring Forces
@@ -178,7 +178,7 @@ export const Springs28Workbench: React.FC<Springs28WorkbenchProps> = ({
       {/* LEFT FLOATING SPRING LAB CONTROLS DOCK */}
       <aside
         aria-label="Spring Lab Controls"
-        className="fixed top-[68px] left-3 z-20 w-[300px] max-w-[calc(100vw-24px)] bg-[#071510]/95 border border-emerald-500/25 rounded-2xl shadow-2xl flex flex-col max-h-[calc(100vh-84px)] overflow-hidden"
+        className="fixed top-[68px] left-3 z-20 w-[300px] max-w-[calc(100vw-24px)] bg-[var(--surface-elevated)]/95 border border-emerald-500/25 rounded-2xl shadow-2xl flex flex-col max-h-[calc(100vh-84px)] overflow-hidden"
       >
         <button
           onClick={() => setControlsCollapsed(v => !v)}
@@ -210,7 +210,7 @@ export const Springs28Workbench: React.FC<Springs28WorkbenchProps> = ({
                     className={`p-2 rounded-xl text-left border transition cursor-pointer ${
                       active
                         ? 'bg-emerald-400 text-slate-950 border-emerald-300 shadow-lg shadow-emerald-500/15'
-                        : 'bg-[#040d0a] text-slate-200 border-white/10 hover:border-emerald-500/40'
+                        : 'bg-[var(--surface-canvas)] text-slate-200 border-white/10 hover:border-emerald-500/40'
                     }`}
                   >
                     <div className="flex items-center gap-1.5 font-bold text-[11px] whitespace-nowrap">
@@ -260,7 +260,7 @@ export const Springs28Workbench: React.FC<Springs28WorkbenchProps> = ({
                               ? opt.id === 'ideal'
                                 ? 'bg-emerald-400/20 border-emerald-400 text-emerald-200'
                                 : 'bg-amber-400/20 border-amber-400 text-amber-200'
-                              : 'bg-[#040d0a] border-white/10 text-slate-400 hover:text-white'
+                              : 'bg-[var(--surface-canvas)] border-white/10 text-slate-400 hover:text-white'
                           }`}
                         >
                           {opt.label}
@@ -278,7 +278,7 @@ export const Springs28Workbench: React.FC<Springs28WorkbenchProps> = ({
                       setSimTimeS(0);
                       setParams(prev => ({ ...prev, hookeDisplacementM: -0.4 }));
                     }}
-                    className="py-1 px-1.5 rounded-lg bg-[#040d0a] border border-white/10 hover:border-sky-400/50 text-[10px] text-slate-300 cursor-pointer whitespace-nowrap"
+                    className="py-1 px-1.5 rounded-lg bg-[var(--surface-canvas)] border border-white/10 hover:border-sky-400/50 text-[10px] text-slate-300 cursor-pointer whitespace-nowrap"
                   >
                     Compress
                   </button>
@@ -288,7 +288,7 @@ export const Springs28Workbench: React.FC<Springs28WorkbenchProps> = ({
                       setSimTimeS(0);
                       setParams(prev => ({ ...prev, hookeDisplacementM: 0 }));
                     }}
-                    className="py-1 px-1.5 rounded-lg bg-[#040d0a] border border-white/10 hover:border-emerald-400/50 text-[10px] text-slate-300 cursor-pointer whitespace-nowrap"
+                    className="py-1 px-1.5 rounded-lg bg-[var(--surface-canvas)] border border-white/10 hover:border-emerald-400/50 text-[10px] text-slate-300 cursor-pointer whitespace-nowrap"
                   >
                     Eq (x=0)
                   </button>
@@ -298,7 +298,7 @@ export const Springs28Workbench: React.FC<Springs28WorkbenchProps> = ({
                       setSimTimeS(0);
                       setParams(prev => ({ ...prev, hookeDisplacementM: 0.45 }));
                     }}
-                    className="py-1 px-1.5 rounded-lg bg-[#040d0a] border border-white/10 hover:border-amber-400/50 text-[10px] text-slate-300 cursor-pointer whitespace-nowrap"
+                    className="py-1 px-1.5 rounded-lg bg-[var(--surface-canvas)] border border-white/10 hover:border-amber-400/50 text-[10px] text-slate-300 cursor-pointer whitespace-nowrap"
                   >
                     Stretch
                   </button>
@@ -412,7 +412,7 @@ export const Springs28Workbench: React.FC<Springs28WorkbenchProps> = ({
                     className={`py-1.5 px-2 rounded-lg text-[10.5px] font-semibold border transition cursor-pointer whitespace-nowrap ${
                       params.verticalSpringMassKg < 0.01
                         ? 'bg-emerald-400/20 border-emerald-400 text-emerald-200'
-                        : 'bg-[#040d0a] border-white/10 text-slate-400'
+                        : 'bg-[var(--surface-canvas)] border-white/10 text-slate-400'
                     }`}
                   >
                     Ideal (m_s = 0)
@@ -426,7 +426,7 @@ export const Springs28Workbench: React.FC<Springs28WorkbenchProps> = ({
                     className={`py-1.5 px-2 rounded-lg text-[10.5px] font-semibold border transition cursor-pointer whitespace-nowrap ${
                       params.verticalSpringMassKg >= 0.01
                         ? 'bg-amber-400/20 border-amber-400 text-amber-200'
-                        : 'bg-[#040d0a] border-white/10 text-slate-400'
+                        : 'bg-[var(--surface-canvas)] border-white/10 text-slate-400'
                     }`}
                   >
                     Massive Spring
@@ -558,7 +558,7 @@ export const Springs28Workbench: React.FC<Springs28WorkbenchProps> = ({
                       className={`py-1.5 px-2 rounded-lg text-[10.5px] font-semibold border transition cursor-pointer whitespace-nowrap ${
                         params.comboCount === cnt
                           ? 'bg-emerald-400/20 border-emerald-400 text-emerald-200'
-                          : 'bg-[#040d0a] border-white/10 text-slate-400 hover:text-white'
+                          : 'bg-[var(--surface-canvas)] border-white/10 text-slate-400 hover:text-white'
                       }`}
                     >
                       {cnt} Springs
@@ -574,7 +574,7 @@ export const Springs28Workbench: React.FC<Springs28WorkbenchProps> = ({
                       setSimTimeS(0);
                       setParams(prev => ({ ...prev, k1Nm: 40, k2Nm: 40, k3Nm: 40 }));
                     }}
-                    className="py-1 px-2 rounded-lg bg-[#040d0a] border border-white/10 hover:border-emerald-400/40 text-[10px] text-slate-300 cursor-pointer whitespace-nowrap"
+                    className="py-1 px-2 rounded-lg bg-[var(--surface-canvas)] border border-white/10 hover:border-emerald-400/40 text-[10px] text-slate-300 cursor-pointer whitespace-nowrap"
                   >
                     Identical (40, 40)
                   </button>
@@ -584,7 +584,7 @@ export const Springs28Workbench: React.FC<Springs28WorkbenchProps> = ({
                       setSimTimeS(0);
                       setParams(prev => ({ ...prev, k1Nm: 20, k2Nm: 100, k3Nm: 60 }));
                     }}
-                    className="py-1 px-2 rounded-lg bg-[#040d0a] border border-white/10 hover:border-amber-400/40 text-[10px] text-slate-300 cursor-pointer whitespace-nowrap"
+                    className="py-1 px-2 rounded-lg bg-[var(--surface-canvas)] border border-white/10 hover:border-amber-400/40 text-[10px] text-slate-300 cursor-pointer whitespace-nowrap"
                   >
                     Soft + Stiff (20, 100)
                   </button>
@@ -712,7 +712,7 @@ export const Springs28Workbench: React.FC<Springs28WorkbenchProps> = ({
       />
 
       {/* BOTTOM STATUS & VECTOR COLOR LEGEND BAR */}
-      <div className="fixed bottom-3 left-1/2 -translate-x-1/2 z-20 max-w-[min(920px,calc(100vw-24px))] px-4 py-2 rounded-2xl bg-[#071510]/95 border border-emerald-500/25 shadow-2xl text-center">
+      <div className="fixed bottom-3 left-1/2 -translate-x-1/2 z-20 max-w-[min(920px,calc(100vw-24px))] px-4 py-2 rounded-2xl bg-[var(--surface-elevated)]/95 border border-emerald-500/25 shadow-2xl text-center">
         <div className="text-[11px] font-semibold text-white leading-snug">
           {evaluation.statusBanner}
         </div>
@@ -733,7 +733,7 @@ export const Springs28Workbench: React.FC<Springs28WorkbenchProps> = ({
           aria-label="AP Physics C Topic 2.8 Course Requirements"
           className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4"
         >
-          <div className="w-full max-w-2xl max-h-[85vh] overflow-y-auto bg-[#071510] border border-emerald-500/35 rounded-2xl shadow-2xl p-5 space-y-4">
+          <div className="w-full max-w-2xl max-h-[85vh] overflow-y-auto bg-[var(--surface-elevated)] border border-emerald-500/35 rounded-2xl shadow-2xl p-5 space-y-4">
             <div className="flex items-start justify-between gap-4 border-b border-emerald-500/20 pb-3">
               <div>
                 <div className="text-[10px] font-mono uppercase tracking-wider text-emerald-400">
@@ -753,7 +753,7 @@ export const Springs28Workbench: React.FC<Springs28WorkbenchProps> = ({
             </div>
 
             <div className="space-y-3 text-xs text-slate-200">
-              <div className="p-3 rounded-xl bg-[#040d0a] border border-emerald-500/20 space-y-1.5">
+              <div className="p-3 rounded-xl bg-[var(--surface-canvas)] border border-emerald-500/20 space-y-1.5">
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-mono font-bold text-emerald-400">
                     2.8.A · IDEAL VS. NONIDEAL SPRINGS &amp; HOOKE’S LAW
@@ -765,7 +765,7 @@ export const Springs28Workbench: React.FC<Springs28WorkbenchProps> = ({
                 </p>
               </div>
 
-              <div className="p-3 rounded-xl bg-[#040d0a] border border-emerald-500/20 space-y-1.5">
+              <div className="p-3 rounded-xl bg-[var(--surface-canvas)] border border-emerald-500/20 space-y-1.5">
                 <div className="flex items-center justify-between gap-2 flex-wrap">
                   <span className="font-mono font-bold text-emerald-400">
                     2.8.B · EQUIVALENT SPRING CONSTANT (SERIES &amp; PARALLEL)
@@ -783,7 +783,7 @@ export const Springs28Workbench: React.FC<Springs28WorkbenchProps> = ({
                 </p>
               </div>
 
-              <div className="p-3 rounded-xl bg-[#040d0a] border border-emerald-500/20 space-y-1.5">
+              <div className="p-3 rounded-xl bg-[var(--surface-canvas)] border border-emerald-500/20 space-y-1.5">
                 <div className="font-mono font-bold text-emerald-400">
                   SUGGESTED SCIENCE PRACTICES (ALL 4 INTERACTIVE)
                 </div>

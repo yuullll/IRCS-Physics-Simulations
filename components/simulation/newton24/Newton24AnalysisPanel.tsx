@@ -51,7 +51,7 @@ export const Newton24AnalysisPanel: React.FC<Newton24AnalysisPanelProps> = ({
   return (
     <aside
       aria-label="Topic 2.4 AP Skills Analysis"
-      className="absolute top-20 right-4 z-20 w-[356px] max-h-[calc(100vh-6.5rem)] flex flex-col bg-[#061410]/95 border border-emerald-500/30 rounded-2xl shadow-2xl overflow-hidden"
+      className="absolute top-20 right-4 z-20 w-[356px] max-h-[calc(100vh-6.5rem)] flex flex-col bg-[var(--surface-elevated)]/95 border border-emerald-500/30 rounded-2xl shadow-2xl overflow-hidden"
     >
       {/* Header */}
       <div className="flex items-center justify-between px-4 py-3 border-b border-emerald-500/20">
@@ -78,7 +78,7 @@ export const Newton24AnalysisPanel: React.FC<Newton24AnalysisPanelProps> = ({
       {!isCollapsed && (
         <div className="flex flex-col overflow-hidden">
           {/* 4 AP Skill Tabs */}
-          <div className="grid grid-cols-4 gap-1 p-2 border-b border-emerald-500/15 bg-[#040d0a]">
+          <div className="grid grid-cols-4 gap-1 p-2 border-b border-emerald-500/15 bg-[var(--surface-canvas)]">
             {(
               [
                 { id: 'graph', label: '1.C Graph', icon: <Activity className="w-3.5 h-3.5" /> },
@@ -112,7 +112,7 @@ export const Newton24AnalysisPanel: React.FC<Newton24AnalysisPanelProps> = ({
             {/* =============================================================== */}
             {activeTab === 'graph' && (
               <>
-                <div className="bg-[#040d0a] border border-emerald-500/20 rounded-xl p-2.5">
+                <div className="bg-[var(--surface-canvas)] border border-emerald-500/20 rounded-xl p-2.5">
                   <div className="flex items-center justify-between mb-1.5">
                     <span className="text-[11px] font-bold text-emerald-300 truncate">
                       {gl.title}
@@ -124,7 +124,7 @@ export const Newton24AnalysisPanel: React.FC<Newton24AnalysisPanelProps> = ({
 
                   <svg
                     viewBox={`0 0 ${gl.width} ${gl.height}`}
-                    className="w-full h-auto rounded-lg bg-[#030907] border border-emerald-500/15"
+                    className="w-full h-auto rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/15"
                     role="img"
                     aria-label={gl.title}
                   >
@@ -323,7 +323,7 @@ export const Newton24AnalysisPanel: React.FC<Newton24AnalysisPanelProps> = ({
                 </div>
 
                 {/* Active Force Vectors List */}
-                <div className="bg-[#040d0a] border border-emerald-500/20 rounded-xl p-2.5 space-y-1.5">
+                <div className="bg-[var(--surface-canvas)] border border-emerald-500/20 rounded-xl p-2.5 space-y-1.5">
                   <div className="text-[10.5px] font-bold text-slate-300">
                     Active Force Vectors (Agent → System)
                   </div>
@@ -366,7 +366,7 @@ export const Newton24AnalysisPanel: React.FC<Newton24AnalysisPanelProps> = ({
                 {evaluation.calcSteps.map((step, idx) => (
                   <div
                     key={idx}
-                    className="bg-[#040d0a] border border-emerald-500/20 rounded-xl p-3 space-y-1"
+                    className="bg-[var(--surface-canvas)] border border-emerald-500/20 rounded-xl p-3 space-y-1"
                   >
                     <div className="text-[11px] font-bold text-white">{step.title}</div>
                     <div className="font-mono text-[10.5px] text-emerald-300">{step.formula}</div>
@@ -384,7 +384,7 @@ export const Newton24AnalysisPanel: React.FC<Newton24AnalysisPanelProps> = ({
             {/* =============================================================== */}
             {activeTab === 'comp' && (
               <div className="space-y-3">
-                <div className="bg-[#040d0a] border border-emerald-500/20 rounded-xl overflow-hidden">
+                <div className="bg-[var(--surface-canvas)] border border-emerald-500/20 rounded-xl overflow-hidden">
                   <div className="grid grid-cols-3 gap-1 px-2.5 py-2 bg-emerald-500/10 border-b border-emerald-500/20 text-[10px] font-bold text-emerald-300">
                     <span>Quantity</span>
                     <span>{evaluation.comparisonHeaders[0]}</span>
@@ -407,7 +407,7 @@ export const Newton24AnalysisPanel: React.FC<Newton24AnalysisPanelProps> = ({
                 </div>
 
                 {/* Trial Comparison Logger */}
-                <div className="bg-[#040d0a] border border-emerald-500/20 rounded-xl p-3 space-y-2">
+                <div className="bg-[var(--surface-canvas)] border border-emerald-500/20 rounded-xl p-3 space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="text-[11px] font-bold text-white">
                       Skill 2.C Trial Comparison Log ({records.length})
@@ -470,7 +470,7 @@ export const Newton24AnalysisPanel: React.FC<Newton24AnalysisPanelProps> = ({
                   <div className="text-[11px] font-bold text-emerald-300">
                     {evaluation.justificationTitle}
                   </div>
-                  <div className="font-mono text-[10.5px] text-amber-300 bg-[#040d0a] px-2 py-1 rounded-lg border border-emerald-500/20">
+                  <div className="font-mono text-[10.5px] text-amber-300 bg-[var(--surface-canvas)] px-2 py-1 rounded-lg border border-emerald-500/20">
                     {evaluation.justificationLaw}
                   </div>
                   <p className="text-[11px] text-slate-200 leading-relaxed">
@@ -495,7 +495,7 @@ export const Newton24AnalysisPanel: React.FC<Newton24AnalysisPanelProps> = ({
                     return (
                       <div
                         key={q.id}
-                        className="bg-[#040d0a] border border-emerald-500/20 rounded-xl p-3 space-y-2"
+                        className="bg-[var(--surface-canvas)] border border-emerald-500/20 rounded-xl p-3 space-y-2"
                       >
                         <div className="flex items-center justify-between text-[10px] font-mono text-emerald-400">
                           <span>Question {idx + 1}</span>

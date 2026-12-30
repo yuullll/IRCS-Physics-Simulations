@@ -606,8 +606,8 @@ export const ProjectileSandbox: React.FC<ProjectileSandboxProps> = ({
 
     // 1. Scene
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x050811);
-    scene.fog = new THREE.FogExp2(0x050811, 0.0028);
+    scene.background = new THREE.Color(0x0b0f0e);
+    scene.fog = new THREE.FogExp2(0x0b0f0e, 0.0028);
 
     // 2. Cameras
     const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1200);
@@ -1389,7 +1389,7 @@ export const ProjectileSandbox: React.FC<ProjectileSandboxProps> = ({
       <div
         className={`absolute top-20 left-4 z-20 ${
           isLeftPanelCollapsed ? 'w-64' : 'w-84 max-h-[calc(100vh-6.5rem)] overflow-y-auto'
-        } bg-[#071511]/92 backdrop-blur-xl border border-emerald-500/30 rounded-2xl p-4 flex flex-col space-y-3.5 shadow-2xl text-slate-100 transition-all duration-200`}
+        } bg-[var(--surface-elevated)]/92 backdrop-blur-xl border border-emerald-500/30 rounded-2xl p-4 flex flex-col space-y-3.5 shadow-2xl text-slate-100 transition-all duration-200`}
       >
         <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
           <div className="flex items-center gap-2">
@@ -1541,7 +1541,7 @@ export const ProjectileSandbox: React.FC<ProjectileSandboxProps> = ({
         </div>
 
         {/* Projectile Preset & Mass / Gravity Controls */}
-        <div className="bg-[#050811]/75 p-3 rounded-xl border border-white/10 space-y-3 text-xs">
+        <div className="bg-[var(--surface-canvas)]/75 p-3 rounded-xl border border-white/10 space-y-3 text-xs">
           <div className="space-y-1">
             <div className="flex justify-between items-center">
               <span className="text-slate-300 font-semibold">Projectile Preset</span>
@@ -1565,7 +1565,7 @@ export const ProjectileSandbox: React.FC<ProjectileSandboxProps> = ({
                   onToast?.(`Selected ${p.name} (m = ${p.mass} kg)`);
                 }
               }}
-              className="w-full bg-[#050811] border border-white/10 text-slate-200 text-xs rounded-xl p-2 focus:border-emerald-400 focus:outline-none"
+              className="w-full bg-[var(--surface-canvas)] border border-white/10 text-slate-200 text-xs rounded-xl p-2 focus:border-emerald-400 focus:outline-none"
             >
               {Object.entries(PROJECTILE_PRESETS).map(([key, item]) => (
                 <option key={key} value={key}>
@@ -1684,7 +1684,7 @@ export const ProjectileSandbox: React.FC<ProjectileSandboxProps> = ({
         </div>
 
         {/* Launch Velocity, Elevation & Full 360° Azimuth Controls */}
-        <div className="bg-[#050811]/75 p-3 rounded-xl border border-white/10 space-y-3 text-xs">
+        <div className="bg-[var(--surface-canvas)]/75 p-3 rounded-xl border border-white/10 space-y-3 text-xs">
           <div className="space-y-1">
             <div className="flex justify-between text-slate-300">
               <span>Muzzle Velocity (v₀):</span>
@@ -1790,7 +1790,7 @@ export const ProjectileSandbox: React.FC<ProjectileSandboxProps> = ({
         </div>
 
         {/* Simulation Animation Duration Speed (in terms of Actual Time) */}
-        <div className="bg-[#050811]/75 p-3 rounded-xl border border-white/10 space-y-2 text-xs">
+        <div className="bg-[var(--surface-canvas)]/75 p-3 rounded-xl border border-white/10 space-y-2 text-xs">
           <div className="flex items-center justify-between">
             <span className="font-bold text-white flex items-center gap-1.5">
               <Clock className="w-3.5 h-3.5 text-amber-400" />
@@ -1848,7 +1848,7 @@ export const ProjectileSandbox: React.FC<ProjectileSandboxProps> = ({
         </div>
 
         {/* 3D Atmospheric Wind Conditions */}
-        <div className="bg-[#050811]/75 p-3 rounded-xl border border-white/10 space-y-2 text-xs">
+        <div className="bg-[var(--surface-canvas)]/75 p-3 rounded-xl border border-white/10 space-y-2 text-xs">
           <div className="flex items-center justify-between">
             <span className="font-bold text-white flex items-center gap-1.5">
               <Wind className="w-3.5 h-3.5 text-sky-400" />
@@ -1899,7 +1899,7 @@ export const ProjectileSandbox: React.FC<ProjectileSandboxProps> = ({
         </div>
 
         {/* Visual Toggles */}
-        <div className="bg-[#050811]/75 p-3 rounded-xl border border-white/10 space-y-2 text-xs">
+        <div className="bg-[var(--surface-canvas)]/75 p-3 rounded-xl border border-white/10 space-y-2 text-xs">
           <span className="font-bold text-white text-[11px]">Visualization Rig</span>
           <div className="flex items-center justify-between">
             <span className="text-slate-300">Real-Time Free-Body Diagram</span>
@@ -1967,7 +1967,7 @@ export const ProjectileSandbox: React.FC<ProjectileSandboxProps> = ({
       {/* ========================================================================= */}
       {inspectedShot && (
         <div
-          className="absolute top-20 left-1/2 -translate-x-1/2 z-30 w-96 max-w-[92vw] bg-[#071612]/95 backdrop-blur-xl rounded-2xl p-4 shadow-2xl border text-xs space-y-3"
+          className="absolute top-20 left-1/2 -translate-x-1/2 z-30 w-96 max-w-[92vw] bg-[var(--surface-elevated)]/95 backdrop-blur-xl rounded-2xl p-4 shadow-2xl border text-xs space-y-3"
           style={{ borderColor: inspectedShot.colorHex }}
         >
           <div className="flex items-center justify-between border-b border-white/10 pb-2">
@@ -2018,7 +2018,7 @@ export const ProjectileSandbox: React.FC<ProjectileSandboxProps> = ({
           </div>
 
           {/* Key Launch Information for this Projectile */}
-          <div className="grid grid-cols-2 gap-x-3 gap-y-1.5 font-mono text-[11px] bg-[#050811]/80 p-2.5 rounded-xl border border-white/5">
+          <div className="grid grid-cols-2 gap-x-3 gap-y-1.5 font-mono text-[11px] bg-[var(--surface-canvas)]/80 p-2.5 rounded-xl border border-white/5">
             <div className="flex justify-between">
               <span className="text-slate-400">Launch v₀:</span>
               <span className="text-white font-bold">
@@ -2100,7 +2100,7 @@ export const ProjectileSandbox: React.FC<ProjectileSandboxProps> = ({
       <div
         className={`absolute top-20 right-4 z-20 ${
           isRightPanelCollapsed ? 'w-72' : 'w-96 max-h-[calc(100vh-6.5rem)] overflow-y-auto'
-        } bg-[#071612]/92 backdrop-blur-xl border border-emerald-500/30 rounded-2xl p-4 flex flex-col space-y-3.5 shadow-2xl text-slate-100 transition-all duration-200`}
+        } bg-[var(--surface-elevated)]/92 backdrop-blur-xl border border-emerald-500/30 rounded-2xl p-4 flex flex-col space-y-3.5 shadow-2xl text-slate-100 transition-all duration-200`}
       >
         {/* Merged Header: AP Kinematics Auditor & Formula Verification Station */}
         <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
@@ -2164,7 +2164,7 @@ export const ProjectileSandbox: React.FC<ProjectileSandboxProps> = ({
                   }
                 }
               }}
-              className="w-full bg-[#050811] text-emerald-300 font-mono text-xs border border-emerald-500/40 rounded-lg px-2 py-1.5 outline-none focus:border-emerald-400 cursor-pointer"
+              className="w-full bg-[var(--surface-canvas)] text-emerald-300 font-mono text-xs border border-emerald-500/40 rounded-lg px-2 py-1.5 outline-none focus:border-emerald-400 cursor-pointer"
             >
               <option value="active">
                 Active Settings (v₀={controls.speed.toFixed(0)}m/s, θ={controls.elevationDeg.toFixed(0)}°, {controls.dragModel})
@@ -2263,7 +2263,7 @@ export const ProjectileSandbox: React.FC<ProjectileSandboxProps> = ({
             </div>
 
             {/* Big Math Equation Banner in Standard Handwritten Typography */}
-            <div className="py-2.5 px-3 bg-[#050811] rounded-xl border border-white/10 text-center flex flex-col items-center justify-center">
+            <div className="py-2.5 px-3 bg-[var(--surface-canvas)] rounded-xl border border-white/10 text-center flex flex-col items-center justify-center">
               <div className="text-lg font-bold text-white min-h-[36px] flex items-center justify-center">
                 <MathFormula
                   rawLatex={currentFormulaProofs[selectedFormulaIndex].latex}
@@ -2311,7 +2311,7 @@ export const ProjectileSandbox: React.FC<ProjectileSandboxProps> = ({
             </div>
 
             {/* Pedagogical Explanation */}
-            <p className="text-[11px] text-slate-300 leading-relaxed bg-[#050811]/80 p-2 rounded-xl border border-white/5">
+            <p className="text-[11px] text-slate-300 leading-relaxed bg-[var(--surface-canvas)]/80 p-2 rounded-xl border border-white/5">
               {currentFormulaProofs[selectedFormulaIndex].explanation}
             </p>
           </div>
@@ -2321,7 +2321,7 @@ export const ProjectileSandbox: React.FC<ProjectileSandboxProps> = ({
         {/* REAL-TIME FREE-BODY DIAGRAM (FBD) & VELOCITY COMPONENTS               */}
         {/* ===================================================================== */}
         {controls.showFreeBodyDiagram && (
-          <div className="p-3 rounded-2xl bg-[#050811]/85 border border-emerald-500/30 space-y-2.5 text-xs">
+          <div className="p-3 rounded-2xl bg-[var(--surface-canvas)]/85 border border-emerald-500/30 space-y-2.5 text-xs">
             <div className="flex items-center justify-between border-b border-white/10 pb-1.5">
               <span className="font-bold text-white flex items-center gap-1.5">
                 <Compass className="w-3.5 h-3.5 text-emerald-400" />
@@ -2550,7 +2550,7 @@ export const ProjectileSandbox: React.FC<ProjectileSandboxProps> = ({
         )}
 
         {/* Instantaneous Position & Acceleration Readout */}
-        <div className="bg-[#050811]/75 p-3 rounded-xl border border-white/10 space-y-2 text-xs">
+        <div className="bg-[var(--surface-canvas)]/75 p-3 rounded-xl border border-white/10 space-y-2 text-xs">
           <div className="flex items-center justify-between border-b border-white/10 pb-1.5">
             <span className="font-bold text-white flex items-center gap-1.5">
               <Gauge className="w-3.5 h-3.5 text-emerald-400" />
@@ -2637,7 +2637,7 @@ export const ProjectileSandbox: React.FC<ProjectileSandboxProps> = ({
               : 'Descent Phase (v_y < 0, a_y < 0): Velocity and vertical acceleration have the same downward sign, so vertical speed increases.';
 
           return (
-            <div className="p-3 rounded-2xl bg-[#050811]/90 border border-emerald-500/35 space-y-2.5 text-xs">
+            <div className="p-3 rounded-2xl bg-[var(--surface-canvas)]/90 border border-emerald-500/35 space-y-2.5 text-xs">
               <div className="flex items-center justify-between border-b border-white/10 pb-1.5">
                 <div className="flex items-center gap-1.5">
                   <Activity className="w-3.5 h-3.5 text-emerald-400" />
@@ -2997,10 +2997,10 @@ export const ProjectileSandbox: React.FC<ProjectileSandboxProps> = ({
       {/* ========================================================================= */}
       {/* BOTTOM CENTER PLAYBACK, SCRUBBER & SPEED BAR                              */}
       {/* ========================================================================= */}
-      <div className="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 w-[92vw] max-w-2xl bg-[#071612]/92 backdrop-blur-xl border border-emerald-500/30 rounded-2xl p-2.5 px-4 shadow-2xl flex items-center gap-3 text-xs font-mono">
+      <div className="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 w-[92vw] max-w-2xl bg-[var(--surface-elevated)]/92 backdrop-blur-2xl border border-white/[0.08] rounded-full p-2 px-3.5 shadow-[0_20px_50px_-24px_rgba(0,0,0,0.9)] flex items-center gap-3 text-xs font-tech">
         <button
           onClick={() => setIsPlaying(!isPlaying)}
-          className="p-1.5 px-3 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-sans font-bold transition flex items-center gap-1.5 shrink-0"
+          className="py-1.5 px-3.5 rounded-full bg-[var(--course-accent)] hover:bg-[var(--course-accent-soft)] text-[var(--course-accent-ink)] font-ui font-semibold transition flex items-center gap-1.5 shrink-0"
         >
           {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
           <span>{isPlaying ? 'Pause' : 'Play'}</span>
@@ -3008,7 +3008,7 @@ export const ProjectileSandbox: React.FC<ProjectileSandboxProps> = ({
 
         <button
           onClick={() => setSimTime(0)}
-          className="p-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 transition shrink-0"
+          className="p-1.5 rounded-full bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.08] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition shrink-0"
           title="Restart Flight at Origin (0,0,0)"
         >
           <RotateCcw className="w-3.5 h-3.5" />

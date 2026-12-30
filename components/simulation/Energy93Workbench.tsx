@@ -222,13 +222,13 @@ export const Energy93Workbench: React.FC<Energy93WorkbenchProps> = ({
   }, [isPlaying]);
 
   return (
-    <div className="relative w-full h-full overflow-hidden bg-[#040914] text-slate-100">
+    <div className="relative w-full h-full overflow-hidden bg-[var(--surface-canvas)] text-slate-100">
       {/* Full-Bleed Three.js 3D/2D Viewport */}
       <Energy93Viewport params={params} evaluation={evaluation} viewMode={viewMode} />
 
       {/* Top-Center AP Header Pill (Positioned cleanly at top-[72px] below global nav pods) */}
       <div className="pointer-events-none absolute top-[72px] left-1/2 -translate-x-1/2 z-20 max-w-[calc(100vw-690px)] hidden lg:flex items-center">
-        <div className="pointer-events-auto flex items-center gap-2.5 rounded-2xl border border-sky-400/30 bg-[#050d1e]/95 px-3.5 py-1.5 shadow-xl">
+        <div className="pointer-events-auto flex items-center gap-2.5 rounded-2xl border border-sky-400/30 bg-[var(--surface-elevated)]/95 px-3.5 py-1.5 shadow-xl">
           <div className="flex items-center gap-2 shrink-0">
             <span className="px-2 py-0.5 rounded-md bg-sky-500/20 border border-sky-400/40 text-sky-300 text-[10px] font-bold tracking-wider uppercase">
               Topic 9.3
@@ -253,9 +253,9 @@ export const Energy93Workbench: React.FC<Energy93WorkbenchProps> = ({
       </div>
 
       {/* Left Floating Controls Dock */}
-      <aside className="pointer-events-auto absolute top-20 left-3 bottom-16 z-20 w-[304px] max-w-[calc(100vw-24px)] flex flex-col rounded-2xl border border-sky-400/25 bg-[#050d1e]/95 shadow-2xl overflow-hidden">
+      <aside className="pointer-events-auto absolute top-20 left-3 bottom-16 z-20 w-[304px] max-w-[calc(100vw-24px)] flex flex-col rounded-2xl border border-sky-400/25 bg-[var(--surface-elevated)]/95 shadow-2xl overflow-hidden">
         {/* Dock Header */}
-        <div className="flex items-center justify-between px-3.5 py-2.5 border-b border-sky-400/20 bg-[#07132a] shrink-0">
+        <div className="flex items-center justify-between px-3.5 py-2.5 border-b border-sky-400/20 bg-[var(--surface-elevated)] shrink-0">
           <div className="flex items-center gap-2">
             <Sliders className="w-4 h-4 text-sky-400" />
             <div>
@@ -292,7 +292,7 @@ export const Energy93Workbench: React.FC<Energy93WorkbenchProps> = ({
                   className={`flex flex-col items-start gap-1 rounded-xl border p-2 text-left transition-colors ${
                     active
                       ? 'border-sky-400/60 bg-sky-500/20 text-sky-100'
-                      : 'border-slate-700/70 bg-[#071328] text-slate-300 hover:border-sky-400/35 hover:text-slate-100'
+                      : 'border-slate-700/70 bg-[var(--surface-elevated)] text-slate-300 hover:border-sky-400/35 hover:text-slate-100'
                   }`}
                 >
                   <div className="flex items-center gap-1.5">
@@ -498,7 +498,7 @@ export const Energy93Workbench: React.FC<Energy93WorkbenchProps> = ({
                         className={`py-1.5 px-2 rounded-lg border text-[10px] font-semibold text-left transition-colors ${
                           active
                             ? 'border-sky-400/60 bg-sky-500/20 text-sky-100'
-                            : 'border-slate-700/80 bg-[#071328] text-slate-300 hover:border-sky-400/35'
+                            : 'border-slate-700/80 bg-[var(--surface-elevated)] text-slate-300 hover:border-sky-400/35'
                         }`}
                       >
                         {cfg.label}
@@ -737,7 +737,7 @@ export const Energy93Workbench: React.FC<Energy93WorkbenchProps> = ({
                   className={`py-1.5 px-2 rounded-lg border text-[10.5px] font-bold transition-colors ${
                     params.trackQMicroC >= 0
                       ? 'border-rose-400/60 bg-rose-500/20 text-rose-100'
-                      : 'border-slate-700/80 bg-[#071328] text-slate-300'
+                      : 'border-slate-700/80 bg-[var(--surface-elevated)] text-slate-300'
                   }`}
                 >
                   Positive +q
@@ -753,7 +753,7 @@ export const Energy93Workbench: React.FC<Energy93WorkbenchProps> = ({
                   className={`py-1.5 px-2 rounded-lg border text-[10.5px] font-bold transition-colors ${
                     params.trackQMicroC < 0
                       ? 'border-sky-400/60 bg-sky-500/20 text-sky-100'
-                      : 'border-slate-700/80 bg-[#071328] text-slate-300'
+                      : 'border-slate-700/80 bg-[var(--surface-elevated)] text-slate-300'
                   }`}
                 >
                   Flip to −q (Invert!)
@@ -860,7 +860,7 @@ export const Energy93Workbench: React.FC<Energy93WorkbenchProps> = ({
                     className={`px-2 py-1.5 rounded-lg border text-[10px] font-semibold transition-colors ${
                       on
                         ? 'border-sky-400/50 bg-sky-500/20 text-sky-100'
-                        : 'border-slate-700/70 bg-[#060f22] text-slate-400'
+                        : 'border-slate-700/70 bg-[var(--surface-elevated)] text-slate-400'
                     }`}
                   >
                     {item.label}
@@ -872,7 +872,7 @@ export const Energy93Workbench: React.FC<Energy93WorkbenchProps> = ({
         </div>
 
         {/* Bottom Transport Bar (Play / Pause / Reset / Step) */}
-        <div className="grid grid-cols-3 gap-1.5 p-2.5 border-t border-sky-400/20 bg-[#07132a] shrink-0">
+        <div className="grid grid-cols-3 gap-1.5 p-2.5 border-t border-sky-400/20 bg-[var(--surface-elevated)] shrink-0">
           <button
             type="button"
             onClick={() => setIsPlaying(p => !p)}
@@ -915,7 +915,7 @@ export const Energy93Workbench: React.FC<Energy93WorkbenchProps> = ({
 
       {/* Bottom Key Insight Strip */}
       <div className="pointer-events-none absolute bottom-3 left-3 right-3 z-20 flex justify-center">
-        <div className="pointer-events-auto max-w-[920px] w-full flex items-center gap-2.5 rounded-xl border border-sky-400/25 bg-[#050d1e]/95 px-3.5 py-2 shadow-xl">
+        <div className="pointer-events-auto max-w-[920px] w-full flex items-center gap-2.5 rounded-xl border border-sky-400/25 bg-[var(--surface-elevated)]/95 px-3.5 py-2 shadow-xl">
           <Compass className="w-4 h-4 text-sky-400 shrink-0" />
           <p className="text-[11.5px] text-slate-200 leading-snug truncate">
             {evaluation.headlineInsight}
@@ -926,8 +926,8 @@ export const Energy93Workbench: React.FC<Energy93WorkbenchProps> = ({
       {/* AP Physics C CED Topic 9.3 Alignment Modal */}
       {showCedModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4">
-          <div className="w-full max-w-2xl max-h-[86vh] flex flex-col rounded-2xl border border-sky-400/35 bg-[#061024] text-slate-100 shadow-2xl overflow-hidden">
-            <div className="flex items-center justify-between px-5 py-3.5 border-b border-sky-400/20 bg-[#081733]">
+          <div className="w-full max-w-2xl max-h-[86vh] flex flex-col rounded-2xl border border-sky-400/35 bg-[var(--surface-elevated)] text-slate-100 shadow-2xl overflow-hidden">
+            <div className="flex items-center justify-between px-5 py-3.5 border-b border-sky-400/20 bg-[var(--surface-elevated)]">
               <div>
                 <div className="text-[10px] font-bold uppercase tracking-wider text-sky-400">
                   AP Physics C: Electricity & Magnetism · Unit 9
@@ -947,7 +947,7 @@ export const Energy93Workbench: React.FC<Energy93WorkbenchProps> = ({
             </div>
 
             <div className="flex-1 overflow-y-auto p-5 space-y-4 text-xs leading-relaxed">
-              <div className="rounded-xl border border-sky-400/25 bg-[#08152c] p-3.5 space-y-2">
+              <div className="rounded-xl border border-sky-400/25 bg-[var(--surface-elevated)] p-3.5 space-y-2">
                 <div className="font-bold text-sky-300">
                   Learning Objective 9.3.A — Changes in a System Due to Potential Difference
                 </div>
@@ -955,7 +955,7 @@ export const Energy93Workbench: React.FC<Energy93WorkbenchProps> = ({
                   Describe changes in a system due to a difference in electric potential between two locations.
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-                  <div className="rounded-lg border border-sky-400/20 bg-[#040b1a] p-2.5">
+                  <div className="rounded-lg border border-sky-400/20 bg-[var(--surface-canvas)] p-2.5">
                     <div className="text-[10px] font-bold uppercase text-rose-300 mb-1">
                       Essential Knowledge 9.3.A.1
                     </div>
@@ -966,7 +966,7 @@ export const Energy93Workbench: React.FC<Energy93WorkbenchProps> = ({
                       Moving charge q across electric potential difference ΔV changes electric potential energy by ΔU_E = qΔV.
                     </p>
                   </div>
-                  <div className="rounded-lg border border-emerald-400/20 bg-[#040b1a] p-2.5">
+                  <div className="rounded-lg border border-emerald-400/20 bg-[var(--surface-canvas)] p-2.5">
                     <div className="text-[10px] font-bold uppercase text-emerald-300 mb-1">
                       Essential Knowledge 9.3.A.2
                     </div>
@@ -1002,7 +1002,7 @@ export const Energy93Workbench: React.FC<Energy93WorkbenchProps> = ({
               </div>
             </div>
 
-            <div className="flex justify-end px-5 py-3 border-t border-sky-400/20 bg-[#081733]">
+            <div className="flex justify-end px-5 py-3 border-t border-sky-400/20 bg-[var(--surface-elevated)]">
               <button
                 type="button"
                 onClick={() => setShowCedModal(false)}

@@ -106,7 +106,7 @@ export const Gravity26AnalysisPanel: React.FC<Gravity26AnalysisPanelProps> = ({
   return (
     <aside
       aria-label="Topic 2.6 Gravitational Force Analysis"
-      className="absolute top-20 right-4 z-20 w-[338px] max-h-[calc(100vh-6.5rem)] flex flex-col bg-[#061410]/95 border border-emerald-500/30 rounded-2xl shadow-2xl overflow-hidden"
+      className="absolute top-20 right-4 z-20 w-[338px] max-h-[calc(100vh-6.5rem)] flex flex-col bg-[var(--surface-elevated)]/95 border border-emerald-500/30 rounded-2xl shadow-2xl overflow-hidden"
     >
       {/* Header */}
       <div className="flex items-center justify-between px-4 py-3 border-b border-emerald-500/20">
@@ -133,7 +133,7 @@ export const Gravity26AnalysisPanel: React.FC<Gravity26AnalysisPanelProps> = ({
       {!collapsed && (
         <>
           {/* 4 AP Suggested Skill Tabs */}
-          <div className="grid grid-cols-4 gap-1 p-2 border-b border-emerald-500/15 bg-[#040d0a]/70">
+          <div className="grid grid-cols-4 gap-1 p-2 border-b border-emerald-500/15 bg-[var(--surface-canvas)]/70">
             {[
               { id: 'graphs' as const, label: '1.C Graphs', icon: <LineChart className="w-3.5 h-3.5" /> },
               { id: 'derive' as const, label: '2.A Derive', icon: <BookOpen className="w-3.5 h-3.5" /> },
@@ -172,7 +172,7 @@ export const Gravity26AnalysisPanel: React.FC<Gravity26AnalysisPanelProps> = ({
                       className={`py-1 px-1 rounded-lg text-[10px] font-mono font-semibold border transition cursor-pointer whitespace-nowrap ${
                         graphKind === opt.id
                           ? 'bg-emerald-400/20 border-emerald-400 text-emerald-200'
-                          : 'bg-[#040d0a] border-white/10 text-slate-400 hover:text-white'
+                          : 'bg-[var(--surface-canvas)] border-white/10 text-slate-400 hover:text-white'
                       }`}
                     >
                       {opt.label}
@@ -180,12 +180,12 @@ export const Gravity26AnalysisPanel: React.FC<Gravity26AnalysisPanelProps> = ({
                   ))}
                 </div>
 
-                <div className="bg-[#040d0a] border border-emerald-500/20 rounded-xl p-2.5 space-y-2">
+                <div className="bg-[var(--surface-canvas)] border border-emerald-500/20 rounded-xl p-2.5 space-y-2">
                   <div className="text-[11px] font-bold text-emerald-300">{graphSpec.title}</div>
 
                   <svg
                     viewBox={`0 0 ${svgW} ${svgH}`}
-                    className="w-full h-auto rounded-lg bg-[#030907] border border-white/5"
+                    className="w-full h-auto rounded-lg bg-[var(--surface-canvas)] border border-white/5"
                     role="img"
                     aria-label={graphSpec.title}
                   >
@@ -351,7 +351,7 @@ export const Gravity26AnalysisPanel: React.FC<Gravity26AnalysisPanelProps> = ({
                 </div>
 
                 {/* Live Telemetry Summary Card */}
-                <div className="bg-[#040d0a] border border-white/10 rounded-xl p-2.5 grid grid-cols-2 gap-2 font-mono tabular-nums text-[11px]">
+                <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2.5 grid grid-cols-2 gap-2 font-mono tabular-nums text-[11px]">
                   {params.mode === 'universal_field' && (
                     <>
                       <div>
@@ -485,7 +485,7 @@ export const Gravity26AnalysisPanel: React.FC<Gravity26AnalysisPanelProps> = ({
                       className={`p-1.5 rounded-lg border text-left transition cursor-pointer ${
                         selectedPathwayId === pw.id
                           ? 'bg-emerald-400/20 border-emerald-400 text-emerald-200'
-                          : 'bg-[#040d0a] border-white/10 text-slate-400 hover:text-white'
+                          : 'bg-[var(--surface-canvas)] border-white/10 text-slate-400 hover:text-white'
                       }`}
                     >
                       <div className="text-[9.5px] font-mono text-emerald-400">{pw.ekCode}</div>
@@ -494,7 +494,7 @@ export const Gravity26AnalysisPanel: React.FC<Gravity26AnalysisPanelProps> = ({
                   ))}
                 </div>
 
-                <div className="bg-[#040d0a] border border-emerald-500/20 rounded-xl p-3 space-y-2.5">
+                <div className="bg-[var(--surface-canvas)] border border-emerald-500/20 rounded-xl p-3 space-y-2.5">
                   <div className="text-[11px] text-slate-300 leading-snug">
                     <span className="font-bold text-emerald-300">Goal: </span>
                     {activePathway.goal}
@@ -504,7 +504,7 @@ export const Gravity26AnalysisPanel: React.FC<Gravity26AnalysisPanelProps> = ({
                     {activePathway.steps.slice(0, revealedSteps).map((st, idx) => (
                       <div
                         key={idx}
-                        className="bg-[#071a13] border border-emerald-500/20 rounded-lg p-2 space-y-1"
+                        className="bg-[var(--surface-elevated)] border border-emerald-500/20 rounded-lg p-2 space-y-1"
                       >
                         <div className="text-[10px] font-mono text-emerald-400 font-bold">
                           {st.label}
@@ -559,7 +559,7 @@ export const Gravity26AnalysisPanel: React.FC<Gravity26AnalysisPanelProps> = ({
             {/* =============================================================== */}
             {activeTab === 'scale' && (
               <div className="space-y-3">
-                <div className="bg-[#040d0a] border border-emerald-500/20 rounded-xl p-3 space-y-2.5">
+                <div className="bg-[var(--surface-canvas)] border border-emerald-500/20 rounded-xl p-3 space-y-2.5">
                   <div className="text-[11px] font-bold text-emerald-300">
                     Predict Factors of Change (Skill 2.D)
                   </div>
@@ -591,7 +591,7 @@ export const Gravity26AnalysisPanel: React.FC<Gravity26AnalysisPanelProps> = ({
                             className={`py-1 rounded-lg font-mono text-[11px] font-bold border transition cursor-pointer ${
                               row.value === f
                                 ? 'bg-emerald-400 text-slate-950 border-emerald-300'
-                                : 'bg-[#071611] text-slate-300 border-white/10 hover:border-emerald-400/40'
+                                : 'bg-[var(--surface-elevated)] text-slate-300 border-white/10 hover:border-emerald-400/40'
                             }`}
                           >
                             {f}×
@@ -602,7 +602,7 @@ export const Gravity26AnalysisPanel: React.FC<Gravity26AnalysisPanelProps> = ({
                   ))}
                 </div>
 
-                <div className="bg-[#040d0a] border border-white/10 rounded-xl p-3 space-y-2 font-mono tabular-nums">
+                <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-3 space-y-2 font-mono tabular-nums">
                   <div className="flex items-center justify-between text-[11px]">
                     <span className="text-slate-300">Universal |F_g| = GMm/r²</span>
                     <span className="text-amber-300 font-bold text-sm">
@@ -633,7 +633,7 @@ export const Gravity26AnalysisPanel: React.FC<Gravity26AnalysisPanelProps> = ({
             {/* =============================================================== */}
             {activeTab === 'claims' && (
               <div className="space-y-2.5">
-                <div className="flex items-center justify-between text-[11px] font-mono bg-[#040d0a] border border-emerald-500/20 rounded-xl px-3 py-2">
+                <div className="flex items-center justify-between text-[11px] font-mono bg-[var(--surface-canvas)] border border-emerald-500/20 rounded-xl px-3 py-2">
                   <span className="text-slate-300">Verified Claims (Skill 3.B)</span>
                   <span className="text-emerald-300 font-bold tabular-nums">
                     {verifiedClaimCount} / {AP_CLAIMS_26.length}
@@ -646,7 +646,7 @@ export const Gravity26AnalysisPanel: React.FC<Gravity26AnalysisPanelProps> = ({
                   return (
                     <div
                       key={claim.id}
-                      className="bg-[#040d0a] border border-white/10 rounded-xl p-2.5 space-y-2"
+                      className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2.5 space-y-2"
                     >
                       <div className="flex items-center justify-between text-[10px] font-mono text-emerald-400">
                         <span>EK {claim.ekCode}</span>
@@ -681,7 +681,7 @@ export const Gravity26AnalysisPanel: React.FC<Gravity26AnalysisPanelProps> = ({
                                 ? choice === claim.verdict
                                   ? 'bg-emerald-400 text-slate-950 border-emerald-300'
                                   : 'bg-rose-500/30 text-rose-200 border-rose-400'
-                                : 'bg-[#071611] text-slate-300 border-white/10 hover:border-emerald-400/40'
+                                : 'bg-[var(--surface-elevated)] text-slate-300 border-white/10 hover:border-emerald-400/40'
                             }`}
                           >
                             {choice === 'true' ? 'True' : 'False'}

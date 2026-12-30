@@ -323,7 +323,7 @@ export const Lc136Viewport: React.FC<Lc136ViewportProps> = ({
     if (!container) return;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x060d1b);
+    scene.background = new THREE.Color(0x0a0d14);
 
     const width = container.clientWidth || 800;
     const height = container.clientHeight || 520;
@@ -1122,11 +1122,11 @@ export const Lc136Viewport: React.FC<Lc136ViewportProps> = ({
   })();
 
   return (
-    <div className="relative w-full h-full overflow-hidden bg-[#060d1b]">
+    <div className="relative w-full h-full overflow-hidden bg-[var(--surface-canvas)]">
       <div ref={containerRef} className="w-full h-full" />
 
       {/* Top-Left Live HUD Overlay */}
-      <div className="pointer-events-none absolute top-3 left-3 max-w-[440px] rounded-xl bg-[#071122]/85 backdrop-blur-md border border-sky-500/25 px-3.5 py-2.5 shadow-lg">
+      <div className="pointer-events-none absolute top-3 left-3 max-w-[440px] rounded-xl bg-[var(--surface-elevated)]/85 backdrop-blur-md border border-sky-500/25 px-3.5 py-2.5 shadow-lg">
         <div className="flex items-center gap-2 mb-1">
           <span className="h-2 w-2 rounded-full bg-sky-400 animate-pulse shrink-0" />
           <span className="text-[10px] font-bold tracking-wider uppercase text-sky-300">
@@ -1138,7 +1138,7 @@ export const Lc136Viewport: React.FC<Lc136ViewportProps> = ({
       </div>
 
       {/* Bottom-Left Legend & Camera Status */}
-      <div className="pointer-events-none absolute bottom-3 left-3 flex flex-wrap items-center gap-3 rounded-lg bg-[#071122]/80 backdrop-blur-sm border border-white/10 px-3 py-1.5 text-[10px] text-slate-300">
+      <div className="pointer-events-none absolute bottom-3 left-3 flex flex-wrap items-center gap-3 rounded-lg bg-[var(--surface-elevated)]/80 backdrop-blur-sm border border-white/10 px-3 py-1.5 text-[10px] text-slate-300">
         <span className="inline-flex items-center gap-1.5">
           <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
           <MathText text="\vec{E}-Field / U_C" />

@@ -257,7 +257,7 @@ export function Orbits66Viewport({
     if (!container) return;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color('#030a09');
+    scene.background = new THREE.Color('#0b0f0e');
 
     const camera = new THREE.PerspectiveCamera(
       42,

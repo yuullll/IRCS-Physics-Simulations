@@ -167,7 +167,7 @@ export const NewtonSecondLaw25Workbench: React.FC<NewtonSecondLaw25WorkbenchProp
     : params.cart1MassKg;
 
   return (
-    <div className="relative w-full h-screen overflow-hidden bg-[#040d0a] text-slate-100 select-none">
+    <div className="relative w-full h-screen overflow-hidden bg-[var(--surface-canvas)] text-slate-100 select-none">
       {/* FULL-SCREEN 3D/2D WEBGL VIEWPORT */}
       <Newton25Viewport params={params} evaluation={evaluation} viewMode={externalViewMode} />
 
@@ -175,7 +175,7 @@ export const NewtonSecondLaw25Workbench: React.FC<NewtonSecondLaw25WorkbenchProp
       {/* TOP CENTER HUD BANNER (Positioned cleanly below global top pods)      */}
       {/* ===================================================================== */}
       <div className="pointer-events-none fixed top-[76px] left-1/2 -translate-x-1/2 z-20 flex items-center justify-center max-w-[650px]">
-        <div className="pointer-events-auto flex items-center gap-3 bg-[#061410]/95 border border-emerald-500/30 rounded-2xl px-3.5 py-1.5 shadow-2xl">
+        <div className="pointer-events-auto flex items-center gap-3 bg-[var(--surface-elevated)]/95 border border-emerald-500/30 rounded-2xl px-3.5 py-1.5 shadow-2xl">
           <div className="min-w-0">
             <div className="text-[9.5px] font-mono text-emerald-400 tracking-wide whitespace-nowrap">
               UNIT 2 · TOPIC 2.5 · NEWTON’S SECOND LAW
@@ -204,7 +204,7 @@ export const NewtonSecondLaw25Workbench: React.FC<NewtonSecondLaw25WorkbenchProp
       {/* ===================================================================== */}
       <aside
         aria-label="Topic 2.5 Controls"
-        className="absolute top-20 left-4 z-20 w-[322px] max-h-[calc(100vh-6.5rem)] flex flex-col bg-[#061410]/95 border border-emerald-500/30 rounded-2xl shadow-2xl overflow-hidden"
+        className="absolute top-20 left-4 z-20 w-[322px] max-h-[calc(100vh-6.5rem)] flex flex-col bg-[var(--surface-elevated)]/95 border border-emerald-500/30 rounded-2xl shadow-2xl overflow-hidden"
       >
         <div className="flex items-center justify-between px-4 py-3 border-b border-emerald-500/20">
           <div className="flex items-center gap-2">
@@ -235,7 +235,7 @@ export const NewtonSecondLaw25Workbench: React.FC<NewtonSecondLaw25WorkbenchProp
                     className={`p-2 rounded-xl border text-left transition cursor-pointer ${
                       active
                         ? 'bg-emerald-400 text-slate-950 border-emerald-300 shadow-lg shadow-emerald-500/15'
-                        : 'bg-[#040d0a] text-slate-200 border-emerald-500/20 hover:border-emerald-400/50'
+                        : 'bg-[var(--surface-canvas)] text-slate-200 border-emerald-500/20 hover:border-emerald-400/50'
                     }`}
                   >
                     <div className="flex items-center gap-1.5 font-bold text-[11px]">
@@ -268,7 +268,7 @@ export const NewtonSecondLaw25Workbench: React.FC<NewtonSecondLaw25WorkbenchProp
                       className={`py-1.5 px-1 rounded-lg text-[10px] font-semibold border transition cursor-pointer whitespace-nowrap ${
                         params.trackPreset === pr.id
                           ? 'bg-emerald-500/20 border-emerald-400 text-emerald-200'
-                          : 'bg-[#040d0a] border-white/10 text-slate-300 hover:border-emerald-400/40'
+                          : 'bg-[var(--surface-canvas)] border-white/10 text-slate-300 hover:border-emerald-400/40'
                       }`}
                     >
                       {pr.label}
@@ -491,7 +491,7 @@ export const NewtonSecondLaw25Workbench: React.FC<NewtonSecondLaw25WorkbenchProp
                   className={`w-full py-2 px-3 rounded-xl border text-[11px] font-semibold transition cursor-pointer ${
                     params.lockTotalMass
                       ? 'bg-emerald-500/20 border-emerald-400 text-emerald-200'
-                      : 'bg-[#040d0a] border-white/15 text-slate-300 hover:border-emerald-400/50'
+                      : 'bg-[var(--surface-canvas)] border-white/15 text-slate-300 hover:border-emerald-400/50'
                   }`}
                 >
                   {params.lockTotalMass
@@ -591,7 +591,7 @@ export const NewtonSecondLaw25Workbench: React.FC<NewtonSecondLaw25WorkbenchProp
                   className={`w-full py-1.5 px-3 rounded-lg border text-[11px] font-medium transition cursor-pointer ${
                     params.showSystemBoundary
                       ? 'bg-emerald-500/15 border-emerald-400/40 text-emerald-200'
-                      : 'bg-[#040d0a] border-white/10 text-slate-400'
+                      : 'bg-[var(--surface-canvas)] border-white/10 text-slate-400'
                   }`}
                 >
                   {params.showSystemBoundary
@@ -615,7 +615,7 @@ export const NewtonSecondLaw25Workbench: React.FC<NewtonSecondLaw25WorkbenchProp
                   className={`w-full py-2 px-3 rounded-xl border text-[11px] font-bold transition cursor-pointer ${
                     params.springTriggered
                       ? 'bg-sky-500/20 border-sky-400 text-sky-200'
-                      : 'bg-[#040d0a] border-white/15 text-slate-300 hover:border-sky-400/50'
+                      : 'bg-[var(--surface-canvas)] border-white/15 text-slate-300 hover:border-sky-400/50'
                   }`}
                 >
                   {params.springTriggered
@@ -740,7 +740,7 @@ export const NewtonSecondLaw25Workbench: React.FC<NewtonSecondLaw25WorkbenchProp
                   onClick={handleReset}
                   aria-label="Reset Defaults"
                   title="Reset Defaults"
-                  className="p-2 rounded-xl bg-[#040d0a] hover:bg-white/10 border border-white/15 text-slate-200 transition cursor-pointer"
+                  className="p-2 rounded-xl bg-[var(--surface-canvas)] hover:bg-white/10 border border-white/15 text-slate-200 transition cursor-pointer"
                 >
                   <RotateCcw className="w-4 h-4" />
                 </button>
@@ -765,7 +765,7 @@ export const NewtonSecondLaw25Workbench: React.FC<NewtonSecondLaw25WorkbenchProp
       {/* BOTTOM COLOR LEGEND & VERDICT STRIP                                   */}
       {/* ===================================================================== */}
       <div className="pointer-events-none fixed bottom-3.5 left-1/2 -translate-x-1/2 z-20 max-w-[680px] w-[92vw] sm:w-auto">
-        <div className="bg-[#061410]/95 border border-emerald-500/25 rounded-2xl px-4 py-2 text-center shadow-2xl">
+        <div className="bg-[var(--surface-elevated)]/95 border border-emerald-500/25 rounded-2xl px-4 py-2 text-center shadow-2xl">
           <div className="text-[11px] font-semibold text-white leading-snug">
             {evaluation.legendBanner}
           </div>
@@ -788,7 +788,7 @@ export const NewtonSecondLaw25Workbench: React.FC<NewtonSecondLaw25WorkbenchProp
           aria-label="AP Physics C Topic 2.5 Course Requirements"
           className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4"
         >
-          <div className="bg-[#061410] border border-emerald-500/35 rounded-2xl max-w-2xl w-full max-h-[86vh] overflow-y-auto shadow-2xl p-5 space-y-4">
+          <div className="bg-[var(--surface-elevated)] border border-emerald-500/35 rounded-2xl max-w-2xl w-full max-h-[86vh] overflow-y-auto shadow-2xl p-5 space-y-4">
             <div className="flex items-start justify-between gap-3 border-b border-emerald-500/20 pb-3">
               <div>
                 <div className="text-[10.5px] font-mono text-emerald-400">
@@ -807,7 +807,7 @@ export const NewtonSecondLaw25Workbench: React.FC<NewtonSecondLaw25WorkbenchProp
               </button>
             </div>
 
-            <div className="bg-[#040d0a] border border-emerald-500/20 rounded-xl p-3.5 space-y-1.5">
+            <div className="bg-[var(--surface-canvas)] border border-emerald-500/20 rounded-xl p-3.5 space-y-1.5">
               <div className="text-[11px] font-mono font-bold text-emerald-400">
                 LEARNING OBJECTIVE 2.5.A
               </div>
@@ -820,14 +820,14 @@ export const NewtonSecondLaw25Workbench: React.FC<NewtonSecondLaw25WorkbenchProp
               <div className="text-[11px] font-mono font-bold text-emerald-400">
                 ESSENTIAL KNOWLEDGE
               </div>
-              <div className="bg-[#040d0a] border border-white/10 rounded-xl p-3 space-y-1">
+              <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-3 space-y-1">
                 <div className="font-mono text-emerald-300 font-bold">2.5.A.1</div>
                 <p className="text-slate-200 leading-relaxed">
                   Unbalanced forces are a configuration of forces such that the net force exerted on
                   a system is not equal to zero.
                 </p>
               </div>
-              <div className="bg-[#040d0a] border border-white/10 rounded-xl p-3 space-y-1.5">
+              <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-3 space-y-1.5">
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-emerald-300 font-bold">2.5.A.2</span>
                   <MathFormula formulaKey="sim-newton25-full" className="text-emerald-200 text-xs" />
@@ -838,7 +838,7 @@ export const NewtonSecondLaw25Workbench: React.FC<NewtonSecondLaw25WorkbenchProp
                   system and is in the same direction as that net force.
                 </p>
               </div>
-              <div className="bg-[#040d0a] border border-white/10 rounded-xl p-3 space-y-1">
+              <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-3 space-y-1">
                 <div className="font-mono text-emerald-300 font-bold">2.5.A.3</div>
                 <p className="text-slate-200 leading-relaxed">
                   The velocity of a system’s center of mass will only change if a nonzero net
@@ -847,7 +847,7 @@ export const NewtonSecondLaw25Workbench: React.FC<NewtonSecondLaw25WorkbenchProp
               </div>
             </div>
 
-            <div className="bg-[#040d0a] border border-white/10 rounded-xl p-3 text-xs space-y-1">
+            <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-3 text-xs space-y-1">
               <div className="font-mono text-emerald-400 font-bold text-[11px]">
                 SUGGESTED SCIENCE PRACTICES (ALL 5 INTERACTIVE)
               </div>

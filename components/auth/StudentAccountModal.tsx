@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { ClassSection, LabSubmission, UserProfile, formatRoleLabel } from '@/lib/types/lab';
+import { getUnitThemePalette } from '@/lib/ui/unit-selection-data';
 import {
   Shield,
   Trash2,
@@ -74,7 +75,7 @@ export const StudentAccountModal: React.FC<StudentAccountModalProps> = ({
 
   if (!isOpen || currentUser.role === 'guest') return null;
 
-  const isMechanics = course === 'mechanics';
+  const palette = getUnitThemePalette(course);
   const isSuperAdmin = currentUser.role === 'super_admin';
 
   const handleSaveProfile = async (e: React.FormEvent) => {
@@ -157,43 +158,41 @@ export const StudentAccountModal: React.FC<StudentAccountModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fadeIn select-none">
+    <div
+      data-course={course}
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md select-none font-ui"
+    >
       <div
-        className={`relative w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden flex flex-col text-slate-200 border transition-colors ${
-          isMechanics
-            ? 'bg-[#050f0c] border-emerald-500/30 shadow-emerald-950/40'
-            : 'bg-[#060c18] border-sky-500/30 shadow-sky-950/40'
-        }`}
+        className={`relative w-full max-w-lg rounded-[24px] overflow-hidden flex flex-col border backdrop-blur-2xl transition-colors ${palette.modalPanelClass}`}
       >
         {/* Header */}
-        <div className="px-6 py-4 border-b border-white/10 flex items-center justify-between bg-white/[0.02]">
+        <div
+          className={`px-6 py-4 border-b flex items-center justify-between ${palette.modalHeaderClass}`}
+        >
           <div className="flex items-center space-x-3">
             <div
-              className={`w-10 h-10 rounded-2xl flex items-center justify-center text-xl border ${
-                isMechanics
-                  ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-300'
-                  : 'bg-sky-500/15 border-sky-500/30 text-sky-300'
-              }`}
+              className={`w-10 h-10 rounded-xl flex items-center justify-center text-xl border ${palette.accentPillClass}`}
             >
               {currentUser.avatar}
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-base font-bold text-white tracking-tight">
-                  Account &amp; Security Settings
+                <h2 className="font-display text-xl text-[color:var(--ink-primary)] tracking-[-0.018em] leading-tight">
+                  Account &amp; Security
                 </h2>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded font-bold uppercase bg-white/10 text-slate-200">
+                <span className={`text-[10px] font-tech px-2 py-0.5 rounded-md font-medium uppercase border ${palette.accentPillClass}`}>
                   {formatRoleLabel(currentUser.role)}
                 </span>
               </div>
-              <div className="text-xs text-slate-400">
+              <div className="text-xs text-[color:var(--ink-secondary)] mt-0.5">
                 Manage cloud profile, class enrollment, and password
               </div>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-xl hover:bg-white/10 text-slate-400 hover:text-white transition"
+            className="p-1.5 rounded-xl hover:bg-white/[0.06] text-[color:var(--ink-muted)] hover:text-white transition cursor-pointer"
+            aria-label="Close Account Settings"
           >
             <X className="w-5 h-5" />
           </button>
@@ -202,26 +201,18 @@ export const StudentAccountModal: React.FC<StudentAccountModalProps> = ({
         {/* Modal Body */}
         <div className="p-6 space-y-5 overflow-y-auto max-h-[76vh]">
           {/* Profile Overview & Edit Card */}
-          <div
-            className={`p-4 rounded-2xl border space-y-3 ${
-              isMechanics
-                ? 'bg-[#071611] border-emerald-500/20'
-                : 'bg-[#081224] border-sky-500/20'
-            }`}
-          >
+          <div className={`p-4 rounded-2xl border space-y-3 ${palette.modalInsetClass}`}>
             <div className="flex items-center justify-between">
               <span
-                className={`text-[10px] font-mono uppercase tracking-wider font-bold ${
-                  isMechanics ? 'text-emerald-400' : 'text-sky-400'
-                }`}
+                className={`text-[10px] font-tech uppercase tracking-[0.14em] ${palette.accentTextClass}`}
               >
                 Cloud Account Identity
               </span>
-              <span className="text-[10px] font-mono text-slate-400">ID: {currentUser.id}</span>
+              <span className="text-[10px] font-tech text-[color:var(--ink-muted)]">ID: {currentUser.id}</span>
             </div>
 
             {profileError && (
-              <div className="p-2.5 rounded-xl bg-rose-950/50 border border-rose-800/80 text-rose-300 text-[11px] flex items-center gap-2">
+              <div className="p-2.5 rounded-xl bg-[#e8917f]/[0.10] border border-[#e8917f]/35 text-[#f0b6a9] text-[11px] flex items-center gap-2">
                 <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                 <span>{profileError}</span>
               </div>
@@ -230,7 +221,7 @@ export const StudentAccountModal: React.FC<StudentAccountModalProps> = ({
             {isEditingProfile ? (
               <form onSubmit={handleSaveProfile} className="space-y-3 text-xs">
                 <div>
-                  <label className="text-[11px] text-slate-400 block mb-1">Unique Username</label>
+                  <label className="text-[11px] text-[color:var(--ink-secondary)] block mb-1">Unique Username</label>
                   <input
                     type="text"
                     required
@@ -238,20 +229,20 @@ export const StudentAccountModal: React.FC<StudentAccountModalProps> = ({
                     maxLength={48}
                     value={nameVal}
                     onChange={e => setNameVal(e.target.value)}
-                    className="w-full px-3 py-2 bg-black/50 border border-white/15 rounded-xl text-white text-xs font-semibold focus:outline-none focus:border-cyan-400"
+                    className={`w-full px-3 py-2 border rounded-xl text-xs font-medium ${palette.modalInputClass}`}
                   />
                 </div>
 
                 {(currentUser.role === 'student' || currentUser.role === 'instructor') && (
                   <div>
-                    <label className="text-[11px] text-slate-400 flex items-center gap-1 mb-1">
+                    <label className="text-[11px] text-[color:var(--ink-secondary)] flex items-center gap-1 mb-1">
                       <BookOpen className="w-3 h-3" />
                       <span>Enrolled Class Section</span>
                     </label>
                     <select
                       value={selectedClassId}
                       onChange={e => setSelectedClassId(e.target.value)}
-                      className="w-full px-3 py-2 bg-black/50 border border-white/15 rounded-xl text-white text-xs focus:outline-none focus:border-cyan-400"
+                      className={`w-full px-3 py-2 border rounded-xl text-xs ${palette.modalInputClass}`}
                     >
                       <option value="">Unassigned</option>
                       {classes.map(c => (
@@ -264,16 +255,16 @@ export const StudentAccountModal: React.FC<StudentAccountModalProps> = ({
                 )}
 
                 <div className="flex items-center gap-1.5 flex-wrap pt-1">
-                  <span className="text-[11px] text-slate-400 mr-1">Avatar:</span>
+                  <span className="text-[11px] text-[color:var(--ink-secondary)] mr-1">Avatar:</span>
                   {AVATARS.map(av => (
                     <button
                       type="button"
                       key={av}
                       onClick={() => setSelectedAvatar(av)}
-                      className={`text-lg p-1 rounded-lg transition ${
+                      className={`text-lg p-1 rounded-xl border transition cursor-pointer ${
                         selectedAvatar === av
-                          ? 'bg-cyan-500/30 ring-1 ring-cyan-400 scale-110'
-                          : 'hover:bg-white/10'
+                          ? `${palette.accentPillClass} scale-105`
+                          : 'border-transparent hover:bg-white/[0.06]'
                       }`}
                     >
                       {av}
@@ -288,18 +279,14 @@ export const StudentAccountModal: React.FC<StudentAccountModalProps> = ({
                       setIsEditingProfile(false);
                       setProfileError(null);
                     }}
-                    className="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 text-xs"
+                    className={`px-3.5 py-1.5 rounded-full text-xs cursor-pointer ${palette.secondaryButtonClass}`}
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={profileBusy}
-                    className={`px-3.5 py-1.5 rounded-xl font-bold text-xs ${
-                      isMechanics
-                        ? 'bg-emerald-400 hover:bg-emerald-300 text-slate-950'
-                        : 'bg-sky-400 hover:bg-sky-300 text-slate-950'
-                    }`}
+                    className={`px-4 py-1.5 rounded-full font-semibold text-xs cursor-pointer ${palette.accentSolidClass}`}
                   >
                     {profileBusy ? 'Saving…' : 'Save Profile'}
                   </button>
@@ -308,11 +295,11 @@ export const StudentAccountModal: React.FC<StudentAccountModalProps> = ({
             ) : (
               <div className="flex items-center justify-between">
                 <div>
-                  <div className="text-base font-bold text-white flex items-center gap-2">
+                  <div className="font-display text-lg text-[color:var(--ink-primary)] flex items-center gap-2">
                     <span>{currentUser.avatar}</span>
                     <span>{currentUser.name}</span>
                   </div>
-                  <div className="text-xs text-slate-400 font-mono mt-0.5">{currentUser.email}</div>
+                  <div className="text-xs text-[color:var(--ink-secondary)] font-tech mt-0.5">{currentUser.email}</div>
                 </div>
                 <button
                   onClick={() => {
@@ -321,7 +308,7 @@ export const StudentAccountModal: React.FC<StudentAccountModalProps> = ({
                     setSelectedClassId(currentUser.classId || '');
                     setIsEditingProfile(true);
                   }}
-                  className="px-2.5 py-1 text-xs rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 font-medium"
+                  className={`px-3 py-1.5 text-xs rounded-full font-medium transition cursor-pointer ${palette.secondaryButtonClass}`}
                 >
                   Edit Profile
                 </button>
@@ -329,9 +316,9 @@ export const StudentAccountModal: React.FC<StudentAccountModalProps> = ({
             )}
 
             {(currentUser.role === 'student' || currentUser.role === 'instructor') && (
-              <div className="pt-2 border-t border-white/10 flex items-center justify-between text-xs">
-                <span className="text-slate-400">Enrolled Class Section:</span>
-                <span className="text-slate-200 font-medium">
+              <div className="pt-2.5 border-t border-white/[0.07] flex items-center justify-between text-xs">
+                <span className="text-[color:var(--ink-muted)]">Enrolled Class Section</span>
+                <span className="text-[color:var(--ink-primary)] font-medium">
                   {currentUser.className || 'Unassigned'}
                 </span>
               </div>
@@ -342,28 +329,28 @@ export const StudentAccountModal: React.FC<StudentAccountModalProps> = ({
           {currentUser.role === 'student' && onJoinClassByCode && (
             <form
               onSubmit={handleJoinCodeSubmit}
-              className="p-4 rounded-2xl bg-[#050811] border border-emerald-500/25 space-y-3 text-xs"
+              className={`p-4 rounded-2xl border space-y-3 text-xs ${palette.modalInsetClass}`}
             >
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-400 font-bold flex items-center gap-1.5">
+                <span className={`text-[10px] font-tech uppercase tracking-[0.14em] flex items-center gap-1.5 ${palette.accentTextClass}`}>
                   <KeyRound className="w-3.5 h-3.5" />
                   <span>Join Class with Code</span>
                 </span>
-                <span className="text-[10px] font-mono text-slate-500">XXXX-XXXX-XXXX</span>
+                <span className="text-[10px] font-tech text-[color:var(--ink-muted)]">XXXX-XXXX-XXXX</span>
               </div>
-              <p className="text-[11px] text-slate-400 leading-relaxed">
+              <p className="text-[11px] text-[color:var(--ink-secondary)] leading-relaxed">
                 Enter the 12-character class join code provided by your teacher to enroll immediately and sync your class&apos;s lab assignments.
               </p>
 
               {joinCodeError && (
-                <div className="p-2.5 rounded-xl bg-rose-950/50 border border-rose-800/80 text-rose-300 text-[11px] flex items-center gap-2">
+                <div className="p-2.5 rounded-xl bg-[#e8917f]/[0.10] border border-[#e8917f]/35 text-[#f0b6a9] text-[11px] flex items-center gap-2">
                   <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                   <span>{joinCodeError}</span>
                 </div>
               )}
 
               {joinCodeSuccess && (
-                <div className="p-2.5 rounded-xl bg-emerald-950/50 border border-emerald-700/70 text-emerald-300 text-[11px] flex items-center gap-2">
+                <div className={`p-2.5 rounded-xl border text-[11px] flex items-center gap-2 ${palette.accentPillClass}`}>
                   <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                   <span>{joinCodeSuccess}</span>
                 </div>
@@ -375,12 +362,12 @@ export const StudentAccountModal: React.FC<StudentAccountModalProps> = ({
                   value={joinCodeInput}
                   onChange={e => setJoinCodeInput(e.target.value)}
                   placeholder="Enter join code (e.g. 7K4M-9P2X-R8WN)"
-                  className="flex-1 px-3 py-2 bg-slate-950 border border-white/10 rounded-xl text-white font-mono uppercase tracking-wider placeholder:normal-case placeholder:tracking-normal placeholder-slate-500 focus:outline-none focus:border-emerald-400"
+                  className={`flex-1 px-3 py-2 border rounded-xl font-tech uppercase tracking-wider placeholder:normal-case placeholder:tracking-normal ${palette.modalInputClass}`}
                 />
                 <button
                   type="submit"
                   disabled={joinCodeBusy || !joinCodeInput.trim()}
-                  className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-slate-950 font-bold text-xs transition shrink-0"
+                  className={`px-4 py-2 rounded-full disabled:opacity-50 font-semibold text-xs transition shrink-0 cursor-pointer ${palette.accentSolidClass}`}
                 >
                   {joinCodeBusy ? 'Joining…' : 'Join Class'}
                 </button>
@@ -391,25 +378,25 @@ export const StudentAccountModal: React.FC<StudentAccountModalProps> = ({
           {/* Change Password Section */}
           <form
             onSubmit={handlePasswordSubmit}
-            className="p-4 rounded-2xl bg-[#050811] border border-white/10 space-y-3 text-xs"
+            className={`p-4 rounded-2xl border space-y-3 text-xs ${palette.modalInsetClass}`}
           >
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-mono uppercase tracking-wider text-cyan-400 font-bold flex items-center gap-1.5">
+              <span className={`text-[10px] font-tech uppercase tracking-[0.14em] flex items-center gap-1.5 ${palette.accentTextClass}`}>
                 <Lock className="w-3.5 h-3.5" />
                 <span>Change Password</span>
               </span>
-              <span className="text-[10px] font-mono text-slate-500">SCRYPT HASHED</span>
+              <span className="text-[10px] font-tech text-[color:var(--ink-muted)]">SCRYPT</span>
             </div>
 
             {pwError && (
-              <div className="p-2.5 rounded-xl bg-rose-950/50 border border-rose-800/80 text-rose-300 text-[11px] flex items-center gap-2">
+              <div className="p-2.5 rounded-xl bg-[#e8917f]/[0.10] border border-[#e8917f]/35 text-[#f0b6a9] text-[11px] flex items-center gap-2">
                 <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                 <span>{pwError}</span>
               </div>
             )}
 
             {pwSuccess && (
-              <div className="p-2.5 rounded-xl bg-emerald-950/50 border border-emerald-700/70 text-emerald-300 text-[11px] flex items-center gap-2">
+              <div className={`p-2.5 rounded-xl border text-[11px] flex items-center gap-2 ${palette.accentPillClass}`}>
                 <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                 <span>{pwSuccess}</span>
               </div>
@@ -423,7 +410,7 @@ export const StudentAccountModal: React.FC<StudentAccountModalProps> = ({
                 value={currentPassword}
                 onChange={e => setCurrentPassword(e.target.value)}
                 placeholder="Current password"
-                className="w-full px-3 py-2 bg-slate-950 border border-white/10 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"
+                className={`w-full px-3 py-2 border rounded-xl ${palette.modalInputClass}`}
               />
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <input
@@ -434,7 +421,7 @@ export const StudentAccountModal: React.FC<StudentAccountModalProps> = ({
                   value={newPassword}
                   onChange={e => setNewPassword(e.target.value)}
                   placeholder="New password (8+ chars)"
-                  className="w-full px-3 py-2 bg-slate-950 border border-white/10 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"
+                  className={`w-full px-3 py-2 border rounded-xl ${palette.modalInputClass}`}
                 />
                 <input
                   type="password"
@@ -444,7 +431,7 @@ export const StudentAccountModal: React.FC<StudentAccountModalProps> = ({
                   value={confirmNewPassword}
                   onChange={e => setConfirmNewPassword(e.target.value)}
                   placeholder="Confirm new password"
-                  className="w-full px-3 py-2 bg-slate-950 border border-white/10 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"
+                  className={`w-full px-3 py-2 border rounded-xl ${palette.modalInputClass}`}
                 />
               </div>
             </div>
@@ -453,7 +440,7 @@ export const StudentAccountModal: React.FC<StudentAccountModalProps> = ({
               <button
                 type="submit"
                 disabled={pwBusy}
-                className="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 disabled:opacity-50 text-slate-950 font-bold text-xs transition"
+                className={`px-4 py-2 rounded-full disabled:opacity-50 font-semibold text-xs transition cursor-pointer ${palette.accentSolidClass}`}
               >
                 {pwBusy ? 'Updating Password…' : 'Update Password'}
               </button>
@@ -462,19 +449,19 @@ export const StudentAccountModal: React.FC<StudentAccountModalProps> = ({
 
           {/* Student Lab Submission Status */}
           {currentUser.role === 'student' && (
-            <div className="p-4 rounded-2xl bg-[#050811] border border-white/10 space-y-2.5 text-xs">
-              <span className="text-[10px] font-mono uppercase tracking-wider text-amber-400 font-bold">
+            <div className={`p-4 rounded-2xl border space-y-2.5 text-xs ${palette.modalInsetClass}`}>
+              <span className="text-[10px] font-tech uppercase tracking-[0.14em] text-[color:var(--course-warm)]">
                 Current Lab Submission Record
               </span>
               <div className="flex items-center justify-between">
-                <span className="text-slate-400">Submission State:</span>
+                <span className="text-[color:var(--ink-secondary)]">Submission State</span>
                 <span
-                  className={`font-semibold px-2 py-0.5 rounded-lg text-[11px] ${
+                  className={`font-tech font-medium px-2.5 py-0.5 rounded-full text-[11px] border ${
                     submission?.status === 'graded'
-                      ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
+                      ? palette.accentPillClass
                       : submission?.status === 'submitted'
-                      ? 'bg-sky-500/20 text-sky-300 border border-sky-500/30'
-                      : 'bg-white/5 text-slate-400'
+                      ? 'bg-[#e2b872]/[0.12] text-[#ebcd98] border-[#e2b872]/30'
+                      : 'bg-white/[0.03] text-[color:var(--ink-muted)] border-white/[0.07]'
                   }`}
                 >
                   {submission?.status === 'graded'
@@ -488,14 +475,14 @@ export const StudentAccountModal: React.FC<StudentAccountModalProps> = ({
               </div>
 
               {submission && (
-                <div className="pt-2 border-t border-white/10 flex items-center justify-between">
-                  <span className="text-slate-400">Reset My Lab Submissions:</span>
+                <div className="pt-2.5 border-t border-white/[0.07] flex items-center justify-between">
+                  <span className="text-[color:var(--ink-secondary)]">Reset My Lab Submissions</span>
                   {!showResetConfirm ? (
                     <button
                       onClick={() => setShowResetConfirm(true)}
-                      className="px-2.5 py-1 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 text-xs flex items-center gap-1.5"
+                      className={`px-3 py-1 rounded-full text-xs flex items-center gap-1.5 cursor-pointer ${palette.secondaryButtonClass}`}
                     >
-                      <RotateCcw className="w-3 h-3 text-amber-400" />
+                      <RotateCcw className="w-3 h-3 text-[color:var(--course-warm)]" />
                       <span>Reset Submissions</span>
                     </button>
                   ) : (
@@ -505,13 +492,13 @@ export const StudentAccountModal: React.FC<StudentAccountModalProps> = ({
                           await onResetProgress();
                           setShowResetConfirm(false);
                         }}
-                        className="px-2.5 py-1 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs"
+                        className="px-3 py-1 rounded-full bg-[#e2b872] hover:bg-[#ebcd98] text-[#0b0f0e] font-semibold text-xs cursor-pointer"
                       >
                         Confirm Reset
                       </button>
                       <button
                         onClick={() => setShowResetConfirm(false)}
-                        className="px-2 py-1 rounded-xl bg-white/5 text-slate-400 text-xs"
+                        className={`px-2.5 py-1 rounded-full text-xs cursor-pointer ${palette.secondaryButtonClass}`}
                       >
                         Cancel
                       </button>
@@ -524,25 +511,25 @@ export const StudentAccountModal: React.FC<StudentAccountModalProps> = ({
 
           {/* Account Deletion / Super-Admin Protection Notice */}
           {isSuperAdmin ? (
-            <div className="p-4 rounded-2xl bg-violet-950/25 border border-violet-500/35 flex items-center gap-3 text-xs text-violet-200">
-              <Shield className="w-5 h-5 text-violet-400 shrink-0" />
+            <div className="p-4 rounded-2xl bg-[#b1a6e6]/[0.08] border border-[#b1a6e6]/30 flex items-center gap-3 text-xs text-[#d6cff7]">
+              <Shield className="w-5 h-5 text-[#b1a6e6] shrink-0" />
               <div className="leading-relaxed">
-                <strong className="text-white block">Protected Super Administrator Account</strong>
+                <strong className="text-white block font-medium">Protected Super Administrator Account</strong>
                 This root platform account holds exclusive authority over Administrator approvals and
                 cannot be deleted or demoted from the web interface.
               </div>
             </div>
           ) : (
-            <div className="p-4 rounded-2xl bg-rose-950/20 border border-rose-500/30 space-y-3 text-xs">
+            <div className="p-4 rounded-2xl bg-[#e8917f]/[0.06] border border-[#e8917f]/25 space-y-3 text-xs">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-rose-400 font-bold flex items-center gap-1.5">
+                <span className="text-[10px] font-tech uppercase tracking-[0.14em] text-[#f0b6a9] flex items-center gap-1.5">
                   <AlertTriangle className="w-3.5 h-3.5" />
                   <span>Permanent Account Deletion</span>
                 </span>
-                <span className="text-[10px] font-mono text-rose-400">IRREVERSIBLE</span>
+                <span className="text-[10px] font-tech text-[#e8917f]">IRREVERSIBLE</span>
               </div>
 
-              <p className="text-slate-300 text-[11px] leading-relaxed">
+              <p className="text-[color:var(--ink-secondary)] text-[11px] leading-relaxed">
                 Permanently deletes your cloud account, all saved 3D scenes, auto-saves, and lab
                 submissions from the server database.
               </p>
@@ -550,20 +537,20 @@ export const StudentAccountModal: React.FC<StudentAccountModalProps> = ({
               {!showDeleteConfirm ? (
                 <button
                   onClick={() => setShowDeleteConfirm(true)}
-                  className="w-full py-2 px-3 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 font-bold text-xs transition flex items-center justify-center gap-2"
+                  className="w-full py-2 px-3 rounded-full bg-[#e8917f]/[0.12] hover:bg-[#e8917f]/[0.20] text-[#f0b6a9] border border-[#e8917f]/30 font-medium text-xs transition flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                   <span>Delete My Account…</span>
                 </button>
               ) : (
-                <div className="p-3.5 rounded-xl bg-rose-950/40 border border-rose-500/50 space-y-2.5">
-                  <div className="text-xs text-rose-200 font-bold">
+                <div className="p-3.5 rounded-xl bg-[#e8917f]/[0.10] border border-[#e8917f]/40 space-y-2.5">
+                  <div className="text-xs text-[#f8d3cb] font-medium">
                     Are you sure you want to permanently delete {currentUser.name} ({currentUser.email})?
                   </div>
                   <div className="flex items-center justify-end space-x-2 pt-1">
                     <button
                       onClick={() => setShowDeleteConfirm(false)}
-                      className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-slate-300 text-xs font-medium"
+                      className={`px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer ${palette.secondaryButtonClass}`}
                     >
                       Cancel
                     </button>
@@ -572,7 +559,7 @@ export const StudentAccountModal: React.FC<StudentAccountModalProps> = ({
                         await onDeleteAccount();
                         onClose();
                       }}
-                      className="px-4 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs shadow-lg transition flex items-center gap-1.5"
+                      className="px-4 py-1.5 rounded-full bg-[#e8917f] hover:bg-[#f0b6a9] text-[#0b0f0e] font-semibold text-xs transition flex items-center gap-1.5 cursor-pointer"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                       <span>Yes, Permanently Delete</span>
@@ -585,10 +572,12 @@ export const StudentAccountModal: React.FC<StudentAccountModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-3 border-t border-white/10 bg-white/[0.02] flex justify-end">
+        <div
+          className={`px-6 py-3 border-t flex justify-end ${palette.modalHeaderClass}`}
+        >
           <button
             onClick={onClose}
-            className="px-4 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-semibold transition"
+            className={`px-4 py-1.5 rounded-full text-xs font-medium transition cursor-pointer ${palette.secondaryButtonClass}`}
           >
             Close
           </button>

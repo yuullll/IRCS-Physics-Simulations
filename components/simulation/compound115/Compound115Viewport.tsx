@@ -527,7 +527,7 @@ export function Compound115Viewport({
     if (!container) return;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color('#060d1b');
+    scene.background = new THREE.Color('#0a0d14');
     sceneRef.current = scene;
 
     const camera = new THREE.PerspectiveCamera(

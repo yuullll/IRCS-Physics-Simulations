@@ -265,8 +265,8 @@ export const Resistive29Viewport: React.FC<Resistive29ViewportProps> = ({
     const height = Math.max(container.clientHeight, 320);
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color('#040c0a');
-    scene.fog = new THREE.FogExp2('#040c0a', 0.022);
+    scene.background = new THREE.Color('#0b0f0e');
+    scene.fog = new THREE.FogExp2('#0b0f0e', 0.022);
 
     const camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 120);
     camera.position.set(4.8, 1.5, 10.2);

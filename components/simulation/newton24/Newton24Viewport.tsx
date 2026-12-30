@@ -475,8 +475,8 @@ export const Newton24Viewport: React.FC<Newton24ViewportProps> = ({
     const height = container.clientHeight || 800;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x040d0a);
-    scene.fog = new THREE.FogExp2(0x040d0a, 0.022);
+    scene.background = new THREE.Color(0x0b0f0e);
+    scene.fog = new THREE.FogExp2(0x0b0f0e, 0.022);
 
     const perspCamera = new THREE.PerspectiveCamera(40, width / height, 0.1, 140);
     const frustumSize = 9.4;

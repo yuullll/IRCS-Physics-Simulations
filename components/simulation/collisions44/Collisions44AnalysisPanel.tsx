@@ -113,7 +113,7 @@ export const Collisions44AnalysisPanel: React.FC<Collisions44AnalysisPanelProps>
   return (
     <aside
       data-testid="collisions44-analysis-panel"
-      className="fixed right-3 top-[68px] z-20 w-[348px] max-h-[calc(100vh-146px)] bg-[#04100d]/92 border border-emerald-500/25 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-slate-200"
+      className="fixed right-3 top-[68px] z-20 w-[348px] max-h-[calc(100vh-146px)] bg-[var(--surface-elevated)]/92 border border-emerald-500/25 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-slate-200"
     >
       {/* Header + 4 CED Suggested Skills Tabs (1.A, 2.B, 2.D, 3.C) */}
       <div className="px-3 pt-2.5 pb-2 border-b border-emerald-500/20 bg-emerald-950/30">
@@ -245,7 +245,7 @@ export const Collisions44AnalysisPanel: React.FC<Collisions44AnalysisPanelProps>
 
               <svg
                 viewBox={`0 0 ${W} ${H}`}
-                className="w-full h-[156px] rounded-lg bg-[#030a08] border border-emerald-500/15"
+                className="w-full h-[156px] rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/15"
               >
                 {/* Grid lines */}
                 {[0, 0.25, 0.5, 0.75, 1].map(frac => {

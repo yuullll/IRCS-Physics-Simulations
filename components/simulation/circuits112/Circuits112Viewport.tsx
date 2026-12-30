@@ -801,8 +801,8 @@ export function Circuits112Viewport({
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color('#060d1b');
-    scene.fog = new THREE.Fog('#060d1b', 18, 34);
+    scene.background = new THREE.Color('#0a0d14');
+    scene.fog = new THREE.Fog('#0a0d14', 18, 34);
 
     if (!isSoftwareGl) {
       const pmrem = new THREE.PMREMGenerator(renderer);
@@ -1649,7 +1649,7 @@ export function Circuits112Viewport({
   return (
     <div
       ref={containerRef}
-      className="fixed inset-0 w-full h-full bg-[#060d1b] select-none"
+      className="fixed inset-0 w-full h-full bg-[var(--surface-canvas)] select-none"
       aria-label="Topic 11.2 Simple Circuits 3D Interactive Viewport"
     />
   );

@@ -77,7 +77,7 @@ export default function Loop116Workbench({ viewMode }: Loop116WorkbenchProps) {
   };
 
   return (
-    <div className="relative w-full h-screen overflow-hidden bg-[#060d1b] text-slate-100">
+    <div className="relative w-full h-screen overflow-hidden bg-[var(--surface-canvas)] text-slate-100">
       {/* 3D / 2D Interactive Potential Elevation Viewport */}
       <Loop116Viewport
         params={params}
@@ -87,7 +87,7 @@ export default function Loop116Workbench({ viewMode }: Loop116WorkbenchProps) {
       />
 
       {/* Top Center Topic & Formula Banner */}
-      <header className="fixed top-[68px] left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 px-4 py-2 rounded-xl bg-[#071122]/95 border border-sky-500/30 shadow-xl">
+      <header className="fixed top-[68px] left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 px-4 py-2 rounded-xl bg-[var(--surface-elevated)]/95 border border-sky-500/30 shadow-xl">
         <div className="flex items-center gap-2">
           <Zap className="w-3.5 h-3.5 text-sky-400" />
           <span className="text-xs font-extrabold tracking-wide text-sky-200 whitespace-nowrap">
@@ -114,9 +114,9 @@ export default function Loop116Workbench({ viewMode }: Loop116WorkbenchProps) {
       {/* Left Controls & Telemetry Dock */}
       <aside
         aria-label="Topic 11.6 Loop Rule Controls"
-        className="fixed top-[68px] left-4 bottom-14 w-[300px] z-20 flex flex-col rounded-xl bg-[#071122]/95 border border-sky-500/25 shadow-2xl overflow-hidden"
+        className="fixed top-[68px] left-4 bottom-14 w-[300px] z-20 flex flex-col rounded-xl bg-[var(--surface-elevated)]/95 border border-sky-500/25 shadow-2xl overflow-hidden"
       >
-        <div className="px-3.5 py-2.5 border-b border-sky-500/20 bg-[#08152a] flex items-center justify-between">
+        <div className="px-3.5 py-2.5 border-b border-sky-500/20 bg-[var(--surface-elevated)] flex items-center justify-between">
           <div className="flex items-center gap-1.5">
             <Zap className="w-3.5 h-3.5 text-sky-400" />
             <span className="text-[11px] font-bold uppercase tracking-wider text-sky-300">
@@ -586,7 +586,7 @@ export default function Loop116Workbench({ viewMode }: Loop116WorkbenchProps) {
       <Loop116AnalysisPanel params={params} result={result} onApplyPreset={applyPreset} />
 
       {/* Bottom Contextual Insight Strip */}
-      <div className="fixed bottom-3 left-1/2 -translate-x-1/2 z-20 max-w-[700px] px-4 py-2 rounded-xl bg-[#071122]/95 border border-sky-500/25 text-center shadow-lg">
+      <div className="fixed bottom-3 left-1/2 -translate-x-1/2 z-20 max-w-[700px] px-4 py-2 rounded-xl bg-[var(--surface-elevated)]/95 border border-sky-500/25 text-center shadow-lg">
         <p className="text-[11px] text-slate-200 leading-snug">{result.insightText}</p>
       </div>
 
@@ -598,7 +598,7 @@ export default function Loop116Workbench({ viewMode }: Loop116WorkbenchProps) {
           aria-modal="true"
           aria-labelledby="ced-11-6-title"
         >
-          <div className="w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-2xl bg-[#081326] border border-sky-400/40 shadow-2xl p-6 space-y-4">
+          <div className="w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-2xl bg-[var(--surface-elevated)] border border-sky-400/40 shadow-2xl p-6 space-y-4">
             <div className="flex items-start justify-between gap-4 border-b border-sky-500/20 pb-3">
               <div>
                 <div className="text-[11px] font-mono font-bold text-sky-400 uppercase tracking-wider">

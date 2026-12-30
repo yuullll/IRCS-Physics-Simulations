@@ -114,9 +114,9 @@ export const Potential92AnalysisPanel: React.FC<Potential92AnalysisPanelProps> =
   }, [params.mode]);
 
   return (
-    <aside className="pointer-events-auto absolute top-20 right-3 bottom-16 z-20 w-[348px] max-w-[calc(100vw-24px)] flex flex-col rounded-2xl border border-sky-400/25 bg-[#050d1e]/95 text-slate-100 shadow-2xl overflow-hidden">
+    <aside className="pointer-events-auto absolute top-20 right-3 bottom-16 z-20 w-[348px] max-w-[calc(100vw-24px)] flex flex-col rounded-2xl border border-sky-400/25 bg-[var(--surface-elevated)]/95 text-slate-100 shadow-2xl overflow-hidden">
       {/* 4 AP Physics C Suggested Skill Tabs */}
-      <div className="grid grid-cols-4 border-b border-sky-400/20 bg-[#07132a] p-1 gap-1 shrink-0">
+      <div className="grid grid-cols-4 border-b border-sky-400/20 bg-[var(--surface-elevated)] p-1 gap-1 shrink-0">
         {(
           [
             { id: 'graph', label: '1.B GRAPH', icon: Activity },
@@ -164,7 +164,7 @@ export const Potential92AnalysisPanel: React.FC<Potential92AnalysisPanelProps> =
             </div>
 
             {/* Metric Switcher */}
-            <div className="grid grid-cols-3 gap-1 bg-[#08162f] p-1 rounded-xl border border-sky-400/15">
+            <div className="grid grid-cols-3 gap-1 bg-[var(--surface-elevated)] p-1 rounded-xl border border-sky-400/15">
               {(['primary', 'secondary', 'derivative'] as const).map((m, idx) => (
                 <button
                   key={m}
@@ -182,7 +182,7 @@ export const Potential92AnalysisPanel: React.FC<Potential92AnalysisPanelProps> =
             </div>
 
             {/* SVG Graph */}
-            <div className="rounded-xl border border-sky-400/20 bg-[#040a17] p-2">
+            <div className="rounded-xl border border-sky-400/20 bg-[var(--surface-canvas)] p-2">
               <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto block">
                 {/* Horizontal gridlines & Y ticks */}
                 {yTicks.map((tick, idx) => {
@@ -346,27 +346,27 @@ export const Potential92AnalysisPanel: React.FC<Potential92AnalysisPanelProps> =
             {/* Live Mode Telemetry Grid */}
             {params.mode === 'scalar_superposition' && (
               <div className="grid grid-cols-2 gap-2">
-                <div className="rounded-xl border border-sky-400/20 bg-[#08152c] p-2.5">
+                <div className="rounded-xl border border-sky-400/20 bg-[var(--surface-elevated)] p-2.5">
                   <div className="text-[10px] text-slate-400">Net Potential V(P)</div>
                   <div className="text-sm font-mono font-bold text-amber-300">
                     {evaluation.superposition.vTotalKV >= 0 ? '+' : ''}
                     {evaluation.superposition.vTotalKV.toFixed(2)} kV
                   </div>
                 </div>
-                <div className="rounded-xl border border-sky-400/20 bg-[#08152c] p-2.5">
+                <div className="rounded-xl border border-sky-400/20 bg-[var(--surface-elevated)] p-2.5">
                   <div className="text-[10px] text-slate-400">Energy U_E = q₀V</div>
                   <div className="text-sm font-mono font-bold text-emerald-300">
                     {evaluation.superposition.uTestMj >= 0 ? '+' : ''}
                     {evaluation.superposition.uTestMj.toFixed(2)} mJ
                   </div>
                 </div>
-                <div className="rounded-xl border border-sky-400/20 bg-[#08152c] p-2.5">
+                <div className="rounded-xl border border-sky-400/20 bg-[var(--surface-elevated)] p-2.5">
                   <div className="text-[10px] text-slate-400">Field |E| at P</div>
                   <div className="text-sm font-mono font-bold text-sky-300">
                     {evaluation.superposition.eMagKVPerM.toFixed(2)} kV/m
                   </div>
                 </div>
-                <div className="rounded-xl border border-sky-400/20 bg-[#08152c] p-2.5">
+                <div className="rounded-xl border border-sky-400/20 bg-[var(--surface-elevated)] p-2.5">
                   <div className="text-[10px] text-slate-400">E · t̂ (Along Isoline)</div>
                   <div className="text-sm font-mono font-bold text-slate-100">
                     {evaluation.superposition.eDotTangent.toFixed(3)} kV/m
@@ -378,14 +378,14 @@ export const Potential92AnalysisPanel: React.FC<Potential92AnalysisPanelProps> =
             {params.mode === 'continuous_integral' && (
               <div className="space-y-2">
                 <div className="grid grid-cols-2 gap-2">
-                  <div className="rounded-xl border border-sky-400/20 bg-[#08152c] p-2.5">
+                  <div className="rounded-xl border border-sky-400/20 bg-[var(--surface-elevated)] p-2.5">
                     <div className="text-[10px] text-slate-400">Exact Calculus V</div>
                     <div className="text-sm font-mono font-bold text-sky-300">
                       {evaluation.continuous.vExactKV >= 0 ? '+' : ''}
                       {evaluation.continuous.vExactKV.toFixed(2)} kV
                     </div>
                   </div>
-                  <div className="rounded-xl border border-sky-400/20 bg-[#08152c] p-2.5">
+                  <div className="rounded-xl border border-sky-400/20 bg-[var(--surface-elevated)] p-2.5">
                     <div className="text-[10px] text-slate-400">Riemann Sum (N={params.contSegmentsN})</div>
                     <div className="text-sm font-mono font-bold text-amber-300">
                       {evaluation.continuous.vRiemannKV >= 0 ? '+' : ''}
@@ -393,7 +393,7 @@ export const Potential92AnalysisPanel: React.FC<Potential92AnalysisPanelProps> =
                     </div>
                   </div>
                 </div>
-                <div className="rounded-xl border border-sky-400/20 bg-[#08152c] p-2.5 text-[11px] text-slate-200 leading-relaxed">
+                <div className="rounded-xl border border-sky-400/20 bg-[var(--surface-elevated)] p-2.5 text-[11px] text-slate-200 leading-relaxed">
                   <div className="font-mono text-sky-300 font-semibold mb-1">
                     {evaluation.continuous.symbolicFormula}
                   </div>
@@ -404,28 +404,28 @@ export const Potential92AnalysisPanel: React.FC<Potential92AnalysisPanelProps> =
 
             {params.mode === 'gradient_e_from_v' && (
               <div className="grid grid-cols-2 gap-2">
-                <div className="rounded-xl border border-sky-400/20 bg-[#08152c] p-2.5">
+                <div className="rounded-xl border border-sky-400/20 bg-[var(--surface-elevated)] p-2.5">
                   <div className="text-[10px] text-slate-400">Slope dV/dx</div>
                   <div className="text-sm font-mono font-bold text-amber-300">
                     {evaluation.gradient.dVdXKVPerM >= 0 ? '+' : ''}
                     {evaluation.gradient.dVdXKVPerM.toFixed(2)} kV/m
                   </div>
                 </div>
-                <div className="rounded-xl border border-sky-400/20 bg-[#08152c] p-2.5">
+                <div className="rounded-xl border border-sky-400/20 bg-[var(--surface-elevated)] p-2.5">
                   <div className="text-[10px] text-slate-400">Field E_x = −dV/dx</div>
                   <div className="text-sm font-mono font-bold text-sky-300">
                     {evaluation.gradient.exKVPerM >= 0 ? '+' : ''}
                     {evaluation.gradient.exKVPerM.toFixed(2)} kV/m
                   </div>
                 </div>
-                <div className="rounded-xl border border-sky-400/20 bg-[#08152c] p-2.5">
+                <div className="rounded-xl border border-sky-400/20 bg-[var(--surface-elevated)] p-2.5">
                   <div className="text-[10px] text-slate-400">Potential V(x)</div>
                   <div className="text-sm font-mono font-bold text-rose-300">
                     {evaluation.gradient.vAtProbeKV >= 0 ? '+' : ''}
                     {evaluation.gradient.vAtProbeKV.toFixed(2)} kV
                   </div>
                 </div>
-                <div className="rounded-xl border border-sky-400/20 bg-[#08152c] p-2.5">
+                <div className="rounded-xl border border-sky-400/20 bg-[var(--surface-elevated)] p-2.5">
                   <div className="text-[10px] text-slate-400">Force F_x = q₀E_x</div>
                   <div className="text-sm font-mono font-bold text-emerald-300">
                     {evaluation.gradient.fxMN >= 0 ? '+' : ''}
@@ -438,19 +438,19 @@ export const Potential92AnalysisPanel: React.FC<Potential92AnalysisPanelProps> =
             {params.mode === 'line_integral_path' && (
               <div className="space-y-2">
                 <div className="grid grid-cols-3 gap-1.5">
-                  <div className="rounded-xl border border-sky-400/20 bg-[#08152c] p-2">
+                  <div className="rounded-xl border border-sky-400/20 bg-[var(--surface-elevated)] p-2">
                     <div className="text-[9.5px] text-slate-400">Direct ΔV</div>
                     <div className="text-xs font-mono font-bold text-sky-200">
                       {evaluation.pathIntegral.deltaVDirectKV.toFixed(2)} kV
                     </div>
                   </div>
-                  <div className="rounded-xl border border-sky-400/20 bg-[#08152c] p-2">
+                  <div className="rounded-xl border border-sky-400/20 bg-[var(--surface-elevated)] p-2">
                     <div className="text-[9.5px] text-slate-400">Step Iso ΔV</div>
                     <div className="text-xs font-mono font-bold text-emerald-300">
                       {evaluation.pathIntegral.deltaVStepKV.toFixed(2)} kV
                     </div>
                   </div>
-                  <div className="rounded-xl border border-sky-400/20 bg-[#08152c] p-2">
+                  <div className="rounded-xl border border-sky-400/20 bg-[var(--surface-elevated)] p-2">
                     <div className="text-[9.5px] text-slate-400">Detour ΔV</div>
                     <div className="text-xs font-mono font-bold text-amber-300">
                       {evaluation.pathIntegral.deltaVDetourKV.toFixed(2)} kV
@@ -479,7 +479,7 @@ export const Potential92AnalysisPanel: React.FC<Potential92AnalysisPanelProps> =
             {(() => {
               const modePlotted = plottedPoints.filter(pt => pt.mode === params.mode);
               return (
-                <div className="rounded-xl border border-sky-400/20 bg-[#071328] p-2.5 space-y-1.5">
+                <div className="rounded-xl border border-sky-400/20 bg-[var(--surface-elevated)] p-2.5 space-y-1.5">
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-300">
                       Plotted Data Points ({modePlotted.length})
@@ -504,7 +504,7 @@ export const Potential92AnalysisPanel: React.FC<Potential92AnalysisPanelProps> =
                       {modePlotted.map(pt => (
                         <div
                           key={pt.id}
-                          className="rounded-lg border border-emerald-400/20 bg-[#050d1e] px-2 py-1.5 text-[10.5px]"
+                          className="rounded-lg border border-emerald-400/20 bg-[var(--surface-elevated)] px-2 py-1.5 text-[10.5px]"
                         >
                           <div className="flex items-center justify-between font-mono text-emerald-300 font-semibold">
                             <span>#{pt.id} · {pt.xLabel} = {pt.xVal.toFixed(2)}</span>
@@ -538,7 +538,7 @@ export const Potential92AnalysisPanel: React.FC<Potential92AnalysisPanelProps> =
               {derivation.steps.map(st => (
                 <div
                   key={st.step}
-                  className="rounded-xl border border-sky-400/25 bg-[#08152c] p-3 space-y-1.5"
+                  className="rounded-xl border border-sky-400/25 bg-[var(--surface-elevated)] p-3 space-y-1.5"
                 >
                   <div className="flex items-center gap-2">
                     <span className="w-5 h-5 rounded-full bg-sky-500/25 border border-sky-400/40 text-sky-200 text-[10px] font-bold inline-flex items-center justify-center shrink-0">
@@ -546,7 +546,7 @@ export const Potential92AnalysisPanel: React.FC<Potential92AnalysisPanelProps> =
                     </span>
                     <span className="font-semibold text-slate-100 text-[11.5px]">{st.title}</span>
                   </div>
-                  <div className="rounded-lg bg-[#040a17] border border-sky-400/15 px-2.5 py-2 font-mono text-[11px] text-amber-200 leading-snug break-words">
+                  <div className="rounded-lg bg-[var(--surface-canvas)] border border-sky-400/15 px-2.5 py-2 font-mono text-[11px] text-amber-200 leading-snug break-words">
                     {st.expression}
                   </div>
                   <p className="text-[11px] text-slate-300 leading-relaxed">{st.explanation}</p>
@@ -571,7 +571,7 @@ export const Potential92AnalysisPanel: React.FC<Potential92AnalysisPanelProps> =
             </div>
 
             {/* Live SI Unit Audit */}
-            <div className="rounded-xl border border-sky-400/25 bg-[#08152c] p-3 space-y-1.5 text-[11px]">
+            <div className="rounded-xl border border-sky-400/25 bg-[var(--surface-elevated)] p-3 space-y-1.5 text-[11px]">
               <div className="font-semibold text-sky-300">Active Configuration Check (SI Units)</div>
               {params.mode === 'scalar_superposition' && (
                 <>
@@ -677,7 +677,7 @@ export const Potential92AnalysisPanel: React.FC<Potential92AnalysisPanelProps> =
               return (
                 <div
                   key={drill.id}
-                  className="rounded-xl border border-sky-400/25 bg-[#07142a] p-3 space-y-2"
+                  className="rounded-xl border border-sky-400/25 bg-[var(--surface-elevated)] p-3 space-y-2"
                 >
                   <p className="text-[11.5px] font-medium text-slate-100 leading-relaxed">
                     {drill.prompt}
@@ -701,7 +701,7 @@ export const Potential92AnalysisPanel: React.FC<Potential92AnalysisPanelProps> =
                               ? 'border-rose-400/60 bg-rose-500/20 text-rose-100'
                               : chosen
                               ? 'border-sky-400 bg-sky-500/20 text-sky-100'
-                              : 'border-slate-700/80 bg-[#050d1e] text-slate-200 hover:border-sky-400/45'
+                              : 'border-slate-700/80 bg-[var(--surface-elevated)] text-slate-200 hover:border-sky-400/45'
                           }`}
                         >
                           {opt}
@@ -750,7 +750,7 @@ export const Potential92AnalysisPanel: React.FC<Potential92AnalysisPanelProps> =
               return (
                 <div
                   key={claim.id}
-                  className="rounded-xl border border-sky-400/25 bg-[#08152c] p-3 space-y-2"
+                  className="rounded-xl border border-sky-400/25 bg-[var(--surface-elevated)] p-3 space-y-2"
                 >
                   <div className="text-[9.5px] font-mono font-semibold text-sky-400">
                     {claim.ekCode}

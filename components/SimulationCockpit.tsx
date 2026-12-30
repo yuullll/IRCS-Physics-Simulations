@@ -47,7 +47,7 @@ const Oscilloscope = dynamic(
 );
 
 const WorkbenchLoadingFallback = () => (
-  <div className="w-full h-screen flex items-center justify-center bg-[#040d0a] text-emerald-300 font-mono text-xs tracking-wide">
+  <div className="w-full h-screen flex items-center justify-center bg-[var(--surface-canvas)] text-[color:var(--course-accent-soft)] font-tech text-xs tracking-wide">
     Initializing 3D Physics Workbench…
   </div>
 );
@@ -1837,17 +1837,25 @@ export default function SimulationCockpit({
       ? currentRoute.unit.course === 'mechanics'
         ? 'mechanics'
         : 'em'
+      : currentRoute.layer === 'workspace'
+      ? isCurrentMechanics
+        ? 'mechanics'
+        : 'em'
       : activeCourse === 'mechanics'
       ? 'mechanics'
       : 'em';
-  // Catalog (course) pages and unit pages share the refined per-course top-bar theme
-  const isCatalogThemeLayer = isUnitSelectionLayer || currentRoute.layer === 'catalog';
-  const unitBarPalette = isCatalogThemeLayer ? getUnitThemePalette(activeUnitCourse) : null;
+  // Unified editorial palette across ALL layers (catalog, unit, simulation workspace, slot detail & shared scenes)
+  const unitBarPalette = getUnitThemePalette(activeUnitCourse);
 
   return (
     <div
       suppressHydrationWarning
-      className="relative w-screen h-screen overflow-hidden bg-[#050811] text-slate-100 select-none font-sans"
+      data-course={activeUnitCourse}
+      style={{
+        backgroundColor: unitBarPalette.canvasBg,
+        ...(unitBarPalette.cssVars as React.CSSProperties),
+      }}
+      className="relative w-screen h-screen overflow-hidden text-[color:var(--ink-primary)] select-none font-ui"
     >
       {/* ========================================================================= */}
       {/* FLOATING HIERARCHY & BACK/FORWARD NAVIGATION DOCK (NO TOP BAR!)           */}
@@ -1861,9 +1869,7 @@ export default function SimulationCockpit({
       >
         <div
           data-testid="top-nav-left-pod"
-          className={`backdrop-blur-xl border rounded-2xl p-1.5 shadow-2xl flex items-center space-x-1.5 transition-colors duration-300 ${
-            unitBarPalette ? unitBarPalette.topBarContainerClass : 'bg-[#080e1e]/85 border-white/10'
-          }`}
+          className={`backdrop-blur-xl border rounded-2xl p-1.5 shadow-2xl flex items-center space-x-1.5 transition-colors duration-300 ${unitBarPalette.topBarContainerClass}`}
         >
           {/* Back & Forward History Buttons */}
           <button
@@ -1871,10 +1877,8 @@ export default function SimulationCockpit({
             disabled={!canGoBack}
             className={`p-2 rounded-xl transition flex items-center justify-center ${
               canGoBack
-                ? unitBarPalette
-                  ? `${unitBarPalette.topBarButtonClass} border cursor-pointer`
-                  : 'bg-white/10 hover:bg-white/15 text-white cursor-pointer'
-                : 'text-slate-600 cursor-not-allowed'
+                ? `${unitBarPalette.topBarButtonClass} border cursor-pointer`
+                : 'text-white/20 cursor-not-allowed'
             }`}
             title="Navigate Back in Layer History"
           >
@@ -1885,40 +1889,28 @@ export default function SimulationCockpit({
             disabled={!canGoForward}
             className={`p-2 rounded-xl transition flex items-center justify-center ${
               canGoForward
-                ? unitBarPalette
-                  ? `${unitBarPalette.topBarButtonClass} border cursor-pointer`
-                  : 'bg-white/10 hover:bg-white/15 text-white cursor-pointer'
-                : 'text-slate-600 cursor-not-allowed'
+                ? `${unitBarPalette.topBarButtonClass} border cursor-pointer`
+                : 'text-white/20 cursor-not-allowed'
             }`}
             title="Navigate Forward in Layer History"
           >
             <ArrowRight className="w-4 h-4" />
           </button>
 
-          <div className="hidden sm:block h-5 w-px bg-white/10 mx-1" />
+          <div className="hidden sm:block h-5 w-px bg-white/[0.08] mx-1" />
 
           {/* Interactive Hierarchy Breadcrumb Trail (hidden on phones so it never collides with the right pod) */}
           <div className="hidden sm:flex items-center space-x-1.5 px-2 text-xs">
             <Link
               href={getCoursePath(activeUnitCourse)}
               onClick={() => setSlotDetailState(null)}
-              className={`font-semibold transition flex items-center gap-1.5 ${
+              className={`font-medium transition flex items-center gap-1.5 ${
                 currentRoute.layer === 'catalog'
-                  ? unitBarPalette
-                    ? unitBarPalette.topBarBreadcrumbClass
-                    : 'text-sky-400'
-                  : 'text-slate-300 hover:text-white cursor-pointer'
+                  ? unitBarPalette.topBarBreadcrumbClass
+                  : 'text-[#a6acab] hover:text-white cursor-pointer'
               }`}
             >
-              <Compass
-                className={`w-3.5 h-3.5 ${
-                  unitBarPalette
-                    ? unitBarPalette.topBarIconClass
-                    : activeCourse === 'mechanics'
-                    ? 'text-emerald-400'
-                    : 'text-sky-400'
-                }`}
-              />
+              <Compass className={`w-3.5 h-3.5 ${unitBarPalette.topBarIconClass}`} />
               <span>Model Catalog</span>
             </Link>
 
@@ -2156,13 +2148,7 @@ export default function SimulationCockpit({
       >
         <div
           data-testid="top-nav-right-pod"
-          className={`backdrop-blur-xl border rounded-2xl p-1.5 shadow-2xl flex items-center space-x-1.5 transition-colors duration-300 ${
-            unitBarPalette
-              ? unitBarPalette.topBarContainerClass
-              : isCurrentMechanics
-              ? 'bg-[#040e0b]/90 border-emerald-500/25'
-              : 'bg-[#080e1e]/85 border-white/10'
-          }`}
+          className={`backdrop-blur-xl border rounded-2xl p-1.5 shadow-2xl flex items-center space-x-1.5 transition-colors duration-300 ${unitBarPalette.topBarContainerClass}`}
         >
           {currentRoute.layer === 'workspace' && (
             <>
@@ -2317,7 +2303,7 @@ export default function SimulationCockpit({
                 const is2DActive = is3DDisabled || !is3DActive;
 
                 return (
-                  <div className="hidden md:flex items-center bg-[#050811] p-0.5 rounded-xl border border-white/10 text-[11px]">
+                  <div className="hidden md:flex items-center bg-black/30 p-0.5 rounded-xl border border-white/[0.07] text-[11px]">
                     <button
                       disabled={is3DDisabled}
                       onClick={() => {
@@ -2469,12 +2455,10 @@ export default function SimulationCockpit({
                       }}
                       className={`px-2.5 py-1 rounded-lg font-medium transition ${
                         is3DDisabled
-                          ? 'text-slate-600 bg-white/[0.02] cursor-not-allowed opacity-45'
+                          ? 'text-white/25 bg-white/[0.02] cursor-not-allowed opacity-50'
                           : is3DActive
-                          ? isCurrentMechanics
-                            ? 'bg-emerald-400 text-slate-950 font-bold shadow-lg shadow-emerald-500/20'
-                            : 'bg-sky-400 text-slate-950 font-bold shadow-lg shadow-sky-500/20'
-                          : 'text-slate-400 hover:text-white'
+                          ? `${unitBarPalette.accentSolidClass} font-semibold`
+                          : 'text-[#9aa0a0] hover:text-white'
                       }`}
                       title={
                         activeMode === 'coulomb'
@@ -2635,10 +2619,8 @@ export default function SimulationCockpit({
                       }}
                       className={`px-2.5 py-1 rounded-lg font-medium transition ${
                         is2DActive
-                          ? isCurrentMechanics
-                            ? 'bg-emerald-400 text-slate-950 font-bold shadow-lg shadow-emerald-500/20'
-                            : 'bg-sky-400 text-slate-950 font-bold shadow-lg shadow-sky-500/20'
-                          : 'text-slate-400 hover:text-white'
+                          ? `${unitBarPalette.accentSolidClass} font-semibold`
+                          : 'text-[#9aa0a0] hover:text-white'
                       }`}
                       title="2D View"
                     >
@@ -2653,45 +2635,19 @@ export default function SimulationCockpit({
           {/* Persistent Saved Scenes Button — Available Everywhere (Catalog, Courses, Units & Simulations) */}
           <button
             onClick={() => setIsSavedScenesOpen(true)}
-            className={`px-2.5 py-1.5 rounded-xl border transition flex items-center space-x-1.5 text-xs font-semibold ${
-              unitBarPalette
-                ? unitBarPalette.topBarButtonClass
-                : 'bg-white/5 hover:bg-white/10 text-slate-200 border-white/10'
-            }`}
+            className={`px-2.5 py-1.5 rounded-xl border transition flex items-center space-x-1.5 text-xs font-medium cursor-pointer ${unitBarPalette.topBarButtonClass}`}
             title="Open Saved Scenes & Shareable Links"
           >
-            <FolderOpen
-              className={`w-3.5 h-3.5 ${
-                unitBarPalette
-                  ? unitBarPalette.topBarIconClass
-                  : activeCourse === 'mechanics'
-                  ? 'text-emerald-400'
-                  : 'text-sky-400'
-              }`}
-            />
+            <FolderOpen className={`w-3.5 h-3.5 ${unitBarPalette.topBarIconClass}`} />
             <span className="hidden lg:inline">Saved Scenes</span>
           </button>
 
           <button
             onClick={() => setIsGuidedLabOpen(true)}
-            className={`px-2.5 py-1.5 rounded-xl border transition flex items-center space-x-1.5 text-xs font-semibold ${
-              unitBarPalette
-                ? unitBarPalette.topBarButtonClass
-                : activeCourse === 'mechanics'
-                ? 'bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border-emerald-500/30'
-                : 'bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border-sky-500/30'
-            }`}
+            className={`px-2.5 py-1.5 rounded-xl border transition flex items-center space-x-1.5 text-xs font-medium cursor-pointer ${unitBarPalette.topBarButtonClass}`}
             title="Open Guided Lab Report"
           >
-            <ClipboardList
-              className={`w-3.5 h-3.5 ${
-                unitBarPalette
-                  ? unitBarPalette.topBarIconClass
-                  : activeCourse === 'mechanics'
-                  ? 'text-emerald-400'
-                  : 'text-sky-400'
-              }`}
-            />
+            <ClipboardList className={`w-3.5 h-3.5 ${unitBarPalette.topBarIconClass}`} />
             <span className="hidden lg:inline">Lab Report</span>
           </button>
 
@@ -2699,21 +2655,17 @@ export default function SimulationCockpit({
           {isAdminOrSuper && (
             <button
               onClick={() => setIsAdminPanelOpen(true)}
-              className={`px-2.5 py-1.5 rounded-xl border transition flex items-center space-x-1.5 text-xs font-semibold ${
+              className={`px-2.5 py-1.5 rounded-xl border transition flex items-center space-x-1.5 text-xs font-medium cursor-pointer ${
                 currentUser.role === 'super_admin'
-                  ? 'bg-violet-500/20 hover:bg-violet-500/30 text-violet-200 border-violet-500/40'
-                  : 'bg-fuchsia-500/15 hover:bg-fuchsia-500/25 text-fuchsia-200 border-fuchsia-500/35'
+                  ? 'bg-[#b1a6e6]/[0.12] hover:bg-[#b1a6e6]/[0.2] text-[#d6cff7] border-[#b1a6e6]/30'
+                  : 'bg-[#b1a6e6]/[0.08] hover:bg-[#b1a6e6]/[0.16] text-[#ccc4f0] border-[#b1a6e6]/25'
               }`}
               title="Open Administrator Control Panel"
             >
-              <Shield
-                className={`w-3.5 h-3.5 ${
-                  currentUser.role === 'super_admin' ? 'text-violet-300' : 'text-fuchsia-300'
-                }`}
-              />
+              <Shield className="w-3.5 h-3.5 text-[#b1a6e6]" />
               <span className="hidden md:inline">Admin Panel</span>
               {currentUser.role === 'super_admin' && pendingAdminRequestCount > 0 && (
-                <span className="px-1.5 py-0.5 rounded-full bg-amber-500 text-black text-[10px] font-bold leading-none">
+                <span className="px-1.5 py-0.5 rounded-full bg-[#e2b872] text-[#0b0f0e] font-tech text-[10px] font-bold leading-none">
                   {pendingAdminRequestCount}
                 </span>
               )}
@@ -2724,10 +2676,10 @@ export default function SimulationCockpit({
           {isLoggedIn && currentUser.role === 'instructor' && (
             <button
               onClick={() => setIsTeacherDashboardOpen(true)}
-              className="px-2.5 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 transition flex items-center space-x-1.5 text-xs font-semibold"
+              className="px-2.5 py-1.5 rounded-xl bg-[#e2b872]/[0.10] hover:bg-[#e2b872]/[0.18] text-[#ebcd98] border border-[#e2b872]/28 transition flex items-center space-x-1.5 text-xs font-medium cursor-pointer"
               title="Open Teacher Class Roster, Student Management & Gradebook"
             >
-              <Users className="w-3.5 h-3.5 text-amber-400" />
+              <Users className="w-3.5 h-3.5 text-[#e2b872]" />
               <span className="hidden md:inline">
                 Class Panel ({classStudents.length})
               </span>
@@ -2738,53 +2690,27 @@ export default function SimulationCockpit({
           {isLoggedIn && currentUser.role === 'student' && (
             <button
               onClick={() => setIsStudentAccountModalOpen(true)}
-              className={`px-2.5 py-1.5 rounded-xl border transition flex items-center space-x-1.5 text-xs font-semibold ${
-                unitBarPalette
-                  ? unitBarPalette.topBarButtonClass
-                  : activeCourse === 'mechanics'
-                  ? 'bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border-emerald-500/30'
-                  : 'bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border-cyan-500/30'
-              }`}
+              className={`px-2.5 py-1.5 rounded-xl border transition flex items-center space-x-1.5 text-xs font-medium cursor-pointer ${unitBarPalette.topBarButtonClass}`}
               title="Manage account profile, change password, reset progress, or delete account"
             >
-              <User
-                className={`w-3.5 h-3.5 ${
-                  unitBarPalette
-                    ? unitBarPalette.topBarIconClass
-                    : activeCourse === 'mechanics'
-                    ? 'text-emerald-400'
-                    : 'text-cyan-400'
-                }`}
-              />
+              <User className={`w-3.5 h-3.5 ${unitBarPalette.topBarIconClass}`} />
               <span className="hidden md:inline">My Account</span>
             </button>
           )}
 
           <button
             onClick={() => setIsTheoryOpen(true)}
-            className={`p-2 rounded-xl border transition text-xs ${
-              unitBarPalette
-                ? unitBarPalette.topBarButtonClass
-                : 'bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border-white/10'
-            }`}
+            className={`p-2 rounded-xl border transition text-xs cursor-pointer ${unitBarPalette.topBarButtonClass}`}
             title={
               activeUnitCourse === 'mechanics'
                 ? 'AP Physics C: Mechanics Formula Sheet'
                 : 'AP Physics C: Electricity & Magnetism Formula Sheet'
             }
           >
-            <BookOpen
-              className={`w-3.5 h-3.5 ${
-                unitBarPalette
-                  ? unitBarPalette.topBarIconClass
-                  : activeCourse === 'mechanics'
-                  ? 'text-emerald-400'
-                  : 'text-sky-400'
-              }`}
-            />
+            <BookOpen className={`w-3.5 h-3.5 ${unitBarPalette.topBarIconClass}`} />
           </button>
 
-          <div className="h-5 w-px bg-white/10 mx-0.5" />
+          <div className="h-5 w-px bg-white/[0.08] mx-0.5" />
 
           <UserRoleBar
             currentUser={currentUser}
@@ -2796,7 +2722,7 @@ export default function SimulationCockpit({
             onOpenTeacherPanel={() => setIsTeacherDashboardOpen(true)}
             pendingAdminRequestCount={pendingAdminRequestCount}
             course={activeUnitCourse}
-            isUnitSelectionTheme={isCatalogThemeLayer}
+            isUnitSelectionTheme
           />
         </div>
       </div>
@@ -2809,11 +2735,7 @@ export default function SimulationCockpit({
             (currentRoute.mode === 'friction27' || currentRoute.mode === 'springs28' || currentRoute.mode === 'resistive29' || currentRoute.mode === 'circular210' || currentRoute.mode === 'kinetic31' || currentRoute.mode === 'work32' || currentRoute.mode === 'potential33' || currentRoute.mode === 'conservation34' || currentRoute.mode === 'power35' || currentRoute.mode === 'momentum41' || currentRoute.mode === 'impulse42' || currentRoute.mode === 'conservation43' || currentRoute.mode === 'collisions44' || currentRoute.mode === 'rotkin51' || currentRoute.mode === 'linrot52' || currentRoute.mode === 'torque53' || currentRoute.mode === 'inertia54' || currentRoute.mode === 'roteq55' || currentRoute.mode === 'rotdyn56' || currentRoute.mode === 'rotke61' || currentRoute.mode === 'torquework62' || currentRoute.mode === 'angmom63' || currentRoute.mode === 'angcons64' || currentRoute.mode === 'rolling65' || currentRoute.mode === 'orbits66' || currentRoute.mode === 'shm71' || currentRoute.mode === 'shm72' || currentRoute.mode === 'shm73' || currentRoute.mode === 'shm74' || currentRoute.mode === 'shm75' || currentRoute.mode === 'potential91' || currentRoute.mode === 'potential92' || currentRoute.mode === 'energy93' || currentRoute.mode === 'conductors101' || currentRoute.mode === 'redistribution102' || currentRoute.mode === 'capacitors103' || currentRoute.mode === 'dielectrics104' || currentRoute.mode === 'current111' || currentRoute.mode === 'circuits112' || currentRoute.mode === 'resistance113' || currentRoute.mode === 'power114' || currentRoute.mode === 'compound115' || currentRoute.mode === 'loop116' || currentRoute.mode === 'junction117' || currentRoute.mode === 'rc118' || currentRoute.mode === 'mag121' || currentRoute.mode === 'mag122' || currentRoute.mode === 'mag123' || currentRoute.mode === 'mag124' || currentRoute.mode === 'flux131' || currentRoute.mode === 'induct132' || currentRoute.mode === 'force133' || currentRoute.mode === 'induct134' || currentRoute.mode === 'lr135' || currentRoute.mode === 'lc136')
               ? 'bottom-20'
               : 'bottom-6'
-          } left-1/2 -translate-x-1/2 z-50 backdrop-blur-xl text-xs py-2.5 px-4 rounded-xl shadow-2xl transition-all duration-300 ${
-            activeCourse === 'mechanics'
-              ? 'bg-[#040e0b]/95 border border-emerald-400/40 text-emerald-200'
-              : 'bg-[#080e1e]/95 border border-sky-400/40 text-sky-200'
-          }`}
+          } left-1/2 -translate-x-1/2 z-50 backdrop-blur-xl text-xs py-2.5 px-4 rounded-full border shadow-2xl transition-all duration-300 ${unitBarPalette.topBarContainerClass} ${unitBarPalette.topBarBreadcrumbClass}`}
         >
           {toastMessage}
         </div>
@@ -2885,30 +2807,33 @@ export default function SimulationCockpit({
       {/* LAYER 1A: RESERVED / BLANK CURRICULUM SLOT DETAIL PAGE                    */}
       {/* ========================================================================= */}
       {currentRoute.layer === 'slot-detail' && (
-        <div className="w-full h-full overflow-y-auto bg-[#050811] pt-24 pb-20 px-6">
+        <div
+          style={{ backgroundColor: unitBarPalette.canvasBg }}
+          className="w-full h-full overflow-y-auto pt-24 pb-20 px-6"
+        >
           <div className="max-w-4xl mx-auto space-y-8">
-            <div className="p-8 rounded-3xl bg-[#0a1224]/90 border border-white/15 shadow-2xl space-y-6">
-              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
-                <div className="space-y-1">
-                  <div className="text-xs font-mono text-sky-400">
-                    MODULE {currentRoute.slot.code} · {currentRoute.slot.unit.toUpperCase()}
+            <div className={`p-8 rounded-3xl border shadow-2xl space-y-6 ${unitBarPalette.modalPanelClass}`}>
+              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.07] pb-5">
+                <div className="space-y-1.5">
+                  <div className={`text-[11px] font-tech tracking-[0.16em] uppercase ${unitBarPalette.accentTextClass}`}>
+                    Module {currentRoute.slot.code} · {currentRoute.slot.unit}
                   </div>
-                  <h1 className="text-3xl font-extrabold text-white tracking-tight">
+                  <h1 className="font-display text-3xl text-[color:var(--ink-primary)] tracking-[-0.02em]">
                     {currentRoute.slot.title}
                   </h1>
-                  <p className="text-sm text-slate-400">{currentRoute.slot.subtitle}</p>
+                  <p className="text-sm text-[color:var(--ink-secondary)]">{currentRoute.slot.subtitle}</p>
                 </div>
-                <span className="text-xs font-mono text-amber-300">
+                <span className="text-xs font-tech text-[color:var(--course-warm)]">
                   Under Development
                 </span>
               </div>
 
-              <div className="pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+              <div className="pt-4 border-t border-white/[0.07] flex flex-wrap items-center justify-between gap-4">
                 <button
                   onClick={goBack}
-                  className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-semibold transition flex items-center gap-2"
+                  className={`px-4 py-2 rounded-full text-xs font-medium transition flex items-center gap-2 cursor-pointer ${unitBarPalette.secondaryButtonClass}`}
                 >
-                  <ArrowLeft className="w-4 h-4" />
+                  <ArrowLeft className="w-3.5 h-3.5" />
                   <span>Back</span>
                 </button>
               </div>
@@ -2921,20 +2846,27 @@ export default function SimulationCockpit({
       {/* LAYER 1B: FULL-VIEWPORT 3D SIMULATION WORKSPACE                           */}
       {/* ========================================================================= */}
       {currentRoute.layer === 'workspace' && (
-        <main className="relative w-full h-full overflow-hidden">
+        <main
+          data-sim-surface="true"
+          data-course={activeUnitCourse}
+          style={{ backgroundColor: unitBarPalette.canvasBg }}
+          className="relative w-full h-full overflow-hidden"
+        >
           {/* Shared Scene Banner + Receiver "Save This Scene" Flow */}
           {sharedScene && !reviewingStudentSnapshot && (() => {
             const sharedBadge = getSimulationBadgeInfo(sharedScene.mode);
             return (
-              <div className="absolute top-20 left-1/2 -translate-x-1/2 bg-[#071122]/95 backdrop-blur-xl border border-sky-400/45 px-4 py-2 rounded-2xl flex flex-wrap items-center justify-center gap-3 text-xs text-slate-100 z-30 shadow-2xl max-w-[92vw]">
+              <div
+                className={`absolute top-20 left-1/2 -translate-x-1/2 backdrop-blur-xl border px-4 py-2 rounded-2xl flex flex-wrap items-center justify-center gap-3 text-xs z-30 shadow-2xl max-w-[92vw] ${unitBarPalette.topBarContainerClass}`}
+              >
                 <div className="flex items-center gap-2 min-w-0">
-                  <Share2 className="w-4 h-4 text-sky-400 shrink-0" />
-                  <span className="text-slate-400 hidden sm:inline">Shared Scene:</span>
-                  <strong className="text-white truncate max-w-[180px] sm:max-w-[260px]">
+                  <Share2 className={`w-4 h-4 shrink-0 ${unitBarPalette.topBarIconClass}`} />
+                  <span className="text-[color:var(--ink-secondary)] hidden sm:inline">Shared scene:</span>
+                  <strong className="text-[color:var(--ink-primary)] font-medium truncate max-w-[180px] sm:max-w-[260px]">
                     {sharedScene.title}
                   </strong>
                   <span
-                    className={`text-[10px] font-mono px-2 py-0.5 rounded-md font-semibold hidden md:inline ${sharedBadge.badgeClass}`}
+                    className={`text-[10px] font-tech px-2 py-0.5 rounded-md font-medium hidden md:inline ${sharedBadge.badgeClass}`}
                   >
                     {sharedBadge.fullLabel}
                   </span>
@@ -2942,7 +2874,7 @@ export default function SimulationCockpit({
                 <button
                   onClick={handleSaveSharedScene}
                   disabled={isSavingSharedCopy}
-                  className="px-3.5 py-1.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 disabled:opacity-50 text-slate-950 font-bold transition flex items-center gap-1.5 shadow-lg shadow-emerald-500/20 shrink-0"
+                  className={`px-3.5 py-1.5 rounded-full disabled:opacity-50 font-semibold transition flex items-center gap-1.5 shrink-0 cursor-pointer ${unitBarPalette.accentSolidClass}`}
                 >
                   <BookmarkPlus className="w-3.5 h-3.5" />
                   <span>
@@ -2959,20 +2891,20 @@ export default function SimulationCockpit({
 
           {/* Review Mode Banner (if instructor restored a student submission) */}
           {reviewingStudentSnapshot && (
-            <div className="absolute top-20 left-1/2 -translate-x-1/2 bg-amber-950/90 backdrop-blur-xl border border-amber-500/50 px-5 py-2.5 rounded-2xl flex items-center gap-4 text-xs text-amber-200 z-30 shadow-2xl">
+            <div className="absolute top-20 left-1/2 -translate-x-1/2 bg-[#1a1610]/92 backdrop-blur-xl border border-[#e2b872]/35 px-4 py-2 rounded-2xl flex items-center gap-4 text-xs text-[#ebcd98] z-30 shadow-2xl">
               <div className="flex items-center space-x-2">
-                <Eye className="w-4 h-4 text-amber-400" />
+                <Eye className="w-4 h-4 text-[#e2b872]" />
                 <span>
-                  Inspecting Student 3D Scene:{' '}
-                  <strong>{reviewingStudentSnapshot.studentName}</strong>
+                  Inspecting student scene:{' '}
+                  <strong className="text-[#f2efe9]">{reviewingStudentSnapshot.studentName}</strong>
                 </span>
               </div>
               <button
                 onClick={handleExitReviewMode}
-                className="px-3 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold transition flex items-center space-x-1"
+                className="px-3 py-1 rounded-full bg-[#e2b872] hover:bg-[#ebcd98] text-[#0b0f0e] font-semibold transition flex items-center space-x-1 cursor-pointer"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
-                <span>Exit Review</span>
+                <span>Exit review</span>
               </button>
             </div>
           )}
@@ -3360,7 +3292,7 @@ export default function SimulationCockpit({
           {/* FLOATING LEFT SIMULATION PARAMETERS DOCK                                  */}
           {/* ========================================================================= */}
           {(activeMode === 'field' || activeMode === 'circuit') && (
-            <div className="absolute top-20 left-4 z-20 w-80 max-h-[calc(100vh-6.5rem)] overflow-y-auto bg-[#080e1e]/85 backdrop-blur-xl border border-white/10 rounded-2xl p-4 flex flex-col space-y-3.5 shadow-2xl">
+            <div className="absolute top-20 left-4 z-20 w-80 max-h-[calc(100vh-6.5rem)] overflow-y-auto bg-[var(--surface-elevated)]/92 backdrop-blur-xl border border-white/[0.08] rounded-2xl p-4 flex flex-col space-y-3.5 shadow-2xl">
             <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
               <div className="flex items-center gap-2">
                 <Sliders className="w-3.5 h-3.5 text-sky-400" />
@@ -3395,7 +3327,7 @@ export default function SimulationCockpit({
                         showToast(`Loaded ${e.target.selectedOptions[0].text}`);
                       }}
                       defaultValue="dipole"
-                      className="w-full mt-1.5 bg-[#050811] border border-white/10 text-slate-200 text-xs rounded-xl p-2.5 focus:border-sky-400 focus:outline-none"
+                      className="w-full mt-1.5 bg-[var(--surface-canvas)] border border-white/[0.08] text-slate-200 text-xs rounded-xl p-2.5 focus:border-sky-400 focus:outline-none"
                     >
                       <option value="dipole">Preset: Electric Dipole (+q / -q)</option>
                       <option value="quadrupole">Preset: Quadrupole Square</option>
@@ -3408,7 +3340,7 @@ export default function SimulationCockpit({
                   </div>
 
                   {/* Charge Palette & Source Magnitude Controls */}
-                  <div className="bg-[#050811]/75 p-3 rounded-xl border border-white/10 space-y-2.5">
+                  <div className="bg-[var(--surface-inset)]/80 p-3 rounded-xl border border-white/10 space-y-2.5">
                     <div className="flex items-center justify-between">
                       <span className="text-[11px] font-bold text-white">
                         Source Charges
@@ -3416,7 +3348,7 @@ export default function SimulationCockpit({
                       <span className="text-[10px] text-sky-400 font-mono">MAGNITUDE &amp; DROP</span>
                     </div>
 
-                    <div className="space-y-1.5 bg-[#0a1224]/90 p-2.5 rounded-xl border border-white/5">
+                    <div className="space-y-1.5 bg-[var(--surface-card)]/90 p-2.5 rounded-xl border border-white/5">
                       <div className="flex items-center justify-between text-xs">
                         <span className="text-slate-400">Deploy Magnitude:</span>
                         <div className="flex items-center space-x-1">
@@ -3429,7 +3361,7 @@ export default function SimulationCockpit({
                             onChange={e =>
                               setSourceDefaultQ(Math.max(0.1, parseFloat(e.target.value) || 0.1))
                             }
-                            className="w-16 px-1.5 py-0.5 bg-[#050811] border border-white/10 rounded text-right font-mono font-bold text-sky-300 text-xs focus:border-sky-400 focus:outline-none"
+                            className="w-16 px-1.5 py-0.5 bg-[var(--surface-canvas)] border border-white/[0.08] rounded text-right font-mono font-bold text-sky-300 text-xs focus:border-sky-400 focus:outline-none"
                           />
                           <span className="text-slate-400 font-mono text-[11px]">μC</span>
                         </div>
@@ -3510,7 +3442,7 @@ export default function SimulationCockpit({
                   </div>
 
                   {/* Test Charge Deployment (Zero Initial Velocity & Speed-Invariant RK4) */}
-                  <div className="bg-[#050811]/75 p-3 rounded-xl border border-white/10 space-y-2.5 text-xs">
+                  <div className="bg-[var(--surface-inset)]/80 p-3 rounded-xl border border-white/10 space-y-2.5 text-xs">
                     <div className="flex items-center justify-between">
                       <span className="font-bold text-white text-[11px]">
                         Test Charge Deployment
@@ -3545,7 +3477,7 @@ export default function SimulationCockpit({
                       </span>
                     </button>
 
-                    <div className="space-y-1.5 bg-[#0a1224]/90 p-2.5 rounded-xl border border-white/5">
+                    <div className="space-y-1.5 bg-[var(--surface-card)]/90 p-2.5 rounded-xl border border-white/5">
                       <div className="flex items-center justify-between">
                         <span className="text-slate-400">Test Charge (q):</span>
                         <div className="flex items-center space-x-1">
@@ -3561,7 +3493,7 @@ export default function SimulationCockpit({
                                 qMicro: parseFloat(e.target.value) || 0,
                               }))
                             }
-                            className="w-16 px-1.5 py-0.5 bg-[#050811] border border-white/10 rounded text-right font-mono font-bold text-emerald-300 text-xs focus:border-emerald-400 focus:outline-none"
+                            className="w-16 px-1.5 py-0.5 bg-[var(--surface-canvas)] border border-white/[0.08] rounded text-right font-mono font-bold text-emerald-300 text-xs focus:border-emerald-400 focus:outline-none"
                           />
                           <span className="text-slate-400 font-mono text-[11px]">μC</span>
                         </div>
@@ -3712,7 +3644,7 @@ export default function SimulationCockpit({
                   </div>
 
                   {/* Selected Charge Inspector */}
-                  <div className="bg-[#050811]/75 p-3 rounded-xl border border-white/10 space-y-2.5 text-xs">
+                  <div className="bg-[var(--surface-inset)]/80 p-3 rounded-xl border border-white/10 space-y-2.5 text-xs">
                     <div className="flex items-center justify-between border-b border-white/10 pb-1.5">
                       <span className="font-bold text-white">
                         {selectedCharge
@@ -3753,7 +3685,7 @@ export default function SimulationCockpit({
                               setSelectedCharge(updated);
                               (window as any).__fieldSandbox?.updateSelectedCharge(updated);
                             }}
-                            className="w-16 px-1.5 py-0.5 bg-[#050811] border border-white/10 rounded text-right font-mono font-bold text-sky-300 text-xs focus:border-sky-400 focus:outline-none"
+                            className="w-16 px-1.5 py-0.5 bg-[var(--surface-canvas)] border border-white/[0.08] rounded text-right font-mono font-bold text-sky-300 text-xs focus:border-sky-400 focus:outline-none"
                           />
                           <span className="text-slate-400 font-mono text-[11px]">μC</span>
                         </div>
@@ -3810,7 +3742,7 @@ export default function SimulationCockpit({
                   </div>
 
                   {/* Field Visualizations */}
-                  <div className="bg-[#050811]/75 p-3 rounded-xl border border-white/10 space-y-2 text-xs">
+                  <div className="bg-[var(--surface-inset)]/80 p-3 rounded-xl border border-white/10 space-y-2 text-xs">
                     <span className="font-bold text-white text-[11px]">
                       Field Visualizations
                     </span>
@@ -3876,7 +3808,7 @@ export default function SimulationCockpit({
                         showToast(`Loaded ${e.target.selectedOptions[0].text}`);
                       }}
                       defaultValue="parallel"
-                      className="w-full mt-1.5 bg-[#050811] border border-white/10 text-slate-200 text-xs rounded-xl p-2.5 focus:border-amber-400 focus:outline-none"
+                      className="w-full mt-1.5 bg-[var(--surface-canvas)] border border-white/[0.08] text-slate-200 text-xs rounded-xl p-2.5 focus:border-amber-400 focus:outline-none"
                     >
                       <option value="parallel">Preset: Parallel Twin Branch</option>
                       <option value="series">Preset: Series (Resistor + Lamp + Voltmeter)</option>
@@ -3886,7 +3818,7 @@ export default function SimulationCockpit({
                     </select>
                   </div>
 
-                  <div className="bg-[#050811]/75 p-3 rounded-xl border border-white/10 space-y-2 text-xs">
+                  <div className="bg-[var(--surface-inset)]/80 p-3 rounded-xl border border-white/10 space-y-2 text-xs">
                     <div className="flex items-center justify-between">
                       <span className="text-[11px] font-bold text-white">
                         Interactive Workbench Tools
@@ -4006,7 +3938,7 @@ export default function SimulationCockpit({
                   </div>
 
                   {/* Component Palette */}
-                  <div className="bg-[#050811]/75 p-3 rounded-xl border border-white/10 space-y-2">
+                  <div className="bg-[var(--surface-inset)]/80 p-3 rounded-xl border border-white/10 space-y-2">
                     <div className="flex items-center justify-between">
                       <span className="text-[11px] font-bold text-white">Component Palette</span>
                       <span className="text-[9px] text-sky-400 font-mono">CLICK TO ADD</span>
@@ -4088,7 +4020,7 @@ export default function SimulationCockpit({
                   </div>
 
                   {/* Selected Component Inspector */}
-                  <div className="bg-[#050811]/75 p-3 rounded-xl border border-white/10 space-y-2 text-xs">
+                  <div className="bg-[var(--surface-inset)]/80 p-3 rounded-xl border border-white/10 space-y-2 text-xs">
                     <div className="flex items-center justify-between border-b border-white/10 pb-1.5">
                       <span className="font-bold text-white">
                         {selectedComponent
@@ -4272,7 +4204,7 @@ export default function SimulationCockpit({
           {/* ========================================================================= */}
           {(activeMode === 'field' || activeMode === 'circuit') && (
             <div
-              className={`absolute top-20 right-4 z-10 bg-[#080e1e]/85 backdrop-blur-xl border border-white/10 rounded-2xl p-4 ${
+              className={`absolute top-20 right-4 z-10 bg-[var(--surface-elevated)]/92 backdrop-blur-xl border border-white/[0.08] rounded-2xl p-4 ${
                 isRightPanelCollapsed ? 'w-56' : 'w-72'
               } flex flex-col space-y-2.5 text-xs shadow-2xl transition-all duration-200`}
             >
@@ -4469,7 +4401,7 @@ export default function SimulationCockpit({
           assignments={assignedLabReports}
           submissions={mySubmissions}
           currentUser={currentUser}
-          course={activeCourse}
+          course={activeUnitCourse}
           isGuest={isGuest}
           onRequireSignIn={() => setIsAuthModalOpen(true)}
           onSaveDraft={handleSaveDraft}
@@ -4509,6 +4441,7 @@ export default function SimulationCockpit({
         <SavedScenesDrawer
           isOpen={isSavedScenesOpen}
           onClose={() => setIsSavedScenesOpen(false)}
+          course={activeUnitCourse}
           savedExperiments={savedExperiments}
           onSaveCurrentScene={handleSaveScene}
           onLoadExperiment={handleLoadScene}
@@ -4536,7 +4469,7 @@ export default function SimulationCockpit({
           savedExperiments={allSavedExperiments}
           assignments={managedAssignments}
           currentUser={currentUser}
-          course={activeCourse}
+          course={activeUnitCourse}
           onGradeSubmission={handleGradeSubmission}
           onRestoreSceneSnapshot={handleRestoreStudentSnapshot}
           onEnrollStudent={handleEnrollStudent}
@@ -4562,7 +4495,7 @@ export default function SimulationCockpit({
           isOpen={isAdminPanelOpen}
           onClose={() => setIsAdminPanelOpen(false)}
           currentUser={currentUser}
-          course={activeCourse}
+          course={activeUnitCourse}
           onRestoreSceneSnapshot={handleRestoreStudentSnapshot}
           onToast={showToast}
         />
@@ -4575,7 +4508,7 @@ export default function SimulationCockpit({
           onClose={() => setIsStudentAccountModalOpen(false)}
           currentUser={currentUser}
           classes={classes}
-          course={activeCourse}
+          course={activeUnitCourse}
           submission={currentSubmission}
           onDeleteAccount={handleDeleteMyAccount}
           onResetProgress={handleResetMyProgress}
@@ -4591,7 +4524,7 @@ export default function SimulationCockpit({
           isOpen={isAuthModalOpen}
           onClose={() => setIsAuthModalOpen(false)}
           classes={classes}
-          course={activeCourse}
+          course={activeUnitCourse}
           onLogin={handleLogin}
           onRegister={handleRegister}
         />
@@ -4602,7 +4535,7 @@ export default function SimulationCockpit({
         <CalculusTheoryModal
           isOpen={isTheoryOpen}
           onClose={() => setIsTheoryOpen(false)}
-          course={activeCourse}
+          course={activeUnitCourse}
         />
       )}
     </div>

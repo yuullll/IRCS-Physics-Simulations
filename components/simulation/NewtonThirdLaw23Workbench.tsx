@@ -195,7 +195,7 @@ export const NewtonThirdLaw23Workbench: React.FC<NewtonThirdLaw23WorkbenchProps>
       : 'Ideal vs. Real Pulley Lab';
 
   return (
-    <div className="relative w-full h-screen overflow-hidden bg-[#040d0a] text-slate-100 select-none">
+    <div className="relative w-full h-screen overflow-hidden bg-[var(--surface-canvas)] text-slate-100 select-none">
       {/* FULL-SCREEN 3D/2D WEBGL VIEWPORT */}
       <Newton23Viewport params={params} evaluation={evaluation} viewMode={externalViewMode} />
 
@@ -203,7 +203,7 @@ export const NewtonThirdLaw23Workbench: React.FC<NewtonThirdLaw23WorkbenchProps>
       {/* TOP CENTER HUD BANNER (Positioned cleanly below global top pods)      */}
       {/* ===================================================================== */}
       <div className="pointer-events-none fixed top-[76px] left-1/2 -translate-x-1/2 z-20 flex items-center justify-center max-w-[620px]">
-        <div className="pointer-events-auto flex items-center gap-3 bg-[#061410]/95 border border-emerald-500/30 rounded-2xl px-3.5 py-1.5 shadow-2xl">
+        <div className="pointer-events-auto flex items-center gap-3 bg-[var(--surface-elevated)]/95 border border-emerald-500/30 rounded-2xl px-3.5 py-1.5 shadow-2xl">
           <div className="min-w-0">
             <div className="text-[9.5px] font-mono text-emerald-400 tracking-wide whitespace-nowrap">
               UNIT 2 · TOPIC 2.3 · NEWTON’S THIRD LAW
@@ -232,7 +232,7 @@ export const NewtonThirdLaw23Workbench: React.FC<NewtonThirdLaw23WorkbenchProps>
       {/* ===================================================================== */}
       <aside
         aria-label="Topic 2.3 Controls"
-        className="absolute top-20 left-4 z-20 w-[322px] max-h-[calc(100vh-6.5rem)] flex flex-col bg-[#061410]/95 border border-emerald-500/30 rounded-2xl shadow-2xl overflow-hidden"
+        className="absolute top-20 left-4 z-20 w-[322px] max-h-[calc(100vh-6.5rem)] flex flex-col bg-[var(--surface-elevated)]/95 border border-emerald-500/30 rounded-2xl shadow-2xl overflow-hidden"
       >
         <div className="flex items-center justify-between px-4 py-3 border-b border-emerald-500/20">
           <div className="flex items-center gap-2">
@@ -267,7 +267,7 @@ export const NewtonThirdLaw23Workbench: React.FC<NewtonThirdLaw23WorkbenchProps>
                     className={`p-2 rounded-xl border text-left transition cursor-pointer ${
                       active
                         ? 'bg-emerald-400 text-slate-950 border-emerald-300 shadow-lg shadow-emerald-500/15'
-                        : 'bg-[#040d0a] text-slate-200 border-emerald-500/20 hover:border-emerald-400/50'
+                        : 'bg-[var(--surface-canvas)] text-slate-200 border-emerald-500/20 hover:border-emerald-400/50'
                     }`}
                   >
                     <div className="flex items-center gap-1.5 font-bold text-[11px] whitespace-nowrap">
@@ -312,7 +312,7 @@ export const NewtonThirdLaw23Workbench: React.FC<NewtonThirdLaw23WorkbenchProps>
                         className={`py-1.5 px-1.5 rounded-lg border text-[10px] font-semibold transition cursor-pointer whitespace-nowrap ${
                           params.arPreset === pr.id
                             ? 'bg-emerald-500/20 border-emerald-400 text-emerald-200'
-                            : 'bg-[#040d0a] border-emerald-500/20 text-slate-300 hover:text-white'
+                            : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-slate-300 hover:text-white'
                         }`}
                       >
                         {pr.label}
@@ -405,7 +405,7 @@ export const NewtonThirdLaw23Workbench: React.FC<NewtonThirdLaw23WorkbenchProps>
                   className={`w-full py-1.5 px-3 rounded-lg border text-[10.5px] font-semibold transition cursor-pointer ${
                     params.highlightThirdLawPair
                       ? 'bg-rose-500/20 border-rose-400 text-rose-200'
-                      : 'bg-[#040d0a] border-emerald-500/20 text-slate-300 hover:text-white'
+                      : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-slate-300 hover:text-white'
                   }`}
                 >
                   {params.highlightThirdLawPair
@@ -426,7 +426,7 @@ export const NewtonThirdLaw23Workbench: React.FC<NewtonThirdLaw23WorkbenchProps>
                     className={`py-1.5 px-2 rounded-lg border text-[10.5px] font-semibold transition cursor-pointer ${
                       params.showSystemBoundary
                         ? 'bg-emerald-500/20 border-emerald-400 text-emerald-200'
-                        : 'bg-[#040d0a] border-emerald-500/20 text-slate-300'
+                        : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-slate-300'
                     }`}
                   >
                     System &#123;A+B&#125;
@@ -436,7 +436,7 @@ export const NewtonThirdLaw23Workbench: React.FC<NewtonThirdLaw23WorkbenchProps>
                     className={`py-1.5 px-2 rounded-lg border text-[10.5px] font-semibold transition cursor-pointer ${
                       !params.showSystemBoundary
                         ? 'bg-sky-500/20 border-sky-400 text-sky-200'
-                        : 'bg-[#040d0a] border-emerald-500/20 text-slate-300'
+                        : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-slate-300'
                     }`}
                   >
                     Isolated Carts
@@ -540,7 +540,7 @@ export const NewtonThirdLaw23Workbench: React.FC<NewtonThirdLaw23WorkbenchProps>
                       className={`py-1.5 px-2 rounded-lg border text-[10.5px] font-semibold transition cursor-pointer ${
                         params.stringOrientation === o.id
                           ? 'bg-emerald-500/20 border-emerald-400 text-emerald-200'
-                          : 'bg-[#040d0a] border-emerald-500/20 text-slate-300'
+                          : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-slate-300'
                       }`}
                     >
                       {o.label}
@@ -555,7 +555,7 @@ export const NewtonThirdLaw23Workbench: React.FC<NewtonThirdLaw23WorkbenchProps>
                     className={`py-1.5 px-2 rounded-lg border text-[10.5px] font-semibold transition cursor-pointer ${
                       params.ropeMassKg === 0
                         ? 'bg-emerald-400 text-slate-950 border-emerald-300 font-bold'
-                        : 'bg-[#040d0a] border-emerald-500/20 text-slate-300'
+                        : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-slate-300'
                     }`}
                   >
                     Ideal String (0 kg)
@@ -567,7 +567,7 @@ export const NewtonThirdLaw23Workbench: React.FC<NewtonThirdLaw23WorkbenchProps>
                     className={`py-1.5 px-2 rounded-lg border text-[10.5px] font-semibold transition cursor-pointer ${
                       params.ropeMassKg > 0
                         ? 'bg-amber-400 text-slate-950 border-amber-300 font-bold'
-                        : 'bg-[#040d0a] border-emerald-500/20 text-slate-300'
+                        : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-slate-300'
                     }`}
                   >
                     Massive Rope (&gt;0 kg)
@@ -696,7 +696,7 @@ export const NewtonThirdLaw23Workbench: React.FC<NewtonThirdLaw23WorkbenchProps>
                       className={`py-1.5 px-2 rounded-lg border text-[10.5px] font-semibold transition cursor-pointer ${
                         params.pulleyPreset === pr.id
                           ? 'bg-emerald-500/20 border-emerald-400 text-emerald-200'
-                          : 'bg-[#040d0a] border-emerald-500/20 text-slate-300'
+                          : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-slate-300'
                       }`}
                     >
                       {pr.label}
@@ -711,7 +711,7 @@ export const NewtonThirdLaw23Workbench: React.FC<NewtonThirdLaw23WorkbenchProps>
                     className={`py-1.5 px-2 rounded-lg border text-[10.5px] font-semibold transition cursor-pointer ${
                       params.isIdealPulley
                         ? 'bg-emerald-400 text-slate-950 border-emerald-300 font-bold'
-                        : 'bg-[#040d0a] border-emerald-500/20 text-slate-300'
+                        : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-slate-300'
                     }`}
                   >
                     Ideal Pulley ✓
@@ -721,7 +721,7 @@ export const NewtonThirdLaw23Workbench: React.FC<NewtonThirdLaw23WorkbenchProps>
                     className={`py-1.5 px-2 rounded-lg border text-[10.5px] font-semibold transition cursor-pointer ${
                       !params.isIdealPulley
                         ? 'bg-amber-400 text-slate-950 border-amber-300 font-bold'
-                        : 'bg-[#040d0a] border-emerald-500/20 text-slate-300'
+                        : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-slate-300'
                     }`}
                   >
                     Real Pulley (m_p, τ_f)
@@ -869,7 +869,7 @@ export const NewtonThirdLaw23Workbench: React.FC<NewtonThirdLaw23WorkbenchProps>
       {/* BOTTOM COMPACT LEGEND BAR                                             */}
       {/* ===================================================================== */}
       <div className="pointer-events-none fixed bottom-4 left-1/2 -translate-x-1/2 z-10 max-w-[680px]">
-        <div className="bg-[#061410]/95 border border-emerald-500/25 rounded-xl px-4 py-1.5 text-center shadow-xl">
+        <div className="bg-[var(--surface-elevated)]/95 border border-emerald-500/25 rounded-xl px-4 py-1.5 text-center shadow-xl">
           <div className="text-[11px] font-semibold text-slate-100 truncate">
             {evaluation.headlineSummary}
           </div>
@@ -891,7 +891,7 @@ export const NewtonThirdLaw23Workbench: React.FC<NewtonThirdLaw23WorkbenchProps>
             role="dialog"
             aria-modal="true"
             aria-label="AP Physics C Topic 2.3 Newton's Third Law Requirements"
-            className="w-full max-w-2xl max-h-[85vh] overflow-y-auto bg-[#061410] border border-emerald-500/40 rounded-2xl p-5 shadow-2xl space-y-4 text-xs text-slate-200"
+            className="w-full max-w-2xl max-h-[85vh] overflow-y-auto bg-[var(--surface-elevated)] border border-emerald-500/40 rounded-2xl p-5 shadow-2xl space-y-4 text-xs text-slate-200"
           >
             <div className="flex items-start justify-between border-b border-emerald-500/20 pb-3">
               <div>
@@ -911,7 +911,7 @@ export const NewtonThirdLaw23Workbench: React.FC<NewtonThirdLaw23WorkbenchProps>
               </button>
             </div>
 
-            <div className="space-y-2.5 bg-[#040d0a] border border-emerald-500/20 rounded-xl p-3.5">
+            <div className="space-y-2.5 bg-[var(--surface-canvas)] border border-emerald-500/20 rounded-xl p-3.5">
               <div className="font-bold text-emerald-300">
                 LO 2.3.A — Describe the interaction of two objects or systems using Newton’s third
                 law and a representation of paired forces exerted on each object or system
@@ -927,7 +927,7 @@ export const NewtonThirdLaw23Workbench: React.FC<NewtonThirdLaw23WorkbenchProps>
               </p>
             </div>
 
-            <div className="space-y-2 bg-[#040d0a] border border-emerald-500/20 rounded-xl p-3.5">
+            <div className="space-y-2 bg-[var(--surface-canvas)] border border-emerald-500/20 rounded-xl p-3.5">
               <div className="font-bold text-emerald-300">
                 EK 2.3.A.3 — Tension, Ideal vs. Massive Strings, and Ideal Pulleys
               </div>

@@ -171,7 +171,7 @@ const QuantitativeSvgPlot: React.FC<SinglePlotProps> = ({
   };
 
   return (
-    <div className="bg-[#040d0a] border border-emerald-500/20 rounded-xl p-2 space-y-1">
+    <div className="bg-[var(--surface-canvas)] border border-emerald-500/20 rounded-xl p-2 space-y-1">
       <div className="flex items-center justify-between px-1">
         <span className="text-[11px] font-bold text-white font-mono">{title}</span>
         <div className="flex items-center gap-2 text-[10px] font-mono">
@@ -596,7 +596,7 @@ export const KinematicsGraphsPanel: React.FC<KinematicsGraphsPanelProps> = ({
               </span>
             </div>
 
-            <div className="p-2 rounded-lg bg-[#040b09] border border-white/10 text-center text-sm text-white">
+            <div className="p-2 rounded-lg bg-[var(--surface-canvas)] border border-white/10 text-center text-sm text-white">
               <Var>Δ</Var>
               <Var>x</Var> = <Var>x</Var>(<Var>t</Var><Sub>2</Sub>) − <Var>x</Var>(<Var>t</Var><Sub>1</Sub>) ={' '}
               <BigInt sub={<Var>t₁</Var>} sup={<Var>t₂</Var>} /> <Var>v</Var><Sub>x</Sub>(<Var>t</Var>) <Var>d</Var><Var>t</Var>
@@ -688,7 +688,7 @@ export const KinematicsGraphsPanel: React.FC<KinematicsGraphsPanelProps> = ({
               </span>
             </div>
 
-            <div className="p-2 rounded-lg bg-[#040b09] border border-white/10 text-center text-white">
+            <div className="p-2 rounded-lg bg-[var(--surface-canvas)] border border-white/10 text-center text-white">
               <Vec>v</Vec>(<Var>t</Var><Sub>1</Sub>) = lim<Sub>Δt→0</Sub>{' '}
               <Frac num={<><Vec>Δr</Vec></>} den={<><Var>Δt</Var></>} /> ={' '}
               <Frac num={<><Var>d</Var><Vec>r</Vec></>} den={<><Var>d</Var><Var>t</Var></>} />

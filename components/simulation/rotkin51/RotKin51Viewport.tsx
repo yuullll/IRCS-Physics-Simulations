@@ -509,7 +509,7 @@ export function RotKin51Viewport({
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color('#040c0a');
+    scene.background = new THREE.Color('#0b0f0e');
 
     // PBR Environment reflections
     const pmrem = new THREE.PMREMGenerator(renderer);

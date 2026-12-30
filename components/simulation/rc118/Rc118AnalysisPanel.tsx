@@ -70,7 +70,7 @@ export function Rc118AnalysisPanel({
   return (
     <aside
       aria-label="AP Physics C Topic 11.8 Skills Analysis"
-      className="fixed right-3 top-[68px] bottom-14 w-[352px] z-20 flex flex-col rounded-xl bg-[#071122]/95 border border-sky-500/25 shadow-2xl overflow-hidden text-slate-100"
+      className="fixed right-3 top-[68px] bottom-14 w-[352px] z-20 flex flex-col rounded-xl bg-[var(--surface-elevated)]/95 border border-sky-500/25 shadow-2xl overflow-hidden text-slate-100"
     >
       {/* Header */}
       <div className="px-3.5 pt-3 pb-2 border-b border-sky-500/20">

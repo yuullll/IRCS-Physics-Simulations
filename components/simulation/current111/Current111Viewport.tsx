@@ -240,8 +240,8 @@ export function Current111Viewport({
     const height = Math.max(container.clientHeight, 480);
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x060d1b);
-    scene.fog = new THREE.FogExp2(0x060d1b, 0.022);
+    scene.background = new THREE.Color(0x0a0d14);
+    scene.fog = new THREE.FogExp2(0x0a0d14, 0.022);
 
     const renderer = new THREE.WebGLRenderer({
       antialias: !isSoftwareGl,

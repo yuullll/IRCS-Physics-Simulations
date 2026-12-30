@@ -108,7 +108,7 @@ function QuantitativeGraph1B({
           </div>
         </div>
 
-        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-[166px] rounded-lg bg-[#050c1a] border border-sky-500/20">
+        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-[166px] rounded-lg bg-[var(--surface-canvas)] border border-sky-500/20">
           {/* Gridlines */}
           {[0.25, 0.5, 0.75, 1].map((f) => (
             <line
@@ -167,7 +167,7 @@ function QuantitativeGraph1B({
           <span className="font-mono text-amber-300">{ig.percentError.toFixed(2)}% err</span>
         </div>
 
-        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-[166px] rounded-lg bg-[#050c1a] border border-sky-500/20">
+        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-[166px] rounded-lg bg-[var(--surface-canvas)] border border-sky-500/20">
           {/* Riemann rectangles */}
           {Array.from({ length: n }).map((_, i) => {
             const uMid = (i + 0.5) / n;
@@ -237,7 +237,7 @@ function QuantitativeGraph1B({
           <span className="font-mono text-emerald-300">m = {o.ivSlopeS.toFixed(3)} A/V</span>
         </div>
 
-        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-[166px] rounded-lg bg-[#050c1a] border border-sky-500/20">
+        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-[166px] rounded-lg bg-[var(--surface-canvas)] border border-sky-500/20">
           {[0.25, 0.5, 0.75, 1].map((f) => (
             <line
               key={f}
@@ -316,7 +316,7 @@ function QuantitativeGraph1B({
         <span className="font-mono text-emerald-300">Slope = {ul.slopeRvsLOhmPerM.toFixed(2)} Ω/m</span>
       </div>
 
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-[166px] rounded-lg bg-[#050c1a] border border-sky-500/20">
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-[166px] rounded-lg bg-[var(--surface-canvas)] border border-sky-500/20">
         <line x1={padL} y1={padT} x2={padL} y2={padT + plotH} stroke="#64748b" strokeWidth="1.5" />
         <line x1={padL} y1={padT + plotH} x2={W - padR} y2={padT + plotH} stroke="#64748b" strokeWidth="1.5" />
 
@@ -396,10 +396,10 @@ export function Resistance113AnalysisPanel({
   return (
     <aside
       aria-label="Topic 11.3 AP Skills Analysis Panel"
-      className="fixed right-4 top-[68px] bottom-14 w-[352px] z-20 flex flex-col rounded-xl bg-[#071122]/95 border border-sky-500/25 shadow-2xl overflow-hidden text-slate-100"
+      className="fixed right-4 top-[68px] bottom-14 w-[352px] z-20 flex flex-col rounded-xl bg-[var(--surface-elevated)]/95 border border-sky-500/25 shadow-2xl overflow-hidden text-slate-100"
     >
       {/* Header + 5 Exact AP CED Topic 11.3 Suggested Skills Tabs */}
-      <div className="px-3.5 pt-3 pb-2.5 border-b border-sky-500/20 bg-[#08152a]">
+      <div className="px-3.5 pt-3 pb-2.5 border-b border-sky-500/20 bg-[var(--surface-elevated)]">
         <div className="flex items-center justify-between mb-2">
           <span className="text-[10px] font-bold uppercase tracking-wider text-sky-400">
             AP Physics C · Topic 11.3 Skills

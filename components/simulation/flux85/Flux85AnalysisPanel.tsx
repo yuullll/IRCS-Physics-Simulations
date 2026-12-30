@@ -76,7 +76,7 @@ export const Flux85AnalysisPanel: React.FC<Flux85AnalysisPanelProps> = ({
   return (
     <div className="flex flex-col space-y-3">
       {/* 4 AP Physics C Topic 8.5 Suggested Skill Tabs */}
-      <div className="grid grid-cols-4 gap-1 bg-[#050811] p-1 rounded-xl border border-white/10">
+      <div className="grid grid-cols-4 gap-1 bg-[var(--surface-canvas)] p-1 rounded-xl border border-white/10">
         {(
           [
             { id: 'diagrams', label: '1.A Charts', icon: Activity },
@@ -110,7 +110,7 @@ export const Flux85AnalysisPanel: React.FC<Flux85AnalysisPanelProps> = ({
         <div className="space-y-2.5">
           {/* 3 Tabular Live Telemetry Readouts */}
           <div className="grid grid-cols-3 gap-1.5">
-            <div className="bg-[#050811] border border-sky-500/25 rounded-xl p-2">
+            <div className="bg-[var(--surface-canvas)] border border-sky-500/25 rounded-xl p-2">
               <div className="text-[9px] font-mono text-slate-400">Exact Φ_E</div>
               <div className="text-sm font-mono font-bold tabular-nums text-sky-300 mt-0.5">
                 {evaluation.exactFlux >= 0 ? '+' : ''}
@@ -118,7 +118,7 @@ export const Flux85AnalysisPanel: React.FC<Flux85AnalysisPanelProps> = ({
               </div>
               <div className="text-[9px] font-mono text-slate-500">kN·m²/C</div>
             </div>
-            <div className="bg-[#050811] border border-white/10 rounded-xl p-2">
+            <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2">
               <div className="text-[9px] font-mono text-slate-400">
                 {params.scenario === 'uniform_open' ? 'Proj. A⊥' : 'Total Area'}
               </div>
@@ -142,7 +142,7 @@ export const Flux85AnalysisPanel: React.FC<Flux85AnalysisPanelProps> = ({
           </div>
 
           {/* Interactive SVG Chart (Cosine / Profile / Face Bar Chart) */}
-          <div className="bg-[#050811] border border-white/10 rounded-xl p-2.5 space-y-1.5">
+          <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2.5 space-y-1.5">
             <div className="flex items-center justify-between text-[10px]">
               <span className="font-bold text-slate-200 truncate">{graphLayout.title}</span>
               <span className="font-mono text-sky-400 shrink-0 ml-1">1.A</span>
@@ -150,7 +150,7 @@ export const Flux85AnalysisPanel: React.FC<Flux85AnalysisPanelProps> = ({
 
             <svg
               viewBox={`0 0 ${graphLayout.width} ${graphLayout.height}`}
-              className="w-full h-[166px] rounded-lg bg-[#03060d] border border-white/5"
+              className="w-full h-[166px] rounded-lg bg-[var(--surface-canvas)] border border-white/5"
               role="img"
               aria-label={graphLayout.title}
             >
@@ -320,7 +320,7 @@ export const Flux85AnalysisPanel: React.FC<Flux85AnalysisPanelProps> = ({
           </div>
 
           {/* Essential Knowledge Summary Card */}
-          <div className="bg-[#050811] border border-sky-500/20 rounded-xl p-2.5 space-y-1">
+          <div className="bg-[var(--surface-canvas)] border border-sky-500/20 rounded-xl p-2.5 space-y-1">
             <div className="text-[10px] font-bold text-sky-300 font-mono">
               AP Physics C · Essential Knowledge
             </div>
@@ -341,7 +341,7 @@ export const Flux85AnalysisPanel: React.FC<Flux85AnalysisPanelProps> = ({
           {derivationSteps.map(step => (
             <div
               key={step.stepNumber}
-              className="bg-[#050811] border border-white/10 rounded-xl p-2.5 space-y-1"
+              className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2.5 space-y-1"
             >
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-1.5">
@@ -352,7 +352,7 @@ export const Flux85AnalysisPanel: React.FC<Flux85AnalysisPanelProps> = ({
                 </div>
                 <span className="text-[9.5px] font-mono text-sky-300 shrink-0">{step.ekRef}</span>
               </div>
-              <div className="font-mono text-[10.5px] text-amber-200 bg-[#080f20] px-2 py-1 rounded-lg border border-white/5 break-words">
+              <div className="font-mono text-[10.5px] text-amber-200 bg-[var(--surface-elevated)] px-2 py-1 rounded-lg border border-white/5 break-words">
                 {step.symbolic}
               </div>
               <div className="text-[10px] font-mono text-slate-400">{step.liveSubstitution}</div>
@@ -366,14 +366,14 @@ export const Flux85AnalysisPanel: React.FC<Flux85AnalysisPanelProps> = ({
         <div className="space-y-2.5">
           {/* Entering vs Exiting Balance */}
           <div className="grid grid-cols-2 gap-2">
-            <div className="bg-[#050811] border border-rose-500/25 rounded-xl p-2">
+            <div className="bg-[var(--surface-canvas)] border border-rose-500/25 rounded-xl p-2">
               <div className="text-[9.5px] font-mono text-rose-300">Entering (−) Flux</div>
               <div className="text-sm font-mono font-bold tabular-nums text-rose-300 mt-0.5">
                 −{evaluation.inFluxMag.toFixed(2)}
               </div>
               <div className="text-[9px] font-mono text-slate-500">kN·m²/C</div>
             </div>
-            <div className="bg-[#050811] border border-emerald-500/25 rounded-xl p-2">
+            <div className="bg-[var(--surface-canvas)] border border-emerald-500/25 rounded-xl p-2">
               <div className="text-[9.5px] font-mono text-emerald-300">Exiting (+) Flux</div>
               <div className="text-sm font-mono font-bold tabular-nums text-emerald-300 mt-0.5">
                 +{evaluation.outFluxMag.toFixed(2)}
@@ -383,7 +383,7 @@ export const Flux85AnalysisPanel: React.FC<Flux85AnalysisPanelProps> = ({
           </div>
 
           {/* Face-by-Face Breakdown Table */}
-          <div className="bg-[#050811] border border-white/10 rounded-xl overflow-hidden">
+          <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl overflow-hidden">
             <div className="px-2.5 py-1.5 border-b border-white/10 flex items-center justify-between text-[10px] font-mono text-slate-400">
               <span>Face-by-Face Flux Table</span>
               <span>Φ = E · A</span>
@@ -437,7 +437,7 @@ export const Flux85AnalysisPanel: React.FC<Flux85AnalysisPanelProps> = ({
             )}
           </div>
 
-          <div className="bg-[#050811] border border-white/10 rounded-xl overflow-hidden">
+          <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl overflow-hidden">
             <div className="px-2.5 py-1.5 border-b border-white/10 flex items-center justify-between text-[10px] font-mono text-slate-400">
               <span>2.C Comparison Log ({records.length})</span>
               <span>Cross-Scenario</span>
@@ -501,7 +501,7 @@ export const Flux85AnalysisPanel: React.FC<Flux85AnalysisPanelProps> = ({
             return (
               <div
                 key={claim.id}
-                className="bg-[#050811] border border-white/10 rounded-xl p-2.5 space-y-2"
+                className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2.5 space-y-2"
               >
                 <div className="flex items-center justify-between text-[10px] font-mono">
                   <span className="font-bold text-sky-300">
@@ -517,7 +517,7 @@ export const Flux85AnalysisPanel: React.FC<Flux85AnalysisPanelProps> = ({
                     const isSelected = chosen === opt.id;
                     const optIsRight = opt.id === claim.correctOptionId;
                     let cls =
-                      'bg-[#0a1124] border-white/10 text-slate-300 hover:border-sky-400/50 hover:text-white';
+                      'bg-[var(--surface-elevated)] border-white/10 text-slate-300 hover:border-sky-400/50 hover:text-white';
                     if (isSelected && optIsRight) {
                       cls = 'bg-emerald-500/20 border-emerald-400 text-emerald-200 font-semibold';
                     } else if (isSelected && !optIsRight) {

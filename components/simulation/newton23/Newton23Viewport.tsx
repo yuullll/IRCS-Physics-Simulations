@@ -458,8 +458,8 @@ export const Newton23Viewport: React.FC<Newton23ViewportProps> = ({
     const aspect = width / height;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x040d0a);
-    scene.fog = new THREE.FogExp2(0x040d0a, 0.022);
+    scene.background = new THREE.Color(0x0b0f0e);
+    scene.fog = new THREE.FogExp2(0x0b0f0e, 0.022);
 
     const perspCamera = new THREE.PerspectiveCamera(40, aspect, 0.1, 120);
     const frustumSize = 9.4;

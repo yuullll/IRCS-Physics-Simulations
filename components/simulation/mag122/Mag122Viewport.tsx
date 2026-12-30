@@ -223,8 +223,8 @@ export function Mag122Viewport({
     if (!container) return;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x060d1b);
-    scene.fog = new THREE.FogExp2(0x060d1b, 0.018);
+    scene.background = new THREE.Color(0x0a0d14);
+    scene.fog = new THREE.FogExp2(0x0a0d14, 0.018);
 
     const camera = new THREE.PerspectiveCamera(
       42,

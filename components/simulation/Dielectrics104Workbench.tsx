@@ -269,7 +269,7 @@ export const Dielectrics104Workbench: React.FC<Dielectrics104WorkbenchProps> = (
   return (
     <div
       data-testid="dielectrics104-workbench"
-      className="relative w-screen h-screen overflow-hidden bg-[#071022] text-slate-100 select-none"
+      className="relative w-screen h-screen overflow-hidden bg-[var(--surface-elevated)] text-slate-100 select-none"
     >
       {/* Full-Bleed Interactive 3D / 2D WebGL Stage */}
       <Dielectrics104Viewport
@@ -281,7 +281,7 @@ export const Dielectrics104Workbench: React.FC<Dielectrics104WorkbenchProps> = (
       />
 
       {/* Centered Topic Header Pill */}
-      <div className="fixed top-[72px] left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 rounded-2xl border border-slate-700/80 bg-[#061124]/95 px-4 py-2 shadow-xl max-w-[92vw]">
+      <div className="fixed top-[72px] left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 rounded-2xl border border-slate-700/80 bg-[var(--surface-elevated)]/95 px-4 py-2 shadow-xl max-w-[92vw]">
         <div className="flex items-center gap-2 shrink-0">
           <span className="px-2 py-0.5 rounded-md bg-sky-500/20 border border-sky-400/40 font-mono text-[11px] font-bold text-sky-300">
             10.4
@@ -310,10 +310,10 @@ export const Dielectrics104Workbench: React.FC<Dielectrics104WorkbenchProps> = (
       {/* Left Control Dock (w-[304px]) */}
       <aside
         aria-label="Topic 10.4 Simulation Controls"
-        className="fixed left-4 top-[132px] bottom-[84px] w-[304px] z-20 flex flex-col rounded-2xl border border-slate-700/80 bg-[#061124]/95 shadow-2xl overflow-hidden"
+        className="fixed left-4 top-[132px] bottom-[84px] w-[304px] z-20 flex flex-col rounded-2xl border border-slate-700/80 bg-[var(--surface-elevated)]/95 shadow-2xl overflow-hidden"
       >
         {/* 4 Interactive Modes */}
-        <div className="p-2.5 border-b border-slate-800 bg-[#08152b] shrink-0">
+        <div className="p-2.5 border-b border-slate-800 bg-[var(--surface-elevated)] shrink-0">
           <div className="text-[10.5px] font-semibold text-slate-400 mb-1.5 px-0.5">
             Investigation Mode
           </div>
@@ -713,7 +713,7 @@ export const Dielectrics104Workbench: React.FC<Dielectrics104WorkbenchProps> = (
         </div>
 
         {/* Live SI Metric Footer + Playback Bar */}
-        <div className="p-2.5 border-t border-slate-800 bg-[#08152b] space-y-2 shrink-0">
+        <div className="p-2.5 border-t border-slate-800 bg-[var(--surface-elevated)] space-y-2 shrink-0">
           <div className="grid grid-cols-2 gap-1.5 font-mono text-[10.5px]">
             <div className="rounded-lg bg-slate-950/80 border border-slate-800 px-2 py-1">
               <div className="text-slate-400 text-[9.5px]">Capacitance C</div>
@@ -797,7 +797,7 @@ export const Dielectrics104Workbench: React.FC<Dielectrics104WorkbenchProps> = (
       />
 
       {/* Bottom Live Insight Bar */}
-      <div className="fixed bottom-4 left-4 right-4 z-20 flex items-center justify-between gap-3 rounded-xl border border-slate-700/80 bg-[#061124]/95 px-4 py-2.5 text-xs shadow-xl">
+      <div className="fixed bottom-4 left-4 right-4 z-20 flex items-center justify-between gap-3 rounded-xl border border-slate-700/80 bg-[var(--surface-elevated)]/95 px-4 py-2.5 text-xs shadow-xl">
         <div className="flex items-center gap-2.5 min-w-0">
           <span className="shrink-0 w-2 h-2 rounded-full bg-sky-400" />
           <p className="text-slate-200 truncate">{liveInsight}</p>
@@ -815,7 +815,7 @@ export const Dielectrics104Workbench: React.FC<Dielectrics104WorkbenchProps> = (
           aria-label="Topic 10.4 Dielectrics Course Requirements"
           className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4"
         >
-          <div className="w-full max-w-xl rounded-2xl border border-slate-700 bg-[#071329] p-5 shadow-2xl space-y-4">
+          <div className="w-full max-w-xl rounded-2xl border border-slate-700 bg-[var(--surface-elevated)] p-5 shadow-2xl space-y-4">
             <div className="flex items-start justify-between gap-3">
               <div>
                 <div className="text-[11px] font-mono font-semibold text-sky-400">

@@ -238,8 +238,8 @@ export const Conservation43Viewport: React.FC<Conservation43ViewportProps> = ({
     const height = Math.max(container.clientHeight, 320);
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color('#040c0a');
-    scene.fog = new THREE.FogExp2('#040c0a', 0.017);
+    scene.background = new THREE.Color('#0b0f0e');
+    scene.fog = new THREE.FogExp2('#0b0f0e', 0.017);
 
     const camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 160);
     camera.position.set(2.0, 3.2, 10.6);

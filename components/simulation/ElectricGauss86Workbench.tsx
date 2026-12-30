@@ -230,7 +230,7 @@ export const ElectricGauss86Workbench: React.FC<ElectricGauss86WorkbenchProps> =
 
   return (
     <div
-      className="relative w-full h-full bg-[#050811] overflow-hidden select-none"
+      className="relative w-full h-full bg-[var(--surface-canvas)] overflow-hidden select-none"
       data-testid="gauss-86-workbench"
       data-symmetry={params.symmetry}
       data-flux={evaluation.fluxFromGaussKNm2C.toFixed(1)}
@@ -250,7 +250,7 @@ export const ElectricGauss86Workbench: React.FC<ElectricGauss86WorkbenchProps> =
 
       {/* Centered Top Maxwell 1st Eq. HUD Readout (stays clear of top nav & side docks) */}
       <div
-        className={`pointer-events-none absolute top-20 left-1/2 -translate-x-1/2 z-10 px-4 py-1.5 rounded-xl bg-[#080e1e]/95 border shadow-xl text-center ${
+        className={`pointer-events-none absolute top-20 left-1/2 -translate-x-1/2 z-10 px-4 py-1.5 rounded-xl bg-[var(--surface-elevated)]/95 border shadow-xl text-center ${
           evaluation.fluxSign === 'positive'
             ? 'border-emerald-400/40'
             : evaluation.fluxSign === 'negative'
@@ -289,7 +289,7 @@ export const ElectricGauss86Workbench: React.FC<ElectricGauss86WorkbenchProps> =
       {/* ===================================================================== */}
       <aside
         aria-label="Gauss's Law Controls"
-        className="absolute top-20 left-4 z-20 w-80 max-h-[calc(100vh-6.25rem)] overflow-y-auto bg-[#080e1e]/95 border border-sky-500/30 rounded-2xl p-3.5 shadow-2xl flex flex-col space-y-3"
+        className="absolute top-20 left-4 z-20 w-80 max-h-[calc(100vh-6.25rem)] overflow-y-auto bg-[var(--surface-elevated)]/95 border border-sky-500/30 rounded-2xl p-3.5 shadow-2xl flex flex-col space-y-3"
       >
         <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-2">
           <div className="flex items-center gap-2 min-w-0">
@@ -347,7 +347,7 @@ export const ElectricGauss86Workbench: React.FC<ElectricGauss86WorkbenchProps> =
                       className={`text-left px-2.5 py-2 rounded-xl border transition cursor-pointer flex items-center gap-2 ${
                         active
                           ? 'bg-sky-400 text-slate-950 border-sky-300 font-bold shadow'
-                          : 'bg-[#050811] text-slate-300 border-white/10 hover:border-sky-400/40 hover:text-white'
+                          : 'bg-[var(--surface-canvas)] text-slate-300 border-white/10 hover:border-sky-400/40 hover:text-white'
                       }`}
                     >
                       <span className={active ? 'text-slate-950 shrink-0' : 'text-sky-400 shrink-0'}>
@@ -370,7 +370,7 @@ export const ElectricGauss86Workbench: React.FC<ElectricGauss86WorkbenchProps> =
             </div>
 
             {/* Source Charge / Density Slider */}
-            <div className="bg-[#050811] border border-white/10 rounded-xl p-2.5 space-y-1.5">
+            <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2.5 space-y-1.5">
               <div className="flex items-center justify-between text-[11px]">
                 <span className="text-slate-300 font-medium">{chargeSliderLabel}</span>
                 <span
@@ -401,7 +401,7 @@ export const ElectricGauss86Workbench: React.FC<ElectricGauss86WorkbenchProps> =
             </div>
 
             {/* Gaussian Surface Size Slider (Primary Exploration Control) */}
-            <div className="bg-[#050811] border border-white/10 rounded-xl p-2.5 space-y-1.5">
+            <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2.5 space-y-1.5">
               <div className="flex items-center justify-between text-[11px]">
                 <span className="text-slate-300 font-medium">
                   {params.symmetry === 'planar' ? 'Pillbox Half-Width x' : 'Gaussian Radius r'}
@@ -445,7 +445,7 @@ export const ElectricGauss86Workbench: React.FC<ElectricGauss86WorkbenchProps> =
 
             {/* Symmetry-Specific Controls */}
             {params.symmetry === 'point_invariance' && (
-              <div className="bg-[#050811] border border-white/10 rounded-xl p-2.5 space-y-2.5">
+              <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2.5 space-y-2.5">
                 <div className="space-y-1">
                   <div className="flex items-center justify-between text-[11px]">
                     <span className="text-slate-300">External Charge q_ext</span>
@@ -492,7 +492,7 @@ export const ElectricGauss86Workbench: React.FC<ElectricGauss86WorkbenchProps> =
             )}
 
             {params.symmetry === 'spherical' && (
-              <div className="bg-[#050811] border border-white/10 rounded-xl p-2.5 space-y-2">
+              <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2.5 space-y-2">
                 <div className="text-[10px] font-mono text-slate-400">
                   Spherical Charge Distribution ρ(r)
                 </div>
@@ -543,7 +543,7 @@ export const ElectricGauss86Workbench: React.FC<ElectricGauss86WorkbenchProps> =
             )}
 
             {params.symmetry === 'cylindrical' && (
-              <div className="bg-[#050811] border border-white/10 rounded-xl p-2.5 space-y-2">
+              <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2.5 space-y-2">
                 <div className="text-[10px] font-mono text-slate-400">
                   Cylindrical Distribution
                 </div>
@@ -594,7 +594,7 @@ export const ElectricGauss86Workbench: React.FC<ElectricGauss86WorkbenchProps> =
             )}
 
             {params.symmetry === 'planar' && (
-              <div className="bg-[#050811] border border-white/10 rounded-xl p-2.5 space-y-2">
+              <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2.5 space-y-2">
                 <div className="text-[10px] font-mono text-slate-400">
                   Planar Distribution
                 </div>
@@ -676,7 +676,7 @@ export const ElectricGauss86Workbench: React.FC<ElectricGauss86WorkbenchProps> =
                 className={`py-1.5 px-1.5 rounded-lg text-[10px] font-semibold border whitespace-nowrap transition cursor-pointer ${
                   showNormals
                     ? 'bg-amber-500/20 border-amber-400/50 text-amber-200'
-                    : 'bg-[#050811] border-white/10 text-slate-500'
+                    : 'bg-[var(--surface-canvas)] border-white/10 text-slate-500'
                 }`}
               >
                 dA Normals
@@ -687,7 +687,7 @@ export const ElectricGauss86Workbench: React.FC<ElectricGauss86WorkbenchProps> =
                 className={`py-1.5 px-1.5 rounded-lg text-[10px] font-semibold border whitespace-nowrap transition cursor-pointer ${
                   showFieldVectors
                     ? 'bg-sky-500/20 border-sky-400/50 text-sky-200'
-                    : 'bg-[#050811] border-white/10 text-slate-500'
+                    : 'bg-[var(--surface-canvas)] border-white/10 text-slate-500'
                 }`}
               >
                 E-Field
@@ -698,7 +698,7 @@ export const ElectricGauss86Workbench: React.FC<ElectricGauss86WorkbenchProps> =
                 className={`py-1.5 px-1.5 rounded-lg text-[10px] font-semibold border whitespace-nowrap transition cursor-pointer ${
                   showChargeBody
                     ? 'bg-rose-500/20 border-rose-400/50 text-rose-200'
-                    : 'bg-[#050811] border-white/10 text-slate-500'
+                    : 'bg-[var(--surface-canvas)] border-white/10 text-slate-500'
                 }`}
               >
                 Charge Body
@@ -727,7 +727,7 @@ export const ElectricGauss86Workbench: React.FC<ElectricGauss86WorkbenchProps> =
       {/* ===================================================================== */}
       {/* BOTTOM SUMMARY & LEGEND BAR                                           */}
       {/* ===================================================================== */}
-      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-10 max-w-[740px] px-4 py-2 rounded-2xl bg-[#080e1e]/95 border border-white/10 shadow-xl text-center">
+      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-10 max-w-[740px] px-4 py-2 rounded-2xl bg-[var(--surface-elevated)]/95 border border-white/10 shadow-xl text-center">
         <div className="text-[11px] font-semibold text-white truncate">
           {evaluation.headlineSummary}
         </div>
@@ -761,7 +761,7 @@ export const ElectricGauss86Workbench: React.FC<ElectricGauss86WorkbenchProps> =
           aria-modal="true"
           aria-label="AP Physics C Topic 8.6 Gauss's Law Requirements"
         >
-          <div className="bg-[#080e1e] border border-sky-500/40 rounded-2xl max-w-2xl w-full max-h-[86vh] overflow-y-auto p-5 shadow-2xl space-y-4">
+          <div className="bg-[var(--surface-elevated)] border border-sky-500/40 rounded-2xl max-w-2xl w-full max-h-[86vh] overflow-y-auto p-5 shadow-2xl space-y-4">
             <div className="flex items-start justify-between gap-3 border-b border-white/10 pb-3">
               <div>
                 <div className="text-[10.5px] font-mono text-sky-400">
@@ -781,7 +781,7 @@ export const ElectricGauss86Workbench: React.FC<ElectricGauss86WorkbenchProps> =
               </button>
             </div>
 
-            <div className="bg-[#050811] border border-white/10 rounded-xl p-3 space-y-1">
+            <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-3 space-y-1">
               <div className="text-[10.5px] font-mono font-bold text-sky-300">
                 Learning Objective 8.6.A
               </div>
@@ -790,13 +790,13 @@ export const ElectricGauss86Workbench: React.FC<ElectricGauss86WorkbenchProps> =
               </p>
             </div>
 
-            <div className="bg-[#050811] border border-white/10 rounded-xl p-3 space-y-2 text-xs text-slate-200 leading-relaxed">
+            <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-3 space-y-2 text-xs text-slate-200 leading-relaxed">
               <div className="text-[10.5px] font-mono font-bold text-sky-300">
                 Essential Knowledge (8.6.A.1 – 8.6.A.6)
               </div>
               <p>
                 <strong className="text-white">8.6.A.1:</strong> Gauss&apos;s law relates electric flux through a Gaussian surface to the charge enclosed by that surface:{' '}
-                <span className="inline-block bg-[#0b1327] px-2 py-0.5 rounded border border-white/10 mx-1">
+                <span className="inline-block bg-[var(--surface-elevated)] px-2 py-0.5 rounded border border-white/10 mx-1">
                   <MathFormula formulaKey="sim-gauss86" className="text-sky-300" />
                 </span>
               </p>
@@ -811,7 +811,7 @@ export const ElectricGauss86Workbench: React.FC<ElectricGauss86WorkbenchProps> =
               </p>
               <p>
                 <strong className="text-white">8.6.A.5:</strong> If a function of charge density is given, total or enclosed charge is found by integrating over 1D length, 2D area, or 3D volume:{' '}
-                <span className="inline-block bg-[#0b1327] px-2 py-0.5 rounded border border-white/10 mx-1">
+                <span className="inline-block bg-[var(--surface-elevated)] px-2 py-0.5 rounded border border-white/10 mx-1">
                   <MathFormula formulaKey="sim-gauss86-rho" className="text-amber-300" />
                 </span>
               </p>

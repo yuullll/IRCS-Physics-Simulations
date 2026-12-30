@@ -173,7 +173,7 @@ export const Momentum41Workbench: React.FC<Momentum41WorkbenchProps> = ({
     <div
       data-testid="momentum41-workbench"
       data-mode={params.mode}
-      className="relative h-screen w-screen overflow-hidden bg-[#040c0a] text-slate-100 select-none"
+      className="relative h-screen w-screen overflow-hidden bg-[var(--surface-canvas)] text-slate-100 select-none"
     >
       {/* Full-bleed 3D / 2D WebGL Viewport */}
       <div className="absolute inset-0 z-0">
@@ -186,7 +186,7 @@ export const Momentum41Workbench: React.FC<Momentum41WorkbenchProps> = ({
 
       {/* Top-Center Topic 4.1 Header Badge (clear of top-nav-right-pod) */}
       <div className="pointer-events-none fixed top-[68px] left-1/2 -translate-x-1/2 z-20">
-        <div className="pointer-events-auto flex items-center gap-3 px-3.5 py-1.5 rounded-xl bg-[#04110e]/95 border border-emerald-500/30 shadow-xl">
+        <div className="pointer-events-auto flex items-center gap-3 px-3.5 py-1.5 rounded-xl bg-[var(--surface-elevated)]/95 border border-emerald-500/30 shadow-xl">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
             <span className="text-xs font-bold tracking-tight text-white">4.1 Linear Momentum</span>
@@ -210,7 +210,7 @@ export const Momentum41Workbench: React.FC<Momentum41WorkbenchProps> = ({
       {/* Left Floating Controls Dock */}
       <aside className="fixed top-[72px] left-4 max-h-[calc(100vh-100px)] w-[304px] z-20 flex flex-col gap-2.5 overflow-y-auto pr-0.5">
         {/* Mode Selector (2×2 Grid) */}
-        <div className="bg-[#04110e]/95 border border-emerald-500/25 rounded-2xl p-2.5 shadow-2xl">
+        <div className="bg-[var(--surface-elevated)]/95 border border-emerald-500/25 rounded-2xl p-2.5 shadow-2xl">
           <div className="flex items-center justify-between mb-2 px-0.5">
             <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-300 flex items-center gap-1.5">
               <SlidersHorizontal className="w-3 h-3" />
@@ -252,7 +252,7 @@ export const Momentum41Workbench: React.FC<Momentum41WorkbenchProps> = ({
         </div>
 
         {/* Playback + Data Capture Bar */}
-        <div className="bg-[#04110e]/95 border border-emerald-500/25 rounded-2xl p-2 shadow-2xl flex items-center gap-1.5">
+        <div className="bg-[var(--surface-elevated)]/95 border border-emerald-500/25 rounded-2xl p-2 shadow-2xl flex items-center gap-1.5">
           <button
             data-testid="momentum41-play-toggle"
             onClick={() => setIsPlaying(p => !p)}
@@ -296,7 +296,7 @@ export const Momentum41Workbench: React.FC<Momentum41WorkbenchProps> = ({
         </div>
 
         {/* Mode-Specific Parameter Controls */}
-        <div className="bg-[#04110e]/95 border border-emerald-500/25 rounded-2xl p-3 shadow-2xl space-y-3">
+        <div className="bg-[var(--surface-elevated)]/95 border border-emerald-500/25 rounded-2xl p-3 shadow-2xl space-y-3">
           {params.mode === 'vector_lab' && (
             <>
               <div className="flex items-center justify-between">
@@ -956,7 +956,7 @@ export const Momentum41Workbench: React.FC<Momentum41WorkbenchProps> = ({
         </div>
 
         {/* Shared 3D Lab Overlays */}
-        <div className="bg-[#04110e]/95 border border-emerald-500/25 rounded-2xl p-2.5 shadow-2xl">
+        <div className="bg-[var(--surface-elevated)]/95 border border-emerald-500/25 rounded-2xl p-2.5 shadow-2xl">
           <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-300 mb-2">
             <Eye className="w-3 h-3 text-emerald-400" />
             3D Vector & Lab Overlays
@@ -1009,7 +1009,7 @@ export const Momentum41Workbench: React.FC<Momentum41WorkbenchProps> = ({
       <div className="pointer-events-none fixed bottom-4 left-[332px] right-[372px] z-20 flex justify-center">
         <div
           data-testid="momentum41-insight-bar"
-          className="pointer-events-auto max-w-2xl px-4 py-2 rounded-2xl bg-[#04110e]/95 border border-emerald-500/30 shadow-2xl flex items-center gap-2.5"
+          className="pointer-events-auto max-w-2xl px-4 py-2 rounded-2xl bg-[var(--surface-elevated)]/95 border border-emerald-500/30 shadow-2xl flex items-center gap-2.5"
         >
           <Activity className="w-4 h-4 text-emerald-400 shrink-0" />
           <p className="text-[11px] leading-snug text-emerald-100 font-medium">
@@ -1024,7 +1024,7 @@ export const Momentum41Workbench: React.FC<Momentum41WorkbenchProps> = ({
           data-testid="momentum41-ced-modal"
           className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4"
         >
-          <div className="bg-[#051310] border border-emerald-400/35 rounded-3xl max-w-2xl w-full max-h-[85vh] overflow-y-auto shadow-2xl p-6 space-y-4">
+          <div className="bg-[var(--surface-elevated)] border border-emerald-400/35 rounded-3xl max-w-2xl w-full max-h-[85vh] overflow-y-auto shadow-2xl p-6 space-y-4">
             <div className="flex items-start justify-between border-b border-emerald-500/20 pb-3">
               <div>
                 <div className="text-[10px] font-bold uppercase tracking-widest text-emerald-400">

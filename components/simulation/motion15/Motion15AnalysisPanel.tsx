@@ -58,7 +58,7 @@ export const Motion15AnalysisPanel: React.FC<Motion15AnalysisPanelProps> = ({
     return (
       <aside
         aria-label="Topic 1.5 component analysis minimized"
-        className="absolute top-20 right-4 z-20 bg-[#071612]/95 border border-emerald-500/30 rounded-2xl px-3.5 py-2.5 shadow-2xl flex items-center gap-3"
+        className="absolute top-20 right-4 z-20 bg-[var(--surface-elevated)]/95 border border-emerald-500/30 rounded-2xl px-3.5 py-2.5 shadow-2xl flex items-center gap-3"
       >
         <div className="flex items-center gap-2">
           <LineChart className="w-4 h-4 text-emerald-400" />
@@ -83,7 +83,7 @@ export const Motion15AnalysisPanel: React.FC<Motion15AnalysisPanelProps> = ({
   return (
     <aside
       aria-label="Component graphs, derivations, and experimental inquiry panel"
-      className="absolute top-20 right-4 z-20 w-[352px] max-h-[calc(100vh-5.75rem)] overflow-y-auto bg-[#071612]/95 border border-emerald-500/30 rounded-2xl p-2.5 flex flex-col space-y-2 shadow-2xl"
+      className="absolute top-20 right-4 z-20 w-[352px] max-h-[calc(100vh-5.75rem)] overflow-y-auto bg-[var(--surface-elevated)]/95 border border-emerald-500/30 rounded-2xl p-2.5 flex flex-col space-y-2 shadow-2xl"
     >
       {/* Header */}
       <div className="flex items-center justify-between border-b border-white/10 pb-2 gap-2">
@@ -110,7 +110,7 @@ export const Motion15AnalysisPanel: React.FC<Motion15AnalysisPanelProps> = ({
       <div
         role="tablist"
         aria-label="Topic 1.5 analysis tabs"
-        className="grid grid-cols-3 gap-1 bg-[#040b09] p-1 rounded-xl border border-white/10"
+        className="grid grid-cols-3 gap-1 bg-[var(--surface-canvas)] p-1 rounded-xl border border-white/10"
       >
         <button
           role="tab"
@@ -154,7 +154,7 @@ export const Motion15AnalysisPanel: React.FC<Motion15AnalysisPanelProps> = ({
       </div>
 
       {/* Live Component Readout Strip */}
-      <div className="bg-[#040b09] border border-white/10 rounded-xl p-2 grid grid-cols-[1.45fr_1fr_1fr] gap-1.5">
+      <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2 grid grid-cols-[1.45fr_1fr_1fr] gap-1.5">
         <div>
           <div className="text-[9px] font-mono text-slate-400 uppercase truncate">
             POS (x, y{descriptor.id === 'qualitative_3d' ? ', z' : ''})
@@ -184,12 +184,12 @@ export const Motion15AnalysisPanel: React.FC<Motion15AnalysisPanelProps> = ({
       {/* =================================================================== */}
       {activeTab === 'graphs' && (
         <div className="space-y-2">
-          <div className="bg-[#040b09] border border-white/10 rounded-xl p-2 space-y-1.5">
+          <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2 space-y-1.5">
             <div className="flex items-center justify-between gap-1">
               <span className="text-[10px] font-bold text-slate-200">
                 1D Component Plots (Skill 1.B)
               </span>
-              <div className="flex items-center gap-0.5 bg-[#071612] p-0.5 rounded-lg border border-white/10 text-[9.5px] font-mono">
+              <div className="flex items-center gap-0.5 bg-[var(--surface-elevated)] p-0.5 rounded-lg border border-white/10 text-[9.5px] font-mono">
                 {(['position', 'velocity', 'acceleration'] as const).map(qty => (
                   <button
                     key={qty}
@@ -208,7 +208,7 @@ export const Motion15AnalysisPanel: React.FC<Motion15AnalysisPanelProps> = ({
 
             <svg
               viewBox={`0 0 ${graphLayout.width} ${graphLayout.height}`}
-              className="w-full h-[136px] bg-[#020706] rounded-lg border border-white/10"
+              className="w-full h-[136px] bg-[var(--surface-canvas)] rounded-lg border border-white/10"
               data-testid="motion15-component-graph"
               role="img"
               aria-label={`Quantitative component graph of ${graphQty} versus time in ${unitLabel}`}
@@ -336,7 +336,7 @@ export const Motion15AnalysisPanel: React.FC<Motion15AnalysisPanelProps> = ({
           </div>
 
           {/* Decoupled 1D Component Equations (1.5.A.1) */}
-          <div className="bg-[#040b09] border border-emerald-500/20 rounded-xl p-2.5 space-y-1.5 text-[10px] font-mono tabular-nums">
+          <div className="bg-[var(--surface-canvas)] border border-emerald-500/20 rounded-xl p-2.5 space-y-1.5 text-[10px] font-mono tabular-nums">
             <div className="text-emerald-400 font-bold uppercase">
               Independent Component Decomposition (1.5.A.1)
             </div>
@@ -392,7 +392,7 @@ export const Motion15AnalysisPanel: React.FC<Motion15AnalysisPanelProps> = ({
       {/* =================================================================== */}
       {activeTab === 'math' && (
         <div className="space-y-2">
-          <div className="bg-[#040b09] border border-white/10 rounded-xl p-2.5 space-y-1.5">
+          <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2.5 space-y-1.5">
             <div className="text-[10px] font-mono text-emerald-400 font-bold uppercase">
               Symbolic Derivation Pathway (Skill 2.A)
             </div>
@@ -404,7 +404,7 @@ export const Motion15AnalysisPanel: React.FC<Motion15AnalysisPanelProps> = ({
                   <span className="font-mono">a_x = 0</span> and{' '}
                   <span className="font-mono">a_y = −g</span> (EK 1.5.A.4):
                 </p>
-                <div className="bg-[#071612] border border-white/10 rounded-lg p-2 text-center font-serif text-[11px] space-y-1.5">
+                <div className="bg-[var(--surface-elevated)] border border-white/10 rounded-lg p-2 text-center font-serif text-[11px] space-y-1.5">
                   <div>
                     <Var>t</Var> <Op>=</Op>{' '}
                     <Frac
@@ -448,7 +448,7 @@ export const Motion15AnalysisPanel: React.FC<Motion15AnalysisPanelProps> = ({
                   Solve vertical dimension independently from horizontal{' '}
                   <span className="font-mono text-sky-300">v₀x, a_x</span> (EK 1.5.A.3):
                 </p>
-                <div className="bg-[#071612] border border-white/10 rounded-lg p-2 text-center font-serif text-xs">
+                <div className="bg-[var(--surface-elevated)] border border-white/10 rounded-lg p-2 text-center font-serif text-xs">
                   <Var>h</Var>
                   <Sub>0</Sub> <Op>−</Op> <Frac num="1" den="2" />
                   <Var>g</Var>
@@ -469,7 +469,7 @@ export const Motion15AnalysisPanel: React.FC<Motion15AnalysisPanelProps> = ({
                 <p className="text-[10px] text-slate-300">
                   Integrate each non-uniform acceleration component separately (EK 1.5.A.2):
                 </p>
-                <div className="bg-[#071612] border border-white/10 rounded-lg p-2 text-[10.5px] font-mono space-y-1 text-slate-200">
+                <div className="bg-[var(--surface-elevated)] border border-white/10 rounded-lg p-2 text-[10.5px] font-mono space-y-1 text-slate-200">
                   <div>v_x(t) = v₀x + ∫(a₀x + j_x t) dt</div>
                   <div>v_y(t) = v₀y + ∫A_y cos(ω_y t) dt</div>
                 </div>
@@ -487,7 +487,7 @@ export const Motion15AnalysisPanel: React.FC<Motion15AnalysisPanelProps> = ({
           </div>
 
           {/* Functional Dependence Scaling Predictor (Skill 2.D) */}
-          <div className="bg-[#040b09] border border-emerald-500/25 rounded-xl p-2.5 space-y-1.5 text-[10px] font-mono tabular-nums">
+          <div className="bg-[var(--surface-canvas)] border border-emerald-500/25 rounded-xl p-2.5 space-y-1.5 text-[10px] font-mono tabular-nums">
             <div className="text-emerald-400 font-bold uppercase">
               Functional Dependence Predictor (Skill 2.D)
             </div>
@@ -527,7 +527,7 @@ export const Motion15AnalysisPanel: React.FC<Motion15AnalysisPanelProps> = ({
       {/* =================================================================== */}
       {activeTab === 'lab' && (
         <div className="space-y-2">
-          <div className="bg-[#040b09] border border-white/10 rounded-xl p-2.5 space-y-2">
+          <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2.5 space-y-2">
             <div className="flex items-center justify-between gap-2">
               <div>
                 <div className="text-[10px] font-mono text-emerald-400 font-bold uppercase">
@@ -601,7 +601,7 @@ export const Motion15AnalysisPanel: React.FC<Motion15AnalysisPanelProps> = ({
           </div>
 
           {/* Skill 3.C Claim Justification */}
-          <div className="bg-[#040b09] border border-emerald-500/25 rounded-xl p-2.5 space-y-2">
+          <div className="bg-[var(--surface-canvas)] border border-emerald-500/25 rounded-xl p-2.5 space-y-2">
             <div className="flex items-center gap-1.5 text-[10px] font-mono text-emerald-400 font-bold uppercase">
               <CheckCircle2 className="w-3.5 h-3.5" />
               <span>Skill 3.C: Justify a Claim</span>

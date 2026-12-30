@@ -399,8 +399,8 @@ export const Conductors101Viewport: React.FC<Conductors101ViewportProps> = ({
     const height = container.clientHeight || 800;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x040914);
-    scene.fog = new THREE.FogExp2(0x040914, 0.02);
+    scene.background = new THREE.Color(0x0a0d14);
+    scene.fog = new THREE.FogExp2(0x0a0d14, 0.02);
 
     const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 120);
     camera.position.set(DECK_CX, 3.25, 10.65);

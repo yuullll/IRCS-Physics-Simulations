@@ -85,10 +85,10 @@ export function RotKe61AnalysisPanel({
   return (
     <aside
       data-testid="rotke61-analysis-panel"
-      className="fixed right-4 top-[68px] bottom-14 w-[356px] z-20 flex flex-col rounded-xl bg-[#04100d]/95 border border-emerald-500/25 shadow-2xl overflow-hidden text-emerald-50"
+      className="fixed right-4 top-[68px] bottom-14 w-[356px] z-20 flex flex-col rounded-xl bg-[var(--surface-elevated)]/95 border border-emerald-500/25 shadow-2xl overflow-hidden text-emerald-50"
     >
       {/* Header + 4 Exact AP CED Topic 6.1 Suggested Skill Tabs */}
-      <div className="px-3 pt-3 pb-2 border-b border-emerald-500/20 bg-[#030c09]">
+      <div className="px-3 pt-3 pb-2 border-b border-emerald-500/20 bg-[var(--surface-canvas)]">
         <div className="flex items-center justify-between mb-2">
           <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-emerald-300/85">
             AP CED 6.1 Suggested Skills
@@ -108,7 +108,7 @@ export function RotKe61AnalysisPanel({
                 className={`flex flex-col items-center justify-center py-1.5 px-1 rounded-lg border text-[10px] font-mono transition-colors cursor-pointer ${
                   active
                     ? 'bg-emerald-500/22 border-emerald-400 text-emerald-50 shadow-sm'
-                    : 'bg-[#040d0a] border-emerald-500/20 text-emerald-200/75 hover:border-emerald-400/45 hover:text-emerald-50'
+                    : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-200/75 hover:border-emerald-400/45 hover:text-emerald-50'
                 }`}
               >
                 <div className="flex items-center gap-1 font-bold">
@@ -143,7 +143,7 @@ export function RotKe61AnalysisPanel({
                     className={`px-2 py-0.5 rounded border text-[10px] font-mono cursor-pointer ${
                       sketchVariant === 'primary'
                         ? 'bg-emerald-500/25 border-emerald-400 text-emerald-50'
-                        : 'bg-[#040d0a] border-emerald-500/20 text-emerald-300/75'
+                        : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-300/75'
                     }`}
                   >
                     vs ω
@@ -155,7 +155,7 @@ export function RotKe61AnalysisPanel({
                     className={`px-2 py-0.5 rounded border text-[10px] font-mono cursor-pointer ${
                       sketchVariant === 'secondary'
                         ? 'bg-emerald-500/25 border-emerald-400 text-emerald-50'
-                        : 'bg-[#040d0a] border-emerald-500/20 text-emerald-300/75'
+                        : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-300/75'
                     }`}
                   >
                     vs I
@@ -167,7 +167,7 @@ export function RotKe61AnalysisPanel({
             <p className="text-[11px] text-emerald-200/80 leading-relaxed">{sketchSpec.subtitle}</p>
 
             {/* Live Qualitative SVG Graph */}
-            <div className="p-2 rounded-lg bg-[#030b09] border border-emerald-500/20">
+            <div className="p-2 rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20">
               <svg
                 viewBox={`0 0 ${svgW} ${svgH}`}
                 className="w-full h-auto block"
@@ -345,7 +345,7 @@ export function RotKe61AnalysisPanel({
             </div>
 
             {/* Qualitative Graph Features */}
-            <div className="p-2.5 rounded-lg bg-[#051511] border border-emerald-500/20 space-y-1.5">
+            <div className="p-2.5 rounded-lg bg-[var(--surface-elevated)] border border-emerald-500/20 space-y-1.5">
               <div className="text-[10px] font-mono uppercase tracking-wider text-emerald-400">
                 Required Sketch Features (AP Scoring)
               </div>
@@ -357,7 +357,7 @@ export function RotKe61AnalysisPanel({
             </div>
 
             {/* Interactive Skill 1.C Quick Check */}
-            <div className="p-2.5 rounded-lg bg-[#030b09] border border-emerald-500/20 space-y-2">
+            <div className="p-2.5 rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20 space-y-2">
               <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-amber-300">
                 <Sparkles className="w-3 h-3" />
                 Quick 1.C Sketch Check
@@ -386,7 +386,7 @@ export function RotKe61AnalysisPanel({
                           ? isCorrect
                             ? 'bg-emerald-500/25 border-emerald-400 text-emerald-100'
                             : 'bg-rose-500/20 border-rose-400 text-rose-100'
-                          : 'bg-[#040e0b] border-emerald-500/20 text-emerald-200/80 hover:border-emerald-400/50'
+                          : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-200/80 hover:border-emerald-400/50'
                       }`}
                     >
                       {opt.label}
@@ -415,7 +415,7 @@ export function RotKe61AnalysisPanel({
         {activeTab === '2C' && (
           <div data-testid="rotke61-panel-2C" className="space-y-3">
             {/* Live Apparatus Breakdown Card */}
-            <div className="p-2.5 rounded-lg bg-[#030b09] border border-emerald-500/25 space-y-2">
+            <div className="p-2.5 rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/25 space-y-2">
               <div className="text-[10px] font-mono uppercase tracking-wider text-emerald-400">
                 Live Quantitative Comparison
               </div>
@@ -446,13 +446,13 @@ export function RotKe61AnalysisPanel({
 
               {params.mode === 'fixed_axis_equiv' && (
                 <div className="grid grid-cols-2 gap-1.5 text-[10px] font-mono">
-                  <div className="p-2 rounded bg-[#061813] border border-emerald-500/20">
+                  <div className="p-2 rounded bg-[var(--surface-elevated)] border border-emerald-500/20">
                     <div className="text-emerald-300/75">½ I_axis ω²</div>
                     <div className="text-sm font-bold text-emerald-200 tabular-nums">
                       {result.fixedAxis.kRotAboutAxisJ.toFixed(2)} J
                     </div>
                   </div>
-                  <div className="p-2 rounded bg-[#061813] border border-sky-500/20">
+                  <div className="p-2 rounded bg-[var(--surface-elevated)] border border-sky-500/20">
                     <div className="text-sky-300/75">
                       {result.fixedAxis.isPointMassPureEquiv ? '½ m v²' : 'K_tr + K_cm'}
                     </div>
@@ -477,7 +477,7 @@ export function RotKe61AnalysisPanel({
                         className={`p-1.5 rounded border text-[10px] font-mono ${
                           isCurrent
                             ? 'bg-emerald-500/15 border-emerald-400/50'
-                            : 'bg-[#051310] border-emerald-500/15'
+                            : 'bg-[var(--surface-elevated)] border-emerald-500/15'
                         }`}
                       >
                         <div className="flex justify-between">
@@ -500,7 +500,7 @@ export function RotKe61AnalysisPanel({
 
               {params.mode === 'scalar_comparison' && (
                 <div className="space-y-1.5 text-[10px] font-mono">
-                  <div className="flex justify-between p-1.5 rounded bg-[#061813] border border-sky-500/25">
+                  <div className="flex justify-between p-1.5 rounded bg-[var(--surface-elevated)] border border-sky-500/25">
                     <span className="text-sky-300">
                       Rotor A ({result.comparison.rotorA.shapeLabel}, {result.comparison.rotorA.spinSense})
                     </span>
@@ -508,7 +508,7 @@ export function RotKe61AnalysisPanel({
                       {result.comparison.rotorA.kRotJ.toFixed(1)} J
                     </span>
                   </div>
-                  <div className="flex justify-between p-1.5 rounded bg-[#061813] border border-amber-500/25">
+                  <div className="flex justify-between p-1.5 rounded bg-[var(--surface-elevated)] border border-amber-500/25">
                     <span className="text-amber-300">
                       Rotor B ({result.comparison.rotorB.shapeLabel}, {result.comparison.rotorB.spinSense})
                     </span>
@@ -537,7 +537,7 @@ export function RotKe61AnalysisPanel({
                 return (
                   <div
                     key={sc.id}
-                    className="p-2.5 rounded-lg bg-[#051410] border border-emerald-500/20 space-y-2"
+                    className="p-2.5 rounded-lg bg-[var(--surface-elevated)] border border-emerald-500/20 space-y-2"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
@@ -570,7 +570,7 @@ export function RotKe61AnalysisPanel({
                                 ? opt.id === sc.correctOptionId
                                   ? 'bg-emerald-500/25 border-emerald-400 text-emerald-50'
                                   : 'bg-rose-500/20 border-rose-400 text-rose-100'
-                                : 'bg-[#030b09] border-emerald-500/20 text-emerald-200/80 hover:border-emerald-400/45'
+                                : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-200/80 hover:border-emerald-400/45'
                             }`}
                           >
                             {opt.label}
@@ -616,7 +616,7 @@ export function RotKe61AnalysisPanel({
               {lawApplication.steps.map((st) => (
                 <div
                   key={st.stepNumber}
-                  className="p-2.5 rounded-lg bg-[#030b09] border border-emerald-500/20 space-y-1.5"
+                  className="p-2.5 rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20 space-y-1.5"
                 >
                   <div className="flex items-center gap-2">
                     <span className="w-5 h-5 rounded-full bg-emerald-500/20 border border-emerald-400/50 flex items-center justify-center text-[10px] font-mono font-bold text-emerald-200">
@@ -624,7 +624,7 @@ export function RotKe61AnalysisPanel({
                     </span>
                     <span className="text-[11px] font-semibold text-emerald-50">{st.title}</span>
                   </div>
-                  <div className="px-2 py-1 rounded bg-[#061813] border border-emerald-500/20 font-mono text-[11px] text-emerald-300">
+                  <div className="px-2 py-1 rounded bg-[var(--surface-elevated)] border border-emerald-500/20 font-mono text-[11px] text-emerald-300">
                     {st.lawApplied}
                   </div>
                   <p className="text-[11px] text-emerald-100/85 leading-relaxed">
@@ -666,7 +666,7 @@ export function RotKe61AnalysisPanel({
               return (
                 <div
                   key={cl.id}
-                  className="p-2.5 rounded-lg bg-[#051410] border border-emerald-500/20 space-y-2"
+                  className="p-2.5 rounded-lg bg-[var(--surface-elevated)] border border-emerald-500/20 space-y-2"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
@@ -695,7 +695,7 @@ export function RotKe61AnalysisPanel({
                           ? cl.verdict === 'supported'
                             ? 'bg-emerald-500/25 border-emerald-400 text-emerald-100'
                             : 'bg-rose-500/20 border-rose-400 text-rose-100'
-                          : 'bg-[#030b09] border-emerald-500/20 text-emerald-200/80 hover:border-emerald-400/50'
+                          : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-200/80 hover:border-emerald-400/50'
                       }`}
                     >
                       <CheckCircle2 className="w-3 h-3" />
@@ -711,7 +711,7 @@ export function RotKe61AnalysisPanel({
                           ? cl.verdict === 'refuted'
                             ? 'bg-emerald-500/25 border-emerald-400 text-emerald-100'
                             : 'bg-rose-500/20 border-rose-400 text-rose-100'
-                          : 'bg-[#030b09] border-emerald-500/20 text-emerald-200/80 hover:border-emerald-400/50'
+                          : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-200/80 hover:border-emerald-400/50'
                       }`}
                     >
                       <XCircle className="w-3 h-3" />

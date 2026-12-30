@@ -179,7 +179,7 @@ export function Mag124AnalysisPanel({ params, result }: Mag124AnalysisPanelProps
       const loopY = yOf(Math.abs(result.wireCylinder.bAtLoopMicroT));
 
       return (
-        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-[132px] rounded-lg bg-[#050b18] border border-sky-500/20">
+        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-[132px] rounded-lg bg-[var(--surface-canvas)] border border-sky-500/20">
           {/* Axes */}
           <line x1={padL} y1={padT} x2={padL} y2={H - padB} stroke="#475569" strokeWidth="1" />
           <line x1={padL} y1={H - padB} x2={W - padR} y2={H - padB} stroke="#475569" strokeWidth="1" />
@@ -281,7 +281,7 @@ export function Mag124AnalysisPanel({ params, result }: Mag124AnalysisPanelProps
       const zeroY = isSol ? H - padB : padT + plotH * 0.5;
 
       return (
-        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-[132px] rounded-lg bg-[#050b18] border border-sky-500/20">
+        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-[132px] rounded-lg bg-[var(--surface-canvas)] border border-sky-500/20">
           <line x1={padL} y1={padT} x2={padL} y2={H - padB} stroke="#475569" strokeWidth="1" />
           <line x1={padL} y1={zeroY} x2={W - padR} y2={zeroY} stroke="#475569" strokeWidth="1" />
 
@@ -357,7 +357,7 @@ export function Mag124AnalysisPanel({ params, result }: Mag124AnalysisPanelProps
       const cols = ['#34d399', '#fb7185', '#fbbf24'];
 
       return (
-        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-[132px] rounded-lg bg-[#050b18] border border-sky-500/20">
+        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-[132px] rounded-lg bg-[var(--surface-canvas)] border border-sky-500/20">
           <line x1={cx - 56} y1={cy} x2={cx + 56} y2={cy} stroke="#334155" strokeWidth="1" />
           <line x1={cx} y1={cy - 52} x2={cx} y2={cy + 52} stroke="#334155" strokeWidth="1" />
           <circle cx={cx} cy={cy} r="44" fill="none" stroke="#1e293b" strokeWidth="1" strokeDasharray="2 2" />
@@ -427,7 +427,7 @@ export function Mag124AnalysisPanel({ params, result }: Mag124AnalysisPanelProps
     // Mode 4: Maxwell Surface S1 vs S2 Schematic
     const mx = result.maxwell;
     return (
-      <svg viewBox="0 0 304 128" className="w-full h-[128px] rounded-lg bg-[#050b18] border border-sky-500/20">
+      <svg viewBox="0 0 304 128" className="w-full h-[128px] rounded-lg bg-[var(--surface-canvas)] border border-sky-500/20">
         {/* Wire & Plates */}
         <line x1="20" y1="64" x2="128" y2="64" stroke="#f59e0b" strokeWidth="3" />
         <line x1="176" y1="64" x2="284" y2="64" stroke="#f59e0b" strokeWidth="3" />
@@ -463,9 +463,9 @@ export function Mag124AnalysisPanel({ params, result }: Mag124AnalysisPanelProps
   };
 
   return (
-    <aside className="w-[356px] shrink-0 h-full flex flex-col bg-[#071122]/95 border-l border-sky-500/25 text-slate-100 overflow-hidden">
+    <aside className="w-[356px] shrink-0 h-full flex flex-col bg-[var(--surface-elevated)]/95 border-l border-sky-500/25 text-slate-100 overflow-hidden">
       {/* 4 Suggested AP Skill Tabs: 1.A · 2.A · 2.B · 3.B */}
-      <div className="grid grid-cols-4 gap-1 p-2 border-b border-sky-500/20 bg-[#050c19]">
+      <div className="grid grid-cols-4 gap-1 p-2 border-b border-sky-500/20 bg-[var(--surface-canvas)]">
         {(
           [
             { id: '1A', label: '1.A', sub: 'Diagrams', icon: BarChart3 },
@@ -566,7 +566,7 @@ export function Mag124AnalysisPanel({ params, result }: Mag124AnalysisPanelProps
                   {result.solenoidSlab.segments.map((seg) => (
                     <div
                       key={seg.id}
-                      className="flex items-center justify-between rounded-lg bg-[#060f20] border border-white/5 px-2 py-1.5 text-[10.5px]"
+                      className="flex items-center justify-between rounded-lg bg-[var(--surface-elevated)] border border-white/5 px-2 py-1.5 text-[10.5px]"
                     >
                       <div className="min-w-0 pr-2">
                         <div className="font-semibold text-slate-200 truncate">{seg.label}</div>
@@ -602,7 +602,7 @@ export function Mag124AnalysisPanel({ params, result }: Mag124AnalysisPanelProps
                   {result.superposition.conductors.map((c) => (
                     <div
                       key={c.id}
-                      className="flex items-center justify-between rounded-lg bg-[#060f20] border border-white/5 px-2 py-1.5 text-[10.5px]"
+                      className="flex items-center justify-between rounded-lg bg-[var(--surface-elevated)] border border-white/5 px-2 py-1.5 text-[10.5px]"
                     >
                       <div>
                         <span className="font-semibold text-slate-200">{c.label}</span>
@@ -705,7 +705,7 @@ export function Mag124AnalysisPanel({ params, result }: Mag124AnalysisPanelProps
                 <span className="font-semibold text-sky-200 text-[11px]">{activeDerivation.title}</span>
                 <span className="text-[10px] font-mono text-amber-300">{activeDerivation.ekRef}</span>
               </div>
-              <div className="rounded-lg bg-[#050c19] border border-white/10 px-2.5 py-1.5 font-serif text-[12px] text-cyan-200">
+              <div className="rounded-lg bg-[var(--surface-canvas)] border border-white/10 px-2.5 py-1.5 font-serif text-[12px] text-cyan-200">
                 Target: {activeDerivation.targetFormula}
               </div>
 
@@ -713,7 +713,7 @@ export function Mag124AnalysisPanel({ params, result }: Mag124AnalysisPanelProps
                 {activeDerivation.steps.slice(0, revealedSteps).map((st) => (
                   <div
                     key={st.step}
-                    className="rounded-lg bg-[#08152b] border border-sky-500/20 p-2 space-y-1"
+                    className="rounded-lg bg-[var(--surface-elevated)] border border-sky-500/20 p-2 space-y-1"
                   >
                     <div className="text-[10px] font-mono text-sky-300">{st.step}</div>
                     <div className="font-serif text-[12px] text-white">{st.formula}</div>
@@ -770,7 +770,7 @@ export function Mag124AnalysisPanel({ params, result }: Mag124AnalysisPanelProps
                           ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-200'
                           : showState && chosen && !isCorrect
                           ? 'bg-rose-500/20 border-rose-400/50 text-rose-200'
-                          : 'bg-[#060f20] border-white/10 text-slate-200 hover:border-sky-400/40'
+                          : 'bg-[var(--surface-elevated)] border-white/10 text-slate-200 hover:border-sky-400/40'
                       }`}
                     >
                       <span>{opt}</span>
@@ -782,7 +782,7 @@ export function Mag124AnalysisPanel({ params, result }: Mag124AnalysisPanelProps
               </div>
 
               {calcChoice !== null && (
-                <div className="rounded-lg bg-[#050c19] border border-sky-500/20 p-2 space-y-1">
+                <div className="rounded-lg bg-[var(--surface-canvas)] border border-sky-500/20 p-2 space-y-1">
                   <div className="text-[10px] font-mono uppercase text-cyan-300">Step-by-Step Units Check</div>
                   {calcDrill.steps.map((line) => (
                     <div key={line} className="text-[10.5px] text-slate-300 font-mono leading-relaxed">
@@ -794,7 +794,7 @@ export function Mag124AnalysisPanel({ params, result }: Mag124AnalysisPanelProps
             </div>
 
             {/* Reference Constants & Quick Conversions */}
-            <div className="rounded-xl bg-[#060f20] border border-white/10 p-2.5 space-y-1 text-[10.5px] font-mono text-slate-300">
+            <div className="rounded-xl bg-[var(--surface-elevated)] border border-white/10 p-2.5 space-y-1 text-[10.5px] font-mono text-slate-300">
               <div className="text-sky-300 uppercase text-[10px] mb-1">AP Exam Constants</div>
               <div>μ₀ = 4π × 10⁻⁷ T·m/A ≈ 1.257 × 10⁻⁶ T·m/A</div>
               <div>μ₀ / (2π) = 2.00 × 10⁻⁷ T·m/A</div>
@@ -849,7 +849,7 @@ export function Mag124AnalysisPanel({ params, result }: Mag124AnalysisPanelProps
                               ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-100'
                               : hasAnswered && isPicked && !isRight
                               ? 'bg-rose-500/20 border-rose-400/50 text-rose-100'
-                              : 'bg-[#060f20] border-white/10 text-slate-300 hover:border-sky-400/40'
+                              : 'bg-[var(--surface-elevated)] border-white/10 text-slate-300 hover:border-sky-400/40'
                           }`}
                         >
                           {ch}

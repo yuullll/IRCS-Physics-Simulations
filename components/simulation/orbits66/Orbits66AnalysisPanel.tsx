@@ -71,7 +71,7 @@ function QualitativeOrbitalGraphs1C({
         <div className="text-[10.5px] font-bold text-emerald-300">
           Circular Orbit Energy vs. Radius r (U → 0 as r → ∞)
         </div>
-        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-lg bg-[#030b09] border border-emerald-500/20">
+        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20">
           <line x1={padL} y1={sy(0)} x2={padL + plotW} y2={sy(0)} stroke="#475569" strokeWidth="1.2" strokeDasharray="3 3" />
           <line x1={padL} y1={padT} x2={padL} y2={padT + plotH} stroke="#334155" strokeWidth="1.2" />
           <path d={ptsK.join(' ')} fill="none" stroke="#38bdf8" strokeWidth="2.1" />
@@ -114,7 +114,7 @@ function QualitativeOrbitalGraphs1C({
         <div className="text-[10.5px] font-bold text-emerald-300">
           Elliptical Orbit Over 1 Period T: Flat E_tot &amp; Swapping K, U
         </div>
-        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-lg bg-[#030b09] border border-emerald-500/20">
+        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20">
           <line x1={padL} y1={sy(0)} x2={padL + plotW} y2={sy(0)} stroke="#475569" strokeWidth="1" strokeDasharray="3 3" />
           <line x1={padL} y1={padT} x2={padL} y2={padT + plotH} stroke="#334155" strokeWidth="1.2" />
           <path d={ptsK.join(' ')} fill="none" stroke="#38bdf8" strokeWidth="2.1" />
@@ -152,7 +152,7 @@ function QualitativeOrbitalGraphs1C({
         <div className="text-[10.5px] font-bold text-emerald-300">
           Potential Well U(r) vs. E_total ({es.isExactEscape ? 'E = 0 Escape!' : es.isBound ? 'E < 0 Bound' : 'E > 0 Hyperbolic'})
         </div>
-        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-lg bg-[#030b09] border border-emerald-500/20">
+        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20">
           <line x1={padL} y1={sy(0)} x2={padL + plotW} y2={sy(0)} stroke="#64748b" strokeWidth="1.2" strokeDasharray="3 3" />
           <line x1={padL} y1={padT} x2={padL} y2={padT + plotH} stroke="#334155" strokeWidth="1.2" />
           <path d={ptsU.join(' ')} fill="none" stroke="#fb7185" strokeWidth="2.2" />
@@ -184,7 +184,7 @@ function QualitativeOrbitalGraphs1C({
       <div className="text-[10.5px] font-bold text-emerald-300">
         Hohmann Energy Steps: Two +Δv Burns Raise E_total!
       </div>
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-lg bg-[#030b09] border border-emerald-500/20">
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/20">
         <line x1={padL} y1={padT + 14} x2={padL + plotW} y2={padT + 14} stroke="#475569" strokeWidth="1" strokeDasharray="3 3" />
         <polyline
           fill="none"
@@ -224,9 +224,9 @@ export function Orbits66AnalysisPanel({
   return (
     <aside
       aria-label="Topic 6.6 AP Skills Analysis Panel"
-      className="fixed right-4 top-[68px] bottom-14 w-[352px] z-20 flex flex-col rounded-xl bg-[#04100d]/95 border border-emerald-500/25 shadow-2xl overflow-hidden text-emerald-50"
+      className="fixed right-4 top-[68px] bottom-14 w-[352px] z-20 flex flex-col rounded-xl bg-[var(--surface-elevated)]/95 border border-emerald-500/25 shadow-2xl overflow-hidden text-emerald-50"
     >
-      <div className="px-3.5 pt-3 pb-2.5 border-b border-emerald-500/20 bg-[#051510]">
+      <div className="px-3.5 pt-3 pb-2.5 border-b border-emerald-500/20 bg-[var(--surface-elevated)]">
         <div className="flex items-center justify-between mb-2">
           <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-400">
             AP Physics C · Topic 6.6 Skills
@@ -245,7 +245,7 @@ export function Orbits66AnalysisPanel({
                 className={`flex items-center justify-center gap-1 py-1.5 rounded-lg text-[11px] font-bold transition-colors border ${
                   active
                     ? 'bg-emerald-500/25 text-emerald-100 border-emerald-400/70'
-                    : 'bg-[#040d0a] text-emerald-200/65 border-emerald-500/20 hover:text-emerald-50 hover:border-emerald-400/45'
+                    : 'bg-[var(--surface-canvas)] text-emerald-200/65 border-emerald-500/20 hover:text-emerald-50 hover:border-emerald-400/45'
                 }`}
               >
                 {t.icon}
@@ -267,7 +267,7 @@ export function Orbits66AnalysisPanel({
 
             <QualitativeOrbitalGraphs1C params={params} result={result} />
 
-            <div className="rounded-lg border border-emerald-500/20 bg-[#030b09] p-2.5 space-y-1.5 text-[10.5px]">
+            <div className="rounded-lg border border-emerald-500/20 bg-[var(--surface-canvas)] p-2.5 space-y-1.5 text-[10.5px]">
               <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-300">
                 Conservation Telemetry Frame
               </div>
@@ -301,13 +301,13 @@ export function Orbits66AnalysisPanel({
               <span className="text-[10px] text-amber-300 font-semibold">Algebraic</span>
             </div>
 
-            <div className="rounded-lg border border-emerald-500/25 bg-[#030b09] p-2.5 space-y-2">
+            <div className="rounded-lg border border-emerald-500/25 bg-[var(--surface-canvas)] p-2.5 space-y-2">
               <div className="text-[11px] font-bold text-amber-300">{deriv2A.title}</div>
               <div className="text-[10.5px] font-mono text-emerald-200 bg-emerald-950/50 border border-emerald-500/25 rounded px-2 py-1">
                 {deriv2A.finalExpression}
               </div>
               {deriv2A.steps.map((st) => (
-                <div key={st.stepNumber} className="rounded-md bg-[#05120e] border border-emerald-500/15 px-2.5 py-1.5 text-[10.5px]">
+                <div key={st.stepNumber} className="rounded-md bg-[var(--surface-elevated)] border border-emerald-500/15 px-2.5 py-1.5 text-[10.5px]">
                   <div className="font-bold text-emerald-300">{st.stepNumber}. {st.title}</div>
                   <div className="font-mono text-amber-200 mt-0.5">{st.symbolic}</div>
                   <div className="text-[10px] text-slate-400 mt-0.5">{st.meaning}</div>
@@ -323,7 +323,7 @@ export function Orbits66AnalysisPanel({
               const answered = chosen !== undefined;
               const correct = answered && chosen === q.correctIndex;
               return (
-                <div key={q.id} className="rounded-lg border border-emerald-500/20 bg-[#030b09] p-2.5 space-y-2">
+                <div key={q.id} className="rounded-lg border border-emerald-500/20 bg-[var(--surface-canvas)] p-2.5 space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] font-bold text-emerald-400">Derivation {idx + 1}</span>
                     <button type="button" onClick={() => onApplyPreset(q.preset)} className="px-2 py-0.5 rounded bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/40 text-[10px] font-bold text-emerald-200">
@@ -342,7 +342,7 @@ export function Orbits66AnalysisPanel({
                             ? ci === q.correctIndex
                               ? 'bg-emerald-500/25 border-emerald-400 text-emerald-200'
                               : 'bg-rose-500/25 border-rose-400 text-rose-200'
-                            : 'bg-[#05120e] border-emerald-500/20 text-slate-300'
+                            : 'bg-[var(--surface-elevated)] border-emerald-500/20 text-slate-300'
                         }`}
                       >
                         {c}
@@ -373,7 +373,7 @@ export function Orbits66AnalysisPanel({
               const answered = userChoice !== undefined;
               const isCorrect = answered && userChoice === cl.verdict;
               return (
-                <div key={cl.id} className="rounded-lg border border-emerald-500/20 bg-[#030b09] p-2.5 space-y-2">
+                <div key={cl.id} className="rounded-lg border border-emerald-500/20 bg-[var(--surface-canvas)] p-2.5 space-y-2">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[10px] font-bold text-emerald-400">{cl.cedRef}</span>
                     <button type="button" onClick={() => onApplyPreset(cl.preset)} className="px-2 py-0.5 rounded bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/40 text-[10px] font-bold text-emerald-200">
@@ -388,7 +388,7 @@ export function Orbits66AnalysisPanel({
                       className={`py-1.5 rounded-md text-[11px] font-bold border ${
                         userChoice === 'Supported'
                           ? 'bg-emerald-500/25 border-emerald-400 text-emerald-200'
-                          : 'bg-[#05120e] border-emerald-500/20 text-slate-300'
+                          : 'bg-[var(--surface-elevated)] border-emerald-500/20 text-slate-300'
                       }`}
                     >
                       Supported
@@ -399,7 +399,7 @@ export function Orbits66AnalysisPanel({
                       className={`py-1.5 rounded-md text-[11px] font-bold border ${
                         userChoice === 'Refuted'
                           ? 'bg-rose-500/25 border-rose-400 text-rose-200'
-                          : 'bg-[#05120e] border-emerald-500/20 text-slate-300'
+                          : 'bg-[var(--surface-elevated)] border-emerald-500/20 text-slate-300'
                       }`}
                     >
                       Refuted

@@ -163,7 +163,7 @@ export function Shm71Workbench({
   return (
     <div
       data-testid="shm71-workbench"
-      className="relative w-full h-screen overflow-hidden bg-[#030a09] text-emerald-50 select-none"
+      className="relative w-full h-screen overflow-hidden bg-[var(--surface-canvas)] text-emerald-50 select-none"
     >
       <Shm71Viewport
         params={params}
@@ -174,7 +174,7 @@ export function Shm71Workbench({
       />
 
       {/* Top-Center Header */}
-      <header className="fixed top-[68px] left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 px-4 py-1.5 rounded-xl bg-[#04100d]/95 border border-emerald-500/30 shadow-xl">
+      <header className="fixed top-[68px] left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 px-4 py-1.5 rounded-xl bg-[var(--surface-elevated)]/95 border border-emerald-500/30 shadow-xl">
         <div className="flex items-center gap-2">
           <Activity className="w-4 h-4 text-emerald-400" />
           <span className="text-[11px] font-mono font-bold uppercase tracking-[0.14em] text-emerald-300 whitespace-nowrap">
@@ -194,16 +194,16 @@ export function Shm71Workbench({
       </header>
 
       {/* Live Proof Strip */}
-      <div className="fixed top-[110px] left-1/2 -translate-x-1/2 z-20 px-3.5 py-1 rounded-lg bg-[#04100d]/95 border border-emerald-400/35 shadow-lg text-[11px] font-mono font-semibold text-emerald-300 whitespace-nowrap">
+      <div className="fixed top-[110px] left-1/2 -translate-x-1/2 z-20 px-3.5 py-1 rounded-lg bg-[var(--surface-elevated)]/95 border border-emerald-400/35 shadow-lg text-[11px] font-mono font-semibold text-emerald-300 whitespace-nowrap">
         {liveProofText}
       </div>
 
       {/* Left Controls Dock */}
       <aside
         aria-label="Topic 7.1 Defining SHM Controls"
-        className="fixed left-4 top-[68px] bottom-14 w-[300px] z-20 flex flex-col rounded-xl bg-[#04100d]/95 border border-emerald-500/25 shadow-2xl overflow-hidden text-emerald-50"
+        className="fixed left-4 top-[68px] bottom-14 w-[300px] z-20 flex flex-col rounded-xl bg-[var(--surface-elevated)]/95 border border-emerald-500/25 shadow-2xl overflow-hidden text-emerald-50"
       >
-        <div className="px-3.5 py-2.5 border-b border-emerald-500/20 bg-[#051510] flex items-center justify-between">
+        <div className="px-3.5 py-2.5 border-b border-emerald-500/20 bg-[var(--surface-elevated)] flex items-center justify-between">
           <div className="flex items-center gap-1.5">
             <Waves className="w-3.5 h-3.5 text-emerald-400" />
             <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-300">
@@ -215,7 +215,7 @@ export function Shm71Workbench({
               type="button"
               onClick={() => updateParam('isPlaying', !params.isPlaying)}
               title={params.isPlaying ? 'Pause' : 'Play'}
-              className="p-1.5 rounded-md bg-[#040d0a] hover:bg-emerald-950/60 border border-emerald-500/25 text-emerald-300"
+              className="p-1.5 rounded-md bg-[var(--surface-canvas)] hover:bg-emerald-950/60 border border-emerald-500/25 text-emerald-300"
             >
               {params.isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
             </button>
@@ -223,7 +223,7 @@ export function Shm71Workbench({
               type="button"
               onClick={handleReset}
               title="Reset lab & camera"
-              className="p-1.5 rounded-md bg-[#040d0a] hover:bg-emerald-950/60 border border-emerald-500/25 text-emerald-200"
+              className="p-1.5 rounded-md bg-[var(--surface-canvas)] hover:bg-emerald-950/60 border border-emerald-500/25 text-emerald-200"
             >
               <RotateCcw className="w-3.5 h-3.5" />
             </button>
@@ -231,7 +231,7 @@ export function Shm71Workbench({
         </div>
 
         {/* 4 Interactive Mode Tabs */}
-        <div className="p-2.5 border-b border-emerald-500/20 bg-[#04120e]">
+        <div className="p-2.5 border-b border-emerald-500/20 bg-[var(--surface-elevated)]">
           <div className="grid grid-cols-2 gap-1.5">
             {modeButtons.map((btn) => {
               const active = params.mode === btn.id;
@@ -247,7 +247,7 @@ export function Shm71Workbench({
                   className={`flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg text-[10.5px] font-bold border transition-colors ${
                     active
                       ? 'bg-emerald-500/25 border-emerald-400 text-emerald-50 shadow-inner'
-                      : 'bg-[#040d0a] border-emerald-500/20 text-emerald-200/75 hover:border-emerald-400/45 hover:text-emerald-50'
+                      : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-emerald-200/75 hover:border-emerald-400/45 hover:text-emerald-50'
                   }`}
                 >
                   {btn.icon}
@@ -280,7 +280,7 @@ export function Shm71Workbench({
                       className={`flex items-center justify-between py-1.5 px-2.5 rounded-lg border text-[11px] font-bold transition-colors ${
                         active
                           ? 'bg-emerald-500/25 border-emerald-400 text-emerald-50'
-                          : 'bg-[#040d0a] border-emerald-500/20 text-slate-300 hover:border-emerald-400/40'
+                          : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-slate-300 hover:border-emerald-400/40'
                       }`}
                     >
                       <span>{fl.label}</span>
@@ -319,7 +319,7 @@ export function Shm71Workbench({
                     className={`py-1 px-1.5 rounded-lg border text-[10.5px] font-bold ${
                       params.inclineDeg === preset.deg
                         ? 'bg-emerald-500/25 border-emerald-400 text-emerald-100'
-                        : 'bg-[#040d0a] border-emerald-500/20 text-slate-400'
+                        : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-slate-400'
                     }`}
                   >
                     {preset.label}
@@ -358,7 +358,7 @@ export function Shm71Workbench({
                   className="w-full accent-amber-400"
                 />
               </div>
-              <div className="rounded-lg border border-emerald-500/20 bg-[#030b09] p-2 space-y-1 font-mono text-[10px]">
+              <div className="rounded-lg border border-emerald-500/20 bg-[var(--surface-canvas)] p-2 space-y-1 font-mono text-[10px]">
                 <div className="flex justify-between">
                   <span className="text-slate-400 font-sans">Gravity mg sinθ:</span>
                   <span className="text-amber-300">{result.equilibrium.fGravityParallelN.toFixed(1)} N</span>
@@ -393,7 +393,7 @@ export function Shm71Workbench({
                     className={`py-1 rounded border text-[10px] font-mono font-bold ${
                       !params.isPlaying && Math.abs(params.phaseDeg - lb.phaseDeg) < 3
                         ? 'bg-emerald-500/30 border-emerald-400 text-emerald-100'
-                        : 'bg-[#040d0a] border-emerald-500/20 text-slate-300 hover:border-emerald-400/50'
+                        : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-slate-300 hover:border-emerald-400/50'
                     }`}
                   >
                     {lb.label}
@@ -440,7 +440,7 @@ export function Shm71Workbench({
                     className={`py-1.5 px-2 rounded-lg border text-[10.5px] font-bold ${
                       params.physicalSystem === ps.id
                         ? 'bg-emerald-500/25 border-emerald-400 text-emerald-50'
-                        : 'bg-[#040d0a] border-emerald-500/20 text-slate-400'
+                        : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-slate-400'
                     }`}
                   >
                     {ps.label}
@@ -494,7 +494,7 @@ export function Shm71Workbench({
                             simTimeRef.current = 0;
                             updateParam('pendulumAngleDeg', ang);
                           }}
-                          className="flex-1 py-0.5 rounded bg-[#051510] border border-emerald-500/25 text-[10px] font-mono text-emerald-200 hover:bg-emerald-500/20"
+                          className="flex-1 py-0.5 rounded bg-[var(--surface-elevated)] border border-emerald-500/25 text-[10px] font-mono text-emerald-200 hover:bg-emerald-500/20"
                         >
                           {ang}°
                         </button>
@@ -548,7 +548,7 @@ export function Shm71Workbench({
                     className={`py-1.5 px-2 rounded-lg border text-[10.5px] font-bold ${
                       params.hillIsStable
                         ? 'bg-emerald-500/25 border-emerald-400 text-emerald-100'
-                        : 'bg-[#040d0a] border-emerald-500/20 text-slate-400'
+                        : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-slate-400'
                     }`}
                   >
                     Stable Valley (−kΔx)
@@ -562,7 +562,7 @@ export function Shm71Workbench({
                     className={`py-1.5 px-2 rounded-lg border text-[10.5px] font-bold ${
                       !params.hillIsStable
                         ? 'bg-rose-500/25 border-rose-400 text-rose-100'
-                        : 'bg-[#040d0a] border-emerald-500/20 text-slate-400'
+                        : 'bg-[var(--surface-canvas)] border-emerald-500/20 text-slate-400'
                     }`}
                   >
                     Unstable Hill (+kΔx)
@@ -664,7 +664,7 @@ export function Shm71Workbench({
               ].map((t) => (
                 <label
                   key={t.key}
-                  className="flex items-center gap-1.5 px-2 py-1 rounded bg-[#030b09] border border-emerald-500/15 cursor-pointer"
+                  className="flex items-center gap-1.5 px-2 py-1 rounded bg-[var(--surface-canvas)] border border-emerald-500/15 cursor-pointer"
                 >
                   <input
                     type="checkbox"
@@ -678,7 +678,7 @@ export function Shm71Workbench({
             </div>
             {(params.mode === 'periodic_vs_shm' ||
               (params.mode === 'physical_systems_test' && params.physicalSystem === 'pendulum_angle')) && (
-              <label className="flex items-center gap-1.5 px-2 py-1 rounded bg-[#030b09] border border-sky-500/20 cursor-pointer text-[10.5px]">
+              <label className="flex items-center gap-1.5 px-2 py-1 rounded bg-[var(--surface-canvas)] border border-sky-500/20 cursor-pointer text-[10.5px]">
                 <input
                   type="checkbox"
                   checked={params.showGhostShm}
@@ -702,15 +702,15 @@ export function Shm71Workbench({
       />
 
       {/* Bottom Dynamic EK Insight Bar */}
-      <footer className="fixed bottom-2.5 left-1/2 -translate-x-1/2 z-20 max-w-[820px] px-4 py-1.5 rounded-xl bg-[#04100d]/95 border border-emerald-500/30 shadow-xl text-[11px] text-emerald-100 text-center">
+      <footer className="fixed bottom-2.5 left-1/2 -translate-x-1/2 z-20 max-w-[820px] px-4 py-1.5 rounded-xl bg-[var(--surface-elevated)]/95 border border-emerald-500/30 shadow-xl text-[11px] text-emerald-100 text-center">
         {bottomInsight}
       </footer>
 
       {/* CED 7.1 Course Framework Modal */}
       {showCedModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-          <div className="w-full max-w-xl rounded-2xl bg-[#04120e] border border-emerald-400/40 shadow-2xl overflow-hidden text-emerald-50">
-            <div className="px-5 py-3.5 border-b border-emerald-500/25 bg-[#051a14] flex items-center justify-between">
+          <div className="w-full max-w-xl rounded-2xl bg-[var(--surface-elevated)] border border-emerald-400/40 shadow-2xl overflow-hidden text-emerald-50">
+            <div className="px-5 py-3.5 border-b border-emerald-500/25 bg-[var(--surface-elevated)] flex items-center justify-between">
               <div>
                 <div className="text-[10px] font-mono uppercase tracking-widest text-emerald-400">
                   AP Physics C: Mechanics • Unit 7 (Oscillations) • CED V.1 p. 127
@@ -722,17 +722,17 @@ export function Shm71Workbench({
               <button
                 type="button"
                 onClick={() => setShowCedModal(false)}
-                className="p-1.5 rounded-lg bg-[#040d0a] border border-emerald-500/25 text-emerald-200 hover:bg-emerald-500/20"
+                className="p-1.5 rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/25 text-emerald-200 hover:bg-emerald-500/20"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
             <div className="p-5 space-y-3 text-xs leading-relaxed">
-              <div className="p-3 rounded-lg bg-[#030b09] border border-emerald-500/25">
+              <div className="p-3 rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/25">
                 <div className="font-mono font-bold text-emerald-300 mb-1">Learning Objective 7.1.A</div>
                 <p>Describe simple harmonic motion.</p>
               </div>
-              <div className="p-3 rounded-lg bg-[#030b09] border border-emerald-500/25 space-y-1.5">
+              <div className="p-3 rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/25 space-y-1.5">
                 <div className="font-mono font-bold text-emerald-300">Essential Knowledge</div>
                 <p>
                   <span className="font-mono text-amber-300 font-bold">7.1.A.1:</span> Simple harmonic motion is a special case of periodic motion.
@@ -747,7 +747,7 @@ export function Shm71Workbench({
                   <span className="font-mono text-sky-300 font-bold">7.1.A.2.ii:</span> An equilibrium position is a location at which the net force exerted on an object or system is zero.
                 </p>
               </div>
-              <div className="p-3 rounded-lg bg-[#030b09] border border-emerald-500/25">
+              <div className="p-3 rounded-lg bg-[var(--surface-canvas)] border border-emerald-500/25">
                 <div className="font-mono font-bold text-emerald-300 mb-1">Suggested AP Skills</div>
                 <div className="grid grid-cols-2 gap-1.5 text-[11px]">
                   <div><span className="font-mono text-emerald-300 font-bold">1.A</span> Diagrams, tables & charts</div>

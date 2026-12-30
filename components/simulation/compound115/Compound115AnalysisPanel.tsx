@@ -38,7 +38,7 @@ function CircuitSchematic1A({
     const sp = result.seriesParallel;
     if (sp.kind === 'series') {
       return (
-        <svg viewBox="0 0 312 106" className="w-full h-auto rounded-lg bg-[#050c1a] border border-sky-500/20">
+        <svg viewBox="0 0 312 106" className="w-full h-auto rounded-lg bg-[var(--surface-canvas)] border border-sky-500/20">
           <path d="M 34 38 V 24 H 282 V 82 H 34 V 64" fill="none" stroke="#38bdf8" strokeWidth="2" />
           <line x1="22" y1="43" x2="46" y2="43" stroke="#fbbf24" strokeWidth="2.5" />
           <line x1="27" y1="53" x2="41" y2="53" stroke="#94a3b8" strokeWidth="2" />
@@ -61,7 +61,7 @@ function CircuitSchematic1A({
     }
 
     return (
-      <svg viewBox="0 0 312 106" className="w-full h-auto rounded-lg bg-[#050c1a] border border-sky-500/20">
+      <svg viewBox="0 0 312 106" className="w-full h-auto rounded-lg bg-[var(--surface-canvas)] border border-sky-500/20">
         <path d="M 38 40 V 20 H 264 V 88 H 38 V 64" fill="none" stroke="#38bdf8" strokeWidth="2" />
         <line x1="142" y1="20" x2="142" y2="88" stroke="#38bdf8" strokeWidth="2" />
         {sp.count === 3 && <line x1="204" y1="20" x2="204" y2="88" stroke="#38bdf8" strokeWidth="2" />}
@@ -89,7 +89,7 @@ function CircuitSchematic1A({
     const c = result.compound;
     if (c.step === 2) {
       return (
-        <svg viewBox="0 0 312 106" className="w-full h-auto rounded-lg bg-[#050c1a] border border-sky-500/20">
+        <svg viewBox="0 0 312 106" className="w-full h-auto rounded-lg bg-[var(--surface-canvas)] border border-sky-500/20">
           <path d="M 48 40 V 22 H 264 V 84 H 48 V 64" fill="none" stroke="#34d399" strokeWidth="2.2" />
           <line x1="34" y1="45" x2="62" y2="45" stroke="#fbbf24" strokeWidth="2.5" />
           <line x1="40" y1="54" x2="56" y2="54" stroke="#94a3b8" strokeWidth="2" />
@@ -102,7 +102,7 @@ function CircuitSchematic1A({
       );
     }
     return (
-      <svg viewBox="0 0 312 106" className="w-full h-auto rounded-lg bg-[#050c1a] border border-sky-500/20">
+      <svg viewBox="0 0 312 106" className="w-full h-auto rounded-lg bg-[var(--surface-canvas)] border border-sky-500/20">
         <path d="M 38 40 V 20 H 254 V 88 H 38 V 64" fill="none" stroke="#38bdf8" strokeWidth="2" />
         <line x1="168" y1="20" x2="168" y2="88" stroke="#38bdf8" strokeWidth="2" />
         <line x1="25" y1="45" x2="51" y2="45" stroke="#fbbf24" strokeWidth="2.5" />
@@ -136,7 +136,7 @@ function CircuitSchematic1A({
   if (params.mode === 'nonideal_battery_wires') {
     const bw = result.batteryWire;
     return (
-      <svg viewBox="0 0 312 106" className="w-full h-auto rounded-lg bg-[#050c1a] border border-sky-500/20">
+      <svg viewBox="0 0 312 106" className="w-full h-auto rounded-lg bg-[var(--surface-canvas)] border border-sky-500/20">
         <rect x="18" y="16" width="112" height="74" rx="6" fill="#0b1830" stroke="#fb923c" strokeWidth="1.5" strokeDasharray="4 3" />
         <text x="74" y="84" textAnchor="middle" fill="#fdba74" fontSize="7.5" fontWeight="700">ΔV_term = {bw.terminalVoltageV.toFixed(2)} V</text>
         <path d="M 42 40 V 30 H 78 M 116 30 H 264 V 72 H 42 V 58" fill="none" stroke={bw.wireNegligible ? '#38bdf8' : '#fb923c'} strokeWidth="2" />
@@ -164,7 +164,7 @@ function CircuitSchematic1A({
   // meters_lab
   const ml = result.meters;
   return (
-    <svg viewBox="0 0 312 106" className="w-full h-auto rounded-lg bg-[#050c1a] border border-sky-500/20">
+    <svg viewBox="0 0 312 106" className="w-full h-auto rounded-lg bg-[var(--surface-canvas)] border border-sky-500/20">
       <path d="M 38 40 V 20 H 244 V 86 H 38 V 64" fill="none" stroke="#38bdf8" strokeWidth="2" />
       <line x1="25" y1="45" x2="51" y2="45" stroke="#fbbf24" strokeWidth="2.4" />
       <line x1="30" y1="54" x2="46" y2="54" stroke="#94a3b8" strokeWidth="2" />
@@ -255,7 +255,7 @@ function QuantitativeGraph1A({
         <div className="text-[10.5px] font-bold text-sky-300">
           R_eq vs. R₂: Series (Amber) vs. Parallel (Sky)
         </div>
-        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-lg bg-[#050c1a] border border-sky-500/20">
+        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-lg bg-[var(--surface-canvas)] border border-sky-500/20">
           <line x1={padL} y1={padT + plotH} x2={padL + plotW} y2={padT + plotH} stroke="#475569" strokeWidth="1.2" />
           <line x1={padL} y1={padT} x2={padL} y2={padT + plotH} stroke="#475569" strokeWidth="1.2" />
           <path d={dSer} fill="none" stroke="#fbbf24" strokeWidth="2" opacity={sp.kind === 'series' ? 1 : 0.45} />
@@ -276,7 +276,7 @@ function QuantitativeGraph1A({
         <div className="text-[10.5px] font-bold text-sky-300">
           Element Current Distribution (Main vs. Branches)
         </div>
-        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-lg bg-[#050c1a] border border-sky-500/20">
+        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-lg bg-[var(--surface-canvas)] border border-sky-500/20">
           <line x1={padL} y1={padT + plotH} x2={padL + plotW} y2={padT + plotH} stroke="#475569" strokeWidth="1.2" />
           {c.resistors.map((r, idx) => {
             const cx = padL + 36 + idx * 62;
@@ -311,7 +311,7 @@ function QuantitativeGraph1A({
         <div className="text-[10.5px] font-bold text-sky-300">
           ΔV_terminal vs. Current I (Slope = −r, Intercept = ℰ)
         </div>
-        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-lg bg-[#050c1a] border border-sky-500/20">
+        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-lg bg-[var(--surface-canvas)] border border-sky-500/20">
           <line x1={padL} y1={padT + plotH} x2={padL + plotW} y2={padT + plotH} stroke="#475569" strokeWidth="1.2" />
           <line x1={padL} y1={padT} x2={padL} y2={padT + plotH} stroke="#475569" strokeWidth="1.2" />
           <line x1={x1} y1={sy(bw.emfV)} x2={x2} y2={y2} stroke="#fb923c" strokeWidth="2.2" />
@@ -357,7 +357,7 @@ function QuantitativeGraph1A({
       <div className="text-[10.5px] font-bold text-sky-300">
         Voltmeter Loading Error % vs. R_V (Goal: R_V ≫ R₂)
       </div>
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-lg bg-[#050c1a] border border-sky-500/20">
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto rounded-lg bg-[var(--surface-canvas)] border border-sky-500/20">
         <line x1={padL} y1={padT + plotH} x2={padL + plotW} y2={padT + plotH} stroke="#475569" strokeWidth="1.2" />
         <line x1={padL} y1={padT} x2={padL} y2={padT + plotH} stroke="#475569" strokeWidth="1.2" />
         <path d={d} fill="none" stroke="#fbbf24" strokeWidth="2.2" />
@@ -407,9 +407,9 @@ export function Compound115AnalysisPanel({
   return (
     <aside
       aria-label="Topic 11.5 AP Skills Analysis Panel"
-      className="fixed right-4 top-[68px] bottom-14 w-[352px] z-20 flex flex-col rounded-xl bg-[#071122]/95 border border-sky-500/25 shadow-2xl overflow-hidden text-slate-100"
+      className="fixed right-4 top-[68px] bottom-14 w-[352px] z-20 flex flex-col rounded-xl bg-[var(--surface-elevated)]/95 border border-sky-500/25 shadow-2xl overflow-hidden text-slate-100"
     >
-      <div className="px-3.5 pt-3 pb-2.5 border-b border-sky-500/20 bg-[#08152a]">
+      <div className="px-3.5 pt-3 pb-2.5 border-b border-sky-500/20 bg-[var(--surface-elevated)]">
         <div className="flex items-center justify-between mb-2">
           <span className="text-[10px] font-bold uppercase tracking-wider text-sky-400">
             AP Physics C · Topic 11.5 Skills

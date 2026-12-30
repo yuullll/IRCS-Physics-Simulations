@@ -571,7 +571,7 @@ export function LinRot52Viewport({
     const height = container.clientHeight || 800;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color('#040c0a');
+    scene.background = new THREE.Color('#0b0f0e');
 
     // Perspective & Orthographic cameras carefully framed for zero overlap with floating docks
     const perspCam = new THREE.PerspectiveCamera(35, width / height, 0.1, 120);
@@ -1624,7 +1624,7 @@ export function LinRot52Viewport({
     <div
       ref={containerRef}
       data-testid="linrot52-viewport"
-      className="w-full h-full relative overflow-hidden bg-[#040c0a]"
+      className="w-full h-full relative overflow-hidden bg-[var(--surface-canvas)]"
     />
   );
 }

@@ -191,7 +191,7 @@ export const Motion15Workbench: React.FC<Motion15WorkbenchProps> = ({
   };
 
   return (
-    <div className="relative w-full h-full bg-[#040b09] text-slate-100 overflow-hidden select-none">
+    <div className="relative w-full h-full bg-[var(--surface-canvas)] text-slate-100 overflow-hidden select-none">
       {/* ===================================================================== */}
       {/* 2D / 3D WEBGL VIEWPORT (FULL SCREEN UNDERLAY)                         */}
       {/* ===================================================================== */}
@@ -218,7 +218,7 @@ export const Motion15Workbench: React.FC<Motion15WorkbenchProps> = ({
         aria-label="Topic 1.5 simulation controls"
         className={`absolute top-20 left-4 z-20 ${
           isLeftCollapsed ? 'w-64' : 'w-80 max-h-[calc(100vh-5.75rem)] overflow-y-auto'
-        } bg-[#071612]/95 border border-emerald-500/30 rounded-2xl p-2.5 flex flex-col space-y-1.5 shadow-2xl transition-all duration-200`}
+        } bg-[var(--surface-elevated)]/95 border border-emerald-500/30 rounded-2xl p-2.5 flex flex-col space-y-1.5 shadow-2xl transition-all duration-200`}
       >
         <div className="flex items-center justify-between border-b border-white/10 pb-2 gap-2">
           <div className="flex items-center gap-2 min-w-0">
@@ -271,7 +271,7 @@ export const Motion15Workbench: React.FC<Motion15WorkbenchProps> = ({
                 id="m15-scenario-select"
                 value={scenario}
                 onChange={e => handleSelectScenario(e.target.value as Motion15ScenarioId)}
-                className="w-full bg-[#040b09] border border-emerald-500/35 text-slate-100 text-xs rounded-xl p-2 focus:border-emerald-400 focus:outline-none cursor-pointer"
+                className="w-full bg-[var(--surface-canvas)] border border-emerald-500/35 text-slate-100 text-xs rounded-xl p-2 focus:border-emerald-400 focus:outline-none cursor-pointer"
               >
                 {MOTION15_SCENARIOS.map(sc => (
                   <option key={sc.id} value={sc.id}>
@@ -279,7 +279,7 @@ export const Motion15Workbench: React.FC<Motion15WorkbenchProps> = ({
                   </option>
                 ))}
               </select>
-              <div className="bg-[#040b09] border border-white/10 rounded-xl p-2 text-[10px] text-slate-300 leading-relaxed">
+              <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2 text-[10px] text-slate-300 leading-relaxed">
                 <div className="font-mono text-emerald-300 text-[10px] mb-0.5">
                   {descriptor.equationText}
                 </div>
@@ -288,7 +288,7 @@ export const Motion15Workbench: React.FC<Motion15WorkbenchProps> = ({
             </div>
 
             {/* Playback Controls */}
-            <div className="bg-[#040b09] border border-white/10 rounded-xl p-2 space-y-1.5">
+            <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2 space-y-1.5">
               <div className="flex items-center justify-between text-[10px] font-mono">
                 <span className="text-slate-400 uppercase">Simulation Time</span>
                 <span className="text-emerald-300 tabular-nums">
@@ -340,7 +340,7 @@ export const Motion15Workbench: React.FC<Motion15WorkbenchProps> = ({
             </div>
 
             {/* Scenario Parameters */}
-            <div className="bg-[#040b09] border border-white/10 rounded-xl p-2 space-y-2">
+            <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2 space-y-2">
               <div className="text-[10px] font-mono text-slate-400 uppercase">
                 Component Initial &amp; Accel Controls
               </div>
@@ -526,7 +526,7 @@ export const Motion15Workbench: React.FC<Motion15WorkbenchProps> = ({
             </div>
 
             {/* 3D Vector & Projection Overlays */}
-            <div className="bg-[#040b09] border border-white/10 rounded-xl p-2 space-y-1.5">
+            <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-2 space-y-1.5">
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-mono text-slate-400 uppercase flex items-center gap-1">
                   <Eye className="w-3 h-3 text-emerald-400" />
@@ -606,7 +606,7 @@ export const Motion15Workbench: React.FC<Motion15WorkbenchProps> = ({
       {/* ===================================================================== */}
       {/* BOTTOM-CENTER COMPACT VECTOR LEGEND                                   */}
       {/* ===================================================================== */}
-      <div className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 z-10 hidden lg:flex items-center gap-3 px-3.5 py-1.5 rounded-full bg-[#071612]/95 border border-emerald-500/25 text-[10px] font-mono shadow-xl">
+      <div className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 z-10 hidden lg:flex items-center gap-3 px-3.5 py-1.5 rounded-full bg-[var(--surface-elevated)]/95 border border-emerald-500/25 text-[10px] font-mono shadow-xl">
         <span className="flex items-center gap-1.5 text-emerald-300">
           <span className="w-3 h-0.5 bg-emerald-400 inline-block" />
           <span>v (Total)</span>
@@ -647,7 +647,7 @@ export const Motion15Workbench: React.FC<Motion15WorkbenchProps> = ({
           aria-modal="true"
           aria-labelledby="ced-15-title"
         >
-          <div className="w-full max-w-2xl bg-[#071612] border border-emerald-500/35 rounded-2xl p-6 shadow-2xl space-y-4 max-h-[85vh] overflow-y-auto">
+          <div className="w-full max-w-2xl bg-[var(--surface-elevated)] border border-emerald-500/35 rounded-2xl p-6 shadow-2xl space-y-4 max-h-[85vh] overflow-y-auto">
             <div className="flex items-start justify-between border-b border-white/10 pb-3">
               <div>
                 <div className="text-[11px] font-mono text-emerald-400 uppercase">
@@ -667,7 +667,7 @@ export const Motion15Workbench: React.FC<Motion15WorkbenchProps> = ({
             </div>
 
             <div className="space-y-3 text-xs text-slate-200 leading-relaxed">
-              <div className="bg-[#040b09] border border-white/10 rounded-xl p-3 space-y-1.5">
+              <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-3 space-y-1.5">
                 <div className="font-bold text-emerald-300 flex items-center gap-1.5">
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   <span>Learning Objective 1.5.A &amp; Component Independence (1.5.A.1–1.5.A.3)</span>
@@ -694,7 +694,7 @@ export const Motion15Workbench: React.FC<Motion15WorkbenchProps> = ({
                 </p>
               </div>
 
-              <div className="bg-[#040b09] border border-white/10 rounded-xl p-3 space-y-1.5">
+              <div className="bg-[var(--surface-canvas)] border border-white/10 rounded-xl p-3 space-y-1.5">
                 <div className="font-bold text-amber-300 flex items-center gap-1.5">
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   <span>Projectile Special Case (1.5.A.4) &amp; Boundary Statement</span>
@@ -713,7 +713,7 @@ export const Motion15Workbench: React.FC<Motion15WorkbenchProps> = ({
                 </p>
               </div>
 
-              <div className="bg-[#040b09] border border-emerald-500/20 rounded-xl p-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+              <div className="bg-[var(--surface-canvas)] border border-emerald-500/20 rounded-xl p-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
                 <div className="text-[11px] text-slate-300">
                   <div className="font-bold text-white">Suggested AP Skills Covered</div>
                   1.B (Quantitative Graphs) · 2.A (Symbolic Derivation) · 2.D (Functional Scaling) ·

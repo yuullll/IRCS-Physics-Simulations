@@ -179,7 +179,7 @@ export const Conductors101Workbench: React.FC<Conductors101WorkbenchProps> = ({
     <div
       data-testid="conductors101-workbench"
       data-mode={params.mode}
-      className="relative w-full h-screen overflow-hidden bg-[#040914] text-slate-100 select-none"
+      className="relative w-full h-screen overflow-hidden bg-[var(--surface-canvas)] text-slate-100 select-none"
     >
       {/* Full-Bleed 3D / 2D Interactive Conductor Stage */}
       <div className="absolute inset-0 z-0">
@@ -187,7 +187,7 @@ export const Conductors101Workbench: React.FC<Conductors101WorkbenchProps> = ({
       </div>
 
       {/* Top-Center Header Pill (Strictly positioned below global top nav bar at top-[72px]) */}
-      <div className="pointer-events-auto fixed top-[72px] left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 px-4 py-1.5 rounded-full bg-[#061226]/95 border border-sky-400/25 shadow-[0_10px_30px_rgba(2,6,23,0.65)]">
+      <div className="pointer-events-auto fixed top-[72px] left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 px-4 py-1.5 rounded-full bg-[var(--surface-elevated)]/95 border border-sky-400/25 shadow-[0_10px_30px_rgba(2,6,23,0.65)]">
         <span className="px-2 py-0.5 rounded-md bg-sky-500/15 border border-sky-400/35 text-[10px] font-bold tracking-wider text-sky-300 uppercase whitespace-nowrap">
           Topic 10.1
         </span>
@@ -210,9 +210,9 @@ export const Conductors101Workbench: React.FC<Conductors101WorkbenchProps> = ({
       {/* Left Control Dock (w-[304px]) */}
       <aside
         aria-label="Topic 10.1 Conductor Controls"
-        className="pointer-events-auto fixed top-[74px] left-4 bottom-16 w-[304px] z-20 flex flex-col rounded-2xl bg-[#061124]/95 border border-sky-400/20 shadow-[0_18px_50px_rgba(2,6,23,0.7)] overflow-hidden"
+        className="pointer-events-auto fixed top-[74px] left-4 bottom-16 w-[304px] z-20 flex flex-col rounded-2xl bg-[var(--surface-elevated)]/95 border border-sky-400/20 shadow-[0_18px_50px_rgba(2,6,23,0.7)] overflow-hidden"
       >
-        <div className="flex items-center gap-2.5 px-3.5 py-2.5 border-b border-sky-400/15 bg-[#040c1b]">
+        <div className="flex items-center gap-2.5 px-3.5 py-2.5 border-b border-sky-400/15 bg-[var(--surface-canvas)]">
           <Sliders className="w-4 h-4 text-sky-400 shrink-0" />
           <div className="min-w-0">
             <div className="text-xs font-bold text-slate-100 leading-tight">10.1 Conductor Controls</div>
@@ -237,7 +237,7 @@ export const Conductors101Workbench: React.FC<Conductors101WorkbenchProps> = ({
                   className={`flex flex-col items-start gap-0.5 px-2.5 py-2 rounded-xl border text-left transition-colors ${
                     active
                       ? 'bg-sky-500/18 border-sky-400/70 text-sky-100'
-                      : 'bg-[#040d1e] border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700'
+                      : 'bg-[var(--surface-elevated)] border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700'
                   }`}
                 >
                   <div className="flex items-center gap-1.5 w-full">
@@ -260,7 +260,7 @@ export const Conductors101Workbench: React.FC<Conductors101WorkbenchProps> = ({
                   className={`py-1.5 rounded-lg border text-[10.5px] font-semibold transition-colors ${
                     params.eqChargeMicroC > 0 && params.eqRelaxationPct >= 99
                       ? 'bg-rose-500/20 border-rose-400/60 text-rose-200'
-                      : 'bg-[#040d1e] border-slate-700/80 text-slate-300 hover:border-rose-400/40'
+                      : 'bg-[var(--surface-elevated)] border-slate-700/80 text-slate-300 hover:border-rose-400/40'
                   }`}
                 >
                   +Q Deficit
@@ -271,7 +271,7 @@ export const Conductors101Workbench: React.FC<Conductors101WorkbenchProps> = ({
                   className={`py-1.5 rounded-lg border text-[10.5px] font-semibold transition-colors ${
                     params.eqChargeMicroC < 0 && params.eqRelaxationPct >= 99
                       ? 'bg-sky-500/20 border-sky-400/60 text-sky-200'
-                      : 'bg-[#040d1e] border-slate-700/80 text-slate-300 hover:border-sky-400/40'
+                      : 'bg-[var(--surface-elevated)] border-slate-700/80 text-slate-300 hover:border-sky-400/40'
                   }`}
                 >
                   −Q Electrons
@@ -361,7 +361,7 @@ export const Conductors101Workbench: React.FC<Conductors101WorkbenchProps> = ({
                 className={`w-full py-1.5 rounded-lg border text-[11px] font-semibold transition-colors ${
                   params.eqCutaway
                     ? 'bg-sky-500/18 border-sky-400/55 text-sky-200'
-                    : 'bg-[#040d1e] border-slate-700 text-slate-400'
+                    : 'bg-[var(--surface-elevated)] border-slate-700 text-slate-400'
                 }`}
               >
                 {params.eqCutaway ? 'Cutaway Interior: ON (Inspect E_in = 0)' : 'Cutaway Interior: OFF'}
@@ -379,7 +379,7 @@ export const Conductors101Workbench: React.FC<Conductors101WorkbenchProps> = ({
                   className={`py-1.5 rounded-lg border text-[10.5px] font-semibold transition-colors ${
                     params.curvSubMode === 'pear_conductor'
                       ? 'bg-sky-500/20 border-sky-400/65 text-sky-100'
-                      : 'bg-[#040d1e] border-slate-700/80 text-slate-300'
+                      : 'bg-[var(--surface-elevated)] border-slate-700/80 text-slate-300'
                   }`}
                 >
                   Sharp Pear Body
@@ -390,7 +390,7 @@ export const Conductors101Workbench: React.FC<Conductors101WorkbenchProps> = ({
                   className={`py-1.5 rounded-lg border text-[10.5px] font-semibold transition-colors ${
                     params.curvSubMode === 'connected_spheres'
                       ? 'bg-amber-500/20 border-amber-400/65 text-amber-100'
-                      : 'bg-[#040d1e] border-slate-700/80 text-slate-300'
+                      : 'bg-[var(--surface-elevated)] border-slate-700/80 text-slate-300'
                   }`}
                 >
                   2 Wired Spheres
@@ -490,7 +490,7 @@ export const Conductors101Workbench: React.FC<Conductors101WorkbenchProps> = ({
                   className={`py-1.5 rounded-lg border text-[10.5px] font-semibold transition-colors ${
                     params.polarGeometry === 'sphere'
                       ? 'bg-sky-500/20 border-sky-400/65 text-sky-100'
-                      : 'bg-[#040d1e] border-slate-700/80 text-slate-300'
+                      : 'bg-[var(--surface-elevated)] border-slate-700/80 text-slate-300'
                   }`}
                 >
                   Conducting Sphere
@@ -501,7 +501,7 @@ export const Conductors101Workbench: React.FC<Conductors101WorkbenchProps> = ({
                   className={`py-1.5 rounded-lg border text-[10.5px] font-semibold transition-colors ${
                     params.polarGeometry === 'slab'
                       ? 'bg-sky-500/20 border-sky-400/65 text-sky-100'
-                      : 'bg-[#040d1e] border-slate-700/80 text-slate-300'
+                      : 'bg-[var(--surface-elevated)] border-slate-700/80 text-slate-300'
                   }`}
                 >
                   Conducting Slab
@@ -552,7 +552,7 @@ export const Conductors101Workbench: React.FC<Conductors101WorkbenchProps> = ({
                 className={`w-full py-1.5 rounded-lg border text-[11px] font-semibold transition-colors ${
                   params.polarShowDecomp
                     ? 'bg-emerald-500/18 border-emerald-400/55 text-emerald-200'
-                    : 'bg-[#040d1e] border-slate-700 text-slate-400'
+                    : 'bg-[var(--surface-elevated)] border-slate-700 text-slate-400'
                 }`}
               >
                 {params.polarShowDecomp ? 'Interior E_ext + E_ind = 0: SHOWN' : 'Interior E_ext + E_ind = 0: HIDDEN'}
@@ -577,7 +577,7 @@ export const Conductors101Workbench: React.FC<Conductors101WorkbenchProps> = ({
                   className={`py-1.5 rounded-lg border text-[10.5px] font-semibold transition-colors ${
                     Math.abs(params.shieldCavityQMicroC) < 0.05 && params.shieldExtFieldKVPerM > 1
                       ? 'bg-emerald-500/20 border-emerald-400/60 text-emerald-200'
-                      : 'bg-[#040d1e] border-slate-700/80 text-slate-300'
+                      : 'bg-[var(--surface-elevated)] border-slate-700/80 text-slate-300'
                   }`}
                 >
                   Pure Faraday Cage
@@ -595,7 +595,7 @@ export const Conductors101Workbench: React.FC<Conductors101WorkbenchProps> = ({
                   className={`py-1.5 rounded-lg border text-[10.5px] font-semibold transition-colors ${
                     Math.abs(params.shieldCavityQMicroC) >= 0.5
                       ? 'bg-rose-500/20 border-rose-400/60 text-rose-200'
-                      : 'bg-[#040d1e] border-slate-700/80 text-slate-300'
+                      : 'bg-[var(--surface-elevated)] border-slate-700/80 text-slate-300'
                   }`}
                 >
                   Cavity Charge +q
@@ -698,7 +698,7 @@ export const Conductors101Workbench: React.FC<Conductors101WorkbenchProps> = ({
                     className={`py-1.5 px-2 rounded-lg border text-[10.5px] font-semibold transition-colors ${
                       on
                         ? 'bg-sky-500/18 border-sky-400/55 text-sky-200'
-                        : 'bg-[#040d1e] border-slate-800 text-slate-400 hover:text-slate-200'
+                        : 'bg-[var(--surface-elevated)] border-slate-800 text-slate-400 hover:text-slate-200'
                     }`}
                   >
                     {ov.label}
@@ -710,7 +710,7 @@ export const Conductors101Workbench: React.FC<Conductors101WorkbenchProps> = ({
         </div>
 
         {/* Bottom Transport Controls */}
-        <div className="grid grid-cols-3 gap-1.5 px-3 py-2.5 border-t border-sky-400/15 bg-[#040c1b]">
+        <div className="grid grid-cols-3 gap-1.5 px-3 py-2.5 border-t border-sky-400/15 bg-[var(--surface-canvas)]">
           <button
             type="button"
             onClick={handleTogglePlay}
@@ -752,7 +752,7 @@ export const Conductors101Workbench: React.FC<Conductors101WorkbenchProps> = ({
       />
 
       {/* Bottom Live Insight Strip */}
-      <div className="pointer-events-auto fixed bottom-3 left-1/2 -translate-x-1/2 max-w-[760px] z-20 flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#061226]/95 border border-sky-400/25 shadow-lg">
+      <div className="pointer-events-auto fixed bottom-3 left-1/2 -translate-x-1/2 max-w-[760px] z-20 flex items-center gap-2.5 px-4 py-2 rounded-full bg-[var(--surface-elevated)]/95 border border-sky-400/25 shadow-lg">
         <Compass className="w-4 h-4 text-sky-400 shrink-0" />
         <span className="text-[11px] text-slate-200 truncate">{evaluation.insight}</span>
       </div>
@@ -765,8 +765,8 @@ export const Conductors101Workbench: React.FC<Conductors101WorkbenchProps> = ({
           aria-label="AP Physics C Topic 10.1 Course Requirements"
           className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 p-4"
         >
-          <div className="w-full max-w-2xl rounded-2xl bg-[#07142b] border border-sky-400/35 shadow-2xl overflow-hidden">
-            <div className="flex items-center justify-between px-5 py-3.5 border-b border-sky-400/20 bg-[#040c1b]">
+          <div className="w-full max-w-2xl rounded-2xl bg-[var(--surface-elevated)] border border-sky-400/35 shadow-2xl overflow-hidden">
+            <div className="flex items-center justify-between px-5 py-3.5 border-b border-sky-400/20 bg-[var(--surface-canvas)]">
               <div className="flex items-center gap-2">
                 <Info className="w-4 h-4 text-sky-400" />
                 <h2 className="text-sm font-bold text-slate-100">
@@ -783,7 +783,7 @@ export const Conductors101Workbench: React.FC<Conductors101WorkbenchProps> = ({
               </button>
             </div>
             <div className="p-5 space-y-3 text-xs text-slate-200 max-h-[75vh] overflow-y-auto">
-              <div className="rounded-xl bg-[#040d1e] border border-sky-400/20 p-3">
+              <div className="rounded-xl bg-[var(--surface-elevated)] border border-sky-400/20 p-3">
                 <div className="text-[10px] font-bold uppercase tracking-wider text-sky-300 mb-1">
                   Learning Objective 10.1.A
                 </div>
@@ -792,32 +792,32 @@ export const Conductors101Workbench: React.FC<Conductors101WorkbenchProps> = ({
                 </p>
               </div>
               <div className="grid sm:grid-cols-2 gap-2.5">
-                <div className="rounded-xl bg-[#040d1e] border border-slate-800 p-3 space-y-1">
+                <div className="rounded-xl bg-[var(--surface-elevated)] border border-slate-800 p-3 space-y-1">
                   <div className="font-mono text-[10px] text-sky-300">10.1.A.1 &amp; 10.1.A.2</div>
                   <p className="text-[11px] text-slate-300 leading-relaxed">
                     Ideal conductors allow electrons to move freely. Mutual repulsion forces excess electrons (−Q) or electron deficiency (+Q) entirely onto the outer surface.
                   </p>
                 </div>
-                <div className="rounded-xl bg-[#040d1e] border border-slate-800 p-3 space-y-1">
+                <div className="rounded-xl bg-[var(--surface-elevated)] border border-slate-800 p-3 space-y-1">
                   <div className="font-mono text-[10px] text-amber-300">10.1.A.3.i–iii</div>
                   <p className="text-[11px] text-slate-300 leading-relaxed">
                     Equilibrium is reached almost instantaneously (~10⁻¹⁸ s). The entire conductor becomes an equipotential surface, with higher charge density σ at sharp points or edges.
                   </p>
                 </div>
-                <div className="rounded-xl bg-[#040d1e] border border-slate-800 p-3 space-y-1">
+                <div className="rounded-xl bg-[var(--surface-elevated)] border border-slate-800 p-3 space-y-1">
                   <div className="font-mono text-[10px] text-emerald-300">10.1.A.4 &amp; 10.1.A.5</div>
                   <p className="text-[11px] text-slate-300 leading-relaxed">
                     There is zero net charge and zero electric field inside the conductor (E_in = 0). Just outside the surface, the electric field is strictly perpendicular (E⊥ = |σ|/ε₀).
                   </p>
                 </div>
-                <div className="rounded-xl bg-[#040d1e] border border-slate-800 p-3 space-y-1">
+                <div className="rounded-xl bg-[var(--surface-elevated)] border border-slate-800 p-3 space-y-1">
                   <div className="font-mono text-[10px] text-rose-300">10.1.A.6 &amp; 10.1.A.7</div>
                   <p className="text-[11px] text-slate-300 leading-relaxed">
                     External fields polarize conductors so E_ind = −E_ext preserves an equipotential interior. Closed conducting shells create Faraday-shielded regions free of external electric fields.
                   </p>
                 </div>
               </div>
-              <div className="rounded-xl bg-[#040d1e] border border-sky-400/20 p-3 flex items-center justify-between">
+              <div className="rounded-xl bg-[var(--surface-elevated)] border border-sky-400/20 p-3 flex items-center justify-between">
                 <span className="text-[11px] text-slate-300">Suggested AP Skills Integrated:</span>
                 <span className="font-mono text-[11px] font-bold text-sky-300">1.A · 2.C · 3.B · 3.C</span>
               </div>
