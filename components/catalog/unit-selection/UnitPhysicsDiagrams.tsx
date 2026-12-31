@@ -41,6 +41,9 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
 
   const arrowPrimary = `arrow-p-${subtopicId}`;
   const arrowSecondary = `arrow-s-${subtopicId}`;
+  const arrowWarm = `arrow-w-${subtopicId}`;
+  const arrowRed = `arrow-r-${subtopicId}`;
+  const arrowBlue = `arrow-b-${subtopicId}`;
   const glowId = `glow-${subtopicId}`;
 
   return (
@@ -91,6 +94,57 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
               strokeLinejoin="round"
             />
           </marker>
+          <marker
+            id={arrowWarm}
+            viewBox="0 0 8 8"
+            refX="6.4"
+            refY="4"
+            markerWidth="5.2"
+            markerHeight="5.2"
+            orient="auto-start-reverse"
+          >
+            <path
+              d="M1 1.2L6.8 4L1 6.8"
+              stroke={T.warm}
+              strokeWidth="1.35"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </marker>
+          <marker
+            id={arrowRed}
+            viewBox="0 0 8 8"
+            refX="6.4"
+            refY="4"
+            markerWidth="5.2"
+            markerHeight="5.2"
+            orient="auto-start-reverse"
+          >
+            <path
+              d="M1 1.2L6.8 4L1 6.8"
+              stroke={T.red}
+              strokeWidth="1.35"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </marker>
+          <marker
+            id={arrowBlue}
+            viewBox="0 0 8 8"
+            refX="6.4"
+            refY="4"
+            markerWidth="5.2"
+            markerHeight="5.2"
+            orient="auto-start-reverse"
+          >
+            <path
+              d="M1 1.2L6.8 4L1 6.8"
+              stroke={T.blue}
+              strokeWidth="1.35"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </marker>
           <radialGradient id={glowId} cx="50%" cy="50%" r="50%">
             <stop offset="0%" stopColor={palette.svgGlowColor} stopOpacity="0.22" />
             <stop offset="100%" stopColor={palette.svgGlowColor} stopOpacity="0" />
@@ -114,10 +168,10 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
             </g>
             <g style={layerStyle(6.4, 4.8)}>
               <circle cx="66" cy="46" r="12" fill={`url(#${glowId})`} />
-              <circle cx="66" cy="46" r="4.5" fill={primary} stroke={darkFill} strokeWidth="1.35" />
-              <line x1="66" y1="38" x2="66" y2="54" stroke={highlight} strokeWidth="1" />
-              <line x1="58" y1="46" x2="74" y2="46" stroke={highlight} strokeWidth="1" />
-              <text x="74" y="42" fill={highlight} fontSize="7.5" fontFamily="monospace">CM</text>
+              <circle cx="66" cy="46" r="4.5" fill={T.warm} stroke={darkFill} strokeWidth="1.35" />
+              <line x1="66" y1="38" x2="66" y2="54" stroke={T.warmSoft} strokeWidth="1" />
+              <line x1="58" y1="46" x2="74" y2="46" stroke={T.warmSoft} strokeWidth="1" />
+              <text x="74" y="42" fill={T.warmSoft} fontSize="7.5" fontFamily="monospace">CM</text>
             </g>
           </>
         )}
@@ -134,9 +188,9 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
               <g transform="translate(68 48) rotate(-27.5)">
                 <rect x="-13" y="-16" width="26" height="16" rx="2.5" fill={blockFill} stroke={secondary} strokeWidth="1.35" />
               </g>
-              {/* Gravity mg straight down */}
-              <line x1="64" y1="41" x2="64" y2="71" stroke={secondary} strokeWidth="1.75" strokeLinecap="round" markerEnd={`url(#${arrowSecondary})`} />
-              <text x="68" y="69" fill={secondary} fontSize="8" fontFamily="serif" fontStyle="italic">mg</text>
+              {/* Gravity mg straight down (subtle warm brass accent) */}
+              <line x1="64" y1="41" x2="64" y2="71" stroke={T.warm} strokeWidth="1.75" strokeLinecap="round" markerEnd={`url(#${arrowWarm})`} />
+              <text x="68" y="69" fill={T.warmSoft} fontSize="8" fontFamily="serif" fontStyle="italic">mg</text>
             </g>
             <g style={layerStyle(6.4, 4.8)}>
               <circle cx="64" cy="41" r="9.5" fill={`url(#${glowId})`} />
@@ -160,12 +214,12 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
             <g style={layerStyle(3.2, 2.2)}>
               {/* Pulley wheel */}
               <circle cx="66" cy="27" r="10.5" fill={blockFill} stroke={secondary} strokeWidth="1.35" />
-              <circle cx="66" cy="27" r="2.5" fill={primary} />
+              <circle cx="66" cy="27" r="2.5" fill={T.warm} />
               {/* Rope lines */}
               <line x1="55.5" y1="27" x2="55.5" y2="56" stroke={secondary} strokeWidth="1.35" />
               <line x1="76.5" y1="27" x2="76.5" y2="48" stroke={secondary} strokeWidth="1.35" />
               {/* Suspended masses */}
-              <rect x="46.5" y="56" width="18" height="18" rx="3" fill={blockFill} stroke={secondary} strokeWidth="1.35" />
+              <rect x="46.5" y="56" width="18" height="18" rx="3" fill={blockFill} stroke={T.warm} strokeWidth="1.35" />
               <rect x="69" y="48" width="15" height="14" rx="2.5" fill={blockFill} stroke={secondary} strokeWidth="1.35" />
             </g>
             <g style={layerStyle(6.2, 4.6)}>
@@ -192,9 +246,9 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
               <circle cx="66" cy="46" r="11" fill={`url(#${glowId})`} />
               <line x1="66" y1="37" x2="66" y2="16" stroke={primary} strokeWidth="1.75" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
               <line x1="66" y1="55" x2="66" y2="76" stroke={primary} strokeWidth="1.75" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
-              <line x1="57" y1="46" x2="36" y2="46" stroke={primary} strokeWidth="1.75" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
-              <line x1="75" y1="46" x2="96" y2="46" stroke={primary} strokeWidth="1.75" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
-              <circle cx="66" cy="46" r="2.6" fill={highlight} />
+              <line x1="57" y1="46" x2="36" y2="46" stroke={T.blue} strokeWidth="1.75" strokeLinecap="round" markerEnd={`url(#${arrowBlue})`} />
+              <line x1="75" y1="46" x2="96" y2="46" stroke={T.blue} strokeWidth="1.75" strokeLinecap="round" markerEnd={`url(#${arrowBlue})`} />
+              <circle cx="66" cy="46" r="2.6" fill={T.warm} />
             </g>
           </>
         )}
@@ -219,8 +273,8 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
               <circle cx="99" cy="45" r="5.5" fill={blockFill} stroke={secondary} strokeWidth="1.35" />
               <line x1="58" y1="39.5" x2="99" y2="39.5" stroke={secondary} strokeWidth="1.35" />
               <line x1="104.5" y1="45" x2="104.5" y2="62" stroke={secondary} strokeWidth="1.35" />
-              {/* Hanging block */}
-              <rect x="97.5" y="62" width="14" height="14" rx="2.5" fill={blockFill} stroke={primary} strokeWidth="1.35" />
+              {/* Hanging block (subtle warm brass accent) */}
+              <rect x="97.5" y="62" width="14" height="14" rx="2.5" fill={blockFill} stroke={T.warm} strokeWidth="1.5" />
             </g>
             <g style={layerStyle(6.4, 4.6)}>
               {/* Acceleration arrows */}
@@ -241,8 +295,8 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
               {/* Primary planet / shell */}
               <circle cx="44" cy="52" r="14" fill={blockFill} stroke={secondary} strokeWidth="1.35" />
               <circle cx="44" cy="52" r="8" stroke={muted} strokeWidth="1" strokeDasharray="2 2" />
-              {/* Satellite */}
-              <circle cx="98" cy="34" r="6" fill={blockFill} stroke={primary} strokeWidth="1.35" />
+              {/* Satellite (subtle warm brass accent) */}
+              <circle cx="98" cy="34" r="6" fill={blockFill} stroke={T.warm} strokeWidth="1.5" />
             </g>
             <g style={layerStyle(6.4, 4.8)}>
               <circle cx="98" cy="34" r="11" fill={`url(#${glowId})`} />
@@ -271,10 +325,10 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
             <g style={layerStyle(6.4, 4.6)}>
               {/* Applied pull right */}
               <line x1="82" y1="50" x2="114" y2="50" stroke={primary} strokeWidth="1.75" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
-              {/* Opposing friction left along contact surface */}
-              <line x1="48" y1="60" x2="19" y2="60" stroke={highlight} strokeWidth="1.75" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
+              {/* Opposing friction left along contact surface (subtle soft coral accent) */}
+              <line x1="48" y1="60" x2="19" y2="60" stroke={T.red} strokeWidth="1.75" strokeLinecap="round" markerEnd={`url(#${arrowRed})`} />
               <text x="100" y="45" fill={highlight} fontSize="8" fontFamily="serif" fontStyle="italic">F</text>
-              <text x="20" y="55" fill={highlight} fontSize="8" fontFamily="serif" fontStyle="italic">f</text>
+              <text x="20" y="55" fill={T.redSoft} fontSize="8" fontFamily="serif" fontStyle="italic">f</text>
             </g>
           </>
         )}
@@ -291,11 +345,11 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
               <text x="73" y="82" fill={secondary} fontSize="7.5" fontFamily="serif" fontStyle="italic">x₀</text>
             </g>
             <g style={layerStyle(3.6, 2.2)}>
-              {/* Coiled spring */}
+              {/* Coiled spring (subtle warm brass accent) */}
               <path
                 d="M18 46 L27 46 L31 35 L38 57 L45 35 L52 57 L59 35 L66 57 L71 46 L82 46"
-                stroke={secondary}
-                strokeWidth="1.75"
+                stroke={T.warm}
+                strokeWidth="1.6"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
@@ -319,9 +373,9 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
               {/* Axes */}
               <line x1="18" y1="74" x2="118" y2="74" stroke={muted} strokeWidth="1.35" strokeLinecap="round" />
               <line x1="18" y1="74" x2="18" y2="12" stroke={muted} strokeWidth="1.35" strokeLinecap="round" />
-              {/* Horizontal terminal velocity asymptote v_T */}
-              <line x1="18" y1="24" x2="116" y2="24" stroke={primary} strokeOpacity="0.55" strokeWidth="1.35" strokeDasharray="3.5 3" />
-              <text x="106" y="19" fill={highlight} fontSize="8" fontFamily="serif" fontStyle="italic">v_T</text>
+              {/* Horizontal terminal velocity asymptote v_T (subtle warm brass accent) */}
+              <line x1="18" y1="24" x2="116" y2="24" stroke={T.warm} strokeOpacity="0.65" strokeWidth="1.35" strokeDasharray="3.5 3" />
+              <text x="106" y="19" fill={T.warmSoft} fontSize="8" fontFamily="serif" fontStyle="italic">v_T</text>
               <text x="120" y="77" fill={secondary} fontSize="8" fontFamily="serif" fontStyle="italic">t</text>
             </g>
             <g style={layerStyle(3.2, 2.4)}>
@@ -333,7 +387,7 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
             </g>
             <g style={layerStyle(6.4, 4.6)}>
               <circle cx="76" cy="28" r="10" fill={`url(#${glowId})`} />
-              <circle cx="76" cy="28" r="3.4" fill={highlight} stroke={darkFill} strokeWidth="1.35" />
+              <circle cx="76" cy="28" r="3.4" fill={T.warm} stroke={darkFill} strokeWidth="1.35" />
             </g>
           </>
         )}
@@ -354,10 +408,10 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
               <circle cx="88" cy="28" r="10.5" fill={`url(#${glowId})`} />
               {/* Centripetal acceleration inward */}
               <line x1="88" y1="28" x2="70" y2="41.5" stroke={primary} strokeWidth="1.75" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
-              {/* Tangential velocity */}
-              <line x1="88" y1="28" x2="105" y2="50" stroke={highlight} strokeWidth="1.75" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
+              {/* Tangential velocity (subtle warm brass accent) */}
+              <line x1="88" y1="28" x2="105" y2="50" stroke={T.warm} strokeWidth="1.75" strokeLinecap="round" markerEnd={`url(#${arrowWarm})`} />
               <circle cx="88" cy="28" r="3.6" fill={highlight} stroke={darkFill} strokeWidth="1.35" />
-              <text x="106" y="47" fill={highlight} fontSize="8.5" fontFamily="serif" fontStyle="italic">v</text>
+              <text x="106" y="47" fill={T.warmSoft} fontSize="8.5" fontFamily="serif" fontStyle="italic">v</text>
               <text x="54" y="34" fill={primary} fontSize="8" fontFamily="serif" fontStyle="italic">a_c</text>
             </g>
           </>
@@ -383,8 +437,8 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
               {/* Velocity vector */}
               <line x1="68" y1="57" x2="104" y2="57" stroke={primary} strokeWidth="1.75" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
               <text x="107" y="60" fill={highlight} fontSize="8.5" fontFamily="serif" fontStyle="italic">v</text>
-              {/* Operating point on parabola */}
-              <circle cx="80" cy="30" r="3.2" fill={highlight} stroke={darkFill} strokeWidth="1.35" />
+              {/* Operating point on parabola (subtle warm brass accent) */}
+              <circle cx="80" cy="30" r="3.4" fill={T.warm} stroke={darkFill} strokeWidth="1.35" />
             </g>
           </>
         )}
@@ -406,14 +460,14 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
             </g>
             <g style={layerStyle(6.4, 4.8)}>
               <circle cx="84" cy="28" r="10" fill={`url(#${glowId})`} />
-              {/* Angled applied force F */}
-              <line x1="56" y1="53" x2="96" y2="27" stroke={primary} strokeWidth="1.75" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
+              {/* Angled applied force F (subtle warm brass accent) */}
+              <line x1="56" y1="53" x2="96" y2="27" stroke={T.warm} strokeWidth="1.75" strokeLinecap="round" markerEnd={`url(#${arrowWarm})`} />
               {/* Parallel projection F_parallel */}
               <line x1="56" y1="53" x2="96" y2="53" stroke={highlight} strokeWidth="1.35" strokeDasharray="3 2" />
               {/* Angle arc */}
-              <path d="M68 53 A12 12 0 0 0 65 47" fill="none" stroke={highlight} strokeWidth="1.35" />
-              <text x="72" y="49" fill={highlight} fontSize="7.5" fontFamily="serif" fontStyle="italic">θ</text>
-              <text x="98" y="27" fill={highlight} fontSize="8.5" fontFamily="serif" fontStyle="italic">F</text>
+              <path d="M68 53 A12 12 0 0 0 65 47" fill="none" stroke={T.warm} strokeWidth="1.35" />
+              <text x="72" y="49" fill={T.warmSoft} fontSize="7.5" fontFamily="serif" fontStyle="italic">θ</text>
+              <text x="98" y="27" fill={T.warmSoft} fontSize="8.5" fontFamily="serif" fontStyle="italic">F</text>
               <text x="86" y="63" fill={primary} fontSize="7.5" fontFamily="serif" fontStyle="italic">F∥</text>
             </g>
           </>
@@ -1269,11 +1323,11 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
               <line x1="14" y1="67" x2="118" y2="67" stroke={muted} strokeWidth="1" />
             </g>
             <g style={layerStyle(3.2, 2.2)}>
-              {/* Spring-mass oscillator on left */}
+              {/* Spring-mass oscillator on left (subtle warm brass coil) */}
               <path
                 d="M14.5 31 L19 31 L22 25 L26 37 L30 25 L34 37 L38 25 L41 31 L44 31"
                 fill="none"
-                stroke={secondary}
+                stroke={T.warm}
                 strokeWidth="1.35"
                 strokeLinejoin="round"
                 strokeLinecap="round"
@@ -1304,10 +1358,10 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
             </g>
             <g style={layerStyle(6.4, 4.6)}>
               {/* Period T bracket over one full wave cycle */}
-              <line x1="16" y1="77" x2="64" y2="77" stroke={highlight} strokeWidth="1.35" />
-              <line x1="16" y1="74" x2="16" y2="80" stroke={highlight} strokeWidth="1.35" />
-              <line x1="64" y1="74" x2="64" y2="80" stroke={highlight} strokeWidth="1.35" />
-              <text x="40" y="84.5" textAnchor="middle" fill={highlight} fontSize="6.8" fontFamily="serif" fontStyle="italic">T = 2π/ω = 1/f</text>
+              <line x1="16" y1="77" x2="64" y2="77" stroke={T.warm} strokeWidth="1.35" />
+              <line x1="16" y1="74" x2="16" y2="80" stroke={T.warm} strokeWidth="1.35" />
+              <line x1="64" y1="74" x2="64" y2="80" stroke={T.warm} strokeWidth="1.35" />
+              <text x="40" y="84.5" textAnchor="middle" fill={T.warmSoft} fontSize="6.8" fontFamily="serif" fontStyle="italic">T = 2π/ω = 1/f</text>
               <text x="36" y="16" textAnchor="middle" fill={secondary} fontSize="6.5" fontFamily="serif" fontStyle="italic">k</text>
               <text x="109" y="30" fill={secondary} fontSize="6.8" fontFamily="serif" fontStyle="italic">l</text>
               <text x="96" y="84.5" textAnchor="middle" fill={primary} fontSize="6.5" fontFamily="serif">T_s · T_p</text>
@@ -1481,9 +1535,9 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
               <text x="64" y="61" fill={secondary} fontSize="8.5" fontFamily="serif" fontStyle="italic">r</text>
             </g>
             <g style={layerStyle(3.2, 2.4)}>
-              {/* Positive charge q1 */}
-              <circle cx="34" cy="46" r="11" fill={blockFill} stroke={primary} strokeWidth="1.75" />
-              <path d="M30 46 H38 M34 42 V50" stroke={highlight} strokeWidth="1.75" strokeLinecap="round" />
+              {/* Positive charge q1 (subtle soft coral polarity accent) */}
+              <circle cx="34" cy="46" r="11" fill={blockFill} stroke={T.red} strokeWidth="1.75" />
+              <path d="M30 46 H38 M34 42 V50" stroke={T.redSoft} strokeWidth="1.75" strokeLinecap="round" />
               {/* Negative charge q2 */}
               <circle cx="98" cy="46" r="11" fill={blockFill} stroke={secondary} strokeWidth="1.75" />
               <path d="M94 46 H102" stroke={secondary} strokeWidth="1.75" strokeLinecap="round" />
@@ -1517,10 +1571,10 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
               <text x="97" y="47.5" fill={secondary} fontSize="10" fontFamily="monospace">−</text>
             </g>
             <g style={layerStyle(6.4, 4.6)}>
-              {/* Electron transfer arc */}
-              <path d="M44 25 Q 66 10 86 24" stroke={primary} strokeWidth="1.75" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
+              {/* Electron transfer arc (subtle warm copper accent) */}
+              <path d="M44 25 Q 66 10 86 24" stroke={T.warm} strokeWidth="1.75" strokeLinecap="round" markerEnd={`url(#${arrowWarm})`} />
               <circle cx="65" cy="18" r="8" fill={`url(#${glowId})`} />
-              <text x="61" y="14" fill={highlight} fontSize="8" fontFamily="serif" fontStyle="italic">e⁻</text>
+              <text x="61" y="14" fill={T.warmSoft} fontSize="8" fontFamily="serif" fontStyle="italic">e⁻</text>
             </g>
           </>
         )}
@@ -1537,8 +1591,8 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
               <line x1="30" y1="46" x2="102" y2="46" stroke={muted} strokeWidth="1" strokeDasharray="3 3" />
             </g>
             <g style={layerStyle(3.2, 2.2)}>
-              <circle cx="28" cy="46" r="7.5" fill={blockFill} stroke={primary} strokeWidth="1.35" />
-              <path d="M25 46 H31 M28 43 V49" stroke={highlight} strokeWidth="1.35" strokeLinecap="round" />
+              <circle cx="28" cy="46" r="7.5" fill={blockFill} stroke={T.red} strokeWidth="1.5" />
+              <path d="M25 46 H31 M28 43 V49" stroke={T.redSoft} strokeWidth="1.35" strokeLinecap="round" />
               <circle cx="104" cy="46" r="7.5" fill={blockFill} stroke={secondary} strokeWidth="1.35" />
               <path d="M101 46 H107" stroke={secondary} strokeWidth="1.35" strokeLinecap="round" />
             </g>
@@ -1546,7 +1600,7 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
               {/* Glowing test charge + tangent E vector */}
               <circle cx="66" cy="34" r="10.5" fill={`url(#${glowId})`} />
               <line x1="66" y1="34" x2="84" y2="34" stroke={primary} strokeWidth="1.75" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
-              <circle cx="66" cy="34" r="3.4" fill={highlight} stroke={darkFill} strokeWidth="1.35" />
+              <circle cx="66" cy="34" r="3.4" fill={T.warm} stroke={darkFill} strokeWidth="1.35" />
               <text x="74" y="29" fill={highlight} fontSize="8" fontFamily="serif" fontStyle="italic">E</text>
             </g>
           </>
@@ -1565,9 +1619,9 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
             <g style={layerStyle(3.2, 2.2)}>
               {/* Charged ring seen in perspective */}
               <ellipse cx="36" cy="46" rx="10" ry="28" fill={blockFill} fillOpacity="0.4" stroke={secondary} strokeWidth="1.75" />
-              {/* Highlighted dq element */}
-              <circle cx="36" cy="18" r="3.5" fill={primary} />
-              <text x="20" y="16" fill={highlight} fontSize="8" fontFamily="serif" fontStyle="italic">dq</text>
+              {/* Highlighted dq element (subtle warm copper accent) */}
+              <circle cx="36" cy="18" r="3.6" fill={T.warm} />
+              <text x="20" y="16" fill={T.warmSoft} fontSize="8" fontFamily="serif" fontStyle="italic">dq</text>
             </g>
             <g style={layerStyle(6.4, 4.6)}>
               {/* Resultant axial electric field E at point P */}
@@ -1606,11 +1660,11 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
               <line x1="60" y1="62" x2="108" y2="62" stroke={secondary} strokeWidth="1.35" strokeLinecap="round" markerEnd={`url(#${arrowSecondary})`} />
             </g>
             <g style={layerStyle(6.4, 4.6)}>
-              {/* Outward normal vector dA */}
+              {/* Outward normal vector dA (subtle warm copper accent) */}
               <circle cx="60" cy="45" r="9.5" fill={`url(#${glowId})`} />
-              <line x1="60" y1="45" x2="96" y2="27" stroke={primary} strokeWidth="1.75" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
-              <circle cx="60" cy="45" r="2.8" fill={highlight} />
-              <text x="95" y="23" fill={highlight} fontSize="8" fontFamily="serif" fontStyle="italic">dA</text>
+              <line x1="60" y1="45" x2="96" y2="27" stroke={T.warm} strokeWidth="1.75" strokeLinecap="round" markerEnd={`url(#${arrowWarm})`} />
+              <circle cx="60" cy="45" r="2.8" fill={T.warmSoft} />
+              <text x="95" y="23" fill={T.warmSoft} fontSize="8" fontFamily="serif" fontStyle="italic">dA</text>
             </g>
           </>
         )}
@@ -1633,10 +1687,10 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
               <line x1="52" y1="58" x2="40" y2="70" stroke={secondary} strokeWidth="1.35" strokeLinecap="round" markerEnd={`url(#${arrowSecondary})`} />
             </g>
             <g style={layerStyle(6.4, 4.6)}>
-              {/* Enclosed central charge Q_enc */}
+              {/* Enclosed central charge Q_enc (subtle soft coral accent) */}
               <circle cx="66" cy="44" r="12" fill={`url(#${glowId})`} />
-              <circle cx="66" cy="44" r="7" fill={blockFill} stroke={highlight} strokeWidth="1.75" />
-              <path d="M63 44 H69 M66 41 V47" stroke={highlight} strokeWidth="1.35" strokeLinecap="round" />
+              <circle cx="66" cy="44" r="7" fill={blockFill} stroke={T.red} strokeWidth="1.75" />
+              <path d="M63 44 H69 M66 41 V47" stroke={T.redSoft} strokeWidth="1.35" strokeLinecap="round" />
             </g>
           </>
         )}
@@ -1652,11 +1706,11 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
               <text x="15" y="18" fill={muted} fontSize="7.5" fontFamily="serif" fontStyle="italic">U</text>
             </g>
             <g style={layerStyle(3.2, 2.2)}>
-              {/* Repulsive +U_E(r) = +k q1 q2 / r curve */}
+              {/* Repulsive +U_E(r) = +k q1 q2 / r curve (subtle warm copper accent) */}
               <path
                 d="M32 15 Q42 36 108 42"
                 fill="none"
-                stroke={highlight}
+                stroke={T.warm}
                 strokeWidth="1.75"
                 strokeLinecap="round"
               />
@@ -1675,12 +1729,12 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
             <g style={layerStyle(6.4, 4.6)}>
               {/* Interacting point charges q1 (+) and q2 (+) */}
               <circle cx="52" cy="24" r="9.5" fill={`url(#${glowId})`} />
-              <circle cx="52" cy="24" r="5.2" fill={blockFill} stroke={highlight} strokeWidth="1.35" />
-              <path d="M50 24 H54 M52 22 V26" stroke={highlight} strokeWidth="1.35" strokeLinecap="round" />
+              <circle cx="52" cy="24" r="5.2" fill={blockFill} stroke={T.warm} strokeWidth="1.35" />
+              <path d="M50 24 H54 M52 22 V26" stroke={T.warmSoft} strokeWidth="1.35" strokeLinecap="round" />
               <circle cx="94" cy="24" r="5.2" fill={blockFill} stroke={primary} strokeWidth="1.35" />
               <path d="M92 24 H96 M94 22 V26" stroke={primary} strokeWidth="1.35" strokeLinecap="round" />
               <text x="97" y="64" fill={primary} fontSize="7" fontFamily="serif" fontStyle="italic">−U</text>
-              <text x="97" y="34" fill={highlight} fontSize="7" fontFamily="serif" fontStyle="italic">+U</text>
+              <text x="97" y="34" fill={T.warmSoft} fontSize="7" fontFamily="serif" fontStyle="italic">+U</text>
             </g>
           </>
         )}
@@ -1692,7 +1746,7 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
               {/* Outer equipotential isolines (dashed V = const rings) */}
               <circle cx="52" cy="45" r="33" fill="none" stroke={muted} strokeWidth="1.35" strokeDasharray="3.5 2.5" />
               <circle cx="52" cy="45" r="22" fill="none" stroke={secondary} strokeWidth="1.35" strokeDasharray="3 2.2" />
-              <circle cx="52" cy="45" r="12.5" fill="none" stroke={highlight} strokeWidth="1.35" strokeDasharray="2.5 2" />
+              <circle cx="52" cy="45" r="12.5" fill="none" stroke={T.warm} strokeWidth="1.35" strokeDasharray="2.5 2" />
             </g>
             <g style={layerStyle(3.2, 2.2)}>
               {/* Perpendicular E field arrows pointing outward toward lower V */}
@@ -1702,10 +1756,10 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
               <line x1="39" y1="45" x2="18" y2="45" stroke={primary} strokeWidth="1.35" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
             </g>
             <g style={layerStyle(6.4, 4.6)}>
-              {/* Central positive source charge +Q */}
+              {/* Central positive source charge +Q (subtle warm copper core) */}
               <circle cx="52" cy="45" r="10.5" fill={`url(#${glowId})`} />
-              <circle cx="52" cy="45" r="5.4" fill={blockFill} stroke={highlight} strokeWidth="1.35" />
-              <path d="M50 45 H54 M52 43 V47" stroke={highlight} strokeWidth="1.35" strokeLinecap="round" />
+              <circle cx="52" cy="45" r="5.4" fill={blockFill} stroke={T.warm} strokeWidth="1.35" />
+              <path d="M50 45 H54 M52 43 V47" stroke={T.warmSoft} strokeWidth="1.35" strokeLinecap="round" />
               {/* V1 > V2 and E labels */}
               <text x="89" y="25" fill={highlight} fontSize="7.2" fontFamily="serif" fontStyle="italic">V₁ &gt; V₂</text>
               <text x="98" y="42" fill={primary} fontSize="7.8" fontFamily="serif" fontStyle="italic">E</text>
@@ -1718,8 +1772,8 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
         {subtopicId === 'sub-9-3' && (
           <>
             <g style={layerStyle(-2, -1.4)}>
-              {/* Left high-potential plate (+V) & right low-potential plate (0 V) */}
-              <rect x="16" y="16" width="5" height="58" rx="1.5" fill={blockFill} stroke={highlight} strokeWidth="1.35" />
+              {/* Left high-potential plate (+V, subtle warm copper) & right low-potential plate (0 V) */}
+              <rect x="16" y="16" width="5" height="58" rx="1.5" fill={blockFill} stroke={T.warm} strokeWidth="1.5" />
               <rect x="74" y="16" width="5" height="58" rx="1.5" fill={blockFill} stroke={muted} strokeWidth="1.35" />
               {/* Equipotential dashed lines between plates */}
               <line x1="36" y1="20" x2="36" y2="70" stroke={muted} strokeWidth="1" strokeDasharray="2.5 2.5" />
@@ -1731,20 +1785,20 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
             <g style={layerStyle(3.2, 2.2)}>
               {/* Accelerating particle path + velocity vector */}
               <line x1="25" y1="45" x2="66" y2="45" stroke={primary} strokeWidth="1.75" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
-              {/* Complementary U_E and K energy conservation bars */}
-              <rect x="91" y="48" width="9" height="22" rx="1.5" fill={blockFill} stroke={secondary} strokeWidth="1.35" />
+              {/* Complementary U_E (warm copper) and K (periwinkle) energy conservation bars */}
+              <rect x="91" y="48" width="9" height="22" rx="1.5" fill={tint(T.warm, 0.3)} stroke={T.warm} strokeWidth="1.35" />
               <rect x="104" y="34" width="9" height="36" rx="1.5" fill={primary} fillOpacity="0.35" stroke={primary} strokeWidth="1.35" />
             </g>
             <g style={layerStyle(6.4, 4.6)}>
               {/* Glowing accelerated charge +q */}
               <circle cx="42" cy="45" r="9.5" fill={`url(#${glowId})`} />
-              <circle cx="42" cy="45" r="4.8" fill={blockFill} stroke={highlight} strokeWidth="1.35" />
-              <path d="M40 45 H44 M42 43 V47" stroke={highlight} strokeWidth="1.35" strokeLinecap="round" />
+              <circle cx="42" cy="45" r="4.8" fill={blockFill} stroke={T.warm} strokeWidth="1.35" />
+              <path d="M40 45 H44 M42 43 V47" stroke={T.warmSoft} strokeWidth="1.35" strokeLinecap="round" />
               {/* Crisp physics notation labels */}
-              <text x="14" y="13" fill={highlight} fontSize="6.8" fontFamily="serif" fontStyle="italic">+V</text>
+              <text x="14" y="13" fill={T.warmSoft} fontSize="6.8" fontFamily="serif" fontStyle="italic">+V</text>
               <text x="72" y="13" fill={secondary} fontSize="6.8" fontFamily="serif" fontStyle="italic">0V</text>
               <text x="53" y="39" fill={primary} fontSize="7.4" fontFamily="serif" fontStyle="italic">v</text>
-              <text x="92" y="80" fill={secondary} fontSize="6.6" fontFamily="serif" fontStyle="italic">U</text>
+              <text x="92" y="80" fill={T.warmSoft} fontSize="6.6" fontFamily="serif" fontStyle="italic">U</text>
               <text x="106" y="80" fill={primary} fontSize="6.6" fontFamily="serif" fontStyle="italic">K</text>
               <text x="96" y="20" fill={highlight} fontSize="6.6" fontFamily="serif" fontStyle="italic">E</text>
             </g>
@@ -1771,14 +1825,14 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
               <line x1="47" y1="62" x2="34" y2="75" stroke={primary} strokeWidth="1.35" strokeLinecap="round" markerEnd={`url(#${arrowPrimary})`} />
             </g>
             <g style={layerStyle(6.4, 4.6)}>
-              {/* Surface excess charge markers residing strictly on outer surface */}
+              {/* Surface excess charge markers residing strictly on outer surface (subtle warm copper beads) */}
               {[0, 60, 120, 180, 240, 300].map(deg => {
                 const rad = (deg * Math.PI) / 180;
                 const sx = 64 + Math.cos(rad) * 22;
                 const sy = 45 + Math.sin(rad) * 22;
                 return (
                   <g key={deg}>
-                    <circle cx={sx} cy={sy} r="3.4" fill={highlight} />
+                    <circle cx={sx} cy={sy} r="3.4" fill={T.warm} />
                     <path
                       d={`M${sx - 1.5} ${sy} H${sx + 1.5} M${sx} ${sy - 1.5} V${sy + 1.5}`}
                       stroke={darkFill}
@@ -1825,14 +1879,14 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
               {/* Left larger sphere R1 and right smaller sphere R2 */}
               <circle cx="36" cy="45" r="18" fill={blockFill} stroke={primary} strokeWidth="1.75" />
               <circle cx="88" cy="45" r="12" fill={blockFill} stroke={highlight} strokeWidth="1.75" />
-              {/* Charge transfer direction arrow along the wire */}
+              {/* Charge transfer direction arrow along the wire (subtle warm copper) */}
               <path
                 d="M52 21 L72 22.5"
                 fill="none"
-                stroke={primary}
+                stroke={T.warm}
                 strokeWidth="1.75"
                 strokeLinecap="round"
-                markerEnd={`url(#${arrowPrimary})`}
+                markerEnd={`url(#${arrowWarm})`}
               />
             </g>
             <g style={layerStyle(6.4, 4.6)}>
@@ -1846,7 +1900,7 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
                 { cx: 97, cy: 45 },
               ].map((pt, idx) => (
                 <g key={idx}>
-                  <circle cx={pt.cx} cy={pt.cy} r="2.9" fill={highlight} />
+                  <circle cx={pt.cx} cy={pt.cy} r="2.9" fill={T.warm} />
                   <path
                     d={`M${pt.cx - 1.3} ${pt.cy} H${pt.cx + 1.3} M${pt.cx} ${pt.cy - 1.3} V${pt.cy + 1.3}`}
                     stroke={darkFill}
@@ -1910,8 +1964,8 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
               <line x1="56" y1="65" x2="56" y2="78" stroke={muted} strokeWidth="1.35" strokeLinecap="round" />
             </g>
             <g style={layerStyle(3.2, 2.2)}>
-              {/* Top (+Q) and bottom (-Q) conducting plates */}
-              <rect x="20" y="22.5" width="72" height="5" rx="2" fill={blockFill} stroke={highlight} strokeWidth="1.75" />
+              {/* Top (+Q, subtle soft coral) and bottom (-Q, periwinkle) conducting plates */}
+              <rect x="20" y="22.5" width="72" height="5" rx="2" fill={blockFill} stroke={T.red} strokeWidth="1.75" />
               <rect x="20" y="60.5" width="72" height="5" rx="2" fill={blockFill} stroke={primary} strokeWidth="1.75" />
               {/* Uniform vertical electric field arrows from +Q to -Q */}
               {[34, 56, 78].map((xPos) => (
@@ -1932,7 +1986,7 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
               {/* + charge markers on top plate */}
               {[29, 47, 65, 83].map((cx) => (
                 <g key={`p-${cx}`}>
-                  <circle cx={cx} cy="25" r="2.7" fill={highlight} />
+                  <circle cx={cx} cy="25" r="2.7" fill={T.red} />
                   <path
                     d={`M${cx - 1.2} 25 H${cx + 1.2} M${cx} 23.8 V26.2`}
                     stroke={darkFill}
@@ -1953,7 +2007,7 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
                   />
                 </g>
               ))}
-              <text x="64" y="16.5" fill={highlight} fontSize="7.2" fontFamily="serif" fontStyle="italic">+Q</text>
+              <text x="64" y="16.5" fill={T.redSoft} fontSize="7.2" fontFamily="serif" fontStyle="italic">+Q</text>
               <text x="64" y="76" fill={primary} fontSize="7.2" fontFamily="serif" fontStyle="italic">−Q</text>
               <text x="60.5" y="46.5" fill={primary} fontSize="7.4" fontFamily="serif" fontStyle="italic">E</text>
               <text x="111.5" y="46.5" fill={secondary} fontSize="7.3" fontFamily="serif" fontStyle="italic">d</text>
@@ -1997,23 +2051,23 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
                 strokeLinecap="round"
                 markerEnd={`url(#${arrowPrimary})`}
               />
-              {/* Opposing upward induced field E_ind arrow on right */}
+              {/* Opposing upward induced field E_ind arrow on right (subtle warm copper) */}
               <line
                 x1="89"
                 y1="56"
                 x2="89"
                 y2="34"
-                stroke={highlight}
+                stroke={T.warm}
                 strokeWidth="1.75"
                 strokeLinecap="round"
-                markerEnd={`url(#${arrowPrimary})`}
+                markerEnd={`url(#${arrowWarm})`}
               />
               {/* Aligned bound molecular dipoles inside slab (- facing up, + facing down) */}
               {[48, 60, 72].map((dx) => (
                 <g key={dx}>
                   <line x1={dx} y1="35" x2={dx} y2="53" stroke={muted} strokeWidth="1.35" strokeLinecap="round" />
                   <circle cx={dx} cy="34" r="3.1" fill={primary} />
-                  <circle cx={dx} cy="54" r="3.1" fill={highlight} />
+                  <circle cx={dx} cy="54" r="3.1" fill={T.warm} />
                 </g>
               ))}
             </g>
@@ -2021,7 +2075,7 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
               <text x="67" y="14.5" fill={highlight} fontSize="7.2" fontFamily="serif" fontStyle="italic">+Q</text>
               <text x="67" y="79" fill={primary} fontSize="7.2" fontFamily="serif" fontStyle="italic">−Q</text>
               <text x="15" y="46.5" fill={primary} fontSize="7" fontFamily="serif" fontStyle="italic">E₀</text>
-              <text x="95" y="46.5" fill={highlight} fontSize="6.8" fontFamily="serif" fontStyle="italic">E_ind</text>
+              <text x="95" y="46.5" fill={T.warmSoft} fontSize="6.8" fontFamily="serif" fontStyle="italic">E_ind</text>
               <text x="103" y="32" fill={secondary} fontSize="7.8" fontFamily="serif" fontStyle="italic">κ</text>
             </g>
           </>
@@ -2060,16 +2114,16 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
               {/* Wire end caps */}
               <ellipse cx="18" cy="44" rx="5.5" ry="18" fill={blockFill} stroke={secondary} strokeWidth="1.75" />
               <ellipse cx="102" cy="44" rx="5.5" ry="18" fill={blockFill} stroke={secondary} strokeWidth="1.75" />
-              {/* Conventional current I & internal E field pointing right */}
+              {/* Conventional current I & internal E field pointing right (subtle warm copper) */}
               <line
                 x1="28"
                 y1="15"
                 x2="92"
                 y2="15"
-                stroke={highlight}
+                stroke={T.warm}
                 strokeWidth="1.75"
                 strokeLinecap="round"
-                markerEnd={`url(#${arrowPrimary})`}
+                markerEnd={`url(#${arrowWarm})`}
               />
               {/* Drifting electrons (e-) inside conductor */}
               {[
@@ -2095,7 +2149,7 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
               />
             </g>
             <g style={layerStyle(6.4, 4.6)}>
-              <text x="53" y="10.5" fill={highlight} fontSize="7.4" fontFamily="serif" fontStyle="italic">I, E</text>
+              <text x="53" y="10.5" fill={T.warmSoft} fontSize="7.4" fontFamily="serif" fontStyle="italic">I, E</text>
               <text x="67.5" y="34" fill={secondary} fontSize="7.2" fontFamily="serif" fontStyle="italic">A</text>
               <text x="55" y="83.5" fill={primary} fontSize="7.3" fontFamily="serif" fontStyle="italic">v_d (e⁻)</text>
             </g>
@@ -2128,10 +2182,10 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
               <rect x="38" y="16" width="22" height="8" fill={darkFill} />
               <circle cx="40" cy="20" r="2" fill={secondary} />
               <circle cx="58" cy="20" r="2" fill={secondary} />
-              <line x1="40" y1="20" x2="57" y2="14" stroke={highlight} strokeWidth="1.75" strokeLinecap="round" />
-              {/* Official CED Lightbulb on right */}
+              <line x1="40" y1="20" x2="57" y2="14" stroke={T.warm} strokeWidth="1.75" strokeLinecap="round" />
+              {/* Official CED Lightbulb on right (warm copper filament accent) */}
               <circle cx="102" cy="44" r="9.5" fill={blockFill} stroke={highlight} strokeWidth="1.75" />
-              <path d="M97 48 C97 38, 107 38, 107 48" fill="none" stroke={primary} strokeWidth="1.35" />
+              <path d="M97 48 C97 38, 107 38, 107 48" fill="none" stroke={T.warm} strokeWidth="1.45" />
               {/* Ammeter circle (A) on bottom rail */}
               <circle cx="62" cy="68" r="8.5" fill={blockFill} stroke={primary} strokeWidth="1.75" />
               <text x="62" y="71" textAnchor="middle" fill={highlight} fontSize="8.5" fontWeight="700" fontFamily="sans-serif">
@@ -2185,9 +2239,9 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
               <line x1="14" y1="63" x2="68" y2="63" stroke={primary} strokeWidth="1.35" strokeLinecap="round" />
               <line x1="14" y1="59" x2="14" y2="67" stroke={primary} strokeWidth="1.35" />
               <line x1="68" y1="59" x2="68" y2="67" stroke={primary} strokeWidth="1.35" />
-              {/* Ohmic straight line + non-ohmic dashed curve on I vs ΔV plot */}
+              {/* Ohmic straight line + non-ohmic dashed curve (subtle warm copper accent) */}
               <line x1="78" y1="68" x2="109" y2="26" stroke={highlight} strokeWidth="1.75" strokeLinecap="round" />
-              <path d="M78 68 Q94 42, 110 39" fill="none" stroke={primary} strokeWidth="1.35" strokeDasharray="3 2" />
+              <path d="M78 68 Q94 42, 110 39" fill="none" stroke={T.warm} strokeWidth="1.45" strokeDasharray="3 2" />
             </g>
             <g style={layerStyle(6.4, 4.6)}>
               <text x="38" y="42.5" textAnchor="middle" fill={highlight} fontSize="8" fontFamily="serif" fontStyle="italic">ρ(ℓ)</text>
@@ -2400,10 +2454,10 @@ export const UnitPhysicsDiagram: React.FC<UnitPhysicsDiagramProps> = ({
               {/* Battery symbol on left */}
               <line x1="16" y1="38" x2="32" y2="38" stroke={primary} strokeWidth="1.75" strokeLinecap="round" />
               <line x1="20" y1="45" x2="28" y2="45" stroke={secondary} strokeWidth="1.75" strokeLinecap="round" />
-              {/* Top resistor zigzag */}
-              <path d="M40 20 L44 14 L50 26 L56 14 L62 20" stroke={secondary} strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+              {/* Top resistor zigzag (subtle warm copper accent) */}
+              <path d="M40 20 L44 14 L50 26 L56 14 L62 20" stroke={T.warm} strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
               {/* Right resistor zigzag */}
-              <path d="M108 32 L114 36 L102 42 L114 48 L108 52" stroke={secondary} strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M108 32 L114 36 L102 42 L114 48 L108 52" stroke={T.warm} strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
               {/* Center capacitor plates */}
               <line x1="60" y1="41" x2="76" y2="41" stroke={primary} strokeWidth="1.75" strokeLinecap="round" />
               <line x1="60" y1="47" x2="76" y2="47" stroke={primary} strokeWidth="1.75" strokeLinecap="round" />

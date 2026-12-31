@@ -63,7 +63,6 @@ export const UnitCursorPreview: React.FC<UnitPreviewProps> = ({
   normX,
   normY,
   isHovered,
-  cursorSpeed = 0,
   tokens: T,
 }) => {
   const cx = Math.max(0.08, Math.min(0.92, normX));
@@ -188,58 +187,180 @@ export const UnitCursorPreview: React.FC<UnitPreviewProps> = ({
     }
 
     case 5: {
-      // Torque — lever arm with perpendicular applied force toward the cursor
-      const pivX = 85;
+      // Torque & Rotational Dynamics — pivoted cantilevered lever arm (τ = r × F)
+      // Smoothly slides point of application along beam with cx and tilts applied force & beam with cy.
+      // Slight vertical neutral offset (0.38) keeps a crisp visible downward force at default resting cy = 0.5
+      // while remaining 100% continuous (no jumps, no flips) across the full vertical range.
+      const pivX = 48;
       const pivY = 46;
-      const dist = Math.hypot(targetX - pivX, targetY - pivY);
-      const armLen = isHovered ? Math.max(16, Math.min(46, 12 + dist * 0.44)) : 28;
-      const armAngle = Math.atan2(targetY - pivY, targetX - pivX) * 0.72;
-      const endX = pivX + Math.cos(armAngle) * armLen;
-      const endY = pivY + Math.sin(armAngle) * armLen;
-      const perp = -Math.sin(armAngle) * (targetX - endX) + Math.cos(armAngle) * (targetY - endY);
-      const sign = perp >= 0 ? 1 : -1;
-      const tanX = sign * -Math.sin(armAngle);
-      const tanY = sign * Math.cos(armAngle);
-      const tail = isHovered ? Math.max(12, Math.min(44, 14 + cursorSpeed * 0.45)) : 18;
+      const beamLen = 166;
+      const leverFrac = 0.24 + ((cx - 0.08) / 0.84) * 0.7; // 0.24..0.94 along beam
+      const forceNorm = Math.max(-1, Math.min(1, (cy - 0.38) * 2.6)); // smooth signed force in [-1, +1]
+      const torqueNorm = leverFrac * forceNorm; // smooth signed torque in [-0.94, +0.94]
+      const beamTilt = torqueNorm * 0.14; // smooth elastic deflection (keeps full arrow inside 92px frame)
+
+      const cosB = Math.cos(beamTilt);
+      const sinB = Math.sin(beamTilt);
+      const tipX = pivX + cosB * beamLen;
+      const tipY = pivY + sinB * beamLen;
+
+      // Point of application along the beam
+      const armDist = leverFrac * beamLen;
+      const appX = pivX + cosB * armDist;
+      const appY = pivY + sinB * armDist;
+
+      // Smooth applied force vector F perpendicular to beam, bounded cleanly inside frame
+      const fLen = Math.abs(forceNorm) * 28;
+      const fSign = forceNorm >= 0 ? 1 : -1;
+      const nx = -sinB * fSign;
+      const ny = cosB * fSign;
+      const lean = (cx - 0.5) * 8;
+      const rawDx = nx * fLen + cosB * lean;
+      const rawDy = ny * fLen + sinB * lean;
+      const maxYScale =
+        rawDy > 0.01
+          ? Math.min(1, Math.max(0, (84 - appY) / rawDy))
+          : rawDy < -0.01
+            ? Math.min(1, Math.max(0, (appY - 8) / -rawDy))
+            : 1;
+      const fEndX = appX + rawDx * maxYScale;
+      const fEndY = appY + rawDy * maxYScale;
+      const fVecMag = Math.hypot(fEndX - appX, fEndY - appY);
+      const fOpacity = Math.max(0, Math.min(1, (fVecMag - 2.5) / 8));
+
+      // Curved torque indicator arc around fulcrum proportional to signed torqueNorm
+      const arcR = 17;
+      const sweep = Math.min(1.45, Math.abs(torqueNorm) * 1.9);
+      const arcStart = beamTilt;
+      const arcEnd = beamTilt + (torqueNorm >= 0 ? sweep : -sweep);
+      const ax1 = pivX + Math.cos(arcStart) * arcR;
+      const ay1 = pivY + Math.sin(arcStart) * arcR;
+      const ax2 = pivX + Math.cos(arcEnd) * arcR;
+      const ay2 = pivY + Math.sin(arcEnd) * arcR;
+      const sweepFlag = torqueNorm >= 0 ? 1 : 0;
+
       return (
         <Frame id={id} T={T}>
-          <circle cx={pivX} cy={pivY} r={armLen} fill="none" stroke={T.mutedDeep} strokeWidth={GUIDE} strokeDasharray="3 3" />
-          <line x1={pivX} y1={pivY} x2={endX} y2={endY} stroke={T.primary} strokeWidth={EMPH} strokeLinecap="round" />
-          <line x1={endX} y1={endY} x2={endX + tanX * tail} y2={endY + tanY * tail} stroke={T.warm} strokeWidth={EMPH} strokeLinecap="round" markerEnd={arrow('warm')} />
-          <circle cx={pivX} cy={pivY} r="3.5" fill={T.light} />
-          <circle cx={endX} cy={endY} r="3.5" fill={T.primary} />
+          {/* Horizontal equilibrium reference & fulcrum pedestal */}
+          <line x1="28" y1={pivY} x2="232" y2={pivY} stroke={T.mutedDeep} strokeWidth={GUIDE} strokeDasharray="3 3" />
+          <polygon
+            points={`${pivX},${pivY + 5} ${pivX - 9},${pivY + 24} ${pivX + 9},${pivY + 24}`}
+            fill={T.blockFill}
+            stroke={T.muted}
+            strokeWidth={GUIDE}
+          />
+          <line x1={pivX - 15} y1={pivY + 24} x2={pivX + 15} y2={pivY + 24} stroke={T.muted} strokeWidth={GUIDE} strokeLinecap="round" />
+
+          {/* Curved torque indicator arc around fulcrum */}
+          {sweep > 0.12 && (
+            <path
+              d={`M ${ax1.toFixed(1)} ${ay1.toFixed(1)} A ${arcR} ${arcR} 0 0 ${sweepFlag} ${ax2.toFixed(1)} ${ay2.toFixed(1)}`}
+              fill="none"
+              stroke={T.blue}
+              strokeWidth={STD}
+              strokeLinecap="round"
+              markerEnd={arrow('blue')}
+            />
+          )}
+
+          {/* Full rigid wrench beam (quiet muted base) + highlighted active lever arm r */}
+          <line x1={pivX} y1={pivY} x2={tipX} y2={tipY} stroke={T.muted} strokeWidth="4.5" strokeLinecap="round" />
+          <line x1={pivX} y1={pivY} x2={appX} y2={appY} stroke={T.primary} strokeWidth="4.5" strokeLinecap="round" />
+
+          {/* Force line-of-action guide */}
+          {fOpacity > 0.08 && (
+            <line
+              x1={appX}
+              y1={appY}
+              x2={fEndX}
+              y2={fEndY}
+              stroke={T.warm}
+              strokeWidth={EMPH}
+              strokeOpacity={fOpacity}
+              strokeLinecap="round"
+              markerEnd={fOpacity > 0.35 ? arrow('warm') : undefined}
+            />
+          )}
+
+          {/* Fulcrum hub pin & sliding force grip */}
+          <circle cx={pivX} cy={pivY} r="4.5" fill={T.blockFill} stroke={T.light} strokeWidth={STD} />
+          <circle cx={pivX} cy={pivY} r="1.6" fill={T.light} />
+          <circle cx={appX} cy={appY} r="3.8" fill={T.warm} stroke={T.darkFill} strokeWidth="1.2" />
         </Frame>
       );
     }
 
     case 6: {
-      // Rotating systems — orbiting body with tangential velocity
-      const cX = 125;
-      const cY = 46;
-      const dist = Math.hypot(targetX - cX, targetY - cY);
-      const r = isHovered ? Math.max(18, Math.min(42, 14 + dist * 0.38)) : 28;
-      const ang = Math.atan2(targetY - cY, targetX - cX) * 0.72;
-      const sX = cX + Math.cos(ang) * r;
-      const sY = cY + Math.sin(ang) * r;
-      const perp = -Math.sin(ang) * (targetX - sX) + Math.cos(ang) * (targetY - sY);
-      const sign = perp >= 0 ? 1 : -1;
-      const tail = isHovered ? Math.max(12, Math.min(44, 14 + cursorSpeed * 0.45)) : 18;
+      // Energy & Momentum of Rotating Systems — Keplerian elliptical orbit (L = r × p = const)
+      // Smoothly sweeps eccentric anomaly with cx (no atan2 wrap-around) and breathes eccentricity with cy.
+      const elX = 132;
+      const elY = 46;
+      const a = 68; // semi-major axis
+      const ecc = 0.24 + ((cy - 0.12) / 0.76) * 0.42; // 0.24..0.66
+      const b = 29 * Math.sqrt(1 - ecc * ecc * 0.55); // fits cleanly inside 92px frame height
+      const focusX = elX - a * ecc;
+      const focusY = elY;
+
+      // Eccentric anomaly E sweeps smoothly without any branch cut
+      const E = ((cx - 0.5) / 0.42) * Math.PI * 0.92;
+      const sX = elX + a * Math.cos(E);
+      const sY = elY + b * Math.sin(E);
+
+      // Vis-viva / angular momentum conservation speed scaling: faster near focus (perihelion), slower at aphelion
+      const rFromFocus = Math.hypot(sX - focusX, sY - focusY);
+      const rNorm = Math.max(0.32, rFromFocus / a);
+      const vLen = Math.max(15, Math.min(40, 20 / Math.pow(rNorm, 0.72)));
+
+      // Smooth CCW unit tangent vector (always continuous, never flips sign)
+      const dEx = -a * Math.sin(E);
+      const dEy = b * Math.cos(E);
+      const dEMag = Math.hypot(dEx, dEy) || 1;
+      const utx = dEx / dEMag;
+      const uty = dEy / dEMag;
+
+      // Equal-area Kepler swept sector wedge behind satellite (dE ∝ 1/r so area dA = ½ r² dθ is conserved)
+      const dE = Math.min(0.68, 0.34 / rNorm);
+      const EPrev = E - dE;
+      const pX = elX + a * Math.cos(EPrev);
+      const pY = elY + b * Math.sin(EPrev);
+
       return (
         <Frame id={id} T={T}>
-          <circle cx={cX} cy={cY} r={r} fill="none" stroke={T.muted} strokeWidth={GUIDE} strokeDasharray="3 3" />
-          <line x1={cX} y1={cY} x2={sX} y2={sY} stroke={T.muted} strokeWidth={GUIDE} />
-          <circle cx={cX} cy={cY} r="5" fill={T.blockFill} stroke={T.secondary} strokeWidth={STD} />
+          {/* Major axis guide */}
+          <line x1={elX - a - 10} y1={elY} x2={elX + a + 10} y2={elY} stroke={T.mutedDeep} strokeWidth={GUIDE} strokeDasharray="2 3" />
+
+          {/* Swept Kepler equal-area sector hugging the exact ellipse boundary */}
+          <path
+            d={`M ${focusX.toFixed(1)} ${focusY.toFixed(1)} L ${pX.toFixed(1)} ${pY.toFixed(1)} A ${a.toFixed(1)} ${b.toFixed(1)} 0 0 1 ${sX.toFixed(1)} ${sY.toFixed(1)} Z`}
+            fill={tint(T.primary, 0.16)}
+            stroke={tint(T.primary, 0.38)}
+            strokeWidth={GUIDE}
+          />
+
+          {/* Elliptical orbital track */}
+          <ellipse cx={elX} cy={elY} rx={a} ry={b} fill="none" stroke={T.muted} strokeWidth={STD} strokeDasharray="4 3" />
+
+          {/* Position vector r from focal planet to satellite */}
+          <line x1={focusX} y1={focusY} x2={sX} y2={sY} stroke={T.secondary} strokeWidth={GUIDE} />
+
+          {/* Central focal planet M */}
+          <circle cx={focusX} cy={focusY} r="9.5" fill={tint(T.warm, 0.14)} />
+          <circle cx={focusX} cy={focusY} r="5.5" fill={T.blockFill} stroke={T.warm} strokeWidth={STD} />
+
+          {/* Tangential momentum / velocity vector v (scales smoothly with 1/r) */}
           <line
             x1={sX}
             y1={sY}
-            x2={sX + sign * -Math.sin(ang) * tail}
-            y2={sY + sign * Math.cos(ang) * tail}
+            x2={sX + utx * vLen}
+            y2={sY + uty * vLen}
             stroke={T.blue}
             strokeWidth={EMPH}
             strokeLinecap="round"
             markerEnd={arrow('blue')}
           />
-          <circle cx={sX} cy={sY} r="3.5" fill={T.primary} />
+
+          {/* Orbiting satellite */}
+          <circle cx={sX} cy={sY} r={isHovered ? 4.2 : 3.6} fill={T.primary} stroke={T.darkFill} strokeWidth="1.2" />
         </Frame>
       );
     }

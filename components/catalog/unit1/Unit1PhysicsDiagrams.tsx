@@ -57,6 +57,28 @@ export const Unit1PhysicsDiagram: React.FC<Unit1PhysicsDiagramProps> = ({ subtop
           >
             <path d="M1.2 1.4L6.6 4L1.2 6.6" stroke={T.secondary} strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round" />
           </marker>
+          <marker
+            id={`arrow-warm-${subtopicId}`}
+            viewBox="0 0 8 8"
+            refX="6.5"
+            refY="4"
+            markerWidth="5.2"
+            markerHeight="5.2"
+            orient="auto-start-reverse"
+          >
+            <path d="M1 1.2L6.8 4L1 6.8" stroke={T.warm} strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round" />
+          </marker>
+          <marker
+            id={`arrow-red-${subtopicId}`}
+            viewBox="0 0 8 8"
+            refX="6.5"
+            refY="4"
+            markerWidth="5"
+            markerHeight="5"
+            orient="auto-start-reverse"
+          >
+            <path d="M1.2 1.4L6.6 4L1.2 6.6" stroke={T.red} strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round" />
+          </marker>
           <radialGradient id={`glow-${subtopicId}`} cx="50%" cy="50%" r="50%">
             <stop offset="0%" stopColor={T.primary} stopOpacity="0.22" />
             <stop offset="100%" stopColor={T.primary} stopOpacity="0" />
@@ -89,9 +111,9 @@ export const Unit1PhysicsDiagram: React.FC<Unit1PhysicsDiagramProps> = ({ subtop
               <circle cx="106" cy="20" r="10" fill={`url(#glow-${subtopicId})`} />
               {/* Resultant vector R */}
               <line x1="24" y1="70" x2="103" y2="22" stroke={T.primary} strokeWidth="1.75" strokeLinecap="round" markerEnd={`url(#arrow-teal-${subtopicId})`} />
-              {/* Unit vector tick near origin */}
-              <line x1="24" y1="70" x2="42" y2="59" stroke={T.greenPale} strokeWidth="2.6" strokeLinecap="round" />
-              <circle cx="24" cy="70" r="2.6" fill={T.light} />
+              {/* Unit vector tick near origin (subtle warm brass accent) */}
+              <line x1="24" y1="70" x2="42" y2="59" stroke={T.warm} strokeWidth="2.4" strokeLinecap="round" />
+              <circle cx="24" cy="70" r="2.6" fill={T.warmSoft} />
               <text x="108" y="16" fill={T.highlight} fontSize="9.5" fontFamily="serif" fontStyle="italic">r</text>
             </g>
           </>
@@ -124,8 +146,8 @@ export const Unit1PhysicsDiagram: React.FC<Unit1PhysicsDiagramProps> = ({ subtop
               {/* Right triangle Δx / Δt hint */}
               <path d="M68 45 L88 45 L88 28" stroke={T.primary} strokeOpacity="0.45" strokeWidth="1" strokeDasharray="2 2" />
               <circle cx="68" cy="45" r="10.5" fill={`url(#glow-${subtopicId})`} />
-              <circle cx="68" cy="45" r="3.4" fill={T.primary} stroke={T.darkFill} strokeWidth="1.35" />
-              <text x="92" y="42" fill={T.highlight} fontSize="8.5" fontFamily="serif" fontStyle="italic">v</text>
+              <circle cx="68" cy="45" r="3.4" fill={T.warm} stroke={T.darkFill} strokeWidth="1.35" />
+              <text x="92" y="42" fill={T.warmSoft} fontSize="8.5" fontFamily="serif" fontStyle="italic">v</text>
             </g>
           </>
         )}
@@ -146,15 +168,15 @@ export const Unit1PhysicsDiagram: React.FC<Unit1PhysicsDiagramProps> = ({ subtop
               {/* Launch velocity arrow */}
               <line x1="18" y1="74" x2="34" y2="44" stroke={T.highlight} strokeWidth="1.75" strokeLinecap="round" markerEnd={`url(#arrow-teal-${subtopicId})`} />
               {/* Angle arc */}
-              <path d="M31 74 A 13 13 0 0 0 24.5 62.8" stroke={T.secondary} strokeWidth="1" />
-              <text x="34" y="70" fill={T.secondary} fontSize="8" fontFamily="serif" fontStyle="italic">θ</text>
+              <path d="M31 74 A 13 13 0 0 0 24.5 62.8" stroke={T.warm} strokeWidth="1.15" />
+              <text x="34" y="70" fill={T.warmSoft} fontSize="8" fontFamily="serif" fontStyle="italic">θ</text>
             </g>
 
             <g style={layerStyle(6.8, 4.8)}>
               {/* Projectile sphere near apex with velocity & drag opposing arrow */}
               <circle cx="65" cy="27" r="10.5" fill={`url(#glow-${subtopicId})`} />
               <line x1="65" y1="27" x2="81" y2="29" stroke={T.primary} strokeWidth="1.35" strokeLinecap="round" markerEnd={`url(#arrow-teal-${subtopicId})`} />
-              <line x1="65" y1="27" x2="52" y2="25.5" stroke={T.secondary} strokeWidth="1.35" strokeLinecap="round" markerEnd={`url(#arrow-slate-${subtopicId})`} />
+              <line x1="65" y1="27" x2="52" y2="25.5" stroke={T.red} strokeWidth="1.35" strokeLinecap="round" markerEnd={`url(#arrow-red-${subtopicId})`} />
               <circle cx="65" cy="27" r="3.6" fill={T.highlight} stroke={T.darkFill} strokeWidth="1.35" />
               {/* Impact marker */}
               <circle cx="100" cy="74" r="2.2" fill={T.primary} />
@@ -184,14 +206,14 @@ export const Unit1PhysicsDiagram: React.FC<Unit1PhysicsDiagramProps> = ({ subtop
 
             <g style={layerStyle(6.8, 4.8)}>
               {/* Galilean velocity vector triangle above platform */}
-              {/* v_M/E horizontal leg */}
-              <line x1="34" y1="44" x2="72" y2="44" stroke={T.secondary} strokeWidth="1.35" strokeLinecap="round" markerEnd={`url(#arrow-slate-${subtopicId})`} />
+              {/* v_M/E horizontal leg (subtle warm brass accent) */}
+              <line x1="34" y1="44" x2="72" y2="44" stroke={T.warm} strokeWidth="1.45" strokeLinecap="round" markerEnd={`url(#arrow-warm-${subtopicId})`} />
               {/* v_P/M vertical/angled leg */}
               <line x1="74" y1="44" x2="96" y2="19" stroke={T.highlight} strokeWidth="1.75" strokeLinecap="round" markerEnd={`url(#arrow-teal-${subtopicId})`} />
               {/* Resultant v_P/E diagonal */}
               <line x1="34" y1="44" x2="94" y2="19" stroke={T.primary} strokeWidth="1.75" strokeLinecap="round" markerEnd={`url(#arrow-teal-${subtopicId})`} />
               <circle cx="96" cy="18" r="9.5" fill={`url(#glow-${subtopicId})`} />
-              <circle cx="96" cy="18" r="3.2" fill={T.highlight} stroke={T.darkFill} strokeWidth="1.35" />
+              <circle cx="96" cy="18" r="3.2" fill={T.warmSoft} stroke={T.darkFill} strokeWidth="1.35" />
               <text x="103" y="20" fill={T.highlight} fontSize="8.5" fontFamily="serif" fontStyle="italic">P</text>
             </g>
           </>
@@ -223,10 +245,10 @@ export const Unit1PhysicsDiagram: React.FC<Unit1PhysicsDiagramProps> = ({ subtop
             </g>
 
             <g style={layerStyle(6.6, 4.8)}>
-              {/* Active particle + perpendicular vx & vy component arrows */}
+              {/* Active particle + perpendicular vx (sage) & vy (warm brass) component arrows */}
               <circle cx="82" cy="44" r="10.5" fill={`url(#glow-${subtopicId})`} />
               <line x1="82" y1="44" x2="108" y2="44" stroke={T.primary} strokeWidth="1.75" strokeLinecap="round" markerEnd={`url(#arrow-teal-${subtopicId})`} />
-              <line x1="82" y1="44" x2="82" y2="66" stroke={T.primary} strokeWidth="1.75" strokeLinecap="round" markerEnd={`url(#arrow-teal-${subtopicId})`} />
+              <line x1="82" y1="44" x2="82" y2="66" stroke={T.warm} strokeWidth="1.75" strokeLinecap="round" markerEnd={`url(#arrow-warm-${subtopicId})`} />
               <line x1="82" y1="44" x2="104" y2="62" stroke={T.greenPale} strokeWidth="1.35" strokeDasharray="2.2 2" />
               <circle cx="82" cy="44" r="3.4" fill={T.highlight} stroke={T.darkFill} strokeWidth="1.35" />
               <text x="108" y="40" fill={T.highlight} fontSize="7.8" fontFamily="serif" fontStyle="italic">vₓ</text>

@@ -456,7 +456,10 @@ export const ModelCatalogPortal: React.FC<ModelCatalogPortalProps> = ({
                   key={unit.id}
                   href={getUnitPath(unit)}
                   aria-label={`${unit.title} — ${liveSimCount} simulations`}
-                  onMouseEnter={() => setHoveredCardId(unit.id)}
+                  onMouseEnter={e => {
+                    setHoveredCardId(unit.id);
+                    handleCardMouseMove(unit.id, e);
+                  }}
                   onMouseLeave={() => setHoveredCardId(null)}
                   onMouseMove={e => handleCardMouseMove(unit.id, e)}
                   style={{
