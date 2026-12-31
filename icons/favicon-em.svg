@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <radialGradient id="em-bulb-glow" cx="50%" cy="38%" r="58%">
+      <stop offset="0%" stop-color="#fefce8" />
+      <stop offset="48%" stop-color="#fde047" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </radialGradient>
+    <linearGradient id="em-ring" x1="8" y1="18" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="52%" stop-color="#0284c7" />
+      <stop offset="100%" stop-color="#0369a1" />
+    </linearGradient>
+    <linearGradient id="em-flux" x1="16" y1="47" x2="48" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7dd3fc" />
+      <stop offset="100%" stop-color="#0284c7" />
+    </linearGradient>
+  </defs>
+
+  <!-- Electromagnetic induction loop sweeping around the glowing bulb (non-square circular emblem) -->
+  <path
+    d="M 14.5 22.5 A 22.8 22.8 0 1 0 53.6 31.8"
+    stroke="url(#em-ring)"
+    stroke-width="5"
+    stroke-linecap="round"
+  />
+
+  <!-- Crisp induced-current arrowhead positioned cleanly clear of the bulb silhouette -->
+  <path
+    d="M 54.4 25 L 59.5 34.4 L 48.8 33.4 Z"
+    fill="#38bdf8"
+    stroke="#0c4a6e"
+    stroke-width="1.8"
+    stroke-linejoin="round"
+  />
+
+  <!-- Magnetic flux ellipse & field axis passing cleanly through the induction loop -->
+  <ellipse
+    cx="32"
+    cy="50.8"
+    rx="14.8"
+    ry="4.8"
+    fill="#0c4a6e"
+    fill-opacity="0.2"
+    stroke="url(#em-flux)"
+    stroke-width="3.2"
+  />
+  <path
+    d="M 32 45.8 L 32 60.2"
+    stroke="#0284c7"
+    stroke-width="3.2"
+    stroke-linecap="round"
+  />
+
+  <!-- Hero glowing lightbulb silhouette inspired by Attachment 2 -->
+  <path
+    d="M 32 4 C 20.5 4, 13.5 12, 13.5 21.5 C 13.5 27.6, 17.5 32.2, 21.2 36.2 C 22.6 37.8, 23.4 39.6, 23.8 41.5 L 40.2 41.5 C 40.6 39.6, 41.4 37.8, 42.8 36.2 C 46.5 32.2, 50.5 27.6, 50.5 21.5 C 50.5 12, 43.5 4, 32 4 Z"
+    fill="url(#em-bulb-glow)"
+    stroke="#0c4a6e"
+    stroke-width="2.9"
+    stroke-linejoin="round"
+  />
+
+  <!-- Bright specular glass highlight on upper-left bulb curve -->
+  <path
+    d="M 20.4 16.5 C 21.1 12.2, 24.5 9.4, 28.8 8.8"
+    stroke="#ffffff"
+    stroke-width="2.7"
+    stroke-linecap="round"
+    opacity="0.88"
+  />
+
+  <!-- Crisp open 2-loop coiled filament (high clarity even at 16x16) -->
+  <path
+    d="M 27.6 39.8 L 25.4 23.6 C 24.8 18.4, 31.2 18.2, 31.4 22.8 C 31.5 25.4, 28.8 25.4, 29.2 22.6 C 29.8 18.4, 34.2 18.4, 34.8 22.6 C 35.2 25.4, 32.5 25.4, 32.6 22.8 C 32.8 18.2, 39.2 18.4, 38.6 23.6 L 36.4 39.8"
+    stroke="#0c4a6e"
+    stroke-width="2.6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Stepped metallic bulb socket connecting into the electromagnetic induction loop -->
+  <rect
+    x="22.8"
+    y="39.5"
+    width="18.4"
+    height="6.4"
+    rx="2.4"
+    fill="#0369a1"
+    stroke="#0c4a6e"
+    stroke-width="2.2"
+  />
+  <path
+    d="M 26.2 42.7 L 37.8 42.7"
+    stroke="#bae6fd"
+    stroke-width="1.8"
+    stroke-linecap="round"
+  />
+  <path
+    d="M 26.8 46.2 L 37.2 46.2 C 36.4 49.4, 34.6 50.8, 32 50.8 C 29.4 50.8, 27.6 49.4, 26.8 46.2 Z"
+    fill="#0c4a6e"
+  />
+</svg>
